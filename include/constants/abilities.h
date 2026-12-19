@@ -353,6 +353,9 @@ enum __attribute__((packed)) Ability
     ABILITY_FIRST_RESPONDER,
     ABILITY_ORCHARD_BREEZE,
     ABILITY_SWEET_DREAMS,
+
+    // Pokémon Dreamwake pseudo-legendary ability
+    ABILITY_TITANS_SLUMBER,
     ABILITIES_COUNT_DREAMWAKE,
 
     ABILITIES_COUNT = ABILITIES_COUNT_DREAMWAKE,

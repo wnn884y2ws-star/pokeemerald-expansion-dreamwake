@@ -2830,6 +2830,14 @@ BattleScript_MoveUsedWokeUp::
 	updatestatusicon BS_ATTACKER
 	return
 
+@ Pokémon Dreamwake: Titan's Slumber
+BattleScript_MoveUsedWokeUpTitansSlumber::
+	printfromtable gWokeUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	call BattleScript_AbilityStatChange
+	return
+
 BattleScript_MonWokeUpInUproar::
 	printstring STRINGID_PKMNWOKEUPINUPROAR
 	waitmessage B_WAIT_TIME_LONG

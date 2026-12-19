@@ -3712,6 +3712,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
+            case ABILITY_TITANS_SLUMBER: // Pokémon Dreamwake: heals 1/8 while asleep
+                if (gBattleMons[battler].status1 & STATUS1_SLEEP
+                 && !IsBattlerAtMaxHp(battler)
+                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
+                    effect++;
+                }
+                break;
             case ABILITY_HYDRATION:
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_RAIN)
                  && gBattleMons[battler].status1 & STATUS1_ANY)
@@ -7821,6 +7831,13 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
         break;
     case ABILITY_PUNK_ROCK:
         if (IsSoundMove(ctx->move))
+        {
+            modifier = UQ_4_12(0.5);
+            recordAbility = TRUE;
+        }
+        break;
+    case ABILITY_TITANS_SLUMBER: // Pokémon Dreamwake: halves damage while asleep
+        if (gBattleMons[ctx->battlerDef].status1 & STATUS1_SLEEP)
         {
             modifier = UQ_4_12(0.5);
             recordAbility = TRUE;

@@ -692,7 +692,7 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_FIELD),
-        .abilities = { ABILITY_THICK_FAT, ABILITY_NONE, ABILITY_EARTH_EATER },
+        .abilities = { ABILITY_TITANS_SLUMBER, ABILITY_NONE, ABILITY_EARTH_EATER },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Behemoss"),
         .cryId = CRY_URSALUNA,
