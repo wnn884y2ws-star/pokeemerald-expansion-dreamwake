@@ -2238,6 +2238,7 @@ static const u8 *const sHoldEffectNames[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_QUICK_POWDER]     = COMPOUND_STRING("Quick Powder"),
     [HOLD_EFFECT_ADAMANT_ORB]      = COMPOUND_STRING("Adamant Orb"),
     [HOLD_EFFECT_LUSTROUS_ORB]     = COMPOUND_STRING("Lustrous Orb"),
+    [HOLD_EFFECT_DREAMWAKE_RELIC]  = COMPOUND_STRING("Dreamwake Relic"),
     [HOLD_EFFECT_GRISEOUS_ORB]     = COMPOUND_STRING("Griseous Orb"),
     [HOLD_EFFECT_ENIGMA_BERRY]     = COMPOUND_STRING("Enigma Berry"),
     [HOLD_EFFECT_RESIST_BERRY]     = COMPOUND_STRING("Resist Berry"),

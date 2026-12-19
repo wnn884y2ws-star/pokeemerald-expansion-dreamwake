@@ -27798,7 +27798,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Behemoss[] = INCGFX_U8("graphics/pokemon/behemoss/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
-// Pokémon Dreamwake legendaries (cut from the legendary art sheet)
+// Pokémon Dreamwake legendaries (cut from the legendary art sheet; Circadra's Day and Night forms from the Circadra sheet)
     const u32 gMonFrontPic_Somnyx[] = INCGFX_U32("graphics/pokemon/somnyx/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Somnyx[] = INCGFX_U16("graphics/pokemon/somnyx/normal.pal", ".gbapal");
     const u32 gMonBackPic_Somnyx[] = INCGFX_U32("graphics/pokemon/somnyx/back.png", ".4bpp.smol");
@@ -27824,6 +27824,31 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_Circadra[] = INCGFX_U8("graphics/pokemon/circadra/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Circadra[] = INCGFX_U8("graphics/pokemon/circadra/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_CircadraNight[] = INCGFX_U32("graphics/pokemon/circadra_night/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_CircadraNight[] = INCGFX_U16("graphics/pokemon/circadra_night/normal.pal", ".gbapal");
+    const u32 gMonBackPic_CircadraNight[] = INCGFX_U32("graphics/pokemon/circadra_night/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_CircadraNight[] = INCGFX_U16("graphics/pokemon/circadra_night/shiny.pal", ".gbapal");
+    const u8 gMonIcon_CircadraNight[] = INCGFX_U8("graphics/pokemon/circadra_night/icon.png", ".4bpp.rlfast");
+
+// Pokémon Dreamwake ghost nurse (cut from the user's sprite sheets)
+    const u32 gMonFrontPic_Bandwisp[] = INCGFX_U32("graphics/pokemon/bandwisp/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Bandwisp[] = INCGFX_U16("graphics/pokemon/bandwisp/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Bandwisp[] = INCGFX_U32("graphics/pokemon/bandwisp/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Bandwisp[] = INCGFX_U16("graphics/pokemon/bandwisp/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Bandwisp[] = INCGFX_U8("graphics/pokemon/bandwisp/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Bandwisp[] = INCGFX_U8("graphics/pokemon/bandwisp/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Nocturse[] = INCGFX_U32("graphics/pokemon/nocturse/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Nocturse[] = INCGFX_U16("graphics/pokemon/nocturse/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Nocturse[] = INCGFX_U32("graphics/pokemon/nocturse/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Nocturse[] = INCGFX_U16("graphics/pokemon/nocturse/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Nocturse[] = INCGFX_U8("graphics/pokemon/nocturse/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Nocturse[] = INCGFX_U8("graphics/pokemon/nocturse/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
