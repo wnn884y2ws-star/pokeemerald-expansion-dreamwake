@@ -336,13 +336,51 @@ Debug_EventScript_Dreamwake_ClearLairs::
 	setflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP
 	return
 
+@ Dreamwake: test the Whispering Woods dream (Dream Realm).
+@ Gives the Lucid Lens, badge 1, a level 18 team and Poké Balls, resets the
+@ dream (Fern, dreamers, hidden items), sets the clock to 10 PM and puts you
+@ on the rift in Petalburg Woods. Use the Lucid Lens from the bag to enter.
 Debug_EventScript_Script_6::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 18
+	givemon SPECIES_BOKKENBARK, 18
+	givemon SPECIES_TORQUOTTER, 18
+	giveitem ITEM_POKE_BALL, 10
+	@ Skip the Petalburg Woods grunt scene so it doesn't fire while testing.
+	setvar VAR_PETALBURG_WOODS_STATE, 1
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
+	@ Reset the dream so it can be played again.
+	clearflag FLAG_DREAM_WOODS_COMPLETE
+	cleartrainerflag TRAINER_DREAMER_LYLE
+	cleartrainerflag TRAINER_DREAMER_JAMES
+	clearflag FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL
+	clearflag FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	warp MAP_PETALBURG_WOODS, 34, 9
+	waitstate
 	release
 	end
 
+Debug_EventScript_Dreamwake_GiveLucidLens::
+	giveitem ITEM_LUCID_LENS
+	return
+
+@ Dreamwake: set the clock to noon, to check the Lucid Lens's daytime message
+@ or daytime wild Pokémon. Takes effect on the next map change.
 Debug_EventScript_Script_7::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 12
+	msgbox Debug_Text_Dreamwake_ClockNoon, MSGBOX_DEFAULT
 	release
 	end
+
+Debug_Text_Dreamwake_ClockNoon:
+	.string "The clock is now set to 12:00 noon.$"
 
 Debug_EventScript_Script_8::
 	release

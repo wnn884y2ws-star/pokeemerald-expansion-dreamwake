@@ -690,8 +690,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Circadra test"), DebugAction_ExecuteScript, Debug_EventScript_Script_3 },
     { COMPOUND_STRING("Postgame legend"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 },
     { COMPOUND_STRING("Postgame Circadra"), DebugAction_ExecuteScript, Debug_EventScript_Script_5 },
-    { COMPOUND_STRING("Script 6"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
-    { COMPOUND_STRING("Script 7"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
+    { COMPOUND_STRING("Dream Realm test"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
+    { COMPOUND_STRING("Clock to noon"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Script 8"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { NULL }
 };
@@ -1866,6 +1866,17 @@ static const struct DebugSelection sWarpSelection = {
     .steps = {&sMapGroupSelectionStep, &sMapNumSelectionStep, &sWarpSelectionStep},
     .maxSteps = 3,
 };
+
+// Dreamwake: sets the game clock to the given hour (keeps the day), so the
+// Dream Realm can be tested without waiting for night. Same as setting the wall clock.
+void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
+{
+    u8 hour = ScriptReadByte(ctx);
+
+    RtcCalcLocalTime();
+    RtcCalcLocalTimeOffset(gLocalTime.days, hour, 0, 0);
+    RtcCalcLocalTime();
+}
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)
 {
