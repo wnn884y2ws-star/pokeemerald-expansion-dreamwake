@@ -22759,8 +22759,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Twilight Coil"),
         .description = COMPOUND_STRING(
-            "Coils around the foe and\n"
-            "clears away the terrain."),
+            "Uses the higher of Atk or\n"
+            "Sp. Atk. Clears the terrain."),
         .effect = EFFECT_ICE_SPINNER,
         .power = 120,
         .type = TYPE_DRAGON,
@@ -22775,6 +22775,109 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .copycatBanned = TRUE,
         .sketchBanned = TRUE,
         .battleAnimScript = gBattleAnimMove_DragonRush,
+    },
+
+    // Pokémon Dreamwake starter and Behemoss signature moves
+
+    [MOVE_FOXFIRE_VEIL] =
+    {
+        .name = COMPOUND_STRING("Foxfire Veil"),
+        .description = COMPOUND_STRING(
+            "Ghostly foxfire that may burn\n"
+            "or blur the foe's aim."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 30,
+        },{
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .accuracy = 1,
+            .chance = 30,
+        }),
+        .battleAnimScript = gBattleAnimMove_MysticalFire,
+    },
+
+    [MOVE_IAI_SLASH] =
+    {
+        .name = COMPOUND_STRING("Iai Slash"),
+        .description = COMPOUND_STRING(
+            "A quick-draw cut. Goes first\n"
+            "on the user's first turn out."),
+        .effect = EFFECT_IAI_SLASH,
+        .power = 75,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .criticalHitStage = 1,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_LeafBlade,
+    },
+
+    [MOVE_RIVET_CANNON] =
+    {
+        .name = COMPOUND_STRING("Rivet Cannon"),
+        .description = COMPOUND_STRING(
+            "Fires rivets. Hits twice if\n"
+            "the user is below half HP."),
+        .effect = EFFECT_RIVET_CANNON,
+        .power = 90,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_DoubleIronBash,
+    },
+
+    [MOVE_LANDSLIDE_SLUMBER] =
+    {
+        .name = COMPOUND_STRING("LandslideSlumber"),
+        .description = COMPOUND_STRING(
+            "Rolls over in its sleep. Can\n"
+            "be used asleep. Drains HP."),
+        .effect = EFFECT_LANDSLIDE_SLUMBER,
+        .power = 100,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 50,
+        }),
+        .battleAnimScript = gBattleAnimMove_HeadlongRush,
     },
 
     // Z-Moves

@@ -1771,6 +1771,19 @@ extern const u32 gItemIcon_SwapSnack[];
 extern const u16 gItemIconPalette_SwapSnack[];
 extern const u32 gItemIcon_TwiceSpicedRadish[];
 extern const u16 gItemIconPalette_TwiceSpicedRadish[];
+// Pokémon Dreamwake story items
+extern const u32 gItemIcon_DreamPearl[];
+extern const u16 gItemIconPalette_DreamPearl[];
+extern const u32 gItemIcon_DawnEmber[];
+extern const u16 gItemIconPalette_DawnEmber[];
+extern const u32 gItemIcon_GnomonShard[];
+extern const u16 gItemIconPalette_GnomonShard[];
+extern const u32 gItemIcon_SundialKey[];
+extern const u16 gItemIconPalette_SundialKey[];
+extern const u32 gItemIcon_LucidLens[];
+extern const u16 gItemIconPalette_LucidLens[];
+extern const u32 gItemIcon_WakingBell[];
+extern const u16 gItemIconPalette_WakingBell[];
 
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];

@@ -174,6 +174,11 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 {
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
+                else if (cv->moveEffect == EFFECT_LANDSLIDE_SLUMBER) // Pokémon Dreamwake
+                {
+                    BattleScriptCall(BattleScript_BeforeSnoreMessage);
+                    result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+                }
                 else
                 {
                     gBattlescriptCurrInstr = BattleScript_MoveUsedIsAsleep;
@@ -2424,6 +2429,11 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
         }
 
         PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 3, 0)
+    }
+    else if (cv->moveEffect == EFFECT_RIVET_CANNON && RivetCannonHitsTwice(cv->battlerAtk)) // Pokémon Dreamwake
+    {
+        gMultiHitCounter = 2;
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
     }
     else if (cv->moveEffect == EFFECT_BEAT_UP)
     {

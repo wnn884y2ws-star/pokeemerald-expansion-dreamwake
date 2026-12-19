@@ -4714,15 +4714,15 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Green
 
-Sableye
+Dreamveil
 Level: 50
-Ability: Prankster
-Careful Nature
+Ability: Levitate
+Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Claw
-- Foul Play
-- Will O Wisp
-- Recover
+- Moonblast
+- Shadow Ball
+- Hypnosis
+- Calm Mind
 
 Banette
 Level: 50
@@ -4793,15 +4793,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Will O Wisp
 
-Glalie
+Hibermouse
 Level: 52
-Ability: Inner Focus
-Hardy Nature
+Ability: Thick Fat
+Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Freeze Dry
-- Earthquake
-- Crunch
-- Ice Shard
+- Ice Beam
+- Moonblast
+- Chilly Reception
+- Rest
 
 Jynx
 Level: 53
@@ -4948,6 +4948,15 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rapid Spin
 - Harden
 
+Gleamite
+Level: 13
+Ability: Sturdy
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Fairy Wind
+- Rock Throw
+- Rock Polish
+- Harden
+
 Nosepass @ Oran Berry
 Level: 15
 Ability: Sturdy
@@ -4992,6 +5001,15 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Feint Attack
 - Taunt
 
+Pugseal
+Level: 17
+Ability: Iron Fist
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Mach Punch
+- Aqua Jet
+- Rock Smash
+
 Makuhita @ Sitrus Berry
 Level: 19
 Ability: Thick Fat
@@ -5011,13 +5029,14 @@ Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer / Ace Pokemon
 
-Voltorb
-Level: 20
+Snitchet
+Level: 21
+Ability: Volt Absorb
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Spark
-- Rollout
-- Self Destruct
+- Bite
 - Shock Wave
+- Thief
 
 Chinchou
 Level: 22
@@ -5036,6 +5055,15 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Shock Wave
 - Thunder Wave
 - Supersonic
+
+Glowmote
+Level: 22
+Ability: Levitate
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Charge Beam
+- Struggle Bug
+- Confuse Ray
+- Charge
 
 Manectric @ Sitrus Berry
 Level: 24
@@ -5081,6 +5109,15 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Light Screen
 - Yawn
 
+Onsenbara
+Level: 27
+Ability: Water Veil
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+- Scald
+- Incinerate
+- Yawn
+- Bubble Beam
+
 Camerupt @ Sitrus Berry
 Level: 29
 Ability: Solid Rock
@@ -5124,14 +5161,14 @@ IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
 - Encore
 - Bulk Up
 
-Swellow
+Reveillark
 Level: 29
-Ability: Guts
+Ability: Scrappy
 IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+- Drill Peck
 - Aerial Ace
+- Uproar
 - Quick Attack
-- Facade
-- Double Team
 
 Slaking @ Sitrus Berry
 Level: 31

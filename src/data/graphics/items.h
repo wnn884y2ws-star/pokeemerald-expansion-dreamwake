@@ -2112,3 +2112,17 @@ const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_TwiceSpicedRadish[] = INCGFX_U32("graphics/items/icons/twice_spiced_radish.png", ".4bpp.smol");
 const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon_palettes/twice_spiced_radish.pal", ".gbapal");
+
+// Pokémon Dreamwake story items (cut from the key item sheet)
+const u32 gItemIcon_DreamPearl[] = INCGFX_U32("graphics/items/icons/dream_pearl.png", ".4bpp.smol");
+const u16 gItemIconPalette_DreamPearl[] = INCGFX_U16("graphics/items/icon_palettes/dream_pearl.pal", ".gbapal");
+const u32 gItemIcon_DawnEmber[] = INCGFX_U32("graphics/items/icons/dawn_ember.png", ".4bpp.smol");
+const u16 gItemIconPalette_DawnEmber[] = INCGFX_U16("graphics/items/icon_palettes/dawn_ember.pal", ".gbapal");
+const u32 gItemIcon_GnomonShard[] = INCGFX_U32("graphics/items/icons/gnomon_shard.png", ".4bpp.smol");
+const u16 gItemIconPalette_GnomonShard[] = INCGFX_U16("graphics/items/icon_palettes/gnomon_shard.pal", ".gbapal");
+const u32 gItemIcon_SundialKey[] = INCGFX_U32("graphics/items/icons/sundial_key.png", ".4bpp.smol");
+const u16 gItemIconPalette_SundialKey[] = INCGFX_U16("graphics/items/icon_palettes/sundial_key.pal", ".gbapal");
+const u32 gItemIcon_LucidLens[] = INCGFX_U32("graphics/items/icons/lucid_lens.png", ".4bpp.smol");
+const u16 gItemIconPalette_LucidLens[] = INCGFX_U16("graphics/items/icon_palettes/lucid_lens.pal", ".gbapal");
+const u32 gItemIcon_WakingBell[] = INCGFX_U32("graphics/items/icons/waking_bell.png", ".4bpp.smol");
+const u16 gItemIconPalette_WakingBell[] = INCGFX_U16("graphics/items/icon_palettes/waking_bell.pal", ".gbapal");
