@@ -11182,10 +11182,17 @@ bool32 IsUsableWhileAsleepEffect(enum BattleMoveEffects effect)
     {
     case EFFECT_SNORE:
     case EFFECT_SLEEP_TALK:
+    case EFFECT_LANDSLIDE_SLUMBER: // Pokémon Dreamwake
         return TRUE;
     default:
         return FALSE;
     }
+}
+
+// Pokémon Dreamwake: Rivet Cannon strikes twice while the user is below half HP.
+bool32 RivetCannonHitsTwice(enum BattlerId battler)
+{
+    return gBattleMons[battler].hp * 2 < GetNonDynamaxMaxHP(battler);
 }
 
 // Return True if the order was changed, and false if the order was not changed(for example because the target would move after the attacker anyway).

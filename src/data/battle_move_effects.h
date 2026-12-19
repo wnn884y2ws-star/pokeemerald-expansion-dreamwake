@@ -1594,4 +1594,20 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleTvScore = 1,
     },
+
+    // Pokémon Dreamwake
+    [EFFECT_IAI_SLASH] =
+    {
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_RIVET_CANNON] =
+    {
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_LANDSLIDE_SLUMBER] =
+    {
+        .battleTvScore = 2,
+    },
 };

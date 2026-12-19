@@ -1,7 +1,6 @@
 // Level-up learnsets for Pokémon Dreamwake's custom species.
 // Level 0 means the move is learned on evolution.
-// The signature moves from the design doc (Foxfire Veil, Iai Slash, Rivet Cannon) aren't in yet;
-// Fiery Dance, Sacred Sword and Heavy Slam stand in for them as the evolution moves.
+// Each final starter learns its signature move (Foxfire Veil, Iai Slash, Rivet Cannon) on evolving.
 
 static const struct LevelUpMove sEmbritLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
@@ -41,7 +40,7 @@ static const struct LevelUpMove sFaexenLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sKyuurionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_FIERY_DANCE),
+    LEVEL_UP_MOVE( 0, MOVE_FOXFIRE_VEIL),
     LEVEL_UP_MOVE( 1, MOVE_MYSTICAL_FIRE),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
@@ -97,7 +96,7 @@ static const struct LevelUpMove sBokkenbarkLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBushidoakLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_SACRED_SWORD),
+    LEVEL_UP_MOVE( 0, MOVE_IAI_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_TROP_KICK),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -153,7 +152,8 @@ static const struct LevelUpMove sTorquotterLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sDreadnautLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_HEAVY_SLAM),
+    LEVEL_UP_MOVE( 0, MOVE_RIVET_CANNON),
+    LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE( 1, MOVE_RAZOR_SHELL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -173,8 +173,7 @@ static const struct LevelUpMove sDreadnautLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-// Dozecub line. The design doc's signature move Landslide Slumber isn't in yet;
-// Headlong Rush stands in for it as Behemoss's evolution move.
+// Dozecub line. Behemoss learns its signature move Landslide Slumber on evolving.
 
 static const struct LevelUpMove sDozecubLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
@@ -218,7 +217,7 @@ static const struct LevelUpMove sLumbruinLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBehemossLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_HEADLONG_RUSH),
+    LEVEL_UP_MOVE( 0, MOVE_LANDSLIDE_SLUMBER),
     LEVEL_UP_MOVE( 1, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
