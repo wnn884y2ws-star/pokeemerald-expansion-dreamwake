@@ -1702,6 +1702,10 @@ enum __attribute__((packed)) Species
     SPECIES_RIVETTER,
     SPECIES_TORQUOTTER,
     SPECIES_DREADNAUT,
+    // Pokémon Dreamwake pseudo legendary
+    SPECIES_DOZECUB,
+    SPECIES_LUMBRUIN,
+    SPECIES_BEHEMOSS,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

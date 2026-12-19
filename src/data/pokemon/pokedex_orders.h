@@ -62,6 +62,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_BEAUTIFLY,
     NATIONAL_DEX_BEEDRILL,
     NATIONAL_DEX_BEHEEYEM,
+    NATIONAL_DEX_BEHEMOSS,
     NATIONAL_DEX_BELDUM,
     NATIONAL_DEX_BELLIBOLT,
     NATIONAL_DEX_BELLOSSOM,
@@ -222,6 +223,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_DONPHAN,
     NATIONAL_DEX_DOTTLER,
     NATIONAL_DEX_DOUBLADE,
+    NATIONAL_DEX_DOZECUB,
     NATIONAL_DEX_DRACOVISH,
     NATIONAL_DEX_DRACOZOLT,
     NATIONAL_DEX_DRAGALGE,
@@ -522,6 +524,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_LUCARIO,
     NATIONAL_DEX_LUDICOLO,
     NATIONAL_DEX_LUGIA,
+    NATIONAL_DEX_LUMBRUIN,
     NATIONAL_DEX_LUMINEON,
     NATIONAL_DEX_LUNALA,
     NATIONAL_DEX_LUNATONE,
@@ -2165,6 +2168,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_VIKAVOLT,
     NATIONAL_DEX_GLIMMORA,
     NATIONAL_DEX_CETODDLE,
+    NATIONAL_DEX_DOZECUB,
     // 99.6 lbs / 45.2 kg
     NATIONAL_DEX_INTELEON,
     // 100.3 lbs / 45.5 kg
@@ -2766,6 +2770,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_MANTINE,
     NATIONAL_DEX_CAMERUPT,
     NATIONAL_DEX_DONDOZO,
+    NATIONAL_DEX_LUMBRUIN,
     // 491.6 lbs / 223.0 kg
     NATIONAL_DEX_CLODSIRE,
     // 496.0 lbs / 225.0 kg
@@ -2904,6 +2909,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_AVALUGG,
     // 1146.4 lbs / 520.0 kg
     NATIONAL_DEX_STONJOURNER,
+    NATIONAL_DEX_BEHEMOSS,
     // 1212.5 lbs / 550.0 kg
     NATIONAL_DEX_METAGROSS,
     // 1300.7 lbs / 590.0 kg
@@ -3393,6 +3399,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_BRAMBLIN,
     NATIONAL_DEX_GREAVARD,
     NATIONAL_DEX_IRON_BUNDLE,
+    NATIONAL_DEX_DOZECUB,
     // 2'04" / 0.7m
     NATIONAL_DEX_BULBASAUR,
     NATIONAL_DEX_METAPOD,
@@ -4048,6 +4055,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_IRON_HANDS,
     NATIONAL_DEX_OKIDOGI,
     NATIONAL_DEX_HYDRAPPLE,
+    NATIONAL_DEX_LUMBRUIN,
     // 6'03" / 1.9m
     NATIONAL_DEX_ARCANINE,
     NATIONAL_DEX_RHYDON,
@@ -4257,6 +4265,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MIRAIDON,
     NATIONAL_DEX_WALKING_WAKE,
     NATIONAL_DEX_GOUGING_FIRE,
+    NATIONAL_DEX_BEHEMOSS,
     // 11'10" / 3.6m
     //NATIONAL_DEX_KYUREM_WHITE,
     NATIONAL_DEX_NAGANADEL,

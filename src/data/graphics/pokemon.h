@@ -27768,6 +27768,34 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Dreadnaut[] = INCGFX_U8("graphics/pokemon/dreadnaut/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+// Pokémon Dreamwake pseudo legendary (cut from the Dozecub line art sheet)
+    const u32 gMonFrontPic_Dozecub[] = INCGFX_U32("graphics/pokemon/dozecub/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Dozecub[] = INCGFX_U16("graphics/pokemon/dozecub/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Dozecub[] = INCGFX_U32("graphics/pokemon/dozecub/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Dozecub[] = INCGFX_U16("graphics/pokemon/dozecub/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Dozecub[] = INCGFX_U8("graphics/pokemon/dozecub/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Dozecub[] = INCGFX_U8("graphics/pokemon/dozecub/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Lumbruin[] = INCGFX_U32("graphics/pokemon/lumbruin/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Lumbruin[] = INCGFX_U16("graphics/pokemon/lumbruin/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Lumbruin[] = INCGFX_U32("graphics/pokemon/lumbruin/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Lumbruin[] = INCGFX_U16("graphics/pokemon/lumbruin/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lumbruin[] = INCGFX_U8("graphics/pokemon/lumbruin/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Lumbruin[] = INCGFX_U8("graphics/pokemon/lumbruin/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Behemoss[] = INCGFX_U32("graphics/pokemon/behemoss/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Behemoss[] = INCGFX_U16("graphics/pokemon/behemoss/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Behemoss[] = INCGFX_U32("graphics/pokemon/behemoss/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Behemoss[] = INCGFX_U16("graphics/pokemon/behemoss/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Behemoss[] = INCGFX_U8("graphics/pokemon/behemoss/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Behemoss[] = INCGFX_U8("graphics/pokemon/behemoss/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");
