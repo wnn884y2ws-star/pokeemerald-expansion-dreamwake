@@ -1,5 +1,5 @@
 // Pokémon Dreamwake: the Myth & Forge starter trio.
-// Graphics are placeholders made from the concept art; see graphics/pokemon/<name>/.
+// Sprites are cut from the concept sheets (front, back, small); see graphics/pokemon/<name>/.
 // Cries reuse existing cries until custom ones are made.
 
     [SPECIES_EMBRIT] =
@@ -38,7 +38,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Embrit,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 13,
+        .frontPicYOffset = 12,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -159,7 +159,7 @@
         .trainerOffset = 2,
         .frontPic = gMonFrontPic_Kyuurion,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = 6,
+        .frontPicYOffset = 5,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -169,7 +169,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Kyuurion,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Kyuurion,
@@ -217,8 +217,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Twiggit,
-        .frontPicSize = MON_COORDS_SIZE(32, 40),
-        .frontPicYOffset = 13,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 12,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -228,7 +228,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Twiggit,
-        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicSize = MON_COORDS_SIZE(40, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Twiggit,
@@ -278,8 +278,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Bokkenbark,
-        .frontPicSize = MON_COORDS_SIZE(48, 56),
-        .frontPicYOffset = 6,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 5,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -289,7 +289,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Bokkenbark,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Bokkenbark,
@@ -339,7 +339,7 @@
         .trainerOffset = 2,
         .frontPic = gMonFrontPic_Bushidoak,
         .frontPicSize = MON_COORDS_SIZE(64, 48),
-        .frontPicYOffset = 10,
+        .frontPicYOffset = 9,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -349,7 +349,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Bushidoak,
-        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Bushidoak,
@@ -398,7 +398,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Rivetter,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 15,
+        .frontPicYOffset = 14,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -408,13 +408,13 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Rivetter,
-        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicSize = MON_COORDS_SIZE(48, 40),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Rivetter,
         .shinyPalette = gMonShinyPalette_Rivetter,
         .iconSprite = gMonIcon_Rivetter,
-        .iconPalIndex = 2,
+        .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 4, SHADOW_SIZE_S)
         FOOTPRINT(Rivetter)
@@ -459,7 +459,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Torquotter,
         .frontPicSize = MON_COORDS_SIZE(56, 56),
-        .frontPicYOffset = 8,
+        .frontPicYOffset = 7,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -475,7 +475,7 @@
         .palette = gMonPalette_Torquotter,
         .shinyPalette = gMonShinyPalette_Torquotter,
         .iconSprite = gMonIcon_Torquotter,
-        .iconPalIndex = 2,
+        .iconPalIndex = 0,
         SHADOW(0, 4, SHADOW_SIZE_M)
         FOOTPRINT(Torquotter)
         .levelUpLearnset = sTorquotterLevelUpLearnset,
@@ -529,7 +529,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Dreadnaut,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Dreadnaut,
