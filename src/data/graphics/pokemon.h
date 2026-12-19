@@ -27687,6 +27687,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_PECHARUNT
 
 #include "pokemon_dreamwake_wild.h" // Pokémon Dreamwake new wild lines
+#include "pokemon_dreamwake_guest.h" // Pokémon Dreamwake guest designs
 
 // Pokémon Dreamwake starters (placeholder art made from the concept sheet)
     const u32 gMonFrontPic_Embrit[] = INCGFX_U32("graphics/pokemon/embrit/anim_front.png", ".4bpp.smol");

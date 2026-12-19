@@ -287,6 +287,7 @@ enum  BattleMoveEffects
     EFFECT_IAI_SLASH,          // +1 priority on the user's first turn out
     EFFECT_RIVET_CANNON,       // Hits twice while the user is below half HP
     EFFECT_LANDSLIDE_SLUMBER,  // Usable while asleep, like Snore
+    EFFECT_LIFELINE_FLARE,     // Cures the user's side of sleep, burn and poison and patches up an ally
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

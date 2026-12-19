@@ -917,6 +917,9 @@ enum __attribute__((packed)) Move
     MOVE_IAI_SLASH,
     MOVE_RIVET_CANNON,
     MOVE_LANDSLIDE_SLUMBER,
+
+    // Pokémon Dreamwake guest design signature moves
+    MOVE_LIFELINE_FLARE,
     MOVES_COUNT_DREAMWAKE,
 
     MOVES_COUNT = MOVES_COUNT_DREAMWAKE,

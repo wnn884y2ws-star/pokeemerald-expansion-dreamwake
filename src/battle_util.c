@@ -1990,6 +1990,62 @@ bool32 TryDreamFogDrowsy(enum BattlerId battler)
     return anyDrowsy;
 }
 
+// Pokémon Dreamwake: Lifeline Flare cures the user and its partner of sleep,
+// drowsiness, burn and poison, then restores 1/4 of max HP to the partner
+// (or to the user when there is no partner). Returns the script to run, or NULL.
+static bool32 LifelineFlareCure(enum BattlerId battler)
+{
+    bool32 cured = FALSE;
+    u32 status = gBattleMons[battler].status1;
+
+    if (status & (STATUS1_SLEEP | STATUS1_BURN | STATUS1_PSN_ANY))
+    {
+        if (status & STATUS1_SLEEP)
+        {
+            TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+            gBattleMons[battler].volatiles.nightmare = FALSE;
+        }
+        gBattleMons[battler].status1 &= ~(STATUS1_SLEEP | STATUS1_BURN | STATUS1_PSN_ANY);
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
+        MarkBattlerForControllerExec(battler);
+        cured = TRUE;
+    }
+    if (gBattleMons[battler].volatiles.yawn)
+    {
+        gBattleMons[battler].volatiles.yawn = 0;
+        cured = TRUE;
+    }
+    return cured;
+}
+
+const u8 *TryLifelineFlare(enum BattlerId battlerAtk)
+{
+    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    bool32 hasPartner = IsDoubleBattle() && IsBattlerAlive(partner);
+    enum BattlerId healTarget = hasPartner ? partner : battlerAtk;
+    bool32 cured = LifelineFlareCure(battlerAtk);
+    bool32 healed = FALSE;
+
+    if (hasPartner && LifelineFlareCure(partner))
+        cured = TRUE;
+
+    if (!IsBattlerAtMaxHp(healTarget) && !gBattleMons[healTarget].volatiles.healBlockTimer)
+    {
+        s32 amount = GetNonDynamaxMaxHP(healTarget) / 4;
+        SetHealAmount(healTarget, amount > 0 ? amount : 1);
+        gEffectBattler = healTarget;
+        healed = TRUE;
+    }
+
+    if (cured && healed)
+        return BattleScript_LifelineFlareCureAndHeal;
+    if (healed)
+        return BattleScript_LifelineFlareHeal;
+    if (cured)
+        return BattleScript_LifelineFlareCure;
+    return NULL;
+}
+
 bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain)
 {
     if (terrain == B_TERRAIN_NONE || terrain == gFieldTimers.terrain)
@@ -3316,6 +3372,30 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_FIRST_RESPONDER:
+        {
+            // Pokémon Dreamwake: wakes the partner from sleep and drowsiness on entry.
+            enum BattlerId partner = GetPartnerBattler(battler);
+            if (shouldAbilityTrigger
+             && IsDoubleBattle()
+             && IsBattlerAlive(partner)
+             && ((gBattleMons[partner].status1 & STATUS1_SLEEP) || gBattleMons[partner].volatiles.yawn))
+            {
+                gBattleMons[partner].volatiles.yawn = 0;
+                gBattleScripting.battler = partner;
+                if (gBattleMons[partner].status1 & STATUS1_SLEEP)
+                {
+                    gBattleMons[partner].volatiles.nightmare = FALSE;
+                    BattleScriptCall(BattleScript_FirstResponderWakesAlly);
+                }
+                else
+                {
+                    BattleScriptCall(BattleScript_FirstResponderCalmsAlly);
+                }
+                effect++;
+            }
+            break;
+        }
         case ABILITY_CYCLE_LOCK:
             if (shouldAbilityTrigger)
             {
@@ -9306,7 +9386,8 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
     // Pokémon Dreamwake: Twilight Coil hits with Circadra's higher attacking stat,
     // so the Day Form uses it physically and the Night Form specially.
-    if (move == MOVE_TWILIGHT_COIL)
+    // Lifeline Flare (Turtflare) does the same.
+    if (move == MOVE_TWILIGHT_COIL || move == MOVE_LIFELINE_FLARE)
     {
         gBattleStruct->dynamicMoveCategory = GetCategoryBasedOnStats(battlerAtk);
         return;

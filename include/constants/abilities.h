@@ -348,6 +348,9 @@ enum __attribute__((packed)) Ability
     ABILITY_DREAM_FOG = ABILITIES_COUNT_GEN9,
     ABILITY_DAWNBREAK,
     ABILITY_CYCLE_LOCK,
+
+    // Pokémon Dreamwake guest design abilities
+    ABILITY_FIRST_RESPONDER,
     ABILITIES_COUNT_DREAMWAKE,
 
     ABILITIES_COUNT = ABILITIES_COUNT_DREAMWAKE,

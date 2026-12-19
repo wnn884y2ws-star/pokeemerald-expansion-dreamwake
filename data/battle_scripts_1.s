@@ -4551,6 +4551,43 @@ BattleScript_HealReplacementZMove::
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	return
 
+BattleScript_FirstResponderWakesAlly::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	curestatus BS_SCRIPTING
+	updatestatusicon BS_SCRIPTING
+	printstring STRINGID_FIRSTRESPONDERWAKES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_FirstResponderCalmsAlly::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_FIRSTRESPONDERCALMS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_LifelineFlareCureAndHeal::
+	call BattleScript_LifelineFlareCureRet
+BattleScript_LifelineFlareHeal::
+	playanimation BS_EFFECT_BATTLER, B_ANIM_SIMPLE_HEAL
+	waitanimation
+	healthbarupdate BS_EFFECT_BATTLER
+	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE
+	printstring STRINGID_LIFELINEFLAREHEALS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_LifelineFlareCure::
+	call BattleScript_LifelineFlareCureRet
+	return
+
+BattleScript_LifelineFlareCureRet:
+	updatestatusicon BS_ATTACKER_WITH_PARTNER
+	printstring STRINGID_LIFELINEFLARECURES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_CycleLockClearsTerrain::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
