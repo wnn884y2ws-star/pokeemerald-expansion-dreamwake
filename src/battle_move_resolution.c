@@ -134,6 +134,22 @@ static void DefrostBattler(enum BattlerId battler, u32 status)
     RequestNonVolatileChange(battler);
 }
 
+// Pokémon Dreamwake: Titan's Slumber raises Attack by 1 when the user wakes up.
+static const u8 *GetWokeUpScript(struct BattleCalcValues *cv)
+{
+    enum BattlerId battler = cv->battlerAtk;
+
+    if (cv->abilities[battler] == ABILITY_TITANS_SLUMBER
+     && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_TITANS_SLUMBER))
+    {
+        gEffectBattler = gBattlerAbility = battler;
+        gLastUsedAbility = ABILITY_TITANS_SLUMBER;
+        SetStatChange(battler, STAT_ATK, 1);
+        return BattleScript_MoveUsedWokeUpTitansSlumber;
+    }
+    return BattleScript_MoveUsedWokeUp;
+}
+
 static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
 {
     enum CancelerResult result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
@@ -148,7 +164,7 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
             gEffectBattler = cv->battlerAtk;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP_UPROAR;
             result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
-            BattleScriptCall(BattleScript_MoveUsedWokeUp);
+            BattleScriptCall(GetWokeUpScript(cv));
         }
         else
         {
@@ -191,7 +207,7 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 gBattleMons[cv->battlerAtk].volatiles.nightmare = FALSE;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP;
                 result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
-                BattleScriptCall(BattleScript_MoveUsedWokeUp);
+                BattleScriptCall(GetWokeUpScript(cv));
             }
         }
         RequestNonVolatileChange(cv->battlerAtk);
