@@ -27796,6 +27796,34 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Behemoss[] = INCGFX_U8("graphics/pokemon/behemoss/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+// Pokémon Dreamwake legendaries (cut from the legendary art sheet)
+    const u32 gMonFrontPic_Somnyx[] = INCGFX_U32("graphics/pokemon/somnyx/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Somnyx[] = INCGFX_U16("graphics/pokemon/somnyx/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Somnyx[] = INCGFX_U32("graphics/pokemon/somnyx/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Somnyx[] = INCGFX_U16("graphics/pokemon/somnyx/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Somnyx[] = INCGFX_U8("graphics/pokemon/somnyx/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Somnyx[] = INCGFX_U8("graphics/pokemon/somnyx/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Vigilion[] = INCGFX_U32("graphics/pokemon/vigilion/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Vigilion[] = INCGFX_U16("graphics/pokemon/vigilion/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Vigilion[] = INCGFX_U32("graphics/pokemon/vigilion/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Vigilion[] = INCGFX_U16("graphics/pokemon/vigilion/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Vigilion[] = INCGFX_U8("graphics/pokemon/vigilion/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Vigilion[] = INCGFX_U8("graphics/pokemon/vigilion/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Circadra[] = INCGFX_U32("graphics/pokemon/circadra/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Circadra[] = INCGFX_U16("graphics/pokemon/circadra/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Circadra[] = INCGFX_U32("graphics/pokemon/circadra/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Circadra[] = INCGFX_U16("graphics/pokemon/circadra/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Circadra[] = INCGFX_U8("graphics/pokemon/circadra/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Circadra[] = INCGFX_U8("graphics/pokemon/circadra/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");
