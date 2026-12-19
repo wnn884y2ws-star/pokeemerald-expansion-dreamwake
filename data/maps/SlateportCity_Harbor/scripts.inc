@@ -423,14 +423,15 @@ SlateportCity_Harbor_Text_LoveToGoDeepUnderwaterSomeday:
 	.string "that someday.$"
 
 SlateportCity_Harbor_Text_AbnormalWeather:
-	.string "For a ship to sail safely, we need to\n"
-	.string "know about the weather!\p"
-	.string "Speaking of weather, I heard something\n"
-	.string "from a guy at the WEATHER INSTITUTE.\p"
-	.string "He was saying abnormal weather has\n"
-	.string "been reported all over the place!\p"
-	.string "You should visit the WEATHER INSTITUTE\n"
-	.string "and ask around!$"
+	.string "For a ship to sail safely, the crew\n"
+	.string "needs a good night's sleep!\p"
+	.string "Speaking of sleep, I heard something\n"
+	.string "from a guy at the SLEEP RESEARCH\l"
+	.string "INSTITUTE.\p"
+	.string "He said strange sleep has been\n"
+	.string "reported all over the place!\p"
+	.string "You should visit the INSTITUTE on\n"
+	.string "ROUTE 119 and ask around!$"
 
 SlateportCity_Harbor_Text_SubTooSmallForMe:
 	.string "I wanted to go with CAPT. STERN on\n"

@@ -110,20 +110,20 @@ Route119_WeatherInstitute_1F_Text_WowYoureStrong:
 	.string "like you!$"
 
 Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
-	.string "The PROFESSOR loves rain.\n"
+	.string "DR. SORREL loves a good nap.\n"
 	.string "That's a fact.\p"
-	.string "But if it keeps raining, people will be in\n"
-	.string "trouble. That's another fact.\p"
-	.string "And thus, the PROFESSOR is studying\n"
-	.string "if the rain can be put to good use.$"
+	.string "But if people never wake up, their\n"
+	.string "families suffer. That's another fact.\p"
+	.string "And thus, DR. SORREL is studying\n"
+	.string "how sleep can heal instead of trap.$"
 
 Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "On the 2nd floor of the INSTITUTE,\n"
-	.string "we study the weather patterns over\l"
+	.string "we chart how people sleep all over\l"
 	.string "the HOENN region.\p"
-	.string "We've been noticing temporary and\n"
-	.string "isolated cases of droughts and\l"
-	.string "heavy rain lately…$"
+	.string "Lately we've had odd reports. Whole\n"
+	.string "towns share one deep dream, or lie\l"
+	.string "awake all night under a hot glow…$"
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
 	.string "Hello! We've been saved by your\n"
