@@ -87,53 +87,49 @@ AquaHideout_B2F_EventScript_Grunt8::
 	end
 
 AquaHideout_B2F_Text_MattIntro:
-	.string "Hehehe…\p"
-	.string "Got here already, did you?\n"
-	.string "We underestimated you!\p"
-	.string "But this is it!\p"
-	.string "I'm a cut above the GRUNTS you've seen\n"
-	.string "so far.\p"
-	.string "I'm not stalling for time.\n"
-	.string "I'm going to pulverize you!$"
+	.string "BROTHER HUSH: …\p"
+	.string "… … … … … …\p"
+	.string "…You made it this far.\p"
+	.string "… … …\p"
+	.string "I am not stalling. I am putting you\n"
+	.string "to bed.$"
 
 AquaHideout_B2F_Text_MattDefeat:
-	.string "Hehehe…\n"
-	.string "So, I lost, too…$"
+	.string "BROTHER HUSH: … … …Hm.$"
 
 AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
-	.string "Hehehe!\p"
-	.string "While I was toying with you, our BOSS\n"
-	.string "got through his preparations!$"
+	.string "BROTHER HUSH: …\p"
+	.string "While you fought me, the MATRON\n"
+	.string "finished her preparations.$"
 
 AquaHideout_B2F_Text_MattPostBattle:
-	.string "Hehehe!\p"
-	.string "Our BOSS has already gone on his way to\n"
-	.string "some cave under the sea!\p"
-	.string "If you're going to give chase, you'd\n"
-	.string "better search the big, wide sea beyond\l"
-	.string "LILYCOVE.\p"
-	.string "But will you find it then?\n"
-	.string "Hehehe!$"
+	.string "BROTHER HUSH: …\p"
+	.string "The MATRON has gone to a cave\n"
+	.string "under the sea. Where the deepest\l"
+	.string "dreams sleep.\p"
+	.string "… … …\p"
+	.string "Search the wide sea beyond\n"
+	.string "LILYCOVE, if you must. You won't\l"
+	.string "find it in time.$"
 
 AquaHideout_B2F_Text_Grunt4Intro:
-	.string "Wahahah, I grew weary of waiting!\n"
-	.string "You owe me a battle, too!$"
+	.string "Yawn… I got tired of waiting. You\n"
+	.string "owe me a battle, too!$"
 
 AquaHideout_B2F_Text_Grunt4Defeat:
 	.string "Tired of waiting…\n"
 	.string "Lost and dazed…$"
 
 AquaHideout_B2F_Text_Grunt4PostBattle:
-	.string "BOSS…\n"
-	.string "Is this good enough?$"
+	.string "MATRON… Was that good enough?$"
 
 AquaHideout_B2F_Text_Grunt6Intro:
-	.string "Warp panels, the HIDEOUT's pride\n"
-	.string "and joy!\p"
-	.string "You're clueless about where you are,\n"
-	.string "aren't you?\p"
-	.string "Fluster and tire out the enemy, then\n"
-	.string "lower the boom! That's our plan!$"
+	.string "The warp panels are the SANCTUM's\n"
+	.string "pride and joy!\p"
+	.string "You're lost, aren't you? It's like a\n"
+	.string "dream.\p"
+	.string "Tire out the visitor, then tuck them\n"
+	.string "in! That's our plan!$"
 
 AquaHideout_B2F_Text_Grunt6Defeat:
 	.string "What's wrong with you?\n"
@@ -142,13 +138,14 @@ AquaHideout_B2F_Text_Grunt6Defeat:
 AquaHideout_B2F_Text_Grunt6PostBattle:
 	.string "That reminds me… I can't remember\n"
 	.string "where I put the MASTER BALL.\p"
-	.string "If I fail to guard it, our BOSS will\n"
-	.string "chew me out…$"
+	.string "If I lose it, the MATRON will look so\n"
+	.string "disappointed in me…$"
 
 AquaHideout_B2F_Text_Grunt8Intro:
-	.string "When I joined TEAM AQUA, the first\n"
-	.string "thing I had to learn was how these\l"
-	.string "warp panels connected.$"
+	.string "When I joined the LULLABY, the\n"
+	.string "first thing I learned was how these\l"
+	.string "warp panels connect. The second was\l"
+	.string "how to whisper.$"
 
 AquaHideout_B2F_Text_Grunt8Defeat:
 	.string "I was too occupied thinking about\n"

@@ -342,13 +342,14 @@ MossdeepCity_Text_SpaceCenterLaunchingRockets:
 
 MossdeepCity_Text_MossdeepTargetedByMagma:
 	.string "I heard from a SAILOR buddy that\n"
-	.string "TEAM AQUA set up shop in LILYCOVE.\p"
+	.string "the LULLABY set up a hospice in\l"
+	.string "LILYCOVE.\p"
 	.string "I also heard that someone came along\n"
-	.string "and wiped the floor with them!\p"
+	.string "and woke the whole place up!\p"
 	.string "But MOSSDEEP here's been targeted\n"
-	.string "by that TEAM MAGMA.\p"
-	.string "If you want to know what they're up to,\n"
-	.string "go visit the SPACE CENTER.$"
+	.string "by the DAWNWATCH.\p"
+	.string "If you want to know what they're up\n"
+	.string "to, go visit the SPACE CENTER.$"
 
 MossdeepCity_Text_FeelReliefOnLand:
 	.string "I'm a SAILOR, so the sea's obviously\n"

@@ -65,23 +65,24 @@ FallarborTown_CozmosHouse_EventScript_CozmoIsHappy::
 	end
 
 FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow:
-	.string "PROF. COZMO: Oh…\n"
-	.string "I never should have let myself be\l"
-	.string "conned into telling TEAM MAGMA where\l"
-	.string "you can find METEORITES…\p"
-	.string "That METEORITE from METEOR FALLS…\n"
-	.string "It's never going to be mine now…$"
+	.string "PROF. COZMO: Oh… I never should\n"
+	.string "have let the DAWNWATCH talk me\l"
+	.string "into showing them where\l"
+	.string "METEORITES fall…\p"
+	.string "That METEORITE from METEOR\n"
+	.string "FALLS… It's never going to be mine\l"
+	.string "now…$"
 
 FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt:
-	.string "Oh!\n"
-	.string "Hah?\p"
+	.string "Oh! Hah?\p"
 	.string "That item…\p"
 	.string "Could it be?\p"
-	.string "Is it the METEORITE that TEAM MAGMA\n"
-	.string "took from METEOR FALLS?\p"
+	.string "Is it the METEORITE that the\n"
+	.string "DAWNWATCH took from METEOR\l"
+	.string "FALLS?\p"
 	.string "Please, may I have it?\p"
-	.string "I'm not asking for it for free.\n"
-	.string "How about in exchange for this TM?$"
+	.string "I'm not asking for it for free. How\n"
+	.string "about in exchange for this TM?$"
 
 FallarborTown_CozmosHouse_Text_PleaseUseThisTM:
 	.string "PROF. COZMO: This TM, it represents\n"
@@ -104,9 +105,10 @@ FallarborTown_CozmosHouse_Text_MayIHaveMeteorite:
 	.string "How about in exchange for this TM?$"
 
 FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls:
-	.string "PROF. COZMO went off to METEOR FALLS\n"
-	.string "on ROUTE 114 with some people from\l"
-	.string "TEAM MAGMA.$"
+	.string "PROF. COZMO went off to METEOR\n"
+	.string "FALLS on ROUTE 114 with some\l"
+	.string "people from the DAWNWATCH power\l"
+	.string "company.$"
 
 FallarborTown_CozmosHouse_Text_FeelSorryForCozmo:
 	.string "Poor PROF. COZMO…\n"

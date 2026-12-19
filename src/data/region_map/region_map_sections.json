@@ -1529,7 +1529,7 @@
     },
     {
       "id": "MAPSEC_AQUA_HIDEOUT",
-      "name": "AQUA HIDEOUT",
+      "name": "LULLABY SANCTUM",
       "x": 19,
       "y": 3,
       "width": 1,
@@ -1537,7 +1537,7 @@
     },
     {
       "id": "MAPSEC_MAGMA_HIDEOUT",
-      "name": "MAGMA HIDEOUT",
+      "name": "DAWNWATCH VAULT",
       "x": 6,
       "y": 3,
       "width": 1,

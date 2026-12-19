@@ -12,32 +12,37 @@ MagmaHideout_3F_1R_EventScript_Grunt16::
 	end
 
 MagmaHideout_3F_1R_Text_Grunt9Intro:
-	.string "What did I do to deserve this guard\n"
-	.string "posting?\p"
-	.string "My left ear is burning up!$"
+	.string "What did I do to deserve this\n"
+	.string "posting? Third double shift this\l"
+	.string "week!\p"
+	.string "My eyes are burning up!$"
 
 MagmaHideout_3F_1R_Text_Grunt9Defeat:
-	.string "I'm getting heat exhaustion…$"
+	.string "I'm getting heat exhaustion… and\n"
+	.string "regular exhaustion…$"
 
 MagmaHideout_3F_1R_Text_Grunt9PostBattle:
-	.string "Do you think it's odd that we're wearing\n"
-	.string "hoods in this magma-filled volcano?$"
+	.string "Do you think it's odd that we wear\n"
+	.string "headlamps in a volcano full of glowing\l"
+	.string "magma?$"
 
 MagmaHideout_3F_1R_Text_Grunt16Intro:
-	.string "We joined so we can help our leader\n"
-	.string "achieve his fantastic vision.\p"
-	.string "I don't care if you're with TEAM AQUA\n"
-	.string "or if you're just some kid passing by.\p"
-	.string "No one interferes with us and gets\n"
-	.string "away with it!$"
+	.string "We joined to help the DIRECTOR\n"
+	.string "build his tireless new world.\p"
+	.string "I don't care if you're with the\n"
+	.string "LULLABY or just some kid passing\l"
+	.string "by.\p"
+	.string "No one slows us down and gets away\n"
+	.string "with it!$"
 
 MagmaHideout_3F_1R_Text_Grunt16Defeat:
 	.string "Oh, no!\n"
 	.string "You're not to be trusted at all!$"
 
 MagmaHideout_3F_1R_Text_Grunt16PostBattle:
-	.string "Listen to me.\n"
-	.string "TEAM MAGMA is right!\p"
-	.string "Don't listen to TEAM AQUA.\n"
-	.string "Don't believe their lies!$"
+	.string "Listen to me. The DAWNWATCH is\n"
+	.string "right!\p"
+	.string "Don't listen to the LULLABY. They'll\n"
+	.string "sing you to sleep and never let you\l"
+	.string "wake!$"
 

@@ -1012,19 +1012,20 @@ SlateportCity_Text_QuitPushing:
 	.string "This is the line, can't you see?$"
 
 SlateportCity_Text_AquaHasPolicy:
-	.string "TEAM AQUA has a policy of\n"
-	.string "assembling and dispersing at\l"
-	.string "the operation site.$"
+	.string "The LULLABY gather quietly at the\n"
+	.string "site and leave just as quietly. Shh…$"
 
 SlateportCity_Text_BossIsBrilliant:
-	.string "Our BOSS is brilliant.\p"
-	.string "What would he want to do with\n"
-	.string "a MUSEUM now?$"
+	.string "MATRON LETHE is so wise.\p"
+	.string "What would she want with a MUSEUM,\n"
+	.string "though? Something about dreams in\l"
+	.string "the deep sea…$"
 
 SlateportCity_Text_WhatsNewSchemeIWonder:
-	.string "What's the new scheme, I wonder?\p"
-	.string "Our BOSS is scary when he's mad, so\n"
-	.string "I'd better not screw things up…$"
+	.string "What's the MATRON planning, I\n"
+	.string "wonder?\p"
+	.string "She never raises her voice, but I'd\n"
+	.string "hate to disappoint her…$"
 
 SlateportCity_Text_ShouldTakeItAll:
 	.string "If there's something we need in\n"
@@ -1170,15 +1171,13 @@ SlateportCity_Text_OhPlayerWeMadeDiscovery:
 	.string "that's said to have been long extinct.$"
 
 SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
-	.string "Fufufu…\n"
-	.string "CAPT. STERN, I presume.\p"
-	.string "We of TEAM AQUA will assume\n"
-	.string "control of your submarine!\p"
-	.string "Your objections are meaningless!\n"
-	.string "We expect your total cooperation!\p"
-	.string "Fufufu…\n"
-	.string "Just watch and learn what TEAM\l"
-	.string "AQUA has planned!$"
+	.string "Shh… CAPT. STERN, I presume.\p"
+	.string "The LULLABY will be borrowing your\n"
+	.string "submarine.\p"
+	.string "Please don't struggle. It's so much\n"
+	.string "easier if you just relax.\p"
+	.string "Rest now… and dream of what the\n"
+	.string "LULLABY will bring to HOENN.$"
 
 SlateportCity_Text_SternWhatWasAllThat:
 	.string "CAPT. STERN: What was that all about?\p"
@@ -1309,13 +1308,14 @@ SlateportCity_Text_ComeBackToTradeBerryPowder:
 	.string "Did you know?$"
 
 SlateportCity_Text_YouDroveTeamAquaAway:
-	.string "SCOTT: Huh?\n"
-	.string "I'm sure I met you somewhere before.\p"
-	.string "Have I introduced myself to you?\n"
-	.string "If not, my name's SCOTT.\p"
-	.string "I just saw TEAM AQUA run away from\n"
-	.string "here like they were stung.\p"
-	.string "Let me guess--you drove them away?$"
+	.string "SCOTT: Huh? I'm sure I met you\n"
+	.string "somewhere before.\p"
+	.string "Have I introduced myself to you? If\n"
+	.string "not, my name's SCOTT.\p"
+	.string "I just saw a bunch of LULLABY\n"
+	.string "acolytes tiptoe out of here as fast\l"
+	.string "as they could.\p"
+	.string "Let me guess--you woke them up?$"
 
 SlateportCity_Text_MaybeThisTrainer:
 	.string "SCOTT: Hmm…\n"
