@@ -1398,10 +1398,10 @@ SootopolisCity_Text_WhatIsThatGreenPokemon:
 	.string "What is that green POKéMON?!$"
 
 SootopolisCity_Text_WhereDidLegendariesGo:
-	.string "GROUDON and KYOGRE…\n"
-	.string "Where did they go?\p"
-	.string "Will they cause droughts or downpours\n"
-	.string "somewhere else?$"
+	.string "SOMNYX and VIGILION… Where did\n"
+	.string "they go?\p"
+	.string "Will they bring endless twilight or\n"
+	.string "endless daylight somewhere else?$"
 
 SootopolisCity_Text_TwoPokemonArentAngry:
 	.string "I just get this sense somehow that\n"
@@ -1591,27 +1591,30 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	.string "STEVEN: Those POKéMON fighting…\n"
-	.string "GROUDON… And KYOGRE…\p"
-	.string "The two super-ancient POKéMON\n"
-	.string "were awakened from a long sleep…\p"
-	.string "And now they are smashing each other\n"
-	.string "with their uncontrollable energy…\p"
+	.string "SOMNYX… And VIGILION…\p"
+	.string "The POKéMON of dreams and the\n"
+	.string "POKéMON of waking, roused from\l"
+	.string "their long sleep…\p"
+	.string "And now they are tearing night and\n"
+	.string "day apart with their uncontrollable\l"
+	.string "power…\p"
 	.string "…{PLAYER}{KUN}.\p"
 	.string "You being here now I'll take to mean\n"
 	.string "that you're prepared to become\l"
 	.string "involved in this crisis.\p"
-	.string "Well, then, there's someone that\n"
-	.string "I'd like you to meet.\p"
+	.string "Well, then, there's someone that I'd\n"
+	.string "like you to meet.\p"
 	.string "Come with me, please.$"
 
 SootopolisCity_Text_DoesThisMakeYourFearPokemon:
 	.string "STEVEN: Listen, {PLAYER}{KUN}.\p"
-	.string "Does seeing GROUDON and KYOGRE make\n"
-	.string "you think POKéMON are to be feared?\p"
-	.string "But that's not true.\n"
-	.string "POKéMON are really more…\p"
-	.string "…Why am I asking you this?\n"
-	.string "You already know.$"
+	.string "Does seeing SOMNYX and VIGILION\n"
+	.string "make you think POKéMON are to be\l"
+	.string "feared?\p"
+	.string "But that's not true. POKéMON are\n"
+	.string "really more…\p"
+	.string "…Why am I asking you this? You\n"
+	.string "already know.$"
 
 SootopolisCity_Text_HereWereAreHelpWallace:
 	.string "STEVEN: Okay, here we are!\p"
@@ -1630,9 +1633,10 @@ SootopolisCity_Text_NeverBeenToSkyPillar:
 	.string "I wonder where it could be?$"
 
 SootopolisCity_Text_SoThatsRayquaza:
-	.string "STEVEN: So that's RAYQUAZA…\p"
-	.string "It's incredible how the two rampaging\n"
-	.string "POKéMON would flee from it in fear…$"
+	.string "STEVEN: So that's CIRCADRA…\p"
+	.string "It's incredible how the two\n"
+	.string "rampaging POKéMON calmed the\l"
+	.string "moment it turned the sky…$"
 
 SootopolisCity_Text_MaxieArchieLeft:
 	.string "STEVEN: It looks like both DAWSON\n"
