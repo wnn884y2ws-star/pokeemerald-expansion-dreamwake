@@ -2124,5 +2124,7 @@ const u32 gItemIcon_SundialKey[] = INCGFX_U32("graphics/items/icons/sundial_key.
 const u16 gItemIconPalette_SundialKey[] = INCGFX_U16("graphics/items/icon_palettes/sundial_key.pal", ".gbapal");
 const u32 gItemIcon_LucidLens[] = INCGFX_U32("graphics/items/icons/lucid_lens.png", ".4bpp.smol");
 const u16 gItemIconPalette_LucidLens[] = INCGFX_U16("graphics/items/icon_palettes/lucid_lens.pal", ".gbapal");
+const u32 gItemIcon_DawnChime[] = INCGFX_U32("graphics/items/icons/dawn_chime.png", ".4bpp.smol");
+const u16 gItemIconPalette_DawnChime[] = INCGFX_U16("graphics/items/icon_palettes/dawn_chime.pal", ".gbapal");
 const u32 gItemIcon_WakingBell[] = INCGFX_U32("graphics/items/icons/waking_bell.png", ".4bpp.smol");
 const u16 gItemIconPalette_WakingBell[] = INCGFX_U16("graphics/items/icon_palettes/waking_bell.pal", ".gbapal");

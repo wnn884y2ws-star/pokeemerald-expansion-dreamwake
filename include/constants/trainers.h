@@ -177,6 +177,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CRUSH_GIRL_FRLG,
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
+    TRAINER_PIC_DAWNWATCH_ANALYST, // Pokémon Dreamwake: Analyst Lux
     TRAINER_PIC_COUNT,
 };
 
