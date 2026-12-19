@@ -567,15 +567,15 @@ Route119_Text_StayAwayFromWeatherInstitute:
 	.string "DAWNWATCH crew on site. We're on\n"
 	.string "lookout shift.\p"
 	.string "Hey, you! Stay away from the\n"
-	.string "WEATHER INSTITUTE. It's a\l"
-	.string "hard-hat zone right now.$"
+	.string "SLEEP RESEARCH INSTITUTE.\l"
+	.string "It's a hard-hat zone right now.$"
 
 Route119_Text_DontGoNearWeatherInstitute:
 	.string "Lookout shift is so boring… Fourth\n"
 	.string "thermos of coffee and it's not even\l"
 	.string "noon.\p"
 	.string "Hey, you! Please don't go near the\n"
-	.string "WEATHER INSTITUTE.$"
+	.string "SLEEP RESEARCH INSTITUTE.$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons:
 	.string "I thought you FLY by catching a whole\n"
@@ -602,7 +602,7 @@ Route119_Text_RouteSignFortree:
 	.string "{RIGHT_ARROW} FORTREE CITY$"
 
 Route119_Text_WeatherInstitute:
-	.string "WEATHER INSTITUTE$"
+	.string "SLEEP RESEARCH INSTITUTE$"
 
 Route119_Text_TrainerTipsDecoration:
 	.string "TRAINER TIPS\p"

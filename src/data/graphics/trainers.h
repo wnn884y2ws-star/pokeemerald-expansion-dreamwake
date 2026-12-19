@@ -211,6 +211,8 @@ const u16 gTrainerPalette_Twins[] = INCGFX_U16("graphics/trainers/front_pics/twi
 const u32 gTrainerFrontPic_Sailor[] = INCGFX_U32("graphics/trainers/front_pics/sailor.png", ".4bpp.smol");
 const u16 gTrainerPalette_Sailor[] = INCGFX_U16("graphics/trainers/front_pics/sailor.png", ".gbapal");
 
+const u32 gTrainerFrontPic_DawnwatchAnalyst[] = INCGFX_U32("graphics/trainers/front_pics/dawnwatch_analyst.png", ".4bpp.smol");
+const u16 gTrainerPalette_DawnwatchAnalyst[] = INCGFX_U16("graphics/trainers/front_pics/dawnwatch_analyst.png", ".gbapal");
 const u32 gTrainerFrontPic_MagmaAdmin[] = INCGFX_U32("graphics/trainers/front_pics/magma_admin.png", ".4bpp.smol");
 const u16 gTrainerPalette_MagmaAdmin[] = INCGFX_U16("graphics/trainers/front_pics/magma_admin.png", ".gbapal");
 
@@ -913,6 +915,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SAILOR] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sailor, gTrainerPalette_Sailor),
+    },
+    [TRAINER_PIC_DAWNWATCH_ANALYST] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DawnwatchAnalyst, gTrainerPalette_DawnwatchAnalyst),
     },
     [TRAINER_PIC_MAGMA_ADMIN] =
     {

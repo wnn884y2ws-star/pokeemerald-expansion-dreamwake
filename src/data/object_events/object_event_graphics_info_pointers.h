@@ -195,6 +195,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayDecorati
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Archie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Morpha;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hush;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bram;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lux;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sorrel;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LetheDaughter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maxie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KyogreFront;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GroudonFront;
@@ -606,6 +610,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ARCHIE] =                   &gObjectEventGraphicsInfo_Archie,
     [OBJ_EVENT_GFX_MORPHA] =                   &gObjectEventGraphicsInfo_Morpha,
     [OBJ_EVENT_GFX_HUSH] =                     &gObjectEventGraphicsInfo_Hush,
+    [OBJ_EVENT_GFX_BRAM] = &gObjectEventGraphicsInfo_Bram,
+    [OBJ_EVENT_GFX_LUX] = &gObjectEventGraphicsInfo_Lux,
+    [OBJ_EVENT_GFX_SORREL] = &gObjectEventGraphicsInfo_Sorrel,
+    [OBJ_EVENT_GFX_LETHE_DAUGHTER] = &gObjectEventGraphicsInfo_LetheDaughter,
     [OBJ_EVENT_GFX_MAXIE] =                    &gObjectEventGraphicsInfo_Maxie,
     [OBJ_EVENT_GFX_KYOGRE_FRONT] =             &gObjectEventGraphicsInfo_KyogreFront,
     [OBJ_EVENT_GFX_GROUDON_FRONT] =            &gObjectEventGraphicsInfo_GroudonFront,

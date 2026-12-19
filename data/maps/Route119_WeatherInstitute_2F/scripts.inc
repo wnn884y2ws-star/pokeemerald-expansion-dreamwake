@@ -324,35 +324,42 @@ Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform:
 Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather:
 	.string "That POKéMON changes shape according\n"
 	.string "to the weather conditions.\p"
-	.string "There're plenty of them in the\n"
-	.string "INSTITUTE--go ahead and take it.$"
+	.string "Our patients love watching it change\n"
+	.string "with the sun and the rain. We keep a\l"
+	.string "few here to cheer up the ward.\p"
+	.string "Go ahead and take it.$"
 
 Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
-	.string "I've been researching rain for many\n"
-	.string "years, but it's ridiculous to think that\l"
-	.string "humans can freely change the weather.$"
+	.string "I've been researching sleep for many\n"
+	.string "years. Thinking people can get rid of\l"
+	.string "it, or make it last forever, is\l"
+	.string "ridiculous.\p"
+	.string "We need sleep, and we need to wake.\n"
+	.string "Both of them.$"
 
 Route119_WeatherInstitute_2F_Text_GroudonWeather:
-	.string "I track weather patterns over\n"
+	.string "I chart how people sleep all over\n"
 	.string "the HOENN region.\p"
-	.string "Presently, a drought has been recorded\n"
-	.string "in {STR_VAR_1}.\p"
+	.string "Right now, nobody in {STR_VAR_1}\n"
+	.string "can sleep. The nights there are hot\l"
+	.string "and strangely bright.\p"
 	.string "Could that mean, somewhere near\n"
 	.string "{STR_VAR_1}…$"
 
 Route119_WeatherInstitute_2F_Text_KyogreWeather:
-	.string "I track weather patterns over\n"
+	.string "I chart how people sleep all over\n"
 	.string "the HOENN region.\p"
-	.string "Presently, heavy rainfall has been\n"
-	.string "recorded over {STR_VAR_1}.\p"
+	.string "Right now, everyone in {STR_VAR_1}\n"
+	.string "keeps dozing off in the rain, all\l"
+	.string "dreaming the same dream.\p"
 	.string "Could that mean, somewhere near\n"
 	.string "{STR_VAR_1}…$"
 
 Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
-	.string "Abnormal weather conditions are\n"
-	.string "no longer being reported.\p"
-	.string "The occasional rainfall is a blessing,\n"
-	.string "really.$"
+	.string "Strange sleep is no longer being\n"
+	.string "reported anywhere in HOENN.\p"
+	.string "A good night's rest and a bright\n"
+	.string "morning. That's a blessing, really.$"
 
 @ Pokémon Dreamwake: DR. SORREL points you to the Long Sleep ward and counts your dream echoes.
 Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
