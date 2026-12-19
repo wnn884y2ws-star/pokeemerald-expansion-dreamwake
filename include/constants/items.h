@@ -1052,6 +1052,14 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Pokémon Dreamwake story items
+    ITEM_DREAM_PEARL = 874,
+    ITEM_DAWN_EMBER = 875,
+    ITEM_GNOMON_SHARD = 876,
+    ITEM_SUNDIAL_KEY = 877,
+    ITEM_LUCID_LENS = 878,
+    ITEM_WAKING_BELL = 879,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

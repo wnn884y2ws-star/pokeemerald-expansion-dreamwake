@@ -22759,8 +22759,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Twilight Coil"),
         .description = COMPOUND_STRING(
-            "Coils around the foe and\n"
-            "clears away the terrain."),
+            "Uses the higher of Atk or\n"
+            "Sp. Atk. Clears the terrain."),
         .effect = EFFECT_ICE_SPINNER,
         .power = 120,
         .type = TYPE_DRAGON,

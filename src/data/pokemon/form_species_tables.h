@@ -2568,3 +2568,10 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+// Pokémon Dreamwake
+static const u16 sCircadraFormSpeciesIdTable[] = {
+    SPECIES_CIRCADRA_DAY,
+    SPECIES_CIRCADRA_NIGHT,
+    FORM_SPECIES_END,
+};

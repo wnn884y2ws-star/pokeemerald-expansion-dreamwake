@@ -1710,11 +1710,18 @@ enum __attribute__((packed)) Species
     SPECIES_SOMNYX,
     SPECIES_VIGILION,
     SPECIES_CIRCADRA,
+    // Pokémon Dreamwake ghost nurse
+    SPECIES_BANDWISP,
+    SPECIES_NOCTURSE,
+    // Pokémon Dreamwake forms
+    SPECIES_CIRCADRA_NIGHT,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
     NUM_SPECIES = SPECIES_EGG,
 };
+
+#define SPECIES_CIRCADRA_DAY SPECIES_CIRCADRA
 
 #define SPECIES_SHINY_TAG 5000
 
