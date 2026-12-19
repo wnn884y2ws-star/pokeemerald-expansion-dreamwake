@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dream_realm.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2785,7 +2786,18 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;
         }
+        else if (IsInDreamRealm() && gFieldTimers.terrain != B_TERRAIN_PSYCHIC)
+        {
+            // Pokémon Dreamwake: Dream Haze. Every battle in a dream starts in Psychic Terrain
+            // (instead of the Misty Terrain the dream fog would give, which would block sleep).
+            gFieldTimers.terrain = B_TERRAIN_PSYCHIC;
+            gFieldTimers.terrainTimer = 0;
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_PSYCHIC;
+            BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
+            effect = TRUE;
+        }
         else if (B_OVERWORLD_FOG >= GEN_8
+              && !IsInDreamRealm()
               && (GetCurrentWeather() == WEATHER_FOG_HORIZONTAL || GetCurrentWeather() == WEATHER_FOG_DIAGONAL)
               && gFieldTimers.terrain != B_TERRAIN_MISTY)
         {
@@ -11579,6 +11591,8 @@ u32 GetWeatherFromOverworldWeather(u32 owWeather)
 
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather)
 {
+    if (IsInDreamRealm())
+        return B_TERRAIN_PSYCHIC; // Pokémon Dreamwake: Dream Haze
     switch (owWeather)
     {
     case WEATHER_NONE:                  return B_TERRAIN_NONE;

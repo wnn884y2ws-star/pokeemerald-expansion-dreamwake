@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dream_realm.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -5693,6 +5694,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         }
         else
         {
+            if (IsInDreamRealm())
+                return TYPE_PSYCHIC; // Pokémon Dreamwake: Dream Haze
             switch (gWeatherPtr->currWeather)
             {
             case WEATHER_RAIN_THUNDERSTORM:
