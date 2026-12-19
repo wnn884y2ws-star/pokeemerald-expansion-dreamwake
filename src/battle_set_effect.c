@@ -959,6 +959,32 @@ static void HandleSetEffectProtect(struct BattleCalcValues *cv, struct SetEffect
     BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
 }
 
+// Pokémon Dreamwake: Blanket Snuggle (Beau's Mewzette line) clears the target's
+// status and protects it for the rest of the turn. Shares Protect's counter.
+static void HandleSetEffectBlanketSnuggle(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (cv->onlyChecking) return;
+
+    enum BattlerId battler = se->effectBattler;
+    enum StringID stringId = STRINGID_BLANKETSNUGGLEWRAPS;
+
+    if (gBattleMons[battler].status1 & STATUS1_ANY)
+    {
+        if (gBattleMons[battler].status1 & STATUS1_SLEEP)
+            TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+        gBattleMons[battler].status1 = 0;
+        gBattleMons[battler].volatiles.nightmare = FALSE;
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
+        MarkBattlerForControllerExec(battler);
+        stringId = STRINGID_BLANKETSNUGGLECURES;
+    }
+
+    gProtectStructs[battler].protected = PROTECT_NORMAL;
+    gBattleMons[cv->battlerAtk].volatiles.consecutiveMoveUses++;
+    PrepareStringBattleWithWait(stringId, battler);
+    BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+}
+
 static void HandleSetEffectReflect(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     enum BattleSide side = GetBattlerSide(se->effectBattler);
@@ -4199,6 +4225,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_HAZE] = HandleSetEffectHaze,
     [MOVE_EFFECT_LEECH_SEED] = HandleSetEffectLeechSeed,
     [MOVE_EFFECT_PROTECT] = HandleSetEffectProtect,
+    [MOVE_EFFECT_BLANKET_SNUGGLE] = HandleSetEffectBlanketSnuggle,
     [MOVE_EFFECT_REFLECT] = HandleSetEffectReflect,
     [MOVE_EFFECT_LIGHT_SCREEN] = HandleSetEffectLightScreen,
     [MOVE_EFFECT_SALT_CURE] = HandleSetEffectSaltCure,

@@ -1,4 +1,5 @@
 // Pokémon Dreamwake guest designs: graphics for Miles's Aidling line, cut from his art sheets.
+// Mewzette and Blankopaws were cut from Beau's art sheets; footprints borrowed from Skitty and Litleo.
 // Footprints are borrowed from the Turtwig line until real ones are drawn.
     const u32 gMonFrontPic_Aidling[] = INCGFX_U32("graphics/pokemon/aidling/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Aidling[] = INCGFX_U16("graphics/pokemon/aidling/normal.pal", ".gbapal");
@@ -25,4 +26,22 @@
     const u8 gMonIcon_Turtflare[] = INCGFX_U8("graphics/pokemon/turtflare/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Turtflare[] = INCGFX_U8("graphics/pokemon/turtflare/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Mewzette[] = INCGFX_U32("graphics/pokemon/mewzette/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Mewzette[] = INCGFX_U16("graphics/pokemon/mewzette/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Mewzette[] = INCGFX_U32("graphics/pokemon/mewzette/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Mewzette[] = INCGFX_U16("graphics/pokemon/mewzette/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Mewzette[] = INCGFX_U8("graphics/pokemon/mewzette/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Mewzette[] = INCGFX_U8("graphics/pokemon/mewzette/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Blankopaws[] = INCGFX_U32("graphics/pokemon/blankopaws/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Blankopaws[] = INCGFX_U16("graphics/pokemon/blankopaws/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Blankopaws[] = INCGFX_U32("graphics/pokemon/blankopaws/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Blankopaws[] = INCGFX_U16("graphics/pokemon/blankopaws/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Blankopaws[] = INCGFX_U8("graphics/pokemon/blankopaws/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Blankopaws[] = INCGFX_U8("graphics/pokemon/blankopaws/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS

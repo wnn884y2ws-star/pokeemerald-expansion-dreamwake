@@ -1615,4 +1615,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleTvScore = 2,
     },
+
+    [EFFECT_BLANKET_SNUGGLE] =
+    {
+        .battleTvScore = 5,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+        .usesProtectCounter = TRUE,
+    },
 };

@@ -77,6 +77,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_BISHARP,
     NATIONAL_DEX_BLACEPHALON,
     NATIONAL_DEX_BLACKOON,
+    NATIONAL_DEX_BLANKOPAWS,
     NATIONAL_DEX_BLASTOISE,
     NATIONAL_DEX_BLAZECROSS,
     NATIONAL_DEX_BLAZIKEN,
@@ -598,6 +599,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_METAPOD,
     NATIONAL_DEX_MEW,
     NATIONAL_DEX_MEWTWO,
+    NATIONAL_DEX_MEWZETTE,
     NATIONAL_DEX_MIENFOO,
     NATIONAL_DEX_MIENSHAO,
     NATIONAL_DEX_MIGHTYENA,
@@ -1382,6 +1384,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_HATTERENE,
     // 11.5 lbs / 5.2 kg
     NATIONAL_DEX_PIPLUP,
+    NATIONAL_DEX_MEWZETTE,
     //NATIONAL_DEX_SHAYMIN_SKY,
     // 11.7 lbs / 5.3 kg
     NATIONAL_DEX_VENIPEDE,
@@ -2522,6 +2525,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_BLASTOISE,
     // 188.7 lbs / 85.6 kg
     NATIONAL_DEX_CRESSELIA,
+    NATIONAL_DEX_BLANKOPAWS,
     // 190.5 lbs / 86.4 kg
     NATIONAL_DEX_MAKUHITA,
     // 191.8 lbs / 87.0 kg
@@ -3255,6 +3259,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_GLOWMOTE,
     NATIONAL_DEX_PILLOWISP,
     NATIONAL_DEX_SNOWSY,
+    NATIONAL_DEX_MEWZETTE,
     // 1'08" / 0.5m
     NATIONAL_DEX_SQUIRTLE,
     NATIONAL_DEX_NIDORAN_M,
@@ -3895,6 +3900,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_LUMIVOLT,
     NATIONAL_DEX_ONSENBARA,
     // 4'07" / 1.4m
+    NATIONAL_DEX_BLANKOPAWS,
     //NATIONAL_DEX_BEEDRILL_MEGA,
     //NATIONAL_DEX_RATICATE_ALOLA_TOTEM_SIZED,
     NATIONAL_DEX_NIDOKING,

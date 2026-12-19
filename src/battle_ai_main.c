@@ -1258,7 +1258,8 @@ static inline bool32 ShouldConsiderMoveForBattler(enum BattlerId battlerAi, enum
          || target == TARGET_OPPONENTS_FIELD)
             return FALSE;
     }
-    if (!IsBattlerAlly(battlerAi, battlerDef) && target == TARGET_USER_OR_ALLY)
+    if (!IsBattlerAlly(battlerAi, battlerDef) && target == TARGET_USER_OR_ALLY
+     && (IsDoubleBattle() || GetMoveEffect(move) != EFFECT_BLANKET_SNUGGLE)) // Pokémon Dreamwake: self-snuggle in singles
         return FALSE;
     return TRUE;
 }
@@ -3969,6 +3970,10 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                     break;
                 }
                 break;
+            case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: wrap a statused partner
+                if (gBattleMons[battlerAtkPartner].status1 & STATUS1_ANY)
+                    RETURN_SCORE_PLUS(GOOD_EFFECT);
+                break;
             case EFFECT_ACUPRESSURE: // probably not good AI but just kept the same
             {
                 ADJUST_SCORE(IncreaseStatUpScore(battlerAtkPartner, GetOppositeBattler(battlerAtkPartner), STAT_ATK, 2));
@@ -5137,6 +5142,15 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             break;
         }
         break;
+    case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: cure the user or ally, then protect it
+    {
+        enum BattlerId snuggled = IsTargetingPartner(battlerAtk, battlerDef) ? GetPartnerBattler(battlerAtk) : battlerAtk;
+        if (gBattleMons[snuggled].status1 & STATUS1_ANY)
+            ADJUST_SCORE(GOOD_EFFECT);
+        else if (snuggled == battlerAtk)
+            ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+        break;
+    }
     case EFFECT_ENDURE:
         if (CanTargetFaintAi(battlerDef, battlerAtk))
         {

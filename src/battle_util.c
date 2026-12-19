@@ -3653,6 +3653,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
+            case ABILITY_SWEET_DREAMS: // Pokémon Dreamwake: Beau's Mewzette line
+                if (gBattleMons[battler].status1 & STATUS1_SLEEP
+                 && !IsAbilityOnField(ABILITY_CYCLE_LOCK)
+                 && !IsBattlerAtMaxHp(battler)
+                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
+                    effect++;
+                }
+                break;
             case ABILITY_DREAM_FOG:
                 if (gBattleMons[battler].status1 & STATUS1_SLEEP
                  && !IsAbilityOnField(ABILITY_CYCLE_LOCK)
