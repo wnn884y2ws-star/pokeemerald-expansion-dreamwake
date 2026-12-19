@@ -1089,12 +1089,15 @@ enum NationalDexOrder
     NATIONAL_DEX_TURTFLARE,
     // Pokémon Dreamwake guest designs (Cherrihog)
     NATIONAL_DEX_CHERRIHOG,
+    // Pokémon Dreamwake guest designs (Beau's Mewzette line)
+    NATIONAL_DEX_MEWZETTE,
+    NATIONAL_DEX_BLANKOPAWS,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_CHERRIHOG
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_BLANKOPAWS
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1215,6 +1218,8 @@ enum NationalDexOrder
     HOENN_DEX_IF(P_GEN_4_CROSS_EVOS, F(PROBOPASS)) \
     F(SKITTY) \
     F(DELCATTY) \
+    F(MEWZETTE) \
+    F(BLANKOPAWS) \
     F(ZUBAT) \
     F(GOLBAT) \
     F(CROBAT) \

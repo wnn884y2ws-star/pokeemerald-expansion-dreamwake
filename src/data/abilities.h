@@ -2602,6 +2602,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 5,
     },
 
+    [ABILITY_SWEET_DREAMS] =
+    {
+        .name = _("Sweet Dreams"),
+        .description = COMPOUND_STRING("Heals asleep; no stat drops then."),
+        .aiRating = 4,
+    },
+
     // Pokémon Dreamwake pseudo-legendary ability (Behemoss)
 
     [ABILITY_TITANS_SLUMBER] =

@@ -59,9 +59,9 @@
 #define FLAG_DREAM_SAINT_COMPLETE    0x25 // Dreamwake: Dozecub's dream self gave you Leftovers
 #define FLAG_DREAM_FIELDS_COMPLETE   0x26 // Dreamwake: you met Mira in the Fields of Rest dream
 #define FLAG_DREAM_WARD_BANDWISP     0x27 // Dreamwake: the dream Bandwisp in The Lantern Ward is gone
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+#define FLAG_HIDE_SANCTUARY_CLINIC   0x28 // Dreamwake: Lethe and her daughter at the Lullaby Sanctuary clinic (shown after the game is cleared)
+#define FLAG_DREAM_MATRON_COMPLETE   0x29 // Dreamwake: you led Lethe's daughter out of The Matron's Daughter dream
+#define FLAG_RECEIVED_MATRON_REWARD  0x2A // Dreamwake: Lethe gave you the Shiny Charm
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_DOZECUB_WOKEN       0x2C // Dreamwake: Dozecub on Route 120 has been woken at least once
 #define FLAG_RECEIVED_SHRINE_ULTRA_BALLS 0x2D // Dreamwake: the Route 120 acolyte gave you 5 Ultra Balls for Dozecub
@@ -95,7 +95,7 @@
 #define FLAG_CAUGHT_OTHER_LEGENDARY          0x49 // Dreamwake: caught the legendary you didn't pick, after the Elite Four
 #define FLAG_HEARD_DREAMING_HOLLOW_STORY     0x4A // Dreamwake: Wallace explained the clash in the Dreaming Hollow
 #define FLAG_SPIRE_DOOR_OPENED               0x4B // Dreamwake: unlocked the Sundial Spire with the key and beat the faction holding it
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
+#define FLAG_SAW_CIRCADRA_SPLIT              0x4C // Dreamwake: saw postgame Circadra explained as split into Day and Night forms
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
@@ -699,7 +699,7 @@
 #define FLAG_HIDDEN_ITEM_DREAM_WARD_DREAM_BALL   (FLAG_HIDDEN_ITEMS_START + 0x90) // Dreamwake: dream item (0x284)
 #define FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM (FLAG_HIDDEN_ITEMS_START + 0x91) // Dreamwake: dream item (0x285)
 #define FLAG_HIDDEN_ITEM_DREAM_FIELDS_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x92) // Dreamwake: dream item (0x286)
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
+#define FLAG_HIDDEN_ITEM_DREAM_MATRON_PP_MAX     (FLAG_HIDDEN_ITEMS_START + 0x93) // Dreamwake: dream item (0x287)
 #define FLAG_UNUSED_0x288  0x288 // Unused Flag
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag

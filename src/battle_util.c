@@ -2854,7 +2854,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             effect = TRUE;
         }
         else if (!IsInDreamRealm()
-              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LEGENDARY))
               && GetBrokenCycle() == BROKEN_CYCLE_DAYLIGHT
               && gFieldTimers.terrain != B_TERRAIN_ELECTRIC)
         {
@@ -2867,7 +2867,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             effect = TRUE;
         }
         else if (!IsInDreamRealm()
-              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LEGENDARY))
               && GetBrokenCycle() == BROKEN_CYCLE_TWILIGHT
               && TryDreamFogDrowsy(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         {
@@ -2889,7 +2889,8 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         break;
     case FIELD_EFFECT_OVERWORLD_WEATHER:
-        if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
+        // Pokémon Dreamwake: battles on the Sundial Spire ignore the clash weather.
+        if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && !IsOnSundialSpire())
         {
             switch (GetCurrentWeather())
             {
@@ -3685,6 +3686,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 {
                     s32 healAmount = gLastUsedAbility == ABILITY_RAIN_DISH ? 16 : 8;
                     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / healAmount);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
+                    effect++;
+                }
+                break;
+            case ABILITY_SWEET_DREAMS: // Pokémon Dreamwake: Beau's Mewzette line
+                if (gBattleMons[battler].status1 & STATUS1_SLEEP
+                 && !IsAbilityOnField(ABILITY_CYCLE_LOCK)
+                 && !IsBattlerAtMaxHp(battler)
+                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
                     BattleScriptCall(BattleScript_AbilityHpHeal);
                     effect++;
                 }

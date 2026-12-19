@@ -388,6 +388,7 @@ gStdScripts_End::
 	.include "data/maps/DreamLanternWard/scripts.inc"
 	.include "data/maps/DreamSaintsDream/scripts.inc"
 	.include "data/maps/DreamFieldsOfRest/scripts.inc"
+	.include "data/maps/DreamMatronsDaughter/scripts.inc"
 	.include "data/maps/MtChimney/scripts.inc"
 	.include "data/maps/JaggedPass/scripts.inc"
 	.include "data/maps/FieryPath/scripts.inc"

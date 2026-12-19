@@ -9,7 +9,8 @@
 #include "constants/metatile_behaviors.h"
 
 // Pokémon Dreamwake: the Dream Realm.
-// The Lucid Lens opens a rift at night when you stand on (or next to) one of these spots.
+// The Lucid Lens opens a rift at night when you stand next to one of these spots.
+// Each spot has a visible rift object in the real map (OBJ_EVENT_GFX_DREAM_RIFT).
 
 struct DreamRift
 {
@@ -24,13 +25,15 @@ static const struct DreamRift sDreamRifts[DREAM_RIFT_COUNT] =
     // The flower clearing where Fern fell asleep picking berries.
     [DREAM_RIFT_PETALBURG_WOODS] = {MAP_PETALBURG_WOODS, 34, 9},
     // Just outside the sealed door of the Desert Ruins.
-    [DREAM_RIFT_DESERT_RUINS]    = {MAP_ROUTE111, 29, 88},
+    [DREAM_RIFT_DESERT_RUINS]    = {MAP_ROUTE111, 27, 88},
     // Between the beds of the old ward, Sleep Research Institute 2F.
-    [DREAM_RIFT_SLEEP_INSTITUTE] = {MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6},
+    [DREAM_RIFT_SLEEP_INSTITUTE] = {MAP_ROUTE119_WEATHER_INSTITUTE_2F, 6, 4},
     // Beside Dozecub's shrine on Route 120.
-    [DREAM_RIFT_DOZECUB_SHRINE]  = {MAP_ROUTE120, 36, 90},
+    [DREAM_RIFT_DOZECUB_SHRINE]  = {MAP_ROUTE120, 35, 87},
     // At the top of Mt. Pyre, below the old couple.
-    [DREAM_RIFT_MT_PYRE_SUMMIT]  = {MAP_MT_PYRE_SUMMIT, 23, 9},
+    [DREAM_RIFT_MT_PYRE_SUMMIT]  = {MAP_MT_PYRE_SUMMIT, 26, 9},
+    // Beside the bed of Lethe's daughter, in the Lullaby Sanctuary's clinic.
+    [DREAM_RIFT_LETHE_CLINIC]    = {MAP_AQUA_HIDEOUT_1F, 10, 9},
 };
 
 // Every map that belongs to the Dream Realm.
@@ -41,6 +44,7 @@ static const u16 sDreamMaps[] =
     MAP_DREAM_LANTERN_WARD,
     MAP_DREAM_SAINTS_DREAM,
     MAP_DREAM_FIELDS_OF_REST,
+    MAP_DREAM_MATRONS_DAUGHTER,
 };
 
 // Dream maps are always tinted violet, whatever the clock says.
@@ -85,9 +89,16 @@ u32 GetDreamRiftAtPlayer(void)
     return DREAM_RIFT_NONE;
 }
 
-// The Lantern Ward copies an indoor floor with no grass, so in that dream
-// every plain floor tile can hold a wild Pokémon.
+// The Lantern Ward and The Matron's Daughter copy indoor floors with no grass,
+// so in those dreams every plain floor tile can hold a wild Pokémon.
 bool32 DreamRealm_IsWildTile(u32 metatileBehavior)
 {
-    return GetCurrentMap() == MAP_DREAM_LANTERN_WARD && metatileBehavior == MB_NORMAL;
+    u16 map = GetCurrentMap();
+    return (map == MAP_DREAM_LANTERN_WARD || map == MAP_DREAM_MATRONS_DAUGHTER) && metatileBehavior == MB_NORMAL;
+}
+
+// For the rift objects in the real world: VAR_0x8004 = the rift next to the player.
+void DreamRealm_GetRiftAtPlayer(void)
+{
+    gSpecialVar_0x8004 = GetDreamRiftAtPlayer();
 }

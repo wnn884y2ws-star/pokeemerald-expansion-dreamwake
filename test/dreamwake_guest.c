@@ -178,3 +178,195 @@ SINGLE_BATTLE_TEST("Lifeline Flare hits with the user's higher attacking stat")
         EXPECT_GT(physicalDamage, specialDamage * 4);
     }
 }
+
+// Beau's Mewzette line, its Sweet Dreams ability and Blanket Snuggle.
+
+TEST("Mewzette line has its designed types, ability and evolution")
+{
+    u32 i, j = 0;
+    for (i = 0; i < 2; i++)
+        PARAMETRIZE_LABEL("%S", GetSpeciesName(i == 0 ? SPECIES_MEWZETTE : SPECIES_BLANKOPAWS)) { j = i; }
+
+    enum Species species = j == 0 ? SPECIES_MEWZETTE : SPECIES_BLANKOPAWS;
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    EXPECT_EQ(info->types[0], TYPE_NORMAL);
+    EXPECT_EQ(info->types[1], TYPE_FAIRY);
+    EXPECT_EQ(info->abilities[0], ABILITY_SWEET_DREAMS);
+    EXPECT_EQ(info->abilities[1], ABILITY_NONE);
+    EXPECT_EQ(info->abilities[2], ABILITY_NONE);
+    EXPECT_EQ(info->baseHP + info->baseAttack + info->baseDefense
+            + info->baseSpAttack + info->baseSpDefense + info->baseSpeed, j == 0 ? 340 : 505);
+    enum NationalDexOrder natDexNum = SpeciesToNationalPokedexNum(species);
+    EXPECT_NE(natDexNum, NATIONAL_DEX_NONE);
+    EXPECT_NE(NationalToHoennOrder(natDexNum), HOENN_DEX_NONE);
+    EXPECT_NE(info->teachableLearnset[0], MOVE_UNAVAILABLE);
+
+    const struct Evolution *evos = GetSpeciesEvolutions(species);
+    if (j == 1)
+    {
+        EXPECT(evos == NULL || evos[0].method == EVOLUTIONS_END);
+    }
+    else
+    {
+        EXPECT_EQ(evos[0].method, EVO_LEVEL);
+        EXPECT_EQ(evos[0].param, 30);
+        EXPECT_EQ(evos[0].targetSpecies, SPECIES_BLANKOPAWS);
+    }
+}
+
+TEST("Mewzette and Blankopaws learn Blanket Snuggle at level 1")
+{
+    u32 i;
+    bool32 mewzette = FALSE, blankopaws = FALSE;
+    for (i = 0; gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+        if (gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move == MOVE_BLANKET_SNUGGLE)
+            mewzette = gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].level == 1;
+    for (i = 0; gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+        if (gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move == MOVE_BLANKET_SNUGGLE)
+            blankopaws = TRUE;
+    EXPECT(mewzette);
+    EXPECT(blankopaws);
+}
+
+SINGLE_BATTLE_TEST("Sweet Dreams restores 1/16 of max HP at the end of each turn while asleep")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE) { Ability(ABILITY_SWEET_DREAMS); Status1(STATUS1_SLEEP_TURN(3)); HP(100); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_SWEET_DREAMS);
+        HP_BAR(player, damage: -25);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sweet Dreams doesn't heal while awake")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE) { Ability(ABILITY_SWEET_DREAMS); HP(100); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { }
+    } SCENE {
+        NOT ABILITY_POPUP(player, ABILITY_SWEET_DREAMS);
+    } THEN {
+        EXPECT_EQ(player->hp, 100);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sweet Dreams stops other Pokémon from lowering its stats while asleep")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE) { Ability(ABILITY_SWEET_DREAMS); Status1(STATUS1_SLEEP_TURN(3)); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_GROWL); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+        ABILITY_POPUP(player, ABILITY_SWEET_DREAMS);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sweet Dreams doesn't stop stat drops while awake")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE) { Ability(ABILITY_SWEET_DREAMS); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_GROWL); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 1);
+    }
+}
+
+SINGLE_BATTLE_TEST("Blanket Snuggle protects the user for the turn")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_BLANKET_SNUGGLE, target: player); MOVE(opponent, MOVE_TACKLE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BLANKET_SNUGGLE, player);
+        MESSAGE("Mewzette snuggled\ninto a warm blanket!");
+        NOT HP_BAR(player);
+    } THEN {
+        EXPECT_EQ(player->hp, player->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Blanket Snuggle cures the user's status")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE) { Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_BLANKET_SNUGGLE, target: player); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BLANKET_SNUGGLE, player);
+        MESSAGE("Mewzette got\nsnuggly and felt better!");
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Blanket Snuggle can wrap an ally: cures its status and protects it")
+{
+    GIVEN {
+        PLAYER(SPECIES_MEWZETTE);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_BLANKET_SNUGGLE, target: playerRight); MOVE(opponentLeft, MOVE_TACKLE, target: playerRight); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BLANKET_SNUGGLE, playerLeft);
+        NOT HP_BAR(playerRight);
+    } THEN {
+        EXPECT_EQ(playerRight->status1, 0);
+        EXPECT_EQ(playerRight->hp, playerRight->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Blanket Snuggle can fail when used twice in a row, like Protect")
+{
+    PASSES_RANDOMLY(1, 3, RNG_PROTECT_FAIL);
+    GIVEN {
+        ASSUME(B_PROTECT_FAILURE_RATE >= GEN_5);
+        PLAYER(SPECIES_MEWZETTE);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_BLANKET_SNUGGLE, target: player); }
+        TURN { MOVE(player, MOVE_BLANKET_SNUGGLE, target: player); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BLANKET_SNUGGLE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BLANKET_SNUGGLE, player);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("AI uses Blanket Snuggle to cure its own status")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MEWZETTE) { Moves(MOVE_SPLASH, MOVE_BLANKET_SNUGGLE); Status1(STATUS1_BURN); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_BLANKET_SNUGGLE, target: opponent); }
+    }
+}
+
+AI_DOUBLE_BATTLE_TEST("AI uses Blanket Snuggle to cure its partner's status")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MEWZETTE) { Moves(MOVE_SPLASH, MOVE_BLANKET_SNUGGLE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); Status1(STATUS1_BURN); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponentLeft, MOVE_BLANKET_SNUGGLE, target: opponentRight); }
+    }
+}
