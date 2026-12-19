@@ -392,7 +392,7 @@ Debug_EventScript_Script_6::
 	clearflag FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING
 	callnative Debug_Dreamwake_SetClockHour
 	.byte 22
-	warp MAP_PETALBURG_WOODS, 34, 9
+	warp MAP_PETALBURG_WOODS, 34, 10
 	waitstate
 	release
 	end
@@ -452,7 +452,34 @@ Debug_EventScript_Script_8::
 	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoWard
 	msgbox Debug_Text_Dreamwake_GoSaint, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoSaint
-	warp MAP_MT_PYRE_SUMMIT, 23, 9
+	warp MAP_MT_PYRE_SUMMIT, 25, 9
+	waitstate
+	release
+	end
+
+@ Dreamwake: test The Matron's Daughter. Marks the game cleared and Circadra caught,
+@ gives the Lens, Surf and a Lv65 team, resets the dream, sets 10 PM and warps beside WILLA.
+Debug_EventScript_Dreamwake_MatronDream::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_DEFEATED_RAYQUAZA
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE
+	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	giveitem ITEM_ULTRA_BALL, 10
+	clearflag FLAG_DREAM_MATRON_COMPLETE
+	clearflag FLAG_RECEIVED_MATRON_REWARD
+	cleartrainerflag TRAINER_DREAMER_CALLUM
+	clearflag FLAG_HIDDEN_ITEM_DREAM_MATRON_PP_MAX
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	warp MAP_AQUA_HIDEOUT_1F, 11, 10
 	waitstate
 	release
 	end
@@ -465,19 +492,19 @@ Debug_EventScript_Dreamwake_StealOrbs::
 	return
 
 Debug_EventScript_Dreamwake_GoSundial::
-	warp MAP_ROUTE111, 29, 88
+	warp MAP_ROUTE111, 27, 89
 	waitstate
 	release
 	end
 
 Debug_EventScript_Dreamwake_GoWard::
-	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6
+	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 6, 5
 	waitstate
 	release
 	end
 
 Debug_EventScript_Dreamwake_GoSaint::
-	warp MAP_ROUTE120, 36, 90
+	warp MAP_ROUTE120, 36, 87
 	waitstate
 	release
 	end

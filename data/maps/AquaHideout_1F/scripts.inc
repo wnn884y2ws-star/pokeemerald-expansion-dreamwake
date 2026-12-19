@@ -1,5 +1,109 @@
 AquaHideout_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_1F_OnTransition
 	.byte 0
+
+@ Dreamwake: after the Elite Four, Lethe reopens the Sanctuary as a real sleep clinic.
+@ She sits beside her daughter WILLA, whose dream opens with the Lucid Lens (rift at 11,9).
+AquaHideout_1F_OnTransition:
+	call_if_set FLAG_SYS_GAME_CLEAR, AquaHideout_1F_EventScript_ShowClinic
+	call_if_unset FLAG_SYS_GAME_CLEAR, AquaHideout_1F_EventScript_HideClinic
+	end
+
+AquaHideout_1F_EventScript_ShowClinic::
+	clearflag FLAG_HIDE_SANCTUARY_CLINIC
+	return
+
+AquaHideout_1F_EventScript_HideClinic::
+	setflag FLAG_HIDE_SANCTUARY_CLINIC
+	return
+
+AquaHideout_1F_EventScript_Lethe::
+	lock
+	faceplayer
+	goto_if_set FLAG_DREAM_MATRON_COMPLETE, AquaHideout_1F_EventScript_LetheThanks
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, AquaHideout_1F_EventScript_LetheAsksForHelp
+	msgbox AquaHideout_1F_Text_LetheClinic, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_LetheAsksForHelp::
+	msgbox AquaHideout_1F_Text_LetheMorningCame, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_LetheThanks::
+	goto_if_set FLAG_RECEIVED_MATRON_REWARD, AquaHideout_1F_EventScript_LetheAfter
+	msgbox AquaHideout_1F_Text_LetheThankYou, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_CHARM
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_MATRON_REWARD
+	msgbox AquaHideout_1F_Text_LetheShinyCharm, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_LetheAfter::
+	msgbox AquaHideout_1F_Text_LetheAfter, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_Willa::
+	lock
+	goto_if_set FLAG_DREAM_MATRON_COMPLETE, AquaHideout_1F_EventScript_WillaAwake
+	msgbox AquaHideout_1F_Text_WillaAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_WillaAwake::
+	faceplayer
+	msgbox AquaHideout_1F_Text_WillaAwake, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_Text_LetheClinic:
+	.string "LETHE: Welcome to the SANCTUARY.\n"
+	.string "It's a sleep clinic now, a real one.\p"
+	.string "This is my daughter, WILLA. She has\n"
+	.string "slept for ten years.\p"
+	.string "DR. SORREL says the Long Sleep can't\n"
+	.string "lift while night and day are broken.$"
+
+AquaHideout_1F_Text_LetheMorningCame:
+	.string "LETHE: You set night and day right\n"
+	.string "again. The others are waking, one by\l"
+	.string "one… but not WILLA.\p"
+	.string "I think she's lost somewhere she\n"
+	.string "can't find her way back from.\p"
+	.string "That strange lens of yours…\n"
+	.string "Could you look for her? Please.$"
+
+AquaHideout_1F_Text_LetheThankYou:
+	.string "LETHE: She woke up. She looked right\n"
+	.string "at me and said she'd heard me singing.\p"
+	.string "I tried to put the whole world to\n"
+	.string "sleep so I could be where she was.\p"
+	.string "And you simply went and brought her\n"
+	.string "home. Thank you, {PLAYER}.\p"
+	.string "Please take this. It was meant for\n"
+	.string "her, for when she woke up.$"
+
+AquaHideout_1F_Text_LetheShinyCharm:
+	.string "LETHE: That charm draws rare and\n"
+	.string "shining POKéMON close.\p"
+	.string "May every morning you wake to be a\n"
+	.string "bright one.$"
+
+AquaHideout_1F_Text_LetheAfter:
+	.string "LETHE: WILLA wants to see everything\n"
+	.string "at once. I think I'll let her.$"
+
+AquaHideout_1F_Text_WillaAsleep:
+	.string "WILLA is fast asleep, humming softly\n"
+	.string "in her sleep.$"
+
+AquaHideout_1F_Text_WillaAwake:
+	.string "WILLA: You're the one from my dream!\n"
+	.string "I followed your footsteps all the\l"
+	.string "way home.$"
 
 @ The below two entrance guards give hints about what to do to progress the story
 AquaHideout_1F_EventScript_HideoutEntranceGrunt1::
