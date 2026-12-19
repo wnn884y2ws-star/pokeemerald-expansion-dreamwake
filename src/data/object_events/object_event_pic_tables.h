@@ -2536,3 +2536,27 @@ static const struct SpriteFrameImage sPicTable_DreamRift[] = {
     obj_frame_tiles(gObjectEventPic_DreamRift),
 };
 
+
+static const struct SpriteFrameImage sPicTable_CircadraDayStill[] = {
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+    obj_frame_tiles(gObjectEventPic_CircadraDayStill),
+};
+
+static const struct SpriteFrameImage sPicTable_CircadraNightStill[] = {
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+    obj_frame_tiles(gObjectEventPic_CircadraNightStill),
+};

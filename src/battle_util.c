@@ -2854,7 +2854,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             effect = TRUE;
         }
         else if (!IsInDreamRealm()
-              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LEGENDARY))
               && GetBrokenCycle() == BROKEN_CYCLE_DAYLIGHT
               && gFieldTimers.terrain != B_TERRAIN_ELECTRIC)
         {
@@ -2867,7 +2867,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             effect = TRUE;
         }
         else if (!IsInDreamRealm()
-              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LEGENDARY))
               && GetBrokenCycle() == BROKEN_CYCLE_TWILIGHT
               && TryDreamFogDrowsy(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         {
@@ -2889,7 +2889,8 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         break;
     case FIELD_EFFECT_OVERWORLD_WEATHER:
-        if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
+        // Pokémon Dreamwake: battles on the Sundial Spire ignore the clash weather.
+        if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && !IsOnSundialSpire())
         {
             switch (GetCurrentWeather())
             {
