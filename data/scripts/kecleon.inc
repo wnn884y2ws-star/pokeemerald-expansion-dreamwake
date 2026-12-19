@@ -48,7 +48,7 @@ Route119_EventScript_Kecleon2::
 	end
 
 EventScript_Kecleon::
-	checkitem ITEM_DEVON_SCOPE
+	checkitem ITEM_DAWN_CHIME
 	goto_if_eq VAR_RESULT, TRUE, EventScript_AskUseDevonScope
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
