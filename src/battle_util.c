@@ -1962,12 +1962,42 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
     return WEATHER_FAILURE_SUCCESS;
 }
 
+// Pokémon Dreamwake: Dream Fog makes every opposing Pokémon drowsy, like Yawn.
+// Cycle Lock on the field cancels it. Returns TRUE if any foe became drowsy.
+bool32 TryDreamFogDrowsy(enum BattlerId battler)
+{
+    bool32 anyDrowsy = FALSE;
+
+    if (IsAbilityOnField(ABILITY_CYCLE_LOCK))
+        return FALSE;
+
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        enum Ability ability;
+
+        if (IsBattlerAlly(battler, i) || !IsBattlerAlive(i))
+            continue;
+        if (gBattleMons[i].status1 & STATUS1_ANY || gBattleMons[i].volatiles.yawn)
+            continue;
+        ability = GetBattlerAbility(i);
+        if (ability == ABILITY_INSOMNIA || ability == ABILITY_VITAL_SPIRIT
+         || ability == ABILITY_COMATOSE || ability == ABILITY_PURIFYING_SALT)
+            continue;
+        gBattleMons[i].volatiles.yawn = 2;
+        anyDrowsy = TRUE;
+    }
+    return anyDrowsy;
+}
+
 bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain)
 {
     if (terrain == B_TERRAIN_NONE || terrain == gFieldTimers.terrain)
         return FALSE;
 
     if (gBattleStruct->isSkyBattle)
+        return FALSE;
+
+    if (IsAbilityOnField(ABILITY_CYCLE_LOCK))
         return FALSE;
 
     if (gFieldTimers.terrain != terrain)
@@ -3216,6 +3246,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             break;
         case ABILITY_ELECTRIC_SURGE:
+        case ABILITY_DAWNBREAK:
             if (!shouldAbilityTrigger)
                 break;
             if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
@@ -3262,6 +3293,27 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (TryChangeBattleTerrain(battler, B_TERRAIN_PSYCHIC))
             {
                 BattleScriptCall(BattleScript_PsychicSurgeActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_DREAM_FOG:
+            if (shouldAbilityTrigger && TryDreamFogDrowsy(battler))
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_DREAM_FOG;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_CYCLE_LOCK:
+            if (shouldAbilityTrigger)
+            {
+                if (gFieldTimers.terrain != B_TERRAIN_NONE)
+                    BattleScriptCall(BattleScript_CycleLockClearsTerrain);
+                else
+                {
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_CYCLE_LOCK;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                }
                 effect++;
             }
             break;
@@ -3505,6 +3557,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 {
                     s32 healAmount = gLastUsedAbility == ABILITY_RAIN_DISH ? 16 : 8;
                     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / healAmount);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
+                    effect++;
+                }
+                break;
+            case ABILITY_DREAM_FOG:
+                if (gBattleMons[battler].status1 & STATUS1_SLEEP
+                 && !IsAbilityOnField(ABILITY_CYCLE_LOCK)
+                 && !IsBattlerAtMaxHp(battler)
+                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
                     BattleScriptCall(BattleScript_AbilityHpHeal);
                     effect++;
                 }

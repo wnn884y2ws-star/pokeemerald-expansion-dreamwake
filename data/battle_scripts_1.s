@@ -4551,6 +4551,15 @@ BattleScript_HealReplacementZMove::
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	return
 
+BattleScript_CycleLockClearsTerrain::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	removeterrain
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	printfromtable gTerrainStringIds
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_RemoveTerrain::
 	removeterrain
 	playanimation BS_ATTACKER, B_ANIM_RESTORE_BG

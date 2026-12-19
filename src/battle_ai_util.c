@@ -1952,6 +1952,7 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     {
     case ABILITY_ELECTRIC_SURGE:
     case ABILITY_HADRON_ENGINE:
+    case ABILITY_DAWNBREAK:
         newTerrain = B_TERRAIN_ELECTRIC;
         break;
     case ABILITY_GRASSY_SURGE:
