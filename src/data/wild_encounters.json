@@ -2375,6 +2375,75 @@
           }
         },
         {
+          "map": "MAP_DREAM_MATRONS_DAUGHTER",
+          "base_label": "gDreamMatronsDaughter",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MUSHARNA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_DREAMVEIL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_SOMNIMOTH"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_SLAKING_DREAM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_EXPLOUD_DREAM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CLAYDOL_DREAM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CHIMECHO_DREAM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_SNORLAX"
+              },
+              {
+                "min_level": 65,
+                "max_level": 66,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 66,
+                "species": "SPECIES_SNORLAX_DREAM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 66,
+                "species": "SPECIES_MUSHARNA"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_RUSTURF_TUNNEL",
           "base_label": "gRusturfTunnel",
           "land_mons": {

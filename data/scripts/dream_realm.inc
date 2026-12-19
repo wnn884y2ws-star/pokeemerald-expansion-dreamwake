@@ -22,6 +22,7 @@ DreamRealm_EventScript_RiftIsOpen::
 	case DREAM_RIFT_SLEEP_INSTITUTE, DreamRealm_EventScript_EnterLanternWard
 	case DREAM_RIFT_DOZECUB_SHRINE, DreamRealm_EventScript_EnterSaintsDream
 	case DREAM_RIFT_MT_PYRE_SUMMIT, DreamRealm_EventScript_EnterFieldsOfRest
+	case DREAM_RIFT_LETHE_CLINIC, DreamRealm_EventScript_EnterMatronsDaughter
 	releaseall
 	end
 
@@ -66,6 +67,14 @@ DreamRealm_EventScript_EnterFieldsOfRest::
 	waitstate
 	end
 
+@ Postgame: only once Circadra is caught and night and day work again.
+DreamRealm_EventScript_EnterMatronsDaughter::
+	goto_if_unset FLAG_DEFEATED_RAYQUAZA, DreamRealm_EventScript_RiftTooDeep
+	call DreamRealm_EventScript_StepIn
+	warp MAP_DREAM_MATRONS_DAUGHTER, 11, 9
+	waitstate
+	end
+
 DreamRealm_EventScript_RiftTooDeep::
 	msgbox DreamRealm_Text_RiftTooDeep, MSGBOX_DEFAULT
 	releaseall
@@ -103,6 +112,7 @@ DreamRealm_EventScript_WakeAtRift::
 	case DREAM_RIFT_SLEEP_INSTITUTE, DreamRealm_EventScript_WakeInSleepInstitute
 	case DREAM_RIFT_DOZECUB_SHRINE, DreamRealm_EventScript_WakeAtDozecubShrine
 	case DREAM_RIFT_MT_PYRE_SUMMIT, DreamRealm_EventScript_WakeOnMtPyre
+	case DREAM_RIFT_LETHE_CLINIC, DreamRealm_EventScript_WakeInClinic
 	@ No rift remembered (should not happen): wake in the woods.
 	goto DreamRealm_EventScript_WakeInPetalburgWoods
 
@@ -127,6 +137,12 @@ DreamRealm_EventScript_WakeInSleepInstitute::
 DreamRealm_EventScript_WakeAtDozecubShrine::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
 	warp MAP_ROUTE120, 36, 90
+	waitstate
+	end
+
+DreamRealm_EventScript_WakeInClinic::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warp MAP_AQUA_HIDEOUT_1F, 11, 10
 	waitstate
 	end
 

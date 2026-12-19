@@ -53,6 +53,34 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "AquaHideout_1F_EventScript_Grunt1",
       "flag": "FLAG_HIDE_AQUA_HIDEOUT_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_SANCTUARY_LETHE",
+      "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AquaHideout_1F_EventScript_Lethe",
+      "flag": "FLAG_HIDE_SANCTUARY_CLINIC"
+    },
+    {
+      "local_id": "LOCALID_SANCTUARY_WILLA",
+      "graphics_id": "OBJ_EVENT_GFX_LETHE_DAUGHTER",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AquaHideout_1F_EventScript_Willa",
+      "flag": "FLAG_HIDE_SANCTUARY_CLINIC"
     }
   ],
   "warp_events": [

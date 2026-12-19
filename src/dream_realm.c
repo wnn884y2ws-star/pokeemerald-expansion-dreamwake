@@ -31,6 +31,8 @@ static const struct DreamRift sDreamRifts[DREAM_RIFT_COUNT] =
     [DREAM_RIFT_DOZECUB_SHRINE]  = {MAP_ROUTE120, 36, 90},
     // At the top of Mt. Pyre, below the old couple.
     [DREAM_RIFT_MT_PYRE_SUMMIT]  = {MAP_MT_PYRE_SUMMIT, 23, 9},
+    // Beside the bed of Lethe's daughter, in the Lullaby Sanctuary's clinic.
+    [DREAM_RIFT_LETHE_CLINIC]    = {MAP_AQUA_HIDEOUT_1F, 11, 9},
 };
 
 // Every map that belongs to the Dream Realm.
@@ -41,6 +43,7 @@ static const u16 sDreamMaps[] =
     MAP_DREAM_LANTERN_WARD,
     MAP_DREAM_SAINTS_DREAM,
     MAP_DREAM_FIELDS_OF_REST,
+    MAP_DREAM_MATRONS_DAUGHTER,
 };
 
 // Dream maps are always tinted violet, whatever the clock says.
@@ -85,9 +88,10 @@ u32 GetDreamRiftAtPlayer(void)
     return DREAM_RIFT_NONE;
 }
 
-// The Lantern Ward copies an indoor floor with no grass, so in that dream
-// every plain floor tile can hold a wild Pokémon.
+// The Lantern Ward and The Matron's Daughter copy indoor floors with no grass,
+// so in those dreams every plain floor tile can hold a wild Pokémon.
 bool32 DreamRealm_IsWildTile(u32 metatileBehavior)
 {
-    return GetCurrentMap() == MAP_DREAM_LANTERN_WARD && metatileBehavior == MB_NORMAL;
+    u16 map = GetCurrentMap();
+    return (map == MAP_DREAM_LANTERN_WARD || map == MAP_DREAM_MATRONS_DAUGHTER) && metatileBehavior == MB_NORMAL;
 }
