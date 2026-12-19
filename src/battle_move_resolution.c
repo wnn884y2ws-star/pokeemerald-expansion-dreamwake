@@ -4355,6 +4355,26 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                     result = MOVEEND_RESULT_RUN_SCRIPT;
                 gBattleStruct->eventState.moveEndBlock++;
                 break;
+            case DAMAGED_EFFECTS_BLOCK_ALLY_ABILITY:
+            {
+                // Pokémon Dreamwake: First Responder raises Attack when its partner takes a super-effective hit.
+                enum BattlerId partner = GetPartnerBattler(battlerDef);
+                if (IsDoubleBattle()
+                 && partner != cv->battlerAtk
+                 && IsBattlerAlive(partner)
+                 && (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_SUPER_EFFECTIVE)
+                 && GetBattlerAbility(partner) == ABILITY_FIRST_RESPONDER
+                 && CompareStat(partner, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_FIRST_RESPONDER))
+                {
+                    gLastUsedAbility = ABILITY_FIRST_RESPONDER;
+                    gEffectBattler = gBattlerAbility = partner;
+                    SetStatChange(partner, STAT_ATK, 1);
+                    BattleScriptCall(BattleScript_AbilityStatChange);
+                    result = MOVEEND_RESULT_RUN_SCRIPT;
+                }
+                gBattleStruct->eventState.moveEndBlock++;
+                break;
+            }
             case DAMAGED_EFFECTS_BLOCK_RESIST_BERRY_MESSAGE:
                 if (gSpecialStatuses[battlerDef].berryReduced
                  && !gSpecialStatuses[battlerDef].berryReducedMessagePrinted)
@@ -5009,6 +5029,19 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
 
         switch (cv->moveEffect)
         {
+        case EFFECT_LIFELINE_FLARE: // Pokémon Dreamwake
+            if (IsBattlerTurnDamaged(battlerDef, INCLUDING_SUBSTITUTES)
+             && IsBattlerAlive(cv->battlerAtk)
+             && !gBattleStruct->unableToUseMove)
+            {
+                const u8 *script = TryLifelineFlare(cv->battlerAtk);
+                if (script != NULL)
+                {
+                    BattleScriptCall(script);
+                    return MOVEEND_RESULT_RUN_SCRIPT;
+                }
+            }
+            break;
         case EFFECT_SPIT_UP:
         case EFFECT_SWALLOW:
             if (!gBattleStruct->unableToUseMove)

@@ -2585,4 +2585,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Stops terrain and Dream Fog."),
         .aiRating = 6,
     },
+
+    // Pokémon Dreamwake guest design abilities
+
+    [ABILITY_FIRST_RESPONDER] =
+    {
+        .name = _("First Responder"),
+        .description = COMPOUND_STRING("Wakes allies; ally peril ups Atk."),
+        .aiRating = 4,
+    },
 };

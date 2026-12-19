@@ -22880,6 +22880,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_HeadlongRush,
     },
 
+    [MOVE_LIFELINE_FLARE] =
+    {
+        .name = COMPOUND_STRING("Lifeline Flare"),
+        .description = COMPOUND_STRING(
+            "A healing flame. Cures its\n"
+            "side's status, mends an ally."),
+        .effect = EFFECT_LIFELINE_FLARE,
+        .power = 80,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL, // Uses the higher attacking stat, see SetDynamicMoveCategory
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Flamethrower,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

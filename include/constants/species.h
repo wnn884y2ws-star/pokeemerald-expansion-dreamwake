@@ -1751,6 +1751,10 @@ enum __attribute__((packed)) Species
     SPECIES_CHIMECHO_DREAM,
     SPECIES_MUNCHLAX_DREAM,
     SPECIES_SNORLAX_DREAM,
+    // Pokémon Dreamwake guest designs (Miles's Aidling line)
+    SPECIES_AIDLING,
+    SPECIES_BLAZECROSS,
+    SPECIES_TURTFLARE,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
