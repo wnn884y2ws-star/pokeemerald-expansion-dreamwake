@@ -1783,6 +1783,8 @@ extern const u16 gItemIconPalette_SundialKey[];
 extern const u32 gItemIcon_LucidLens[];
 extern const u16 gItemIconPalette_LucidLens[];
 extern const u32 gItemIcon_WakingBell[];
+extern const u32 gItemIcon_DawnChime[];
+extern const u16 gItemIconPalette_DawnChime[];
 extern const u16 gItemIconPalette_WakingBell[];
 
 extern const u32 gItemIcon_ReturnToFieldArrow[];
