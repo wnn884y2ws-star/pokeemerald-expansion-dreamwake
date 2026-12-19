@@ -135,7 +135,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Banette
+Nocturse
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -148,7 +148,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Carbink
+Prismalith
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -187,7 +187,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Banette
+Nocturse
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -233,7 +233,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Venonat
+Lullarva
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -298,7 +298,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-SPECIES_NINETALES_ALOLA
+Snowsy
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -328,7 +328,7 @@ Lotad
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Venonat
+Cocoonap
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -345,7 +345,7 @@ Electrike
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Joltik
+Glowmote
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -413,7 +413,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Misdreavus
+Pillowisp
 Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -451,7 +451,7 @@ Chimecho
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Venomoth
+Somnimoth
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -468,7 +468,7 @@ Lombre
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Misdreavus
+Pillowisp
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -498,7 +498,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Morpeko
+Blackoon
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -524,7 +524,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Venomoth
+Somnimoth
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -597,7 +597,7 @@ SPECIES_ROTOM_WASH
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Solrock
+Gnomon
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -614,8 +614,8 @@ Music: Aqua
 Double Battle: No
 AI: Basic Trainer
 
-Mismagius
-Level: 37
+Dreamveil
+Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Azumarill
@@ -623,7 +623,7 @@ Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Hypno
-Level: 38
+Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ARCHIE ===
@@ -3441,7 +3441,7 @@ Jigglypuff
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Misdreavus
+Pillowisp
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3454,7 +3454,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Slowpoke
+Onsenbara
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9584,7 +9584,7 @@ Double Battle: No
 AI: Check Bad Move
 Multi Party: Half
 
-Poliwrath
+Brawlrus
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -10709,7 +10709,7 @@ Hypno
 Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Venomoth
+Somnimoth
 Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -10743,7 +10743,7 @@ Drowzee
 Level: 31
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Slowpoke
+Onsenbara
 Level: 31
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
@@ -10764,7 +10764,7 @@ Slugma
 Level: 22
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Joltik
+Glowmote
 Level: 22
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -10899,7 +10899,7 @@ Magnemite
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Taillow
+Crowlark
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -10990,11 +10990,11 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Joltik
+Glowmote
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Swellow
+Reveillark
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11007,7 +11007,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Solrock
+Gnomon
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11033,7 +11033,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Morpeko
+Blackoon
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11046,7 +11046,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Poliwrath
+Brawlrus
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11136,7 +11136,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Swellow
+Reveillark
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11161,7 +11161,7 @@ Magnemite
 Level: 20
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Poliwhirl
+Pugseal
 Level: 21
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -11231,7 +11231,7 @@ Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
 
-Swellow
+Reveillark
 Level: 37
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -11273,7 +11273,7 @@ Magby
 Level: 24
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Swellow
+Reveillark
 Level: 26
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -13548,11 +13548,11 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Solrock
+Gnomon
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Joltik
+Glowmote
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13582,7 +13582,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Poliwhirl
+Brawlrus
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13595,7 +13595,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Morpeko
+Blackoon
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13621,7 +13621,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Swellow
+Reveillark
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13647,7 +13647,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Solrock
+Gnomon
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13673,7 +13673,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Joltik
+Glowmote
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13712,7 +13712,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Morpeko
+Blackoon
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13729,7 +13729,7 @@ Magneton
 Level: 30
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Poliwrath
+Brawlrus
 Level: 31
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
@@ -17119,7 +17119,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Misdreavus
+Pillowisp
 Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -17148,7 +17148,7 @@ SPECIES_ROTOM_WASH
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Solrock
+Gnomon
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
