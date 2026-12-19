@@ -1058,12 +1058,37 @@ enum NationalDexOrder
     NATIONAL_DEX_SOMNYX,
     NATIONAL_DEX_VIGILION,
     NATIONAL_DEX_CIRCADRA,
+    // Pokémon Dreamwake new wild lines
+    NATIONAL_DEX_CROWLARK,
+    NATIONAL_DEX_REVEILLARK,
+    NATIONAL_DEX_LULLARVA,
+    NATIONAL_DEX_COCOONAP,
+    NATIONAL_DEX_SOMNIMOTH,
+    NATIONAL_DEX_GLEAMITE,
+    NATIONAL_DEX_PRISMALITH,
+    NATIONAL_DEX_PUGSEAL,
+    NATIONAL_DEX_BRAWLRUS,
+    NATIONAL_DEX_SNITCHET,
+    NATIONAL_DEX_BLACKOON,
+    NATIONAL_DEX_GLOWMOTE,
+    NATIONAL_DEX_LUMIVOLT,
+    NATIONAL_DEX_CAPYSTEAM,
+    NATIONAL_DEX_ONSENBARA,
+    NATIONAL_DEX_PILLOWISP,
+    NATIONAL_DEX_DREAMVEIL,
+    NATIONAL_DEX_GNOMON,
+    NATIONAL_DEX_SUNDIALITH,
+    NATIONAL_DEX_SNOWSY,
+    NATIONAL_DEX_HIBERMOUSE,
+    // Pokémon Dreamwake ghost nurse
+    NATIONAL_DEX_BANDWISP,
+    NATIONAL_DEX_NOCTURSE,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_CIRCADRA
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_NOCTURSE
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1128,6 +1153,9 @@ enum NationalDexOrder
     F(BEAUTIFLY) \
     F(CASCOON) \
     F(DUSTOX) \
+    F(LULLARVA) \
+    F(COCOONAP) \
+    F(SOMNIMOTH) \
     F(LOTAD) \
     F(LOMBRE) \
     F(LUDICOLO) \
@@ -1136,6 +1164,8 @@ enum NationalDexOrder
     F(SHIFTRY) \
     F(TAILLOW) \
     F(SWELLOW) \
+    F(CROWLARK) \
+    F(REVEILLARK) \
     F(WINGULL) \
     F(PELIPPER) \
     F(RALTS) \
@@ -1160,6 +1190,8 @@ enum NationalDexOrder
     F(EXPLOUD) \
     F(MAKUHITA) \
     F(HARIYAMA) \
+    F(PUGSEAL) \
+    F(BRAWLRUS) \
     F(GOLDEEN) \
     F(SEAKING) \
     F(MAGIKARP) \
@@ -1171,6 +1203,8 @@ enum NationalDexOrder
     F(GRAVELER) \
     F(GOLEM) \
     F(NOSEPASS) \
+    F(GLEAMITE) \
+    F(PRISMALITH) \
     HOENN_DEX_IF(P_GEN_4_CROSS_EVOS, F(PROBOPASS)) \
     F(SKITTY) \
     F(DELCATTY) \
@@ -1191,6 +1225,8 @@ enum NationalDexOrder
     F(MEDICHAM) \
     F(ELECTRIKE) \
     F(MANECTRIC) \
+    F(SNITCHET) \
+    F(BLACKOON) \
     F(PLUSLE) \
     F(MINUN) \
     F(MAGNEMITE) \
@@ -1200,6 +1236,8 @@ enum NationalDexOrder
     F(ELECTRODE) \
     F(VOLBEAT) \
     F(ILLUMISE) \
+    F(GLOWMOTE) \
+    F(LUMIVOLT) \
     F(ODDISH) \
     F(GLOOM) \
     F(VILEPLUME) \
@@ -1220,6 +1258,8 @@ enum NationalDexOrder
     F(SLUGMA) \
     F(MAGCARGO) \
     F(TORKOAL) \
+    F(CAPYSTEAM) \
+    F(ONSENBARA) \
     F(GRIMER) \
     F(MUK) \
     F(KOFFING) \
@@ -1247,6 +1287,8 @@ enum NationalDexOrder
     F(CRAWDAUNT) \
     F(BALTOY) \
     F(CLAYDOL) \
+    F(GNOMON) \
+    F(SUNDIALITH) \
     F(LILEEP) \
     F(CRADILY) \
     F(ANORITH) \
@@ -1264,7 +1306,11 @@ enum NationalDexOrder
     F(BANETTE) \
     F(DUSKULL) \
     F(DUSCLOPS) \
+    F(BANDWISP) \
+    F(NOCTURSE) \
     HOENN_DEX_IF(P_GEN_4_CROSS_EVOS, F(DUSKNOIR)) \
+    F(PILLOWISP) \
+    F(DREAMVEIL) \
     F(TROPIUS) \
     HOENN_DEX_IF(P_GEN_4_CROSS_EVOS, F(CHINGLING)) \
     F(CHIMECHO) \
@@ -1295,6 +1341,8 @@ enum NationalDexOrder
     F(SPHEAL) \
     F(SEALEO) \
     F(WALREIN) \
+    F(SNOWSY) \
+    F(HIBERMOUSE) \
     F(CLAMPERL) \
     F(HUNTAIL) \
     F(GOREBYSS) \

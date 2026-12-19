@@ -6878,6 +6878,11 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (GetBaseSpecies(gBattleMons[battlerAtk].species) == SPECIES_PALKIA && (moveType == TYPE_WATER || moveType == TYPE_DRAGON))
             modifier = uq4_12_multiply(modifier, holdEffectModifier);
         break;
+    case HOLD_EFFECT_DREAMWAKE_RELIC:
+        if (GetBaseSpecies(gBattleMons[battlerAtk].species) == GetItemSecondaryId(gBattleMons[battlerAtk].item)
+         && (moveType == GetSpeciesType(gBattleMons[battlerAtk].species, 0) || moveType == GetSpeciesType(gBattleMons[battlerAtk].species, 1)))
+            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+        break;
     case HOLD_EFFECT_ADAMANT_ORB:
         if (GetBaseSpecies(gBattleMons[battlerAtk].species) == SPECIES_DIALGA && (moveType == TYPE_STEEL || moveType == TYPE_DRAGON))
             modifier = uq4_12_multiply(modifier, holdEffectModifier);
@@ -9287,6 +9292,14 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
 {
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
 
+    // Pokémon Dreamwake: Twilight Coil hits with Circadra's higher attacking stat,
+    // so the Day Form uses it physically and the Night Form specially.
+    if (move == MOVE_TWILIGHT_COIL)
+    {
+        gBattleStruct->dynamicMoveCategory = GetCategoryBasedOnStats(battlerAtk);
+        return;
+    }
+
     switch (GetMoveEffect(move))
     {
     case EFFECT_PHOTON_GEYSER:
@@ -11182,10 +11195,17 @@ bool32 IsUsableWhileAsleepEffect(enum BattleMoveEffects effect)
     {
     case EFFECT_SNORE:
     case EFFECT_SLEEP_TALK:
+    case EFFECT_LANDSLIDE_SLUMBER: // Pokémon Dreamwake
         return TRUE;
     default:
         return FALSE;
     }
+}
+
+// Pokémon Dreamwake: Rivet Cannon strikes twice while the user is below half HP.
+bool32 RivetCannonHitsTwice(enum BattlerId battler)
+{
+    return gBattleMons[battler].hp * 2 < GetNonDynamaxMaxHP(battler);
 }
 
 // Return True if the order was changed, and false if the order was not changed(for example because the target would move after the attacker anyway).

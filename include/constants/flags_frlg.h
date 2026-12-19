@@ -1712,7 +1712,7 @@
 #define FLAG_RECEIVED_CLEANSE_TAG            0
 #define FLAG_RECEIVED_FOCUS_BAND             0
 #define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0
-#define FLAG_RECEIVED_DEVON_SCOPE            0
+#define FLAG_RECEIVED_DAWN_CHIME             0
 #define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0
 #define FLAG_MET_DEVON_EMPLOYEE              0
 #define FLAG_MET_RIVAL_RUSTBORO              0
@@ -2268,7 +2268,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN                0
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_BELDUM_POKEBALL       0
 #define FLAG_HIDE_FORTREE_CITY_KECLEON                              0
-#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE                          0
+#define FLAG_HIDE_ROUTE_120_DOZECUB                                 0
 #define FLAG_HIDE_LILYCOVE_CITY_RIVAL                               0
 #define FLAG_HIDE_ROUTE_120_STEVEN                                  0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN                            0
@@ -2279,7 +2279,7 @@
 #define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_2                      0
 #define FLAG_HIDE_OLDALE_TOWN_RIVAL                                 0
 #define FLAG_HIDE_UNDERWATER_SEA_FLOOR_CAVERN_STOLEN_SUBMARINE      0
-#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE_SHADOW                   0
+#define FLAG_HIDE_ROUTE_120_SHRINE_VISITORS                         0
 #define FLAG_HIDE_ROUTE_120_KECLEON_1                               0
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDA                              0
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDA                0

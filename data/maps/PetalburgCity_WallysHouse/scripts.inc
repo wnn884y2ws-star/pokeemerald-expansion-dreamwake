@@ -22,6 +22,7 @@ PetalburgCity_WallysHouse_EventScript_GiveHMSurf::
 	giveitem ITEM_HM_SURF
 	setflag FLAG_RECEIVED_HM_SURF
 	msgbox PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces, MSGBOX_DEFAULT
+	call PetalburgCity_WallysHouse_EventScript_GiveWakingBell
 	setvar VAR_PETALBURG_CITY_STATE, 5
 	releaseall
 	end
@@ -132,4 +133,31 @@ PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling:
 	.string "he's surprisingly strong-willed.\p"
 	.string "I'm sure that he'll come back safe\n"
 	.string "and sound one day!$"
+
+@ Pokémon Dreamwake: Wally's parents give you the Waking Bell after badge 5.
+PetalburgCity_WallysHouse_EventScript_GiveWakingBell::
+	goto_if_set FLAG_RECEIVED_WAKING_BELL, PetalburgCity_WallysHouse_EventScript_GiveWakingBellEnd
+	msgbox PetalburgCity_WallysHouse_Text_WallysLongSleep, MSGBOX_DEFAULT
+	giveitem ITEM_WAKING_BELL
+	setflag FLAG_RECEIVED_WAKING_BELL
+	msgbox PetalburgCity_WallysHouse_Text_WakingBellHelpSomeoneElse, MSGBOX_DEFAULT
+PetalburgCity_WallysHouse_EventScript_GiveWakingBellEnd:
+	return
+
+PetalburgCity_WallysHouse_Text_WallysLongSleep:
+	.string "There's something else you should know.\p"
+	.string "WALLY's illness is a mild case of\n"
+	.string "the Long Sleep.\p"
+	.string "Some mornings he wouldn't wake no\n"
+	.string "matter what we did.\p"
+	.string "This little bell was the only thing\n"
+	.string "that ever woke him.\p"
+	.string "He's well enough not to need it now.\n"
+	.string "Please, take it with you.$"
+
+PetalburgCity_WallysHouse_Text_WakingBellHelpSomeoneElse:
+	.string "If a POKéMON holding it falls asleep,\n"
+	.string "the bell rings and wakes it right up.\p"
+	.string "I hope it helps someone else\n"
+	.string "the way it helped WALLY.$"
 

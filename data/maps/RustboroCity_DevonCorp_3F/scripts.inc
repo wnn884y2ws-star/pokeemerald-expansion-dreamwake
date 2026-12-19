@@ -56,6 +56,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	setflag FLAG_RECEIVED_POKENAV
 	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
+	call RustboroCity_DevonCorp_3F_EventScript_GiveLucidLens
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare, MSGBOX_DEFAULT
@@ -307,4 +308,28 @@ RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular:
 RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by the PRESIDENT.$"
+
+@ Pokémon Dreamwake: Mr. Stone gives you the Lucid Lens for bringing back the stolen device.
+RustboroCity_DevonCorp_3F_EventScript_GiveLucidLens::
+	goto_if_set FLAG_RECEIVED_LUCID_LENS, RustboroCity_DevonCorp_3F_EventScript_GiveLucidLensEnd
+	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneLucidLens, MSGBOX_DEFAULT
+	giveitem ITEM_LUCID_LENS
+	setflag FLAG_RECEIVED_LUCID_LENS
+	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainLucidLens, MSGBOX_DEFAULT
+RustboroCity_DevonCorp_3F_EventScript_GiveLucidLensEnd:
+	return
+
+RustboroCity_DevonCorp_3F_Text_MrStoneLucidLens:
+	.string "MR. STONE: One more thing.\p"
+	.string "The device you brought back was built\n"
+	.string "by the same team as this lens.\p"
+	.string "We made it to study the Long Sleep.\n"
+	.string "I'd like you to have it.$"
+
+RustboroCity_DevonCorp_3F_Text_MrStoneExplainLucidLens:
+	.string "MR. STONE: The LUCID LENS can see the\n"
+	.string "dreams that sleepers leave behind.\p"
+	.string "We call them dream echoes. Use the\n"
+	.string "lens and it will point you to any\l"
+	.string "that are nearby.$"
 

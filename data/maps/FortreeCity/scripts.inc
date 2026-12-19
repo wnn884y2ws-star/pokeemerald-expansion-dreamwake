@@ -5,6 +5,9 @@ FortreeCity_MapScripts::
 
 FortreeCity_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
+	@ Dreamwake: Steven's Devon Scope is gone, so the Kecleon no longer blocks the Gym
+	setflag FLAG_HIDE_FORTREE_CITY_KECLEON
+	setflag FLAG_KECLEON_FLED_FORTREE
 	end
 
 FortreeCity_OnResume:
@@ -55,7 +58,7 @@ FortreeCity_EventScript_GymSign::
 FortreeCity_EventScript_Kecleon::
 	lock
 	faceplayer
-	checkitem ITEM_DEVON_SCOPE
+	checkitem ITEM_DAWN_CHIME
 	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_AskUseDevonScope
 	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
@@ -135,12 +138,12 @@ FortreeCity_Text_SomethingUnseeable:
 
 FortreeCity_Text_UnseeableUseDevonScope:
 	.string "Something unseeable is in the way.\p"
-	.string "Want to use the DEVON SCOPE?$"
+	.string "Want to ring the DAWN CHIME?$"
 
 FortreeCity_Text_UsedDevonScopePokemonFled:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became completely\n"
-	.string "visible!\p"
+	.string "{PLAYER} rang the DAWN CHIME.\p"
+	.string "The clear note startled an invisible\n"
+	.string "POKéMON into view!\p"
 	.string "The startled POKéMON fled!$"
 
 FortreeCity_Text_CitySign:

@@ -4494,6 +4494,12 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     {
         priority += 3;
     }
+    else if (GetMoveEffect(move) == EFFECT_IAI_SLASH // Pokémon Dreamwake
+          && IsBattlersFirstTurn(battler)
+          && GetActiveGimmick(battler) != GIMMICK_DYNAMAX && !IsGimmickSelected(battler, GIMMICK_DYNAMAX))
+    {
+        priority++;
+    }
 
     return priority;
 }

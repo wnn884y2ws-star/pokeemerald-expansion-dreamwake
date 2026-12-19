@@ -7307,6 +7307,117 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+// Pokémon Dreamwake story items
+
+    [ITEM_DREAM_PEARL] =
+    {
+        .name = ITEM_NAME("Dream Pearl"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_DREAMWAKE_RELIC,
+        .holdEffectParam = 20,
+        .secondaryId = SPECIES_SOMNYX,
+        .description = COMPOUND_STRING(
+            "A misty pearl that\n"
+            "boosts Somnyx's\n"
+            "Water/Fairy moves."),
+        .importance = 1,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 60,
+        .iconPic = gItemIcon_DreamPearl,
+        .iconPalette = gItemIconPalette_DreamPearl,
+    },
+
+    [ITEM_DAWN_EMBER] =
+    {
+        .name = ITEM_NAME("Dawn Ember"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_DREAMWAKE_RELIC,
+        .holdEffectParam = 20,
+        .secondaryId = SPECIES_VIGILION,
+        .description = COMPOUND_STRING(
+            "Held by Vigilion,\n"
+            "it boosts Electric\n"
+            "and Fire moves."),
+        .importance = 1,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 60,
+        .iconPic = gItemIcon_DawnEmber,
+        .iconPalette = gItemIconPalette_DawnEmber,
+    },
+
+    [ITEM_GNOMON_SHARD] =
+    {
+        .name = ITEM_NAME("Gnomon Shard"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Carved sandstone\n"
+            "shed by a Gnomon.\n"
+            "It tells a legend."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GnomonShard,
+        .iconPalette = gItemIconPalette_GnomonShard,
+    },
+
+    [ITEM_SUNDIAL_KEY] =
+    {
+        .name = ITEM_NAME("Sundial Key"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A sandstone key\n"
+            "that opens the\n"
+            "Sundial Spire."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SundialKey,
+        .iconPalette = gItemIconPalette_SundialKey,
+    },
+
+    [ITEM_LUCID_LENS] =
+    {
+        .name = ITEM_NAME("Lucid Lens"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A Devon lens that\n"
+            "finds dream echoes\n"
+            "left by sleepers."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Itemfinder,
+        .iconPic = gItemIcon_LucidLens,
+        .iconPalette = gItemIconPalette_LucidLens,
+    },
+
+    [ITEM_WAKING_BELL] =
+    {
+        .name = ITEM_NAME("Waking Bell"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_CURE_SLP,
+        .description = COMPOUND_STRING(
+            "Its ring wakes the\n"
+            "holder once if it\n"
+            "falls asleep."),
+        .importance = 1,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_WakingBell,
+        .iconPalette = gItemIconPalette_WakingBell,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000
@@ -14483,6 +14594,25 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
+    },
+
+    // Pokémon Dreamwake: Steven's gift on Route 120. Wakes the sleeping Dozecub
+    // and, like the old Devon Scope, startles hidden Kecleon into view.
+    // Placeholder icon: the Soothe Bell's.
+    [ITEM_DAWN_CHIME] =
+    {
+        .name = ITEM_NAME("Dawn Chime"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A bright chime\n"
+            "whose clear note\n"
+            "wakes any sleeper."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SootheBell,
+        .iconPalette = gItemIconPalette_SootheBell,
     },
 
     [ITEM_BASEMENT_KEY] =
