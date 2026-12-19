@@ -1738,6 +1738,10 @@ enum __attribute__((packed)) Species
     // Pokémon Dreamwake forms
     SPECIES_CIRCADRA_NIGHT,
     SPECIES_CIRCADRA_EQUINOX,
+    // Pokémon Dreamwake guest designs (Miles's Aidling line)
+    SPECIES_AIDLING,
+    SPECIES_BLAZECROSS,
+    SPECIES_TURTFLARE,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
