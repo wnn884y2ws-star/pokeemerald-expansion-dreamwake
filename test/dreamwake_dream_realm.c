@@ -53,7 +53,7 @@ TEST("Dream Realm: every dream map counts as the Dream Realm")
     u32 j;
     static const u16 dreams[] = {
         MAP_DREAM_WHISPERING_WOODS, MAP_DREAM_FIRST_SUNDIAL, MAP_DREAM_LANTERN_WARD,
-        MAP_DREAM_SAINTS_DREAM, MAP_DREAM_FIELDS_OF_REST,
+        MAP_DREAM_SAINTS_DREAM, MAP_DREAM_FIELDS_OF_REST, MAP_DREAM_MATRONS_DAUGHTER,
     };
     for (j = 0; j < ARRAY_COUNT(dreams); j++)
     {
@@ -87,4 +87,13 @@ SINGLE_BATTLE_TEST("Dream forms: Dream Snorlax is Normal/Fairy with Comatose")
     } SCENE {
         NOT STATUS_ICON(player, sleep: TRUE);
     }
+}
+
+TEST("Dream Realm: The Matron's Daughter has wild Pokémon on its plain floor")
+{
+    SetPlayerMap(MAP_DREAM_MATRONS_DAUGHTER);
+    EXPECT(DreamRealm_IsWildTile(MB_NORMAL));
+    SetPlayerMap(MAP_AQUA_HIDEOUT_1F);
+    EXPECT(!DreamRealm_IsWildTile(MB_NORMAL));
+    SetPlayerMap(MAP_LITTLEROOT_TOWN);
 }

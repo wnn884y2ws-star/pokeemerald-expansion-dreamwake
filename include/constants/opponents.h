@@ -873,12 +873,14 @@
 #define TRAINER_MORPHA_SPIRE                860
 #define TRAINER_DAWSON_SPIRE                861
 #define TRAINER_BRAM_SPIRE                  862
+// Dreamwake: the dreamer in The Matron's Daughter (the last free trainer slot).
+#define TRAINER_DREAMER_CALLUM              863
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 1 additional trainer before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is no space for additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     863
+#define TRAINERS_COUNT_EMERALD     864
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
