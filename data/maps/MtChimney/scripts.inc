@@ -703,8 +703,8 @@ MtChimney_Text_MagmaOutnumbersUs:
 	.string "enough!$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	.string "If they expand the land, there'll be\n"
-	.string "less habitats for WATER POKéMON!$"
+	.string "If nobody's allowed to sleep, who\n"
+	.string "will let the sick rest?$"
 
 MtChimney_Text_MagmasNameSimilar:
 	.string "We're the LULLABY!\p"
