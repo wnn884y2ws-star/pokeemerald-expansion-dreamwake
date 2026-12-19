@@ -2573,5 +2573,6 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
 static const u16 sCircadraFormSpeciesIdTable[] = {
     SPECIES_CIRCADRA_DAY,
     SPECIES_CIRCADRA_NIGHT,
+    SPECIES_CIRCADRA_EQUINOX,
     FORM_SPECIES_END,
 };

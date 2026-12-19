@@ -27840,6 +27840,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_CircadraNight[] = INCGFX_U16("graphics/pokemon/circadra_night/shiny.pal", ".gbapal");
     const u8 gMonIcon_CircadraNight[] = INCGFX_U8("graphics/pokemon/circadra_night/icon.png", ".4bpp.rlfast");
 
+// Circadra's Equinox Form is never owned, so its back slot reuses the front art and it borrows the Day icon
+    const u32 gMonFrontPic_CircadraEquinox[] = INCGFX_U32("graphics/pokemon/circadra_equinox/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_CircadraEquinox[] = INCGFX_U16("graphics/pokemon/circadra_equinox/normal.pal", ".gbapal");
+    const u32 gMonBackPic_CircadraEquinox[] = INCGFX_U32("graphics/pokemon/circadra_equinox/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_CircadraEquinox[] = INCGFX_U16("graphics/pokemon/circadra_equinox/shiny.pal", ".gbapal");
 // Pokémon Dreamwake Dream forms: dream palettes over the base sprites
     const u16 gMonPalette_SlakothDream[] = INCGFX_U16("graphics/pokemon/slakoth/dream/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_SlakothDream[] = INCGFX_U16("graphics/pokemon/slakoth/dream/shiny.pal", ".gbapal");

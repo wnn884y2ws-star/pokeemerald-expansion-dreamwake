@@ -1737,6 +1737,7 @@ enum __attribute__((packed)) Species
     SPECIES_NOCTURSE,
     // Pokémon Dreamwake forms
     SPECIES_CIRCADRA_NIGHT,
+    SPECIES_CIRCADRA_EQUINOX,
     // Pokémon Dreamwake Dream forms (Dream Realm only)
     SPECIES_SLAKOTH_DREAM,
     SPECIES_VIGOROTH_DREAM,

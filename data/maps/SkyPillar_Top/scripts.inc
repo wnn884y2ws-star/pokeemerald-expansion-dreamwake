@@ -49,7 +49,9 @@ SkyPillar_Top_EventScript_Rayquaza::
 	playmoncry SPECIES_CIRCADRA, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_CIRCADRA, 70
+	setwildbattle SPECIES_CIRCADRA_DAY, 70
+	gettimeofday
+	call_if_eq VAR_0x8000, TIME_NIGHT, SkyPillar_Top_EventScript_SetCircadraNight
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -82,8 +84,13 @@ SkyPillar_Top_EventScript_RanFromRayquaza2::
 	releaseall
 	end
 
+@ Dreamwake: after the Elite Four Circadra waits in whichever form matches the clock.
+SkyPillar_Top_EventScript_SetCircadraNight::
+	setwildbattle SPECIES_CIRCADRA_NIGHT, 70
+	return
+
 @ Dreamwake: Circadra's test. It battles the player at Lv50 before the
-@ Elite Four, but FLAG_DREAMWAKE_NO_CATCHING (WE_FLAG_NO_CATCHING) stops
+@ Elite Four in its fused Equinox Form, but FLAG_DREAMWAKE_NO_CATCHING (WE_FLAG_NO_CATCHING) stops
 @ Poké Balls from working. The player has to win to move the story on.
 SkyPillar_Top_EventScript_AwakenRayquaza::
 	lockall
@@ -108,7 +115,7 @@ SkyPillar_Top_EventScript_AwakenRayquaza::
 	msgbox SkyPillar_Top_Text_CircadraTestsYou, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_DREAMWAKE_NO_CATCHING
-	setwildbattle SPECIES_CIRCADRA, 50
+	setwildbattle SPECIES_CIRCADRA_EQUINOX, 50
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_DREAMWAKE_NO_CATCHING
 	specialvar VAR_RESULT, GetBattleOutcome

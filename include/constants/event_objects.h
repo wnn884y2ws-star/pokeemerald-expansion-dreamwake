@@ -413,6 +413,9 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    // Pokémon Dreamwake: the Lullaby admins get their own walking sprites
+    OBJ_EVENT_GFX_MORPHA,
+    OBJ_EVENT_GFX_HUSH,
     // Pokémon Dreamwake: Dream Realm objects (from the user's dream tiles sheet)
     OBJ_EVENT_GFX_DREAM_PILLOW,
     OBJ_EVENT_GFX_DREAM_STONE_BLOCK,
@@ -621,6 +624,12 @@ enum
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
+
+// Pokémon Dreamwake: the Lullaby's own palettes (they used to share the NPC palettes)
+#define OBJ_EVENT_PAL_TAG_LETHE                   0x1170
+#define OBJ_EVENT_PAL_TAG_LULLABY_ACOLYTE         0x1171
+#define OBJ_EVENT_PAL_TAG_MORPHA                  0x1172
+#define OBJ_EVENT_PAL_TAG_HUSH                    0x1173
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos
