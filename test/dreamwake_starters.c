@@ -1,4 +1,7 @@
 #include "global.h"
+#include "event_data.h"
+#include "pokemon.h"
+#include "test/overworld_script.h"
 #include "test/test.h"
 #include "constants/pokemon.h"
 
@@ -50,4 +53,41 @@ TEST("Dreamwake starters have their designed types, stats and evolutions")
         EXPECT_EQ(evos[0].param, sDreamwakeStarters[j].evoLevel);
         EXPECT_EQ(evos[0].targetSpecies, sDreamwakeStarters[j].evolvesInto);
     }
+}
+
+// The two starters the player didn't pick are rescued later in the story
+// (data/scripts/dreamwake_rescued_starters.inc).
+static const struct {
+    u16 starterMon; // VAR_STARTER_MON: 0 = Embrit, 1 = Rivetter, 2 = Twiggit
+    enum Species rescue1;
+    enum Species rescue2;
+} sDreamwakeRescues[] = {
+    { 0, SPECIES_BOKKENBARK, SPECIES_TORQUOTTER },
+    { 1, SPECIES_FAEXEN,     SPECIES_BOKKENBARK },
+    { 2, SPECIES_FAEXEN,     SPECIES_TORQUOTTER },
+};
+
+TEST("Dreamwake rescued starters are the two the player didn't pick, with hidden abilities")
+{
+    u32 i, j = 0;
+    for (i = 0; i < ARRAY_COUNT(sDreamwakeRescues); i++)
+        PARAMETRIZE { j = i; }
+
+    ZeroPlayerPartyMons();
+    VarSet(VAR_STARTER_MON, sDreamwakeRescues[j].starterMon);
+
+    RUN_OVERWORLD_SCRIPT(
+        call Dreamwake_EventScript_SetRescue1SpeciesAndLevel;
+        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2;
+        call Dreamwake_EventScript_SetRescue2SpeciesAndLevel;
+        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2;
+    );
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), sDreamwakeRescues[j].rescue1);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), 18);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), sDreamwakeRescues[j].rescue2);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_LEVEL), 30);
+    EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), gSpeciesInfo[sDreamwakeRescues[j].rescue1].abilities[2]);
+    EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][1]), gSpeciesInfo[sDreamwakeRescues[j].rescue2].abilities[2]);
+    EXPECT_NE(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), ABILITY_NONE);
 }
