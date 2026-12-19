@@ -1706,6 +1706,10 @@ enum __attribute__((packed)) Species
     SPECIES_DOZECUB,
     SPECIES_LUMBRUIN,
     SPECIES_BEHEMOSS,
+    // Pokémon Dreamwake legendaries
+    SPECIES_SOMNYX,
+    SPECIES_VIGILION,
+    SPECIES_CIRCADRA,
     // Pokémon Dreamwake new wild lines
     SPECIES_CROWLARK,
     SPECIES_REVEILLARK,

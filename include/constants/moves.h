@@ -907,7 +907,13 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
 
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    // Pokémon Dreamwake legendary signature moves
+    MOVE_LULLABY_TIDE = MOVES_COUNT_GEN9,
+    MOVE_REVEILLE,
+    MOVE_TWILIGHT_COIL,
+    MOVES_COUNT_DREAMWAKE,
+
+    MOVES_COUNT = MOVES_COUNT_DREAMWAKE,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,

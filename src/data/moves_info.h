@@ -22702,6 +22702,81 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MalignantChain,
     },
 
+    // Pokémon Dreamwake legendary signature moves
+
+    [MOVE_LULLABY_TIDE] =
+    {
+        .name = COMPOUND_STRING("Lullaby Tide"),
+        .description = COMPOUND_STRING(
+            "A dreamy wave that may put\n"
+            "the foe to sleep."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SLEEP,
+            .chance = 20,
+        }),
+        .battleAnimScript = gBattleAnimMove_SparklingAria,
+    },
+
+    [MOVE_REVEILLE] =
+    {
+        .name = COMPOUND_STRING("Reveille"),
+        .description = COMPOUND_STRING(
+            "A sunrise charge. Doubles on\n"
+            "a sleeping foe and wakes it."),
+        .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
+        .power = 100,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .status = STATUS1_SLEEP },
+        .makesContact = TRUE,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_REMOVE_STATUS,
+        }),
+        .battleAnimScript = gBattleAnimMove_VoltTackle,
+    },
+
+    [MOVE_TWILIGHT_COIL] =
+    {
+        .name = COMPOUND_STRING("Twilight Coil"),
+        .description = COMPOUND_STRING(
+            "Coils around the foe and\n"
+            "clears away the terrain."),
+        .effect = EFFECT_ICE_SPINNER,
+        .power = 120,
+        .type = TYPE_DRAGON,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_DragonRush,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

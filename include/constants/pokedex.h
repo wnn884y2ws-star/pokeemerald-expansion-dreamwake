@@ -1054,6 +1054,10 @@ enum NationalDexOrder
     NATIONAL_DEX_DOZECUB,
     NATIONAL_DEX_LUMBRUIN,
     NATIONAL_DEX_BEHEMOSS,
+    // Pokémon Dreamwake legendaries
+    NATIONAL_DEX_SOMNYX,
+    NATIONAL_DEX_VIGILION,
+    NATIONAL_DEX_CIRCADRA,
     // Pokémon Dreamwake new wild lines
     NATIONAL_DEX_CROWLARK,
     NATIONAL_DEX_REVEILLARK,
@@ -1360,9 +1364,9 @@ enum NationalDexOrder
     F(REGISTEEL) \
     F(LATIAS) \
     F(LATIOS) \
-    F(KYOGRE) \
-    F(GROUDON) \
-    F(RAYQUAZA) \
+    F(SOMNYX) \
+    F(VIGILION) \
+    F(CIRCADRA) \
     F(JIRACHI) \
     F(DEOXYS)
 

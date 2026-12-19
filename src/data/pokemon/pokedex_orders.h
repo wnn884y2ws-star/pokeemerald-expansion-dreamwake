@@ -150,6 +150,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_CHINGLING,
     NATIONAL_DEX_CINCCINO,
     NATIONAL_DEX_CINDERACE,
+    NATIONAL_DEX_CIRCADRA,
     NATIONAL_DEX_CLAMPERL,
     NATIONAL_DEX_CLAUNCHER,
     NATIONAL_DEX_CLAWITZER,
@@ -883,6 +884,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_SOLOSIS,
     NATIONAL_DEX_SOLROCK,
     NATIONAL_DEX_SOMNIMOTH,
+    NATIONAL_DEX_SOMNYX,
     NATIONAL_DEX_SPEAROW,
     NATIONAL_DEX_SPECTRIER,
     NATIONAL_DEX_SPEWPA,
@@ -1016,6 +1018,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_VIBRAVA,
     NATIONAL_DEX_VICTINI,
     NATIONAL_DEX_VICTREEBEL,
+    NATIONAL_DEX_VIGILION,
     NATIONAL_DEX_VIGOROTH,
     NATIONAL_DEX_VIKAVOLT,
     NATIONAL_DEX_VILEPLUME,
@@ -2794,6 +2797,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_DHELMISE,
     NATIONAL_DEX_ZAMAZENTA,//_HERO,
     NATIONAL_DEX_BAXCALIBUR,
+    NATIONAL_DEX_CIRCADRA,
     // 467.4 lbs / 212.0 kg
     NATIONAL_DEX_TURTONATOR,
     // 474.0 lbs / 215.0 kg
@@ -2851,6 +2855,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_RHYPERIOR,
     // 639.3 lbs / 290.0 kg
     NATIONAL_DEX_URSALUNA,
+    NATIONAL_DEX_VIGILION,
     // 641.5 lbs / 291.0 kg
     NATIONAL_DEX_MAMOSWINE,
     // 661.4 lbs / 300.0 kg
@@ -2909,6 +2914,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_PALKIA,
     // 749.6 lbs / 340.0 kg
     NATIONAL_DEX_PROBOPASS,
+    NATIONAL_DEX_SOMNYX,
     // 760.6 lbs / 345.0 kg
     NATIONAL_DEX_ZEKROM,
     // 771.6 lbs / 350.0 kg
@@ -4150,6 +4156,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     // 6'07" / 2.0m
     NATIONAL_DEX_VENUSAUR,
     NATIONAL_DEX_EKANS,
+    NATIONAL_DEX_VIGILION,
     //NATIONAL_DEX_ARCANINE_HISUIAN,
     //NATIONAL_DEX_SLOWBRO_MEGA,
     NATIONAL_DEX_EXEGGUTOR,
@@ -4361,6 +4368,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     // 17'01" / 5.2m
     NATIONAL_DEX_LUGIA,
     NATIONAL_DEX_RAGING_BOLT,
+    NATIONAL_DEX_SOMNYX,
     // 17'09" / 5.4m
     NATIONAL_DEX_DIALGA,
     // 18'01" / 5.5m
@@ -4379,6 +4387,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_GIRATINA_ORIGIN,
     // 23'00" / 7.0m
     NATIONAL_DEX_RAYQUAZA,
+    NATIONAL_DEX_CIRCADRA,
     //NATIONAL_DEX_DIALGA_ORIGIN,
     // 24'07" / 7.5m
     //NATIONAL_DEX_NECROZMA_ULTRA,
