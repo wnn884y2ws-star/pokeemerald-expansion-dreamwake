@@ -2494,3 +2494,21 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+// Pokémon Dreamwake: Dream Realm objects
+static const struct SpriteFrameImage sPicTable_DreamPillow[] = {
+    obj_frame_tiles(gObjectEventPic_DreamPillow),
+};
+
+static const struct SpriteFrameImage sPicTable_DreamStoneBlock[] = {
+    obj_frame_tiles(gObjectEventPic_DreamStoneBlock),
+};
+
+static const struct SpriteFrameImage sPicTable_DreamClock[] = {
+    obj_frame_tiles(gObjectEventPic_DreamClock),
+};
+
+static const struct SpriteFrameImage sPicTable_DreamRift[] = {
+    obj_frame_tiles(gObjectEventPic_DreamRift),
+};
+

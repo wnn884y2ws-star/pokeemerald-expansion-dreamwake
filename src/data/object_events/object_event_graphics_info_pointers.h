@@ -333,6 +333,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TownMap;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pokedex;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CuttableTreeFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BreakableRockFrlg;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamPillow;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamStoneBlock;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamClock;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamRift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PushableBoulderFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FossilFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ruby;
@@ -791,6 +795,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
 #endif // IS_FRLG
+    // Pokémon Dreamwake: Dream Realm objects
+    [OBJ_EVENT_GFX_DREAM_PILLOW] = &gObjectEventGraphicsInfo_DreamPillow,
+    [OBJ_EVENT_GFX_DREAM_STONE_BLOCK] = &gObjectEventGraphicsInfo_DreamStoneBlock,
+    [OBJ_EVENT_GFX_DREAM_CLOCK] = &gObjectEventGraphicsInfo_DreamClock,
+    [OBJ_EVENT_GFX_DREAM_RIFT] = &gObjectEventGraphicsInfo_DreamRift,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {
