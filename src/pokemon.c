@@ -481,6 +481,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #endif
 
 #include "data/pokemon/level_up_learnsets/dreamwake.h" // Pokémon Dreamwake custom species
+#include "data/pokemon/level_up_learnsets/dreamwake_wild.h" // Pokémon Dreamwake new wild lines
 #include "data/pokemon/teachable_learnsets.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
