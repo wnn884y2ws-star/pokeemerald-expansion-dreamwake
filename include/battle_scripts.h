@@ -60,6 +60,7 @@ extern const u8 BattleScript_OverworldWeatherStarts[];
 extern const u8 BattleScript_OverworldSSWeatherStarts[];
 extern const u8 BattleScript_OverworldTerrain[];
 extern const u8 BattleScript_OverworldHazard[];
+extern const u8 BattleScript_EndlessTwilightDrowsy[];
 extern const u8 BattleScript_SideStatusWoreOff[];
 extern const u8 BattleScript_SafeguardProtected[];
 extern const u8 BattleScript_SafeguardProtectedRet[];
