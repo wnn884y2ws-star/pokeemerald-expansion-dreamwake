@@ -555,6 +555,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_FIERY_DANCE:
         case MOVE_FIERY_WRATH:
         case MOVE_FOXFIRE_VEIL: // Pokémon Dreamwake
+        case MOVE_CALMING_QUILLS: // Pokémon Dreamwake
         case MOVE_FREEZING_GLARE:
         case MOVE_FIRE_LASH:
         #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS

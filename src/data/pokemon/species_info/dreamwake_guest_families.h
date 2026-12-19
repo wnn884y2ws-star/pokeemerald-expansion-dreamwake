@@ -174,3 +174,65 @@
         .levelUpLearnset = sTurtflareLevelUpLearnset,
         .teachableLearnset = sTurtflareTeachableLearnset,
     },
+
+    // Cherrihog was designed by the developer's wife. It lives only under Cheri Berry
+    // trees by day. Cry borrowed from Swablu as a placeholder.
+    [SPECIES_CHERRIHOG] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 55,
+        .baseDefense   = 75,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_FLYING),
+        .catchRate = 75,
+        .expYield = 168,
+        .evYield_HP = 1,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_FAIRY),
+        .abilities = { ABILITY_ORCHARD_BREEZE, ABILITY_HEALER, ABILITY_NATURAL_CURE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Cherrihog"),
+        .cryId = CRY_SWABLU,
+        .natDexNum = NATIONAL_DEX_CHERRIHOG,
+        .categoryName = _("CherryBasket"),
+        .height = 4,
+        .weight = 65,
+        .description = COMPOUND_STRING(
+            "It flutters on petal wings under sunlit\n"
+            "cherry trees, filling its woven basket.\n"
+            "The sweet scent of its red quills lulls\n"
+            "troubled travelers into a peaceful nap."),
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Cherrihog,
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Cherrihog,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_Cherrihog,
+        .shinyPalette = gMonShinyPalette_Cherrihog,
+        .iconSprite = gMonIcon_Cherrihog,
+        .iconPalIndex = 5,
+        SHADOW(0, 4, SHADOW_SIZE_M)
+        FOOTPRINT(Cherrihog)
+        .levelUpLearnset = sCherrihogLevelUpLearnset,
+        .teachableLearnset = sCherrihogTeachableLearnset,
+    },

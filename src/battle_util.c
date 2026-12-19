@@ -3649,6 +3649,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
+            case ABILITY_ORCHARD_BREEZE:
+                // Pokémon Dreamwake: restores a used Berry once per battle.
+                if (!GetBattlerPartyState(battler)->orchardBreezeUsed
+                 && gBattleMons[battler].item == ITEM_NONE
+                 && GetItemPocket(GetBattlerPartyState(battler)->usedHeldItem) == POCKET_BERRIES)
+                {
+                    GetBattlerPartyState(battler)->orchardBreezeUsed = TRUE;
+                    gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
+                    BattleScriptCall(BattleScript_OrchardBreezeRestoresBerry);
+                    effect++;
+                }
+                break;
             case ABILITY_ICE_BODY:
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_ICY_ANY)
                  && !IsBattlerAtMaxHp(battler)
