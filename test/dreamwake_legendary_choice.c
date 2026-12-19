@@ -5,6 +5,8 @@
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "config/wild_encounter.h"
+#include "constants/battle_partner.h"
+#include "constants/opponents.h"
 
 // Checks for Pokémon Dreamwake's legendary choice and captures:
 // - Dreaming Hollow (data/maps/CaveOfOrigin_B1F/scripts.inc): catch Somnyx or Vigilion at Lv55.
@@ -122,4 +124,29 @@ TEST("Catching your chosen legendary hides its stand-in sprite from the Sootopol
     // Somnyx stands in for Kyogre, Vigilion for Groudon.
     EXPECT_EQ(FlagGet(FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE), choice == DREAMWAKE_CHOICE_SOMNYX);
     EXPECT_EQ(FlagGet(FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON), choice == DREAMWAKE_CHOICE_VIGILION);
+}
+
+// The Sundial Spire door (data/maps/SkyPillar_Outside/scripts.inc): the faction
+// whose legendary runs wild holds the door, and the other leader is your partner.
+TEST("The Spire trainers fit in trainer flag space")
+{
+    EXPECT_LT(TRAINER_BRAM_SPIRE, MAX_TRAINERS_COUNT);
+    EXPECT_LE(TRAINERS_COUNT, MAX_TRAINERS_COUNT);
+}
+
+TEST("The Spire's faction leaders stay hidden until the door scene adds them")
+{
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_TEMP_13);
+    FlagClear(FLAG_TEMP_14);
+    FlagClear(FLAG_TEMP_15);
+
+    RUN_OVERWORLD_SCRIPT(
+        call SkyPillar_Outside_EventScript_HideFactionLeaders;
+    );
+
+    EXPECT(FlagGet(FLAG_TEMP_12));
+    EXPECT(FlagGet(FLAG_TEMP_13));
+    EXPECT(FlagGet(FLAG_TEMP_14));
+    EXPECT(FlagGet(FLAG_TEMP_15));
 }

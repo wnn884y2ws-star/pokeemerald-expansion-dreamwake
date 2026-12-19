@@ -177,7 +177,7 @@
 #define TRAINER_FRANKLIN                    170
 #define TRAINER_KEVIN                       171
 #define TRAINER_JACK                        172
-#define TRAINER_DUDLEY                      173
+#define TRAINER_DREAMER_NOEL                 173 // Dreamwake dreamer, reuses the unused vanilla slot of TRAINER_DUDLEY
 #define TRAINER_CHAD                        174
 #define TRAINER_TONY_2                      175
 #define TRAINER_TONY_3                      176
@@ -466,7 +466,7 @@
 #define TRAINER_SIENNA                      459
 #define TRAINER_DEBRA                       460
 #define TRAINER_LINDA                       461
-#define TRAINER_KAYLEE                      462
+#define TRAINER_DREAMER_VESNA                462 // Dreamwake dreamer, reuses the unused vanilla slot of TRAINER_KAYLEE
 #define TRAINER_LAUREL                      463
 #define TRAINER_CARLEE                      464
 #define TRAINER_JENNY_2                     465
@@ -572,7 +572,7 @@
 #define TRAINER_CATHERINE_5                 565
 #define TRAINER_JULIO                       566
 #define TRAINER_GRUNT_SEAFLOOR_CAVERN_5     567
-#define TRAINER_GRUNT_UNUSED                568
+#define TRAINER_DREAMER_DUSTIN               568 // Dreamwake dreamer, reuses the unused vanilla slot of TRAINER_GRUNT_UNUSED
 #define TRAINER_GRUNT_MT_PYRE_4             569
 #define TRAINER_GRUNT_JAGGED_PASS           570
 #define TRAINER_MARC                        571
@@ -585,7 +585,7 @@
 #define TRAINER_HARRISON                    578
 #define TRAINER_GRUNT_MT_CHIMNEY_2          579
 #define TRAINER_CLARENCE                    580
-#define TRAINER_TERRY                       581
+#define TRAINER_DREAMER_OREN                 581 // Dreamwake dreamer, reuses the unused vanilla slot of TRAINER_TERRY
 #define TRAINER_NATE                        582
 #define TRAINER_KATHLEEN                    583
 #define TRAINER_CLIFFORD                    584
@@ -867,12 +867,18 @@
 // Dreamwake: dreamers in the Dream Realm (hazy versions of people from the real place).
 #define TRAINER_DREAMER_LYLE                857
 #define TRAINER_DREAMER_JAMES               858
+// Dreamwake: the desperate faction holding the Sundial Spire door (multi battle).
+// Lullaby pair if you caught Vigilion, Dawnwatch pair if you caught Somnyx.
+#define TRAINER_LETHE_SPIRE                 859
+#define TRAINER_MORPHA_SPIRE                860
+#define TRAINER_DAWSON_SPIRE                861
+#define TRAINER_BRAM_SPIRE                  862
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 5 additional trainers before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 1 additional trainer before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     859
+#define TRAINERS_COUNT_EMERALD     863
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
