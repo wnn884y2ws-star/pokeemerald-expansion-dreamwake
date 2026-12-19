@@ -4680,6 +4680,15 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Thunderbolt
 - Facade
 
+Dreamveil
+Ability: Levitate
+Level: 50
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Moonblast
+- Shadow Ball
+- Hypnosis
+- Calm Mind
+
 Dusclops @ Sitrus Berry
 Level: 51
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -4730,6 +4739,15 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Explosion
 - Hail
 - Ice Beam
+
+Hibermouse
+Ability: Thick Fat
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Ice Beam
+- Moonblast
+- Chilly Reception
+- Rest
 
 Walrein @ Sitrus Berry
 Level: 53
@@ -4816,6 +4834,15 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Throw
 - Rock Tomb
 
+Gleamite
+Ability: Sturdy
+Level: 13
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fairy Wind
+- Rock Throw
+- Rock Polish
+- Harden
+
 Nosepass @ Oran Berry
 Level: 15
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
@@ -4849,6 +4876,15 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Light Screen
 - Reflect
 - Bulk Up
+
+Pugseal
+Ability: Iron Fist
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Ice Punch
+- Mach Punch
+- Aqua Jet
+- Rock Smash
 
 Makuhita @ Sitrus Berry
 Level: 19
@@ -4892,6 +4928,24 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Thunder Wave
 - Sonic Boom
 
+Snitchet
+Ability: Volt Absorb
+Level: 21
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Spark
+- Bite
+- Shock Wave
+- Thief
+
+Glowmote
+Ability: Levitate
+Level: 22
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Charge Beam
+- Struggle Bug
+- Confuse Ray
+- Charge
+
 Manectric @ Sitrus Berry
 Level: 24
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
@@ -4934,6 +4988,15 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Sunny Day
 - Attract
 
+Onsenbara
+Ability: Water Veil
+Level: 27
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Scald
+- Incinerate
+- Yawn
+- Bubble Beam
+
 Torkoal @ White Herb
 Level: 29
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
@@ -4975,6 +5038,15 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Belly Drum
 - Facade
 - Headbutt
+
+Reveillark
+Ability: Scrappy
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Drill Peck
+- Aerial Ace
+- Uproar
+- Quick Attack
 
 Slaking @ Sitrus Berry
 Level: 31
