@@ -53,7 +53,7 @@
 
 #define FLAG_RESCUED_STARTER_1    0x20 // Dreamwake: starter rescued at the Oceanic Museum
 #define FLAG_RESCUED_STARTER_2    0x21 // Dreamwake: starter rescued at the Weather Institute
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_DREAM_WOODS_COMPLETE 0x22 // Dreamwake: you met Fern in the Whispering Woods dream
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
@@ -693,8 +693,8 @@
 #define FLAG_WARD_ECHO_3                         0x27E // Dreamwake: Long Sleep ward, third dream echo read
 #define FLAG_CAUGHT_WARD_BANDWISP                0x27F // Dreamwake: caught the Bandwisp from the Long Sleep ward
 #define FLAG_RECEIVED_DREAM_ECHO_REWARD          0x280 // Dreamwake: Dr. Sorrel rewarded all 20 dream echoes
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL  (FLAG_HIDDEN_ITEMS_START + 0x8D) // Dreamwake: dream echo item (0x281)
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING   (FLAG_HIDDEN_ITEMS_START + 0x8E) // Dreamwake: dream echo item (0x282)
 #define FLAG_UNUSED_0x283  0x283 // Unused Flag
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag

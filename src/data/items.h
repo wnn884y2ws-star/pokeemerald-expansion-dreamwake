@@ -7394,7 +7394,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_Itemfinder,
+        .fieldUseFunc = ItemUseOutOfBattle_LucidLens,
         .iconPic = gItemIcon_LucidLens,
         .iconPalette = gItemIconPalette_LucidLens,
     },

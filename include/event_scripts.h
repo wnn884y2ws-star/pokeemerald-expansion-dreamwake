@@ -807,4 +807,8 @@ extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
 
+// Pokémon Dreamwake: Dream Realm
+extern const u8 DreamRealm_EventScript_LensAtRift[];
+extern const u8 DreamRealm_EventScript_LensWakeUp[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

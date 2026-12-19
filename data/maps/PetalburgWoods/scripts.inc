@@ -257,7 +257,20 @@ PetalburgWoods_EventScript_Girl::
 	end
 
 PetalburgWoods_EventScript_ExplainMiracleSeed::
+	goto_if_set FLAG_DREAM_WOODS_COMPLETE, PetalburgWoods_EventScript_GirlFernIsOkay
+	goto_if_set FLAG_RECEIVED_LUCID_LENS, PetalburgWoods_EventScript_GirlTellsAboutFern
 	msgbox PetalburgWoods_Text_MiracleSeedExplanation, MSGBOX_DEFAULT
+	release
+	end
+
+@ Pokémon Dreamwake: hint for the Whispering Woods dream (Lucid Lens rift at 34,9).
+PetalburgWoods_EventScript_GirlTellsAboutFern::
+	msgbox PetalburgWoods_Text_GirlTellsAboutFern, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgWoods_EventScript_GirlFernIsOkay::
+	msgbox PetalburgWoods_Text_GirlFernIsOkay, MSGBOX_DEFAULT
 	release
 	end
 
@@ -472,3 +485,19 @@ PetalburgWoods_Text_TrainerTipsPP:
 	.string "If a POKéMON runs out of PP, it must be\n"
 	.string "taken to a POKéMON CENTER.$"
 
+PetalburgWoods_Text_GirlTellsAboutFern:
+	.string "That lens… It's from DEVON, isn't it?\p"
+	.string "My little sister FERN fell asleep\n"
+	.string "right over there, picking berries.\p"
+	.string "That was ten years ago. She's still\n"
+	.string "asleep. The doctors call it the\l"
+	.string "Long Sleep.\p"
+	.string "Some nights I feel like she's dreaming\n"
+	.string "right there, just past the flowers.$"
+
+PetalburgWoods_Text_GirlFernIsOkay:
+	.string "You saw FERN? In her dream?\p"
+	.string "She said she's okay…\n"
+	.string "And she's waiting for the morning?\p"
+	.string "Then I'll keep waiting with her.\n"
+	.string "Thank you.$"

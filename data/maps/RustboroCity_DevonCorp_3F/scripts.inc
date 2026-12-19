@@ -331,5 +331,8 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainLucidLens:
 	.string "dreams that sleepers leave behind.\p"
 	.string "We call them dream echoes. Use the\n"
 	.string "lens and it will point you to any\l"
-	.string "that are nearby.$"
+	.string "that are nearby.\p"
+	.string "At night, where a dream is very\n"
+	.string "strong, the lens may show you even\l"
+	.string "more. Be careful in there.$"
 
