@@ -1,5 +1,6 @@
 #include "global.h"
 #include "dream_realm.h"
+#include "dreamwake_cycle.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1717,6 +1718,31 @@ void UpdateTimeOfDay(bool32 updateBlend)
         }
         gTimeOfDay = TIME_NIGHT;
         return;
+    }
+
+    // Pokémon Dreamwake: while Somnyx or Vigilion runs wild, the clock stops mattering.
+    switch (GetBrokenCycle())
+    {
+    case BROKEN_CYCLE_DAYLIGHT:
+        if (updateBlend)
+        {
+            gTimeBlend.weight = DEFAULT_WEIGHT;
+            gTimeBlend.altWeight = 0;
+            gTimeBlend.startBlend = gTimeBlend.endBlend = gEndlessDaylightBlend;
+        }
+        gTimeOfDay = TIME_DAY;
+        return;
+    case BROKEN_CYCLE_TWILIGHT:
+        if (updateBlend)
+        {
+            gTimeBlend.weight = DEFAULT_WEIGHT;
+            gTimeBlend.altWeight = 0;
+            gTimeBlend.startBlend = gTimeBlend.endBlend = gEndlessTwilightBlend;
+        }
+        gTimeOfDay = TIME_NIGHT;
+        return;
+    default:
+        break;
     }
 
     RtcCalcLocalTime();

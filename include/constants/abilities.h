@@ -351,6 +351,7 @@ enum __attribute__((packed)) Ability
 
     // Pokémon Dreamwake guest design abilities
     ABILITY_FIRST_RESPONDER,
+    ABILITY_ORCHARD_BREEZE,
 
     // Pokémon Dreamwake pseudo-legendary ability
     ABILITY_TITANS_SLUMBER,

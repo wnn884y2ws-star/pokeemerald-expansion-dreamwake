@@ -26,3 +26,13 @@
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Turtflare[] = INCGFX_U8("graphics/pokemon/turtflare/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+
+// Cherrihog (designed by the developer's wife). Footprint borrowed from Swablu.
+    const u32 gMonFrontPic_Cherrihog[] = INCGFX_U32("graphics/pokemon/cherrihog/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Cherrihog[] = INCGFX_U16("graphics/pokemon/cherrihog/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Cherrihog[] = INCGFX_U32("graphics/pokemon/cherrihog/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Cherrihog[] = INCGFX_U16("graphics/pokemon/cherrihog/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cherrihog[] = INCGFX_U8("graphics/pokemon/cherrihog/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Cherrihog[] = INCGFX_U8("graphics/pokemon/cherrihog/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS

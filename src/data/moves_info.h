@@ -22901,6 +22901,37 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Flamethrower,
     },
 
+    [MOVE_CALMING_QUILLS] =
+    {
+        .name = COMPOUND_STRING("Calming Quills"),
+        .description = COMPOUND_STRING(
+            "Fragrant quills may make foes\n"
+            "drowsy, or soothe an ally."),
+        .effect = EFFECT_HIT_ENEMY_HEAL_ALLY,
+        .power = 65,
+        .type = TYPE_FLYING,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CALMING_QUILLS_SOOTHE,
+        },{
+            .moveEffect = MOVE_EFFECT_CALMING_QUILLS_DROWSY,
+            .chance = 50,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_PollenPuff,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

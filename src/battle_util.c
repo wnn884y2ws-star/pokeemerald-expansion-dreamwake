@@ -1,5 +1,6 @@
 #include "global.h"
 #include "dream_realm.h"
+#include "dreamwake_cycle.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2852,6 +2853,29 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;
         }
+        else if (!IsInDreamRealm()
+              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && GetBrokenCycle() == BROKEN_CYCLE_DAYLIGHT
+              && gFieldTimers.terrain != B_TERRAIN_ELECTRIC)
+        {
+            // Pokémon Dreamwake: while Vigilion runs wild, wild battles start in Electric Terrain,
+            // so nothing can fall asleep.
+            gFieldTimers.terrain = B_TERRAIN_ELECTRIC;
+            gFieldTimers.terrainTimer = 0;
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_ELECTRIC;
+            BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
+            effect = TRUE;
+        }
+        else if (!IsInDreamRealm()
+              && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+              && GetBrokenCycle() == BROKEN_CYCLE_TWILIGHT
+              && TryDreamFogDrowsy(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
+        {
+            // Pokémon Dreamwake: while Somnyx runs wild, wild battles start like Dream Fog
+            // hit your side: your Pokémon get drowsy and fall asleep at the end of next turn.
+            BattleScriptPushCursorAndCallback(BattleScript_EndlessTwilightDrowsy);
+            effect = TRUE;
+        }
         else if (B_OVERWORLD_FOG >= GEN_8
               && !IsInDreamRealm()
               && (GetCurrentWeather() == WEATHER_FOG_HORIZONTAL || GetCurrentWeather() == WEATHER_FOG_DIAGONAL)
@@ -3622,6 +3646,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 {
                     gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
                     BattleScriptCall(BattleScript_HarvestActivates);
+                    effect++;
+                }
+                break;
+            case ABILITY_ORCHARD_BREEZE:
+                // Pokémon Dreamwake: restores a used Berry once per battle.
+                if (!GetBattlerPartyState(battler)->orchardBreezeUsed
+                 && gBattleMons[battler].item == ITEM_NONE
+                 && GetItemPocket(GetBattlerPartyState(battler)->usedHeldItem) == POCKET_BERRIES)
+                {
+                    GetBattlerPartyState(battler)->orchardBreezeUsed = TRUE;
+                    gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
+                    BattleScriptCall(BattleScript_OrchardBreezeRestoresBerry);
                     effect++;
                 }
                 break;

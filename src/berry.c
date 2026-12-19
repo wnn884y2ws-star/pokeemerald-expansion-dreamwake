@@ -9,6 +9,7 @@
 #include "item_menu.h"
 #include "main.h"
 #include "random.h"
+#include "rtc.h"
 #include "script_pokemon_util.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -3120,4 +3121,51 @@ static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
     bonus /= 10;
 
     tree->berryYield = min(bonus + tree->berryYield, GetBerryInfo(tree->berry)->maxYield);
+}
+
+// Pokémon Dreamwake: Cherrihog lives only under Cheri Berry trees. Checking a
+// blooming or fruiting Cheri tree by day can shake one loose. Its level follows
+// the player's badges so it stays a fair catch all game.
+#define CHERRIHOG_ENCOUNTER_CHANCE 35
+
+static u8 sCherrihogLevel;
+
+u8 GetCherrihogBerryTreeLevel(u32 badges)
+{
+    return 8 + 5 * badges;
+}
+
+bool32 CanCherrihogAppearAtBerryTree(u32 berry, u32 stage, u32 timeOfDay)
+{
+    if (berry != ItemIdToBerryType(ITEM_CHERI_BERRY))
+        return FALSE;
+    if (stage != BERRY_STAGE_FLOWERING && stage != BERRY_STAGE_BERRIES)
+        return FALSE;
+    return timeOfDay != TIME_NIGHT;
+}
+
+u16 TryCherrihogBerryTreeEncounter(void)
+{
+    u8 id = GetObjectEventBerryTreeId(gSelectedObjectEvent);
+    u32 badges = 0;
+
+    if (!CanCherrihogAppearAtBerryTree(GetBerryTypeByBerryTreeId(id), GetStageByBerryTreeId(id), GetTimeOfDay()))
+        return FALSE;
+    if (IsBerryTreeSparkling(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup))
+        return FALSE;
+    if (Random() % 100 >= CHERRIHOG_ENCOUNTER_CHANCE)
+        return FALSE;
+
+    for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+    {
+        if (FlagGet(flag))
+            badges++;
+    }
+    sCherrihogLevel = GetCherrihogBerryTreeLevel(badges) + Random() % 3;
+    return TRUE;
+}
+
+void CreateCherrihogAtBerryTree(void)
+{
+    CreateScriptedWildMon(SPECIES_CHERRIHOG, sCherrihogLevel, ITEM_NONE);
 }

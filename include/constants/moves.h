@@ -920,6 +920,7 @@ enum __attribute__((packed)) Move
 
     // Pokémon Dreamwake guest design signature moves
     MOVE_LIFELINE_FLARE,
+    MOVE_CALMING_QUILLS,
     MOVES_COUNT_DREAMWAKE,
 
     MOVES_COUNT = MOVES_COUNT_DREAMWAKE,

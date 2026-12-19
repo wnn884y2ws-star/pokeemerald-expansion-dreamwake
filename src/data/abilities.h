@@ -2595,6 +2595,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_ORCHARD_BREEZE] =
+    {
+        .name = _("Orchard Breeze"),
+        .description = COMPOUND_STRING("Screens heal allies; regrows a Berry."),
+        .aiRating = 5,
+    },
+
     // Pokémon Dreamwake pseudo-legendary ability (Behemoss)
 
     [ABILITY_TITANS_SLUMBER] =

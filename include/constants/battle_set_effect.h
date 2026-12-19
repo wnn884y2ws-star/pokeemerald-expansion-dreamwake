@@ -116,6 +116,8 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_RESTORE_HP_ON_WEATHER,
     MOVE_EFFECT_HEAL_PULSE,
     MOVE_EFFECT_POLLEN_PUFF,
+    MOVE_EFFECT_CALMING_QUILLS_SOOTHE, // Pokémon Dreamwake: heals an ally 1/3 and clears its stat drops
+    MOVE_EFFECT_CALMING_QUILLS_DROWSY, // Pokémon Dreamwake: makes a foe drowsy, silently skipped otherwise
     MOVE_EFFECT_FLORAL_HEALING,
     MOVE_EFFECT_THIRD_TYPE,
     MOVE_EFFECT_MIMIC,
