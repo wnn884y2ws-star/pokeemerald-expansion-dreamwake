@@ -1944,6 +1944,12 @@ BattleScript_OverworldTerrain::
 	call BattleScript_ActivateTerrainEffects
 	end3
 
+@ Pokémon Dreamwake: while Somnyx runs wild, wild battles start with your team drowsy.
+BattleScript_EndlessTwilightDrowsy::
+	printstring STRINGID_ENDLESSTWILIGHTDROWSY
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
 BattleScript_OverworldHazard::
 	printfromtable gStartingStatusStringIds
 	waitmessage B_WAIT_TIME_LONG
