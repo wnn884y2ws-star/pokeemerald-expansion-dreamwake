@@ -146,7 +146,7 @@ static const struct MenuAction MultichoiceList_Mechadoll2_Q2[] =
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q3[] =
 {
-    {COMPOUND_STRING("POOCHYENA")},
+    {COMPOUND_STRING("VENONAT")},
     {COMPOUND_STRING("ZUBAT")},
     {COMPOUND_STRING("CARVANHA")},
 };

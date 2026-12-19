@@ -221,14 +221,15 @@ JaggedPass_Text_EthanPostRematch:
 	.string "in MAUVILLE CITY…$"
 
 JaggedPass_Text_GruntIntro:
-	.string "Wah!\n"
-	.string "What are you doing here?\p"
-	.string "What am I doing in a place like this?\p"
+	.string "Wah! What are you doing here?\p"
+	.string "What am I doing in a place like this?\n"
+	.string "I'm on break! First one in three\l"
+	.string "days!\p"
 	.string "What business is it of yours?$"
 
 JaggedPass_Text_GruntDefeat:
 	.string "Urrrgh…\p"
-	.string "I should've ducked into our HIDEOUT\n"
+	.string "I should've clocked into the VAULT\n"
 	.string "right away…$"
 
 JaggedPass_Text_GoWhereverYouWant:
@@ -238,8 +239,8 @@ JaggedPass_Text_GoWhereverYouWant:
 	.string "Go wherever you want!$"
 
 JaggedPass_Text_BoulderShakingInResponseToEmblem:
-	.string "Oh! This boulder is shaking in response\n"
-	.string "to the MAGMA EMBLEM!$"
+	.string "Oh! This boulder is shaking in\n"
+	.string "response to the DAWNWATCH PASS!$"
 
 JaggedPass_Text_JulioIntro:
 	.string "Aiyeeh! It's awfully scary to shoot\n"

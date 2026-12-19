@@ -125,31 +125,31 @@ MagmaHideout_4F_EventScript_Tabitha::
 	end
 
 MagmaHideout_4F_Text_Grunt11Intro:
-	.string "I want to see GROUDON, too, but they\n"
-	.string "won't let me see even its tail…\p"
-	.string "It's got me feeling really frustrated.\p"
-	.string "Oh, no!\n"
-	.string "I blabbed about GROUDON!$"
+	.string "I want to see VIGILION, too, but\n"
+	.string "they won't let me see even its mane…\p"
+	.string "It's got me feeling really\n"
+	.string "frustrated.\p"
+	.string "Oh, no! I blabbed about VIGILION!$"
 
 MagmaHideout_4F_Text_Grunt11Defeat:
 	.string "I guess it's impossible to win if one\n"
 	.string "doesn't have a calm mind…$"
 
 MagmaHideout_4F_Text_Grunt11PostBattle:
-	.string "I wonder if GROUDON even has a tail?$"
+	.string "I wonder if VIGILION's mane is\n"
+	.string "really made of sunlight?$"
 
 MagmaHideout_4F_Text_Grunt12Intro:
-	.string "Fuhahaha!\n"
-	.string "Soon! Very soon!\l"
-	.string "Our grand objective will be achieved!$"
+	.string "Hahaha! Soon! Very soon! The last\n"
+	.string "night HOENN will ever have!$"
 
 MagmaHideout_4F_Text_Grunt12Defeat:
 	.string "Grrr…\n"
 	.string "I've come so far, but now this?$"
 
 MagmaHideout_4F_Text_Grunt12PostBattle:
-	.string "MAXIE, sir!\n"
-	.string "An intruder is headed your way!$"
+	.string "DIRECTOR DAWSON, sir! An intruder\n"
+	.string "is headed your way!$"
 
 MagmaHideout_4F_Text_Grunt13Intro:
 	.string "You're not finished yet!\n"
@@ -162,62 +162,63 @@ MagmaHideout_4F_Text_Grunt13PostBattle:
 	.string "C-come on, one more match…$"
 
 MagmaHideout_4F_Text_TabithaIntro:
-	.string "Hehehe!\n"
-	.string "You made it this far, so I'll tell you!\p"
-	.string "That's right!\n"
-	.string "Up ahead, GROUDON is sleeping!\p"
-	.string "MAXIE went to GROUDON just seconds\n"
-	.string "ago!\p"
-	.string "It's going to awaken real soon!\n"
-	.string "Hehe! Hehehe!$"
+	.string "Hahaha! You made it this far, so I'll\n"
+	.string "tell you!\p"
+	.string "That's right! Up ahead, VIGILION\n"
+	.string "is sleeping!\p"
+	.string "The DIRECTOR went to it just\n"
+	.string "seconds ago!\p"
+	.string "It's going to wake up any minute\n"
+	.string "now! Hahaha!$"
 
 MagmaHideout_4F_Text_TabithaDefeat:
-	.string "Taken down again…\n"
-	.string "Hehe…$"
+	.string "Out of steam again… Hahaha…$"
 
 MagmaHideout_4F_Text_TabithaPostBattle:
 	.string "…And while you wasted time with me,\n"
-	.string "MAXIE should have awakened GROUDON…$"
+	.string "the DIRECTOR should have woken\l"
+	.string "VIGILION…$"
 
 MagmaHideout_4F_Text_MaxieAwakenGroudon:
-	.string "MAXIE: GROUDON…\p"
-	.string "Nothing could awaken you from your\n"
-	.string "sleep bathed in magma…\p"
-	.string "This BLUE ORB is what you sought.\n"
-	.string "Wasn't it?\p"
-	.string "I have brought you the BLUE ORB.\n"
-	.string "Let its shine awaken you!\p"
-	.string "And show me…\n"
-	.string "Show me the full extent of your power!$"
+	.string "DAWSON: VIGILION…\p"
+	.string "You've slept beneath this mountain\n"
+	.string "for longer than anyone remembers…\p"
+	.string "This DAWN EMBER is what you've\n"
+	.string "been waiting for. Isn't it?\p"
+	.string "The DAYBREAK ENGINE is running.\n"
+	.string "Let the DAWN EMBER's light wake\l"
+	.string "you!\p"
+	.string "And show me… Show me a dawn that\n"
+	.string "never ends!$"
 
 MagmaHideout_4F_Text_MaxieGroudonWhatsWrong:
-	.string "MAXIE: GROUDON!\n"
-	.string "What's wrong?\p"
-	.string "Wasn't the BLUE ORB the key?\p"
-	.string "GROUDON!\n"
-	.string "Where have you gone…$"
+	.string "DAWSON: VIGILION! What's wrong?\p"
+	.string "Wasn't the DAWN EMBER the key?\p"
+	.string "VIGILION! Where are you going…$"
 
 MagmaHideout_4F_Text_MaxieOhItWasYou:
-	.string "MAXIE: Oh, so it was you?\p"
-	.string "I've seen you poking around uninvited\n"
+	.string "DAWSON: Oh, so it was you?\p"
+	.string "I've seen you clocking in uninvited\n"
 	.string "here and there…\p"
-	.string "I get it now!\n"
-	.string "You must have pulled a cheap stunt!$"
+	.string "I get it now! You must have\n"
+	.string "sabotaged the engine!$"
 
 MagmaHideout_4F_Text_MaxieDefeat:
-	.string "What makes you so adept at handling\n"
-	.string "POKéMON?$"
+	.string "How do you keep going like this?\n"
+	.string "Don't you ever get tired?$"
 
 MagmaHideout_4F_Text_MaxieImGoingAfterGroudon:
-	.string "MAXIE: There has to be some reason\n"
-	.string "why GROUDON fled…\p"
+	.string "DAWSON: There has to be a reason\n"
+	.string "VIGILION ran…\p"
 	.string "That's what you're trying to say,\n"
-	.string "aren't you?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "Humph…\n"
-	.string "You think I didn't know that?\p"
-	.string "With GROUDON gone, there is no longer\n"
-	.string "any need for this blasted volcano.\p"
-	.string "I am going after GROUDON, so this\n"
+	.string "isn't it?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Humph… You think I didn't know\n"
+	.string "that?\p"
+	.string "Look outside. The sun is already\n"
+	.string "refusing to set over the inland\l"
+	.string "towns.\p"
+	.string "With VIGILION awake, there is no\n"
+	.string "more need for this VAULT.\p"
+	.string "I am going after VIGILION, so this\n"
 	.string "is where we part!$"

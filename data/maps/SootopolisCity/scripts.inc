@@ -1556,41 +1556,38 @@ SootopolisCity_Text_YouBroughtFlyingMon:
 	.string "Well, aren't you amazing!$"
 
 SootopolisCity_Text_GroudonPleaseStop:
-	.string "MAXIE: G… GROUDON…\n"
-	.string "Please! Stop what you're doing!\p"
-	.string "I know the extent of your power now!\p"
-	.string "If you keep going, all HOENN, not just\n"
-	.string "SOOTOPOLIS, will be utterly ruined!$"
+	.string "DAWSON: V… VIGILION… Please!\n"
+	.string "Stop!\p"
+	.string "I understand your power now!\p"
+	.string "If you keep going, all of HOENN, not\n"
+	.string "just SOOTOPOLIS, will burn without\l"
+	.string "rest!$"
 
 SootopolisCity_Text_AfterAllOurScheming:
-	.string "MAXIE: So the super-ancient POKéMON\n"
-	.string "weren't only GROUDON and KYOGRE…\p"
-	.string "After all our fruitless scheming and\n"
-	.string "frantic efforts, that one POKéMON's\l"
-	.string "simple action puts everything right\l"
-	.string "again as if nothing had happened…\p"
-	.string "Fu…\n"
-	.string "Fuhahaha…$"
+	.string "DAWSON: So VIGILION and SOMNYX\n"
+	.string "weren't the only ones…\p"
+	.string "After all our scheming and sleepless\n"
+	.string "nights, that one POKéMON simply\l"
+	.string "turns the sky, and day and night\l"
+	.string "return as if nothing had happened…\p"
+	.string "Fu… Fuhahaha…$"
 
 SootopolisCity_Text_KyogreCalmDown:
-	.string "ARCHIE: KYOGRE! What's wrong?!\n"
-	.string "Look over here! It's the RED ORB!\l"
-	.string "Calm down! KYOGRE!\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "It's no good!\n"
-	.string "It's not responding at all!$"
+	.string "LETHE: SOMNYX! What's wrong?!\n"
+	.string "Look here! It's the DREAM PEARL!\l"
+	.string "Please, calm down! SOMNYX!\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "It's no good! It won't listen at all!$"
 
 SootopolisCity_Text_TryingMeaninglessToPokemon:
-	.string "ARCHIE: KYOGRE and GROUDON both\n"
-	.string "flew off to who knows where.\p"
-	.string "The weather in HOENN has returned\n"
-	.string "to its normal state…\p"
-	.string "Haha…\n"
-	.string "Hahaha…\p"
-	.string "Maybe what we were trying to do was\n"
-	.string "something small, even meaningless,\l"
-	.string "to POKéMON…$"
+	.string "LETHE: SOMNYX and VIGILION have\n"
+	.string "both gone to who knows where.\p"
+	.string "Night and day are coming back to\n"
+	.string "HOENN…\p"
+	.string "Haha… Hahaha…\p"
+	.string "Maybe what we tried to do was\n"
+	.string "something small, even meaningless, to\l"
+	.string "POKéMON…$"
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	.string "STEVEN: Those POKéMON fighting…\n"
@@ -1638,10 +1635,11 @@ SootopolisCity_Text_SoThatsRayquaza:
 	.string "POKéMON would flee from it in fear…$"
 
 SootopolisCity_Text_MaxieArchieLeft:
-	.string "STEVEN: It looks like both MAXIE and\n"
-	.string "ARCHIE have gone away somewhere.\p"
-	.string "Perhaps they've gone to MT. PYRE to\n"
-	.string "return those ORBS…$"
+	.string "STEVEN: It looks like both DAWSON\n"
+	.string "and LETHE have gone away\l"
+	.string "somewhere.\p"
+	.string "Perhaps they've gone to MT. PYRE\n"
+	.string "to return those treasures…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar:
 	.string "WALLACE: Oh?\n"
@@ -1653,8 +1651,9 @@ SootopolisCity_Text_HaventYouScaledSkyPillar:
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 	.string "WALLACE: {PLAYER}{KUN}…\p"
-	.string "The leaders of TEAM MAGMA and AQUA,\n"
-	.string "I don't think they meant harm.\p"
+	.string "The leaders of the LULLABY and the\n"
+	.string "DAWNWATCH… I don't think they\l"
+	.string "meant harm.\p"
 	.string "It wouldn't hurt to hear what they\n"
 	.string "have to say for themselves.$"
 

@@ -859,12 +859,17 @@
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
+// Dreamwake: rescue bosses whose ace is the starter the faction stole.
+// The base trainers (GRUNT_MUSEUM_2 = Morpha, SHELLY_WEATHER_INSTITUTE = Lux)
+// carry Faexen / Torquotter; these carry Bokkenbark instead.
+#define TRAINER_MORPHA_MUSEUM_BOKKENBARK    855
+#define TRAINER_LUX_WEATHER_INSTITUTE_BOKKENBARK 856
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 7 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     855
+#define TRAINERS_COUNT_EMERALD     857
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

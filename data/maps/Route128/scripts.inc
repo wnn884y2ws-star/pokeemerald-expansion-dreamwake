@@ -242,40 +242,42 @@ Route128_EventScript_Carlee::
 	end
 
 Route128_Text_ArchieWhatHappened:
-	.string "ARCHIE: What happened…\n"
-	.string "What is this wretched scene…\p"
-	.string "Did I…make a horrible mistake?$"
+	.string "LETHE: What happened… The whole\n"
+	.string "coast is asleep…\p"
+	.string "Did I… make a horrible mistake?$"
 
 Route128_Text_ArchieIOnlyWanted:
-	.string "I…\n"
-	.string "I only wanted…$"
+	.string "I… I only wanted them to stop\n"
+	.string "hurting…$"
 
 Route128_Text_MaxieDoYouUnderstandNow:
-	.string "MAXIE: Do you understand now,\n"
-	.string "ARCHIE?\p"
-	.string "Do you finally see how disastrous\n"
-	.string "your dream turned out to be?\p"
+	.string "DAWSON: Do you understand now,\n"
+	.string "LETHE?\p"
+	.string "Do you finally see what your dream\n"
+	.string "has turned into?\p"
 	.string "We have to hurry! We have to do\n"
-	.string "something before the situation goes\l"
-	.string "completely out of control!$"
+	.string "something before this gets\l"
+	.string "completely out of hand!$"
 
 Route128_Text_MaxieResposibilityFallsToArchieAndMe:
-	.string "MAXIE: {PLAYER}, don't say anything.\p"
-	.string "I know that I have no right to be\n"
-	.string "critical of ARCHIE…\p"
-	.string "But the way things are now, I doubt\n"
-	.string "that we humans will be capable of\l"
-	.string "doing anything about it.\p"
-	.string "But neither can we stand by and\n"
-	.string "just watch helplessly.\p"
-	.string "The responsibility for putting an end\n"
-	.string "to this falls to ARCHIE and me…$"
+	.string "DAWSON: {PLAYER}, don't say\n"
+	.string "anything.\p"
+	.string "I know I have no right to criticize\n"
+	.string "LETHE… VIGILION is burning the\l"
+	.string "inland skies because of me.\p"
+	.string "The way things are now, I doubt\n"
+	.string "anyone can stop them.\p"
+	.string "But we can't just stand by and\n"
+	.string "watch.\p"
+	.string "The responsibility for ending this\n"
+	.string "falls to LETHE and me…$"
 
 Route128_Text_MaxieThisDefiesBelief:
-	.string "MAXIE: This defies belief…\p"
-	.string "Those super-ancient POKéMON…\p"
-	.string "Their power is unbelievable.\n"
-	.string "They've upset the balance of nature…$"
+	.string "DAWSON: This defies belief…\p"
+	.string "Endless twilight on the coast.\n"
+	.string "Endless daylight inland…\p"
+	.string "Their power is unbelievable. They've\n"
+	.string "broken the cycle of day and night…$"
 
 Route128_Text_StevenWhatIsHappening:
 	.string "STEVEN: {PLAYER}{KUN}!\n"

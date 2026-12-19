@@ -739,20 +739,21 @@ Route110_Movement_BirchExit4:
 	step_end
 
 Route110_Text_WeCantTalkAboutAquaActivities:
-	.string "TEAM AQUA's activities…\n"
-	.string "We can't talk about them yet.$"
+	.string "Shh… The LULLABY's work is a\n"
+	.string "secret. For now.$"
 
 Route110_Text_KickUpARuckus:
 	.string "I want to get going to SLATEPORT and\n"
 	.string "kick up a ruckus!$"
 
 Route110_Text_MyFirstJobInAqua:
-	.string "This is my first job after joining\n"
-	.string "TEAM AQUA. It's a little scary.$"
+	.string "This is my first job since joining the\n"
+	.string "LULLABY. I'm so sleepy… Is that\l"
+	.string "normal?$"
 
 Route110_Text_AquaActionsBringSmiles:
-	.string "TEAM AQUA's actions should bring\n"
-	.string "smiles to people's faces!$"
+	.string "The LULLABY will bring sweet dreams\n"
+	.string "to everyone's faces!$"
 
 Route110_Text_MayLetsBattle:
 	.string "MAY: Hi, {PLAYER}{KUN}, long time no see!\p"
@@ -916,11 +917,13 @@ Route110_Text_CyclingRoadSign:
 	.string "SEASIDE CYCLING ROAD$"
 
 Route110_Text_AquaWasHere:
-	.string "“TEAM AQUA was here!”\p"
+	.string "“The LULLABY watched over this\n"
+	.string "sign while it slept.”\p"
 	.string "Someone painted that onto this sign,\n"
-	.string "but then someone else painted over it.\p"
-	.string "“TEAM MAGMA rules!” is what it\n"
-	.string "says now.$"
+	.string "but then someone else painted over\l"
+	.string "it.\p"
+	.string "“The DAWNWATCH never sleeps!” is\n"
+	.string "what it says now.$"
 
 Route110_Text_Route103Sign:
 	.string "ROUTE 110\n"

@@ -132,13 +132,13 @@ Dreamwake_Text_BirchEggsStolen:
 	.string "them, {PLAYER}{KUN}.$"
 
 Dreamwake_Text_StolenStarterLeftBehind:
-	.string "A POKé BALL was left behind,\n"
-	.string "and it's wobbling on the floor…\p"
+	.string "A POKé BALL was left behind, and\n"
+	.string "it's wobbling on the floor…\p"
 	.string "It's a {STR_VAR_1}! It must have\n"
 	.string "hatched from the egg stolen from\l"
 	.string "PROF. BIRCH's lab.\p"
-	.string "It refused to go back with the\n"
-	.string "grunt who raised it!$"
+	.string "It refused to go back with the admin\n"
+	.string "who raised it!$"
 
 Dreamwake_Text_PlayerReceivedRescuedStarter:
 	.string "{PLAYER} received {STR_VAR_1}!$"

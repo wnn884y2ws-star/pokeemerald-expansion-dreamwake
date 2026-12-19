@@ -302,10 +302,11 @@ MossdeepCity_SpaceCenter_1F_Text_RocketLaunchDemandsPerfection:
 	.string "Why? It's a dream that never ends.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaHaveSightsOnSpaceCenter:
-	.string "Those MAGMA thugs have their sights\n"
-	.string "set on our SPACE CENTER.\p"
-	.string "But we can't allow anything that minor\n"
-	.string "to interfere with our rocket launch!$"
+	.string "That DAWNWATCH power company has\n"
+	.string "its sights set on our SPACE\l"
+	.string "CENTER.\p"
+	.string "But we can't let something like that\n"
+	.string "delay our rocket launch!$"
 
 MossdeepCity_SpaceCenter_1F_Text_FoundThisYouCanHaveIt:
 	.string "I was taking a stroll down the beach\n"
@@ -318,24 +319,27 @@ MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers:
 	.string "its meteor showers for a long time.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaCantStealFuelTakeThis:
-	.string "TEAM MAGMA can't be allowed to steal\n"
-	.string "the rocket fuel.\p"
-	.string "Oh, by the way, you can have this stone\n"
-	.string "I found on the beach.$"
+	.string "The DAWNWATCH can't be allowed to\n"
+	.string "steal the rocket fuel.\p"
+	.string "Oh, by the way, you can have this\n"
+	.string "stone I found on the beach.$"
 
 MossdeepCity_SpaceCenter_1F_Text_CantStrollOnBeachWithMagma:
-	.string "With TEAM MAGMA around, I guess\n"
-	.string "strolls on the beach aren't safe.$"
+	.string "With the DAWNWATCH around, I\n"
+	.string "guess strolls on the beach aren't\l"
+	.string "safe. They shine floodlights on it all\l"
+	.string "night!$"
 
 MossdeepCity_SpaceCenter_1F_Text_DidPokemonComeFromSpace:
 	.string "Some people claim that POKéMON came\n"
 	.string "from space. Could it be true?$"
 
 MossdeepCity_SpaceCenter_1F_Text_AquaShouldBeatMagma:
-	.string "TEAM AQUA should take care of\n"
-	.string "TEAM MAGMA!\p"
-	.string "But if they did that, TEAM AQUA will\n"
-	.string "become bold and brazen, won't they?$"
+	.string "The LULLABY should put the\n"
+	.string "DAWNWATCH to sleep!\p"
+	.string "But if they did that, they'd try to\n"
+	.string "put the rest of us to sleep too,\l"
+	.string "wouldn't they?$"
 
 MossdeepCity_SpaceCenter_1F_Text_RocketsBoggleMyMind:
 	.string "A giant chunk of metal bursts through\n"
@@ -343,27 +347,28 @@ MossdeepCity_SpaceCenter_1F_Text_RocketsBoggleMyMind:
 	.string "It boggles my mind!$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaWantsToSpoilMyDream:
-	.string "A giant chunk of metal bursts through\n"
-	.string "the skies and flies into space…\p"
-	.string "But TEAM MAGMA wants to spoil\n"
+	.string "A giant chunk of metal bursts\n"
+	.string "through the skies and flies into\l"
+	.string "space…\p"
+	.string "But the DAWNWATCH wants to spoil\n"
 	.string "that dream of mine!\p"
 	.string "I'm not having any of that!$"
 
 MossdeepCity_SpaceCenter_1F_Text_StevenMagmaCantBeAllowedToTakeFuel:
-	.string "STEVEN: {PLAYER}{KUN}, have you read that\n"
-	.string "proclamation already?\p"
-	.string "TEAM MAGMA is coming after the rocket\n"
-	.string "fuel on this island.\p"
+	.string "STEVEN: {PLAYER}{KUN}, have you read\n"
+	.string "that notice already?\p"
+	.string "The DAWNWATCH is coming after the\n"
+	.string "rocket fuel on this island.\p"
 	.string "I don't know what they'd need it for,\n"
 	.string "but they can't be allowed to take it.\p"
-	.string "I'll keep an eye on things for\n"
-	.string "a while longer.\p"
+	.string "I'll keep an eye on things for a while\n"
+	.string "longer.\p"
 	.string "In the meantime, why don't you go\n"
 	.string "check out the town?$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt3Intro:
-	.string "As promised, we've come for\n"
-	.string "the rocket fuel!$"
+	.string "As scheduled, we've come for the\n"
+	.string "rocket fuel!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt3Defeat:
 	.string "Ran out of fuel…$"
@@ -373,16 +378,17 @@ MossdeepCity_SpaceCenter_1F_Text_Grunt3PostBattle:
 	.string "because you've beaten me!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt1Intro:
-	.string "We gave you fair warning!\n"
-	.string "There's nothing sneaky about us!$"
+	.string "We filed a proper notice! There's\n"
+	.string "nothing sneaky about the\l"
+	.string "DAWNWATCH!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt1Defeat:
-	.string "Grrr…\n"
-	.string "We should've used sneaky treachery…$"
+	.string "Grrr… We should've skipped the\n"
+	.string "paperwork…$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt1PostBattle:
-	.string "Okay, I get it already! The next time,\n"
-	.string "we'll come unannounced.$"
+	.string "Okay, I get it already! Next time,\n"
+	.string "we'll show up unannounced.$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4Intro:
 	.string "The rocket fuel the SPACE CENTER has\n"
@@ -394,31 +400,31 @@ MossdeepCity_SpaceCenter_1F_Text_Grunt4Defeat:
 	.string "Even a chintzy cup will do!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4PostBattle:
-	.string "What are we going to do with\n"
-	.string "the rocket fuel?\p"
-	.string "How would I know?\n"
-	.string "Ask our leader upstairs!$"
+	.string "What are we going to do with the\n"
+	.string "rocket fuel?\p"
+	.string "How would I know? Ask the DIRECTOR\n"
+	.string "upstairs!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2Intro:
-	.string "Our leader said no one, but no one,\n"
-	.string "gets past me!$"
+	.string "The DIRECTOR said no one, and I\n"
+	.string "mean no one, gets past my post!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2Defeat:
 	.string "Ack! Ack! Aaack!$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2PostBattle:
-	.string "Please, tell our leader that\n"
-	.string "I never abandoned my post.\l"
-	.string "That I stayed to the bitter end…$"
+	.string "Please, tell the DIRECTOR I never\n"
+	.string "left my post. I worked to the bitter\l"
+	.string "end of my shift…$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice:
-	.string "This is…\n"
-	.string "An intent-to-steal notice?\p"
+	.string "This is… A work order?\p"
 	.string "“To the staff of the SPACE CENTER:\n"
-	.string "How are you? We are doing fine.\p"
-	.string "“We will soon visit you to take your\n"
-	.string "rocket fuel.\p"
-	.string "“Please don't try to stop us.\n"
-	.string "We will take the fuel no matter what.\p"
-	.string "“Let there be more land!\n"
-	.string "                                          TEAM MAGMA”$"
+	.string "Good morning. It is always morning\l"
+	.string "for us.\p"
+	.string "“We will soon visit you to collect\n"
+	.string "your rocket fuel.\p"
+	.string "“Please don't try to stop us. We will\n"
+	.string "take the fuel no matter what.\p"
+	.string "“No more nights!                             \n"
+	.string "The DAWNWATCH”$"

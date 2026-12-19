@@ -82,10 +82,11 @@ LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot:
 	.string "guests to stay with us?$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua:
-	.string "Oh, sorry, sorry!\n"
-	.string "I was too involved in watching TV!\p"
-	.string "Since that TEAM AQUA came to town,\n"
-	.string "the tourists have been staying away.$"
+	.string "Oh, sorry, sorry! I was too involved\n"
+	.string "in watching TV!\p"
+	.string "Since the LULLABY came to town,\n"
+	.string "tourists keep falling asleep on the\l"
+	.string "beach and missing their checkout.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
 	.string "Hey, down in front!\n"
@@ -100,14 +101,14 @@ LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem:
 	.string "guests mislaid…$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted:
-	.string "Oh, sorry, sorry!\n"
-	.string "I was too involved in watching TV!\p"
-	.string "I heard that someone busted\n"
-	.string "the TEAM AQUA HIDEOUT.\p"
-	.string "Thanks to that, we just booked\n"
-	.string "a reservation from a big group.\p"
-	.string "It was a company called… Uh…\n"
-	.string "GAME something…$"
+	.string "Oh, sorry, sorry! I was too involved\n"
+	.string "in watching TV!\p"
+	.string "I heard that someone woke up the\n"
+	.string "whole LULLABY SANCTUM.\p"
+	.string "Thanks to that, we just booked a\n"
+	.string "reservation from a big group.\p"
+	.string "It was a company called… Uh… GAME\n"
+	.string "something…$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 	.string "Amazing! A house-sitting POKéMON\n"
