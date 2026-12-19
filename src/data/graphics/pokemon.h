@@ -27686,6 +27686,88 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_PECHARUNT
 
+// Pokémon Dreamwake starters (placeholder art made from the concept sheet)
+    const u32 gMonFrontPic_Embrit[] = INCGFX_U32("graphics/pokemon/embrit/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Embrit[] = INCGFX_U16("graphics/pokemon/embrit/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Embrit[] = INCGFX_U32("graphics/pokemon/embrit/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Embrit[] = INCGFX_U16("graphics/pokemon/embrit/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Embrit[] = INCGFX_U8("graphics/pokemon/embrit/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Embrit[] = INCGFX_U8("graphics/pokemon/embrit/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Faexen[] = INCGFX_U32("graphics/pokemon/faexen/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Faexen[] = INCGFX_U16("graphics/pokemon/faexen/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Faexen[] = INCGFX_U32("graphics/pokemon/faexen/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Faexen[] = INCGFX_U16("graphics/pokemon/faexen/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Faexen[] = INCGFX_U8("graphics/pokemon/faexen/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Faexen[] = INCGFX_U8("graphics/pokemon/faexen/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Kyuurion[] = INCGFX_U32("graphics/pokemon/kyuurion/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Kyuurion[] = INCGFX_U16("graphics/pokemon/kyuurion/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Kyuurion[] = INCGFX_U32("graphics/pokemon/kyuurion/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Kyuurion[] = INCGFX_U16("graphics/pokemon/kyuurion/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Kyuurion[] = INCGFX_U8("graphics/pokemon/kyuurion/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Kyuurion[] = INCGFX_U8("graphics/pokemon/kyuurion/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Twiggit[] = INCGFX_U32("graphics/pokemon/twiggit/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Twiggit[] = INCGFX_U16("graphics/pokemon/twiggit/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Twiggit[] = INCGFX_U32("graphics/pokemon/twiggit/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Twiggit[] = INCGFX_U16("graphics/pokemon/twiggit/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Twiggit[] = INCGFX_U8("graphics/pokemon/twiggit/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Twiggit[] = INCGFX_U8("graphics/pokemon/twiggit/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Bokkenbark[] = INCGFX_U32("graphics/pokemon/bokkenbark/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Bokkenbark[] = INCGFX_U16("graphics/pokemon/bokkenbark/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Bokkenbark[] = INCGFX_U32("graphics/pokemon/bokkenbark/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Bokkenbark[] = INCGFX_U16("graphics/pokemon/bokkenbark/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Bokkenbark[] = INCGFX_U8("graphics/pokemon/bokkenbark/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Bokkenbark[] = INCGFX_U8("graphics/pokemon/bokkenbark/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Bushidoak[] = INCGFX_U32("graphics/pokemon/bushidoak/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Bushidoak[] = INCGFX_U16("graphics/pokemon/bushidoak/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Bushidoak[] = INCGFX_U32("graphics/pokemon/bushidoak/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Bushidoak[] = INCGFX_U16("graphics/pokemon/bushidoak/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Bushidoak[] = INCGFX_U8("graphics/pokemon/bushidoak/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Bushidoak[] = INCGFX_U8("graphics/pokemon/bushidoak/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Rivetter[] = INCGFX_U32("graphics/pokemon/rivetter/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Rivetter[] = INCGFX_U16("graphics/pokemon/rivetter/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Rivetter[] = INCGFX_U32("graphics/pokemon/rivetter/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Rivetter[] = INCGFX_U16("graphics/pokemon/rivetter/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Rivetter[] = INCGFX_U8("graphics/pokemon/rivetter/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Rivetter[] = INCGFX_U8("graphics/pokemon/rivetter/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Torquotter[] = INCGFX_U32("graphics/pokemon/torquotter/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Torquotter[] = INCGFX_U16("graphics/pokemon/torquotter/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Torquotter[] = INCGFX_U32("graphics/pokemon/torquotter/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Torquotter[] = INCGFX_U16("graphics/pokemon/torquotter/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Torquotter[] = INCGFX_U8("graphics/pokemon/torquotter/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Torquotter[] = INCGFX_U8("graphics/pokemon/torquotter/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Dreadnaut[] = INCGFX_U32("graphics/pokemon/dreadnaut/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Dreadnaut[] = INCGFX_U16("graphics/pokemon/dreadnaut/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Dreadnaut[] = INCGFX_U32("graphics/pokemon/dreadnaut/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Dreadnaut[] = INCGFX_U16("graphics/pokemon/dreadnaut/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Dreadnaut[] = INCGFX_U8("graphics/pokemon/dreadnaut/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Dreadnaut[] = INCGFX_U8("graphics/pokemon/dreadnaut/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");

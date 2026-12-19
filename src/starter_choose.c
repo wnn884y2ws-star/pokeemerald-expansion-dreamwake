@@ -110,9 +110,15 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
     {8, 4},
 };
 
-#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_TREECKO)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_TORCHIC)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_MUDKIP )
+// Pokémon Dreamwake: the Myth & Forge trio takes the Hoenn starters' places.
+// Each slot keeps its old role in the type triangle, so the rival's starter
+// (picked by slot in trainers.party) still has the advantage over yours:
+//   slot 0 (was Treecko) = Embrit,   beaten by Rivetter
+//   slot 1 (was Torchic) = Rivetter, beaten by Twiggit
+//   slot 2 (was Mudkip)  = Twiggit,  beaten by Embrit
+#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_EMBRIT)
+#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_RIVETTER)
+#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_TWIGGIT)
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {
