@@ -425,6 +425,9 @@ enum
     OBJ_EVENT_GFX_DREAM_STONE_BLOCK,
     OBJ_EVENT_GFX_DREAM_CLOCK,
     OBJ_EVENT_GFX_DREAM_RIFT,
+    // Pokémon Dreamwake: postgame Circadra waits in its Day or Night form
+    OBJ_EVENT_GFX_CIRCADRA_DAY,
+    OBJ_EVENT_GFX_CIRCADRA_NIGHT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -642,6 +645,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_SORREL                  0x1178
 #define OBJ_EVENT_PAL_TAG_LETHE_DAUGHTER          0x1179
 #define OBJ_EVENT_PAL_TAG_CIRCADRA_EQUINOX        0x117A
+#define OBJ_EVENT_PAL_TAG_CIRCADRA_DAY            0x117B
+#define OBJ_EVENT_PAL_TAG_CIRCADRA_NIGHT          0x117C
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos

@@ -4,6 +4,7 @@
 #include "fpmath.h"
 #include "palette.h"
 #include "constants/vars.h"
+#include "constants/map_groups.h"
 
 // Pokémon Dreamwake: the broken day-night cycle (see include/dreamwake_cycle.h).
 // VAR_SKY_PILLAR_STATE leaves 0 once Circadra wins its test on the Sundial Spire.
@@ -21,6 +22,20 @@ enum BrokenCycle GetBrokenCycle(void)
     default:
         return BROKEN_CYCLE_NONE;
     }
+}
+
+// The Sundial Spire's outside and top. The leftover clash weather from the
+// Dreaming Hollow keeps cycling between rain and harsh sun here, but the
+// story battles on the Spire should start on neutral ground.
+bool32 IsOnSundialSpire(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SKY_PILLAR_OUTSIDE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SKY_PILLAR_OUTSIDE))
+        return TRUE;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SKY_PILLAR_TOP)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SKY_PILLAR_TOP))
+        return TRUE;
+    return FALSE;
 }
 
 // Bleached gold for endless daylight, deep blue for endless twilight.

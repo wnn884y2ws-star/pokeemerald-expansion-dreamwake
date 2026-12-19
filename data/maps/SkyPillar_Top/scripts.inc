@@ -15,6 +15,7 @@ SkyPillar_Top_EventScript_TryRemoveRayquaza::
 	return
 
 SkyPillar_Top_OnTransition:
+	call SkyPillar_Top_EventScript_SetCircadraFormGfx
 	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_SetCleanLayout
 	call_if_ge VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_TryShowRayquaza
 	end
@@ -31,6 +32,18 @@ SkyPillar_Top_EventScript_TryShowRayquaza::
 	call_if_unset FLAG_DEFEATED_RAYQUAZA, SkyPillar_Top_EventScript_ShowRayquaza
 	return
 
+@ Dreamwake: the postgame Circadra shows its Day or Night Form on the
+@ overworld to match the clock, the same form the battle uses.
+SkyPillar_Top_EventScript_SetCircadraFormGfx::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_CIRCADRA_DAY
+	gettimeofday
+	call_if_eq VAR_0x8000, TIME_NIGHT, SkyPillar_Top_EventScript_SetCircadraNightGfx
+	return
+
+SkyPillar_Top_EventScript_SetCircadraNightGfx::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_CIRCADRA_NIGHT
+	return
+
 SkyPillar_Top_EventScript_ShowRayquaza::
 	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
 	return
@@ -45,6 +58,7 @@ SkyPillar_Top_EventScript_RayquazaFaceDown::
 
 SkyPillar_Top_EventScript_Rayquaza::
 	lockall
+	call_if_unset FLAG_SAW_CIRCADRA_SPLIT, SkyPillar_Top_EventScript_ExplainCircadraSplit
 	waitse
 	playmoncry SPECIES_CIRCADRA, CRY_MODE_ENCOUNTER
 	delay 40
@@ -83,6 +97,24 @@ SkyPillar_Top_EventScript_RanFromRayquaza2::
 	msgbox gText_LegendaryFlewAway, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Dreamwake: the first time the player meets the postgame Circadra, explain
+@ why it no longer looks like the Equinox ring from the Spire test.
+SkyPillar_Top_EventScript_ExplainCircadraSplit::
+	msgbox SkyPillar_Top_Text_CircadraSplit, MSGBOX_DEFAULT
+	gettimeofday
+	call_if_eq VAR_0x8000, TIME_NIGHT, SkyPillar_Top_EventScript_ExplainCircadraNight
+	call_if_ne VAR_0x8000, TIME_NIGHT, SkyPillar_Top_EventScript_ExplainCircadraDay
+	setflag FLAG_SAW_CIRCADRA_SPLIT
+	return
+
+SkyPillar_Top_EventScript_ExplainCircadraDay::
+	msgbox SkyPillar_Top_Text_CircadraDayForm, MSGBOX_DEFAULT
+	return
+
+SkyPillar_Top_EventScript_ExplainCircadraNight::
+	msgbox SkyPillar_Top_Text_CircadraNightForm, MSGBOX_DEFAULT
+	return
 
 @ Dreamwake: after the Elite Four Circadra waits in whichever form matches the clock.
 SkyPillar_Top_EventScript_SetCircadraNight::
@@ -241,5 +273,27 @@ SkyPillar_Top_Text_CircadraStillWaiting:
 
 SkyPillar_Top_Text_RayquazaFlewOff:
 	.string "CIRCADRA flew off toward\n"
-	.string "SOOTOPOLIS CITY…$"
+	.string "SOOTOPOLIS CITY…\p"
+	.string "As it climbed, the ring loosened.\n"
+	.string "Its golden half and its blue half\l"
+	.string "began to pull apart…$"
+
+SkyPillar_Top_Text_CircadraSplit:
+	.string "CIRCADRA is back at the SPIRE,\n"
+	.string "but it isn't a ring anymore.\p"
+	.string "Healing the cycle took all its\n"
+	.string "strength. Now it can only hold one\l"
+	.string "half of itself at a time.$"
+
+SkyPillar_Top_Text_CircadraDayForm:
+	.string "While the sun is up, CIRCADRA keeps\n"
+	.string "its Day Form, gold and wide awake.\p"
+	.string "After dark, it should rest in its\n"
+	.string "Night Form instead.$"
+
+SkyPillar_Top_Text_CircadraNightForm:
+	.string "While it's night, CIRCADRA keeps\n"
+	.string "its Night Form, blue and drowsy.\p"
+	.string "Once the sun rises, it should wake\n"
+	.string "in its Day Form instead.$"
 

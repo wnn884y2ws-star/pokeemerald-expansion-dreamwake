@@ -343,6 +343,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamPillow
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamStoneBlock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamClock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamRift;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CircadraDay;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CircadraNight;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PushableBoulderFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FossilFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ruby;
@@ -812,6 +814,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DREAM_STONE_BLOCK] = &gObjectEventGraphicsInfo_DreamStoneBlock,
     [OBJ_EVENT_GFX_DREAM_CLOCK] = &gObjectEventGraphicsInfo_DreamClock,
     [OBJ_EVENT_GFX_DREAM_RIFT] = &gObjectEventGraphicsInfo_DreamRift,
+    [OBJ_EVENT_GFX_CIRCADRA_DAY] = &gObjectEventGraphicsInfo_CircadraDay,
+    [OBJ_EVENT_GFX_CIRCADRA_NIGHT] = &gObjectEventGraphicsInfo_CircadraNight,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {
