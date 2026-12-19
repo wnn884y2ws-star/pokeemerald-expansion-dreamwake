@@ -250,10 +250,22 @@ Route120_EventScript_VisitorsObject::
 	applymovement LOCALID_ROUTE120_LINEMAN, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox Route120_Text_LinemanDoIt, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_SHRINE_ULTRA_BALLS, Route120_EventScript_AcolyteGiveUltraBalls
 	closemessage
 	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_ROUTE120_LINEMAN, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
+	return
+
+@ The acolyte gives in, once, and makes sure the saint is caught with a proper ball
+Route120_EventScript_AcolyteGiveUltraBalls::
+	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Route120_Text_AcolyteWorthyBall, MSGBOX_DEFAULT
+	giveitem ITEM_ULTRA_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setflag FLAG_RECEIVED_SHRINE_ULTRA_BALLS
+	msgbox Route120_Text_AcolyteBeGentle, MSGBOX_DEFAULT
 	return
 
 @ The turning point: both factions react, then Steven warns the player and leaves
@@ -457,6 +469,16 @@ Route120_Text_LinemanDoIt:
 	.string "kid. Ring it!\p"
 	.string "Show everyone that anything can be\n"
 	.string "woken up!$"
+
+Route120_Text_AcolyteWorthyBall:
+	.string "LULLABY ACOLYTE: …So you will wake\n"
+	.string "him no matter what I say.\p"
+	.string "Then at least do it properly.\n"
+	.string "The saint deserves a worthy ball.$"
+
+Route120_Text_AcolyteBeGentle:
+	.string "LULLABY ACOLYTE: Be gentle with him.\n"
+	.string "He hasn't been awake in a century.$"
 
 Route120_Text_PlayerRangDawnChime:
 	.string "{PLAYER} rang the DAWN CHIME!\p"
