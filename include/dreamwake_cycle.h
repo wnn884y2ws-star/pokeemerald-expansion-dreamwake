@@ -12,6 +12,7 @@ enum BrokenCycle
 };
 
 enum BrokenCycle GetBrokenCycle(void);
+bool32 IsOnSundialSpire(void);
 extern const struct BlendSettings gEndlessDaylightBlend;
 extern const struct BlendSettings gEndlessTwilightBlend;
 
