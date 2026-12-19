@@ -23,25 +23,25 @@ MagmaHideout_2F_1R_EventScript_Grunt5::
 
 MagmaHideout_2F_1R_Text_Grunt14Intro:
 	.string "What, what, what?\p"
-	.string "Only TEAM MAGMA members are supposed\n"
-	.string "to be in here!\p"
-	.string "But you're not dressed in TEAM MAGMA's\n"
-	.string "uniform…\p"
-	.string "You rouse my suspicion!\n"
-	.string "Battle with me!$"
+	.string "Only DAWNWATCH crew are allowed in\n"
+	.string "the VAULT!\p"
+	.string "But you're not wearing a hi-vis\n"
+	.string "jacket…\p"
+	.string "Safety violation! Battle with me!$"
 
 MagmaHideout_2F_1R_Text_Grunt14Defeat:
-	.string "Aiyiyi…\n"
-	.string "My pride as a TEAM MAGMA member…$"
+	.string "Aiyiyi… My pride as a DAWNWATCH\n"
+	.string "lineworker…$"
 
 MagmaHideout_2F_1R_Text_Grunt14PostBattle:
-	.string "If you suffer from chills, you should\n"
-	.string "join TEAM MAGMA.$"
+	.string "If you ever feel sleepy, you should\n"
+	.string "join the DAWNWATCH. We'll cure you\l"
+	.string "of that.$"
 
 MagmaHideout_2F_1R_Text_Grunt3Intro:
 	.string "Hold it right there!\p"
-	.string "You don't really expect me to keep\n"
-	.string "my trap shut and let you waltz by me?$"
+	.string "You don't really expect me to let you\n"
+	.string "walk past my post?$"
 
 MagmaHideout_2F_1R_Text_Grunt3Defeat:
 	.string "Ooh wow!\n"
@@ -60,8 +60,8 @@ MagmaHideout_2F_1R_Text_Grunt4Defeat:
 
 MagmaHideout_2F_1R_Text_Grunt4PostBattle:
 	.string "I've already lost.\p"
-	.string "Do I really need to keep running\n"
-	.string "around in a circle?$"
+	.string "Do I really need to keep walking my\n"
+	.string "rounds in a circle?$"
 
 MagmaHideout_2F_1R_Text_Grunt5Intro:
 	.string "Oh, oh!\n"

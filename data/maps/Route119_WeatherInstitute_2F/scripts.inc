@@ -38,8 +38,16 @@ Route119_WeatherInstitute_2F_EventScript_Grunt3::
 	msgbox Route119_WeatherInstitute_2F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
 	end
 
+@ Dreamwake: ANALYST LUX's ace is the starter the DAWNWATCH stole from Birch.
+@ If the player picked Rivetter, the Dawnwatch took Twiggit; otherwise they took Rivetter.
 Route119_WeatherInstitute_2F_EventScript_Shelly::
+	goto_if_eq VAR_STARTER_MON, 1, Route119_WeatherInstitute_2F_EventScript_LuxBokkenbark
 	trainerbattle_single TRAINER_SHELLY_WEATHER_INSTITUTE, Route119_WeatherInstitute_2F_Text_ShellyIntro, Route119_WeatherInstitute_2F_Text_ShellyDefeat, Route119_WeatherInstitute_2F_EventScript_ShellyDefeated
+	msgbox Route119_WeatherInstitute_2F_Text_ShellyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_WeatherInstitute_2F_EventScript_LuxBokkenbark::
+	trainerbattle_single TRAINER_LUX_WEATHER_INSTITUTE_BOKKENBARK, Route119_WeatherInstitute_2F_Text_ShellyIntro, Route119_WeatherInstitute_2F_Text_ShellyDefeat, Route119_WeatherInstitute_2F_EventScript_ShellyDefeated
 	msgbox Route119_WeatherInstitute_2F_Text_ShellyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -205,84 +213,104 @@ Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	end
 
 Route119_WeatherInstitute_2F_Text_Grunt2Intro:
-	.string "The INSTITUTE created a type of\n"
-	.string "POKéMON that has something to do with\l"
-	.string "the weather. We're here to take them!$"
+	.string "This INSTITUTE has years of data\n"
+	.string "on the LONG SLEEP. We're here to\l"
+	.string "box it up and haul it out!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2Defeat:
-	.string "Our plan's being spoiled by a kid?$"
+	.string "Power outage! Our plan's being shut\n"
+	.string "off by a kid?$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2PostBattle:
-	.string "If the POKéMON they made here can\n"
-	.string "control the weather freely, then we of\l"
-	.string "TEAM AQUA definitely need it!$"
+	.string "If people find out sleep can't be\n"
+	.string "engineered away, nobody'll work\l"
+	.string "double shifts anymore. That data has\l"
+	.string "to disappear!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Intro:
-	.string "We're TEAM AQUA!\n"
-	.string "We appear wherever anything rare is\l"
-	.string "found!$"
+	.string "We're the DAWNWATCH! We keep the\n"
+	.string "lights on in HOENN, day and night!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Defeat:
-	.string "You got me!$"
+	.string "You switched me off!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3PostBattle:
-	.string "You don't have any idea what we of\n"
-	.string "TEAM AQUA are working towards!\l"
-	.string "You stay out of our way!$"
+	.string "You have no idea what the\n"
+	.string "DAWNWATCH is building! Rest is\l"
+	.string "wasted life, kid!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5Intro:
-	.string "Don't tell me you're looking for that\n"
-	.string "weather POKéMON, too?\p"
-	.string "That's a no-no!\n"
-	.string "We were here to get it first!$"
+	.string "Don't tell me you're after DR.\n"
+	.string "SORREL's research, too?\p"
+	.string "No way! We clocked in here first!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5Defeat:
-	.string "Oh, will you look at my POKéMON?$"
+	.string "Oh, will you look at my POKéMON?\n"
+	.string "Totally drained…$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5PostBattle:
-	.string "Humph, so what?\n"
-	.string "What we want…\p"
-	.string "What we really want isn't here…\n"
-	.string "Ihihihihi…$"
+	.string "Humph, so what? The data's just the\n"
+	.string "start…\p"
+	.string "What we really want is something\n"
+	.string "that will wake the whole world.\l"
+	.string "Hehehe…$"
 
 Route119_WeatherInstitute_2F_Text_ShellyIntro:
-	.string "Ahahahaha!\p"
-	.string "You're going to meddle in TEAM AQUA's\n"
-	.string "affairs?\p"
-	.string "You're either absolutely fearless,\n"
-	.string "simply ignorant, or both!\p"
-	.string "You're so cute, you're disgusting!\n"
-	.string "I'll put you down, kiddy!$"
+	.string "ANALYST LUX of the DAWNWATCH.\n"
+	.string "You're interrupting a scheduled data\l"
+	.string "transfer.\p"
+	.string "Probability that a child can stop me:\n"
+	.string "low. Proceeding.$"
 
 Route119_WeatherInstitute_2F_Text_ShellyDefeat:
-	.string "Ahahahaha!\n"
-	.string "You're disgustingly strong!$"
+	.string "…Unexpected result. Recalculating.$"
 
 Route119_WeatherInstitute_2F_Text_ShellyPostBattle:
-	.string "It's bad enough to have TEAM MAGMA\n"
-	.string "blunder about, but now there's you!\p"
-	.string "What makes you want to sniff around\n"
-	.string "in our business, anyway?$"
+	.string "DR. SORREL's work says sleep is\n"
+	.string "vital. That conclusion is\l"
+	.string "inconvenient, so it must not leave\l"
+	.string "this building.\p"
+	.string "The LULLABY sleepwalk about, and\n"
+	.string "now there's you. Two variables I\l"
+	.string "didn't account for.$"
 
 Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
-	.string "We have a situation here!\p"
-	.string "A TEAM MAGMA mob just passed\n"
-	.string "the WEATHER INSTITUTE.\p"
-	.string "They appear to be headed for\n"
-	.string "MT. PYRE!$"
+	.string "ANALYST LUX! We've got a\n"
+	.string "situation!\p"
+	.string "A whole procession of LULLABY\n"
+	.string "acolytes just passed the\l"
+	.string "INSTITUTE, singing.\p"
+	.string "They're headed for MT. PYRE!$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	.string "What?!\p"
-	.string "We can't waste any more time here!\n"
-	.string "We have to hurry to MT. PYRE, too!\p"
-	.string "Ahahahaha!\n"
-	.string "TEAM MAGMA, just you wait!$"
+	.string "The LULLABY? Then they're after\n"
+	.string "the treasures on MT. PYRE.\p"
+	.string "Abort the transfer. All crews to MT.\n"
+	.string "PYRE. The DIRECTOR wants the\l"
+	.string "DAWN EMBER before they can touch\l"
+	.string "it.$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
-	.string "Thanks!\n"
-	.string "Thanks to you, we're safe!\p"
-	.string "It might be an odd way of thanking you,\n"
-	.string "but take this POKéMON.$"
+	.string "DR. SORREL: Thank you! I'm SORREL,\n"
+	.string "the head of research here. You\l"
+	.string "saved ten years of work.\p"
+	.string "Ten years ago, the LONG SLEEP\n"
+	.string "swept across HOENN. Hundreds of\l"
+	.string "people fell asleep and never woke.\p"
+	.string "A small hospice order cared for the\n"
+	.string "sleepers. They became the LULLABY,\l"
+	.string "and now they believe sleep forever is\l"
+	.string "a mercy.\p"
+	.string "The power company worked around\n"
+	.string "the clock to keep the hospitals\l"
+	.string "running. They became the\l"
+	.string "DAWNWATCH, and now they think\l"
+	.string "rest is weakness.\p"
+	.string "Both started out doing good. My\n"
+	.string "research is trying to find a real\l"
+	.string "cure.\p"
+	.string "It might be an odd way of thanking\n"
+	.string "you, but please take this POKéMON.$"
 
 @ Unused
 Route119_WeatherInstitute_2F_Text_NoRoomForPokemon:

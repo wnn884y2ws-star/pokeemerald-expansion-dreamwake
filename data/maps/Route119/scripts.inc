@@ -564,12 +564,16 @@ Route119_Text_ScottYouWonAtFortreeGym:
 	.string "… … … … … Click!$"
 
 Route119_Text_StayAwayFromWeatherInstitute:
-	.string "We're standing lookout here.\p"
-	.string "Hey, you! Stay away from the WEATHER\n"
-	.string "INSTITUTE. It's not safe.$"
+	.string "DAWNWATCH crew on site. We're on\n"
+	.string "lookout shift.\p"
+	.string "Hey, you! Stay away from the\n"
+	.string "WEATHER INSTITUTE. It's a\l"
+	.string "hard-hat zone right now.$"
 
 Route119_Text_DontGoNearWeatherInstitute:
-	.string "Lookout duty is surprisingly boring.\p"
+	.string "Lookout shift is so boring… Fourth\n"
+	.string "thermos of coffee and it's not even\l"
+	.string "noon.\p"
 	.string "Hey, you! Please don't go near the\n"
 	.string "WEATHER INSTITUTE.$"
 

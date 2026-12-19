@@ -35,7 +35,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1, SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle
 	waitmovement 0
 	msgbox SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_GRUNT_MUSEUM_2, SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat
+	call Dreamwake_EventScript_BattleMorphaMuseum
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1, SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated
 	waitmovement 0
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1, Common_Movement_WalkInPlaceFasterDown
@@ -86,6 +86,17 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	fadescreen FADE_FROM_BLACK
 	release
 	end
+
+@ Dreamwake: SISTER MORPHA's ace is the starter the LULLABY stole from Birch.
+@ If the player picked Embrit, the Lullaby took Twiggit; otherwise they took Embrit.
+Dreamwake_EventScript_BattleMorphaMuseum::
+	goto_if_eq VAR_STARTER_MON, 0, Dreamwake_EventScript_BattleMorphaMuseumBokkenbark
+	trainerbattle_no_intro TRAINER_GRUNT_MUSEUM_2, SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat
+	return
+
+Dreamwake_EventScript_BattleMorphaMuseumBokkenbark::
+	trainerbattle_no_intro TRAINER_MORPHA_MUSEUM_BOKKENBARK, SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat
+	return
 
 SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch::
 	setvar VAR_REGISTER_BIRCH_STATE, 1
@@ -278,71 +289,74 @@ SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:
 	.string "We can prepare for our expedition now.$"
 
 SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:
-	.string "Hehehe, hold it!\n"
-	.string "We'll take those parts!$"
+	.string "Shh… Please hold still. We'll be\n"
+	.string "taking those parts.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
-	.string "CAPT. STERN: Wh-what?\n"
-	.string "Who are you people?$"
+	.string "CAPT. STERN: Wh-what? Who are you\n"
+	.string "people?$"
 
 SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua:
-	.string "We're TEAM AQUA!\p"
-	.string "Our BOSS wants those parts!\n"
-	.string "Shut your yap and fork them over!$"
+	.string "We are the LULLABY.\p"
+	.string "Your submarine can carry us down to\n"
+	.string "where the deepest dreams sleep.\l"
+	.string "Please hand over the parts quietly.$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:
-	.string "Awaaaah!\n"
-	.string "A kid beat me!$"
+	.string "Oh… A child woke me right up…$"
 
 SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious:
-	.string "Oh, man, what a disaster…\n"
-	.string "The BOSS is going to be furious…$"
+	.string "Oh dear… MATRON LETHE will be so\n"
+	.string "disappointed in me…$"
 
 SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis:
-	.string "Humph, sniveling wimp!\n"
-	.string "Let me take care of this!$"
+	.string "SISTER MORPHA: Shh, it's all right.\n"
+	.string "Step back, dear. I'll take care of\l"
+	.string "this.\p"
+	.string "You have such a kind face. You'd\n"
+	.string "make a wonderful nurse in the\l"
+	.string "LULLABY, you know.\p"
+	.string "But I can't let you wake us from this\n"
+	.string "dream. Not yet.$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:
-	.string "What?!\n"
-	.string "I lost, too!$"
+	.string "SISTER MORPHA: Oh my… Even this\n"
+	.string "child you raised for me…$"
 
 SlateportCity_OceanicMuseum_2F_Text_MeddlingKid:
-	.string "Now what? If we don't get the parts,\n"
-	.string "we're in for it!\p"
-	.string "Arrgh, I didn't count on being meddled\n"
-	.string "with by some meddling kid!$"
+	.string "SISTER MORPHA: Without those\n"
+	.string "parts, we can't reach the deep sea…\p"
+	.string "You fight like someone who has never\n"
+	.string "needed to rest. How sad.$"
 
 SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong:
-	.string "I came to see what was taking so\n"
-	.string "long to snatch some parts, and you\l"
-	.string "simps are held up by a mere child?$"
+	.string "Shh… MORPHA, my dear. You're taking\n"
+	.string "so long, and you look so tired.$"
 
 SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
-	.string "We are TEAM AQUA,\n"
-	.string "and we love the sea!\p"
-	.string "And I am TEAM AQUA's leader,\n"
-	.string "ARCHIE!\p"
-	.string "What makes you interfere with us?\p"
-	.string "…No! You can't be!\n"
-	.string "You're not one of TEAM MAGMA?\p"
-	.string "Wait, that can't be right.\n"
-	.string "You're not dressed for the part.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "POKéMON, people… All life depends on\n"
-	.string "the sea.\p"
-	.string "So, TEAM AQUA is dedicated to\n"
-	.string "the expansion of the sea.\p"
-	.string "Don't you agree? What we are doing\n"
-	.string "is a magnificent undertaking.\p"
-	.string "Ah, fine…\n"
-	.string "You're still too young to understand\l"
-	.string "our noble objective.\p"
-	.string "But, I warn you, don't even consider\n"
-	.string "interfering with our plans again.\p"
-	.string "The consequences will cost you\n"
-	.string "dearly!\p"
-	.string "And don't you forget it!$"
+	.string "I am LETHE, MATRON of the\n"
+	.string "LULLABY.\p"
+	.string "And you must be the little one who\n"
+	.string "keeps waking my children.\p"
+	.string "…You're not with the DAWNWATCH,\n"
+	.string "are you? No… You have far too much\l"
+	.string "light in your eyes.\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Ten years ago, the LONG SLEEP took\n"
+	.string "hundreds of people in HOENN. My\l"
+	.string "husband and my daughter among them.\p"
+	.string "I cared for them. And I learned\n"
+	.string "something. They were at peace. Far\l"
+	.string "happier than the waking world ever\l"
+	.string "let them be.\p"
+	.string "So the LULLABY will give that peace\n"
+	.string "to everyone. All of HOENN will sleep,\l"
+	.string "and dream, and never hurt again.\p"
+	.string "You're too young to understand.\n"
+	.string "That's all right.\p"
+	.string "But please don't stand in our way\n"
+	.string "again. I would hate to have to sing\l"
+	.string "you to sleep.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 	.string "CAPT. STERN: You're…\n"

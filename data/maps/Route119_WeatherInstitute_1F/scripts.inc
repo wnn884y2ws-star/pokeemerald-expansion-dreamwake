@@ -69,32 +69,34 @@ Route119_WeatherInstitute_1F_EventScript_Grunt4::
 	end
 
 Route119_WeatherInstitute_1F_Text_Grunt1Intro:
-	.string "The BOSS got interested in\n"
-	.string "the research they have going here,\l"
-	.string "so he sent us out.\p"
-	.string "You quit meddling!$"
+	.string "DIRECTOR DAWSON wants the sleep\n"
+	.string "research they've got going here.\l"
+	.string "ANALYST LUX is upstairs collecting\l"
+	.string "it now.\p"
+	.string "Clock out, kid! You're not on this\n"
+	.string "shift!$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1Defeat:
-	.string "Blast it…\n"
-	.string "Blasted by a kid…$"
+	.string "Blown fuse… Tripped by a kid…$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1PostBattle:
-	.string "Our BOSS knows everything.\p"
-	.string "But I'm just a GRUNT. What would I know\n"
-	.string "about what he's thinking?$"
+	.string "The DIRECTOR never sleeps. He's\n"
+	.string "always three steps ahead.\p"
+	.string "I'm just a lineman, though. I do what\n"
+	.string "the work order says.$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Intro:
-	.string "Huh?\n"
-	.string "What's a kid doing here?$"
+	.string "Huh? Who scheduled a kid on this\n"
+	.string "shift?$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Defeat:
-	.string "Huh?\n"
-	.string "I lost?!$"
+	.string "Huh? I lost?! I need more coffee!$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4PostBattle:
-	.string "Oh, no…\n"
-	.string "I'll catch an earful for losing to a kid…\p"
-	.string "I should just take a nap in the bed…$"
+	.string "Oh, no… The DIRECTOR's going to\n"
+	.string "write me up…\p"
+	.string "Ugh, that bed looks so comfy. No! A\n"
+	.string "DAWNWATCH lineman never naps!$"
 
 Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs:
 	.string "While I was sleeping, everyone went\n"
@@ -122,10 +124,11 @@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "heavy rain lately…$"
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
-	.string "Hello!\n"
-	.string "We've been saved by your actions!\p"
-	.string "What I don't understand is what on\n"
-	.string "earth the AQUAS were up to.$"
+	.string "Hello! We've been saved by your\n"
+	.string "actions!\p"
+	.string "What I don't understand is why the\n"
+	.string "DAWNWATCH would want our sleep\l"
+	.string "research. They're a power company!$"
 
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 	.string "There's a bed…\n"

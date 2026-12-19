@@ -541,19 +541,19 @@ LilycoveCity_Text_BrendanYouGoingToBattleFrontier:
 	.string "Well, anyway, hang in there!$"
 
 LilycoveCity_Text_MovedLootIntoHideoutToday:
-	.string "Fufufu…\p"
-	.string "We moved more loot into our secret\n"
-	.string "HIDEOUT today…\p"
-	.string "Wh-who are you?!\n"
-	.string "I was just talking to myself!$"
+	.string "Shh…\p"
+	.string "We moved more blankets and sleeping\n"
+	.string "draughts into the SANCTUM today…\p"
+	.string "Wh-who are you?! I was just talking\n"
+	.string "in my sleep!$"
 
 LilycoveCity_Text_ChanceToDoBigThings:
-	.string "I'm just a GRUNT, so I don't know what\n"
-	.string "the BOSS is thinking…\p"
-	.string "But being on TEAM AQUA, I know I'll get\n"
-	.string "the chance to do big things!\p"
-	.string "Wh-who are you?!\n"
-	.string "I was just talking to myself!$"
+	.string "I'm just an acolyte, so I don't know\n"
+	.string "what the MATRON is thinking…\p"
+	.string "But in the LULLABY, I know I'll help\n"
+	.string "everyone sleep peacefully!\p"
+	.string "Wh-who are you?! I was just talking\n"
+	.string "in my sleep!$"
 
 LilycoveCity_Text_DontGoNearCaveInCove:
 	.string "Hey, you!\p"
@@ -562,9 +562,9 @@ LilycoveCity_Text_DontGoNearCaveInCove:
 	.string "I'm an adult, so you just listen to me!$"
 
 LilycoveCity_Text_IfWorldBecomesOurs:
-	.string "If this whole wide world becomes ours,\n"
-	.string "TEAM AQUA's, it will be a happier\l"
-	.string "place for POKéMON, too.$"
+	.string "Once the whole world is asleep, it will\n"
+	.string "be a gentler place for POKéMON,\l"
+	.string "too.$"
 
 LilycoveCity_Text_WailmerLeapOutOfWater:
 	.string "There! WAILMER!\n"
@@ -601,24 +601,27 @@ LilycoveCity_Text_ImFromKanto:
 	.string "only in this area?$"
 
 LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
-	.string "TEAM AQUA's been training their\n"
-	.string "WAILMER in the cove.\p"
+	.string "The LULLABY's WAILMER have been\n"
+	.string "napping in the cove.\p"
 	.string "We SAILORS can't get our boats out\n"
-	.string "to sea with them in the way!$"
+	.string "to sea with them snoring in the way!$"
 
 LilycoveCity_Text_SomeonePuntedTeamAquaOut:
 	.string "Ahoy, did you know?\p"
-	.string "Someone punted TEAM AQUA out of\n"
-	.string "the way for us!\p"
-	.string "That got the WAILMER out of the cove,\n"
-	.string "so we can get our boats out again.$"
+	.string "Someone woke the LULLABY right up\n"
+	.string "for us!\p"
+	.string "That got the WAILMER out of the\n"
+	.string "cove, so we can get our boats out\l"
+	.string "again.$"
 
 LilycoveCity_Text_SomeoneStoleMyPokemon:
-	.string "I was taking a relaxing snooze at the\n"
-	.string "seaside inn to the sound of waves…\p"
+	.string "I was taking a relaxing snooze at\n"
+	.string "the seaside inn to the sound of\l"
+	.string "waves…\p"
 	.string "When someone stole my POKéMON!\p"
-	.string "Who's the abductor?\n"
-	.string "TEAM AQUA? Is it TEAM AQUA?$"
+	.string "Who would do that? The LULLABY?\n"
+	.string "Did they think it would sleep better\l"
+	.string "with them?$"
 
 LilycoveCity_Text_MissingPokemonCameBack:
 	.string "My missing POKéMON…\n"
@@ -646,20 +649,20 @@ LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
 LilycoveCity_Text_TeamAquaRenovatedCavern:
 	.string "Hm, you know of the peculiar cavern\n"
 	.string "in this cove?\p"
-	.string "That had been a natural formation,\n"
-	.string "but then that TEAM AQUA lot came\l"
-	.string "along and made their renovations.\p"
-	.string "They call themselves\n"
-	.string "the “nature-loving TEAM AQUA”!\p"
-	.string "But what they do and what they say\n"
-	.string "don't match at all!$"
+	.string "It was a natural formation, until\n"
+	.string "that LULLABY lot moved in and\l"
+	.string "turned it into a “dream hospice.”\p"
+	.string "They say they're caring for the\n"
+	.string "sick!\p"
+	.string "But nobody who goes in ever seems to\n"
+	.string "come back out awake!$"
 
 LilycoveCity_Text_TeamAquaLotGoneForGood:
 	.string "That cave in the cove…\p"
-	.string "I didn't notice it right away,\n"
-	.string "but it's completely empty now.\p"
-	.string "That TEAM AQUA lot, they must\n"
-	.string "have gone away for good.$"
+	.string "I didn't notice it right away, but\n"
+	.string "it's completely empty now.\p"
+	.string "That LULLABY lot must have gone\n"
+	.string "away for good.$"
 
 LilycoveCity_Text_CitySign:
 	.string "LILYCOVE CITY\p"

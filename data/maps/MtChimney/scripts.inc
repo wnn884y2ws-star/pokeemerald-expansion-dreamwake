@@ -542,103 +542,107 @@ MtChimney_EventScript_SawyerRematch::
 	end
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
-	.string "The power contained in the METEORITE…\p"
-	.string "By amplifying its power with this\n"
-	.string "machine, MT. CHIMNEY's volcanic\l"
-	.string "activity will instantly intensify…\p"
-	.string "Its energy will grow deep inside\n"
-	.string "the crater and…\l"
-	.string "Fufufu…$"
+	.string "The power contained in the\n"
+	.string "METEORITE…\p"
+	.string "Fed through the DAYBREAK ENGINE,\n"
+	.string "it will draw the heat of MT.\l"
+	.string "CHIMNEY up into a second sun…\p"
+	.string "A light that never sets. No one will\n"
+	.string "ever have to sleep again… Fufufu…$"
 
 MtChimney_Text_MaxieIntro:
-	.string "MAXIE: Hm?\n"
-	.string "Who are you?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "I'd heard ARCHIE bemoaning a child\n"
-	.string "who's been meddling in TEAM AQUA's\l"
-	.string "affairs.\p"
-	.string "It must be you he meant.\p"
-	.string "Humph! So you're thinking of\n"
-	.string "interfering with us, TEAM MAGMA?\p"
-	.string "Now you listen.\n"
-	.string "Long ago, living things used the\l"
-	.string "land to live and grow.\p"
-	.string "That is why land is all important!\n"
-	.string "It is the cradle of all!\p"
-	.string "That is why TEAM MAGMA is dedicated\n"
-	.string "to the expansion of the land mass.\p"
-	.string "It is for further advancement of\n"
+	.string "DAWSON: Hm? Who are you?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "The LULLABY's MATRON has been\n"
+	.string "murmuring about a child who keeps\l"
+	.string "waking her acolytes.\p"
+	.string "It must be you she meant.\p"
+	.string "So. You intend to clock in against\n"
+	.string "the DAWNWATCH?\p"
+	.string "Listen. Ten years ago, the LONG\n"
+	.string "SLEEP took hundreds of people. I\l"
+	.string "kept every hospital in HOENN lit. I\l"
+	.string "didn't sleep for weeks.\p"
+	.string "And I learned that sleep is nothing\n"
+	.string "but lost time. A third of every life,\l"
+	.string "thrown away.\p"
+	.string "That is why the DAWNWATCH will\n"
+	.string "light HOENN so it never has to rest\l"
+	.string "again.\p"
+	.string "It is for the advancement of\n"
 	.string "humankind and POKéMON!\p"
 	.string "And for that, we need the power of\n"
-	.string "what sleeps within this mountain…\p"
+	.string "what sleeps beyond the dawn…\p"
 	.string "Oh! There was no need for you to\n"
 	.string "learn that much.\p"
-	.string "But, no matter!\n"
-	.string "I'll teach you the consequences of\l"
-	.string "meddling in our grand design!$"
+	.string "But, no matter! I'll teach you the\n"
+	.string "cost of slowing down progress!$"
 
 MtChimney_Text_MaxieDefeat:
 	.string "What?!\p"
-	.string "I, MAXIE, was caught off guard?!$"
+	.string "I, DAWSON, was outworked?!$"
 
 MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
-	.string "MAXIE: But, enough.\n"
-	.string "I will back off this time.\p"
-	.string "But don't think that this is the last\n"
-	.string "you've seen of TEAM MAGMA.\p"
+	.string "DAWSON: Enough. I will shut down\n"
+	.string "for now.\p"
+	.string "But don't think this is the last\n"
+	.string "you've seen of the DAWNWATCH.\p"
 	.string "Fufufu…\p"
 	.string "Even without the METEORITE, if we\n"
-	.string "obtain that ORB… Fufufu…$"
+	.string "obtain the DAWN EMBER… Fufufu…$"
 
 MtChimney_Text_TabithaIntro:
-	.string "Hehehe!\p"
-	.string "So you've come all the way here!\p"
-	.string "But you're too late!\n"
-	.string "I've already delivered the METEORITE\l"
-	.string "from METEOR FALLS to the BOSS!$"
+	.string "Hahaha! FOREMAN BRAM, night\n"
+	.string "shift, at your service!\p"
+	.string "You came all the way up here? But\n"
+	.string "you're too late! I already hauled\l"
+	.string "the METEORITE from METEOR FALLS\l"
+	.string "to the DIRECTOR!$"
 
 MtChimney_Text_TabithaDefeat:
-	.string "Hehehe…\p"
-	.string "Even though I've lost, if our leader\n"
-	.string "awakens that thing…$"
+	.string "Hahaha… Out of steam!\p"
+	.string "Even if I've lost, once the\n"
+	.string "DIRECTOR fires up the engine…$"
 
 MtChimney_Text_TabithaPostBattle:
-	.string "BOSS, hurry!\n"
-	.string "Give it the METEORITE's energy!\p"
-	.string "Hehehe…$"
+	.string "DIRECTOR, hurry! Feed it the\n"
+	.string "METEORITE's energy!\p"
+	.string "Hahaha…$"
 
 MtChimney_Text_Grunt2Intro:
-	.string "We of TEAM MAGMA are working hard for\n"
+	.string "We of the DAWNWATCH work hard for\n"
 	.string "everyone's sake.\p"
-	.string "Like, if that thing's power made more\n"
-	.string "land, there'd be more places to live.\p"
+	.string "Like, if nobody needed to sleep,\n"
+	.string "think how much more we'd all get\l"
+	.string "done!\p"
 	.string "Everyone'd be happy!$"
 
 MtChimney_Text_Grunt2Defeat:
-	.string "Hunh?\n"
-	.string "What do you mean I lost?$"
+	.string "Hunh? What do you mean I lost?$"
 
 MtChimney_Text_Grunt2PostBattle:
-	.string "Our BOSS says, “It will make everyone\n"
-	.string "happy.”\p"
+	.string "The DIRECTOR says, “It will make\n"
+	.string "everyone happy.”\p"
 	.string "But why does everyone keep getting\n"
 	.string "in our way?$"
 
 MtChimney_Text_Grunt1Intro:
-	.string "If there were more land, I'd be able\n"
-	.string "to get a big house of my own!\p"
-	.string "I'm going to build it on hardened lava!$"
+	.string "With no more nights, I could work\n"
+	.string "double shifts every day! I'd be\l"
+	.string "rich!\p"
+	.string "I'm going to buy a house I'll never\n"
+	.string "have to sleep in!$"
 
 MtChimney_Text_Grunt1Defeat:
-	.string "My dream of a big house…$"
+	.string "My dream of a big house… Wait, I'm\n"
+	.string "not supposed to dream.$"
 
 MtChimney_Text_Grunt1PostBattle:
-	.string "A kid like you, you ought to be\n"
-	.string "splashing about in the waves!$"
+	.string "A kid like you ought to be home\n"
+	.string "tucked into bed!$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	.string "That annoying TEAM AQUA…\n"
+	.string "Those sleepy LULLABY acolytes…\n"
 	.string "They always mess with our plans!$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
@@ -650,10 +654,10 @@ MtChimney_Text_YouBetterNotMessWithUs:
 	.string "for the benefit of everyone!$"
 
 MtChimney_Text_AquasNameSimilar:
-	.string "We're TEAM MAGMA!\p"
-	.string "They're TEAM AQUA!\p"
-	.string "It totally annoys me that they'd\n"
-	.string "use a name like ours!$"
+	.string "We're the DAWNWATCH!\p"
+	.string "They're the LULLABY!\p"
+	.string "They keep singing at us! It's so\n"
+	.string "hard to stay awake!$"
 
 MtChimney_Text_DouseThemInFire:
 	.string "Yeah!\n"
@@ -666,47 +670,47 @@ MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
 
 MtChimney_Text_ArchieGoStopTeamMagma:
-	.string "ARCHIE: Grr, {PLAYER}!\n"
-	.string "I should've guessed you'd show up!\p"
-	.string "See for yourself what the fanatics\n"
-	.string "of TEAM MAGMA are up to!\p"
-	.string "They're trying to inject the stolen\n"
-	.string "METEORITE's power into the volcano!\p"
-	.string "Doing something like that will cause\n"
-	.string "the volcano's eruption!$"
+	.string "LETHE: Shh, {PLAYER}. I thought\n"
+	.string "you might come.\p"
+	.string "See for yourself what the\n"
+	.string "DAWNWATCH is doing.\p"
+	.string "They're feeding the stolen\n"
+	.string "METEORITE into that machine to\l"
+	.string "make a sun that never sets.\p"
+	.string "No one in HOENN would ever rest\n"
+	.string "again!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
-	.string "ARCHIE: Grrr…\p"
-	.string "I want to stop that MAXIE,\n"
-	.string "but I can't!\p"
-	.string "Not when I have my hands full battling\n"
-	.string "three opponents at once!$"
+	.string "LETHE: Oh dear…\p"
+	.string "I want to stop DAWSON, but I can't!\p"
+	.string "Not while I'm holding off three of\n"
+	.string "his linemen at once!$"
 
 MtChimney_Text_ArchieThankYou:
-	.string "ARCHIE: {PLAYER}!\n"
-	.string "Thank you!\p"
-	.string "With your help, we thwarted TEAM\n"
-	.string "MAGMA's destructive plan!\p"
-	.string "But… You…\n"
-	.string "Whose side are you on?\p"
-	.string "Ah, it doesn't matter.\p"
-	.string "We will remain vigilant and keep up\n"
-	.string "our pursuit of TEAM MAGMA.\p"
-	.string "{PLAYER}, we shall meet again!$"
+	.string "LETHE: {PLAYER}! Thank you, little\n"
+	.string "one.\p"
+	.string "With your help, the DAWNWATCH's\n"
+	.string "engine has gone dark.\p"
+	.string "But… whose side are you truly on?\p"
+	.string "Ah, it doesn't matter. Sleep on it.\p"
+	.string "The LULLABY will keep watch over\n"
+	.string "DAWSON.\p"
+	.string "{PLAYER}, we will meet again.$"
 
 MtChimney_Text_MagmaOutnumbersUs:
-	.string "Darn… TEAM MAGMA outnumbers us!\n"
-	.string "We can't keep up with them!$"
+	.string "Shh… There are too many\n"
+	.string "DAWNWATCH! We can't sing loud\l"
+	.string "enough!$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
 	.string "If they expand the land, there'll be\n"
 	.string "less habitats for WATER POKéMON!$"
 
 MtChimney_Text_MagmasNameSimilar:
-	.string "We're TEAM AQUA!\p"
-	.string "They're TEAM MAGMA!\p"
-	.string "It burns me up that they'd use such\n"
-	.string "a confusing name!$"
+	.string "We're the LULLABY!\p"
+	.string "They're the DAWNWATCH!\p"
+	.string "They're so loud. Don't they ever get\n"
+	.string "tired?$"
 
 MtChimney_Text_Bushaa:
 	.string "Bushaa!$"
@@ -727,19 +731,20 @@ MtChimney_Text_OhFineThen:
 	.string "Oh, fine then.$"
 
 MtChimney_Text_MeteoriteFittedOnMachine:
-	.string "A METEORITE is fitted on a mysterious\n"
-	.string "machine…\p"
+	.string "A METEORITE is fitted on the\n"
+	.string "DAYBREAK ENGINE…\p"
 	.string "The machine seems to be storing\n"
 	.string "energy in the METEORITE.$"
 
 MtChimney_Text_RemoveTheMeteorite:
-	.string "A METEORITE is fitted on a mysterious\n"
-	.string "machine…\p"
-	.string "Do you want to remove the METEORITE?$"
+	.string "A METEORITE is fitted on the\n"
+	.string "DAYBREAK ENGINE…\p"
+	.string "Do you want to remove the\n"
+	.string "METEORITE?$"
 
 MtChimney_Text_PlayerRemovedMeteorite:
-	.string "{PLAYER} removed the METEORITE from\n"
-	.string "the mysterious machine.$"
+	.string "{PLAYER} removed the METEORITE\n"
+	.string "from the DAYBREAK ENGINE.$"
 
 MtChimney_Text_PlayerLeftMeteorite:
 	.string "{PLAYER} left the METEORITE where\n"

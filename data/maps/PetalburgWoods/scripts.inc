@@ -331,8 +331,11 @@ PetalburgWoods_Text_IWasGoingToAmbushYou:
 	.string "I got sick of waiting, so here I am!$"
 
 PetalburgWoods_Text_HandOverThosePapers:
-	.string "You! DEVON RESEARCHER!\p"
-	.string "Hand over those papers!$"
+	.string "Shh… DEVON RESEARCHER, you look\n"
+	.string "so tired.\p"
+	.string "Come with me to the LULLABY\n"
+	.string "SANCTUM. You can rest there… and\l"
+	.string "leave those papers with me.$"
 
 PetalburgWoods_Text_YouHaveToHelpMe:
 	.string "Aiyeeeh!\p"
@@ -340,24 +343,23 @@ PetalburgWoods_Text_YouHaveToHelpMe:
 	.string "You've got to help me, please!$"
 
 PetalburgWoods_Text_NoOneCrossesTeamAqua:
-	.string "Hunh? What do you think you're doing?\n"
-	.string "What, you're going to protect him?\p"
-	.string "No one who crosses TEAM AQUA\n"
-	.string "gets any mercy, not even a kid!\p"
-	.string "Come on and battle me!$"
+	.string "Shh! You'll wake the whole forest.\p"
+	.string "He works himself ragged. We only\n"
+	.string "want to give him a long, gentle rest.\p"
+	.string "If you won't let him sleep, then I'll\n"
+	.string "have to put you to sleep first!$"
 
 PetalburgWoods_Text_YoureKiddingMe:
 	.string "You're kidding me! You're tough!$"
 
 PetalburgWoods_Text_YouveGotSomeNerve:
-	.string "Grrr… You've got some nerve\n"
-	.string "meddling with TEAM AQUA!\l"
-	.string "Come on and battle me again!\p"
-	.string "I wish I could say that, but I'm out of\n"
-	.string "POKéMON…\p"
-	.string "And, hey, we of TEAM AQUA are also\n"
-	.string "after something in RUSTBORO.\p"
-	.string "I'll let you go today!$"
+	.string "Oh… You're stronger than you look.\n"
+	.string "The LULLABY will remember you.\p"
+	.string "I'd sing you to sleep and try again,\n"
+	.string "but my POKéMON are all worn out…\p"
+	.string "Never mind. The LULLABY has other\n"
+	.string "business in RUSTBORO.\p"
+	.string "Rest well, little one.$"
 
 PetalburgWoods_Text_ThatWasAwfullyClose:
 	.string "Whew…\n"
@@ -368,9 +370,8 @@ PetalburgWoods_Text_ThatWasAwfullyClose:
 	.string "my thanks!$"
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
-	.string "Didn't that TEAM AQUA thug say\n"
-	.string "they were after something in\l"
-	.string "RUSTBORO, too?$"
+	.string "Did that LULLABY acolyte say they\n"
+	.string "had business in RUSTBORO, too?$"
 
 PetalburgWoods_Text_ICantBeWastingTime:
 	.string "Uh-oh! It's a crisis!\n"

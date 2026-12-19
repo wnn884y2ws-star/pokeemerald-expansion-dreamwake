@@ -424,26 +424,26 @@ RusturfTunnel_Text_Peeko:
 	.string "PEEKO: Pii pihyoh!$"
 
 RusturfTunnel_Text_GruntIntro:
-	.string "Grah, keelhaul it all!\p"
-	.string "That hostage POKéMON turned out to\n"
-	.string "be worthless!\p"
-	.string "And to think I made a getaway…\n"
-	.string "In this tunnel to nowhere!\p"
-	.string "Hey! You!\n"
-	.string "So you want to battle me?$"
+	.string "Shh, shh… Hush now…\p"
+	.string "That hostage POKéMON wouldn't stop\n"
+	.string "squawking. Not one wink of sleep!\p"
+	.string "And now I'm stuck in a tunnel that\n"
+	.string "goes nowhere!\p"
+	.string "You! Did you come to take me back to\n"
+	.string "the waking world?$"
 
 RusturfTunnel_Text_GruntDefeat:
-	.string "Urrrggh! My career in crime comes to\n"
-	.string "a dead end!$"
+	.string "Oh… I think I need a nap.$"
 
 RusturfTunnel_Text_GruntTakePackage:
-	.string "This is plain not right…\p"
-	.string "The BOSS told me this would be a\n"
-	.string "slick-and-easy job to pull.\p"
-	.string "All I had to do was steal some package\n"
-	.string "from DEVON.\p"
-	.string "Tch!\n"
-	.string "You want it back that badly, take it!$"
+	.string "This isn't how it was supposed to go…\p"
+	.string "MATRON LETHE said it would be a\n"
+	.string "quiet, easy job.\p"
+	.string "All I had to do was take DEVON's new\n"
+	.string "sound emitter. With it, we could sing\l"
+	.string "all of HOENN to sleep.\p"
+	.string "Fine! If you want it back so badly,\n"
+	.string "take it!$"
 
 RusturfTunnel_Text_PeekoGladToSeeYouSafe:
 	.string "PEEKO!\n"
