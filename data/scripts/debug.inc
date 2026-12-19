@@ -392,7 +392,7 @@ Debug_EventScript_Script_6::
 	clearflag FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING
 	callnative Debug_Dreamwake_SetClockHour
 	.byte 22
-	warp MAP_PETALBURG_WOODS, 34, 9
+	warp MAP_PETALBURG_WOODS, 34, 10
 	waitstate
 	release
 	end
@@ -452,7 +452,7 @@ Debug_EventScript_Script_8::
 	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoWard
 	msgbox Debug_Text_Dreamwake_GoSaint, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoSaint
-	warp MAP_MT_PYRE_SUMMIT, 23, 9
+	warp MAP_MT_PYRE_SUMMIT, 25, 9
 	waitstate
 	release
 	end
@@ -492,19 +492,19 @@ Debug_EventScript_Dreamwake_StealOrbs::
 	return
 
 Debug_EventScript_Dreamwake_GoSundial::
-	warp MAP_ROUTE111, 29, 88
+	warp MAP_ROUTE111, 27, 89
 	waitstate
 	release
 	end
 
 Debug_EventScript_Dreamwake_GoWard::
-	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6
+	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 6, 5
 	waitstate
 	release
 	end
 
 Debug_EventScript_Dreamwake_GoSaint::
-	warp MAP_ROUTE120, 36, 90
+	warp MAP_ROUTE120, 36, 87
 	waitstate
 	release
 	end

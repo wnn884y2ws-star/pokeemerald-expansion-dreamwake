@@ -80,6 +80,21 @@ DreamRealm_EventScript_RiftTooDeep::
 	releaseall
 	end
 
+@ A rift in the real world. It is always faintly visible; the Lucid Lens opens it at night.
+DreamRealm_EventScript_RealRift::
+	lockall
+	checkitem ITEM_LUCID_LENS
+	goto_if_eq VAR_RESULT, FALSE, DreamRealm_EventScript_RealRiftNoLens
+	msgbox DreamRealm_Text_RealRiftUseLens, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
+	callnative DreamRealm_GetRiftAtPlayer
+	goto DreamRealm_EventScript_LensAtRift
+
+DreamRealm_EventScript_RealRiftNoLens::
+	msgbox DreamRealm_Text_RealRiftNoLens, MSGBOX_DEFAULT
+	releaseall
+	end
+
 @ The rift you came in through. Touching it wakes you up.
 DreamRealm_EventScript_RiftObject::
 	lock
@@ -118,25 +133,25 @@ DreamRealm_EventScript_WakeAtRift::
 
 DreamRealm_EventScript_WakeInPetalburgWoods::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
-	warp MAP_PETALBURG_WOODS, 34, 9
+	warp MAP_PETALBURG_WOODS, 34, 10
 	waitstate
 	end
 
 DreamRealm_EventScript_WakeAtDesertRuins::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
-	warp MAP_ROUTE111, 29, 88
+	warp MAP_ROUTE111, 27, 89
 	waitstate
 	end
 
 DreamRealm_EventScript_WakeInSleepInstitute::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
-	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6
+	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 6, 5
 	waitstate
 	end
 
 DreamRealm_EventScript_WakeAtDozecubShrine::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
-	warp MAP_ROUTE120, 36, 90
+	warp MAP_ROUTE120, 36, 87
 	waitstate
 	end
 
@@ -148,7 +163,7 @@ DreamRealm_EventScript_WakeInClinic::
 
 DreamRealm_EventScript_WakeOnMtPyre::
 	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
-	warp MAP_MT_PYRE_SUMMIT, 23, 9
+	warp MAP_MT_PYRE_SUMMIT, 25, 9
 	waitstate
 	end
 
@@ -181,3 +196,14 @@ DreamRealm_Text_RiftObject:
 DreamRealm_Text_DreamObject:
 	.string "It drifts a little, as if it isn't\n"
 	.string "quite sure it's really here.$"
+
+DreamRealm_Text_RealRiftUseLens:
+	.string "The air here shimmers, like heat over\n"
+	.string "a road at night.\p"
+	.string "Look through the LUCID LENS?$"
+
+DreamRealm_Text_RealRiftNoLens:
+	.string "The air here shimmers, like heat over\n"
+	.string "a road at night.\p"
+	.string "Something is on the other side, but\n"
+	.string "you can't quite see it.$"
