@@ -100,6 +100,20 @@ TEST("Circadra's Day and Night forms keep its types and total but swap Attack an
     EXPECT_EQ(SpeciesToNationalPokedexNum(SPECIES_CIRCADRA_NIGHT), NATIONAL_DEX_CIRCADRA);
 }
 
+TEST("Circadra's Equinox Form is a stronger, uncatchable form that never follows the clock")
+{
+    const struct SpeciesInfo *eqx = &gSpeciesInfo[SPECIES_CIRCADRA_EQUINOX];
+    EXPECT_EQ(eqx->types[0], TYPE_DRAGON);
+    EXPECT_EQ(eqx->types[1], TYPE_NORMAL);
+    EXPECT_EQ(eqx->abilities[0], ABILITY_CYCLE_LOCK);
+    EXPECT_EQ(eqx->baseHP + eqx->baseAttack + eqx->baseDefense
+            + eqx->baseSpAttack + eqx->baseSpDefense + eqx->baseSpeed, 720);
+    EXPECT_EQ(eqx->baseAttack, eqx->baseSpAttack);
+    EXPECT(eqx->formChangeTable == NULL);
+    EXPECT_EQ(GetFormSpeciesId(SPECIES_CIRCADRA_DAY, 2), SPECIES_CIRCADRA_EQUINOX);
+    EXPECT_EQ(SpeciesToNationalPokedexNum(SPECIES_CIRCADRA_EQUINOX), NATIONAL_DEX_CIRCADRA);
+}
+
 SINGLE_BATTLE_TEST("Twilight Coil is physical for Day Form Circadra and special for Night Form", s16 damage)
 {
     enum Species species;
