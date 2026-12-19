@@ -625,7 +625,11 @@
     "NavelRock_Down11",
     "NavelRock_Bottom",
     "TrainerHill_Elevator",
-    "DreamWhisperingWoods"
+    "DreamWhisperingWoods",
+    "DreamFirstSundial",
+    "DreamLanternWard",
+    "DreamSaintsDream",
+    "DreamFieldsOfRest"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",
