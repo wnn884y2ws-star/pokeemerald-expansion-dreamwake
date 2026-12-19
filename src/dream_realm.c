@@ -6,6 +6,7 @@
 #include "fpmath.h"
 #include "palette.h"
 #include "constants/maps.h"
+#include "constants/metatile_behaviors.h"
 
 // Pokémon Dreamwake: the Dream Realm.
 // The Lucid Lens opens a rift at night when you stand on (or next to) one of these spots.
@@ -22,12 +23,24 @@ static const struct DreamRift sDreamRifts[DREAM_RIFT_COUNT] =
     [DREAM_RIFT_NONE]            = {MAP_UNDEFINED, 0, 0},
     // The flower clearing where Fern fell asleep picking berries.
     [DREAM_RIFT_PETALBURG_WOODS] = {MAP_PETALBURG_WOODS, 34, 9},
+    // Just outside the sealed door of the Desert Ruins.
+    [DREAM_RIFT_DESERT_RUINS]    = {MAP_ROUTE111, 29, 88},
+    // Between the beds of the old ward, Sleep Research Institute 2F.
+    [DREAM_RIFT_SLEEP_INSTITUTE] = {MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6},
+    // Beside Dozecub's shrine on Route 120.
+    [DREAM_RIFT_DOZECUB_SHRINE]  = {MAP_ROUTE120, 36, 90},
+    // At the top of Mt. Pyre, below the old couple.
+    [DREAM_RIFT_MT_PYRE_SUMMIT]  = {MAP_MT_PYRE_SUMMIT, 23, 9},
 };
 
 // Every map that belongs to the Dream Realm.
 static const u16 sDreamMaps[] =
 {
     MAP_DREAM_WHISPERING_WOODS,
+    MAP_DREAM_FIRST_SUNDIAL,
+    MAP_DREAM_LANTERN_WARD,
+    MAP_DREAM_SAINTS_DREAM,
+    MAP_DREAM_FIELDS_OF_REST,
 };
 
 // Dream maps are always tinted violet, whatever the clock says.
@@ -70,4 +83,11 @@ u32 GetDreamRiftAtPlayer(void)
             return i;
     }
     return DREAM_RIFT_NONE;
+}
+
+// The Lantern Ward copies an indoor floor with no grass, so in that dream
+// every plain floor tile can hold a wild Pokémon.
+bool32 DreamRealm_IsWildTile(u32 metatileBehavior)
+{
+    return GetCurrentMap() == MAP_DREAM_LANTERN_WARD && metatileBehavior == MB_NORMAL;
 }

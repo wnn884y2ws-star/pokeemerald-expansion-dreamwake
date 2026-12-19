@@ -42,3 +42,73 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+=== PARTNER_LETHE ===
+Name: LETHE
+Class: Aqua Leader
+Pic: Steven
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Musharna
+Calm Nature
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Calm Mind
+- Yawn
+
+Sylveon
+Modest Nature
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Hyper Voice
+- Shadow Ball
+- Protect
+
+Gardevoir
+Timid Nature
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Protect
+
+=== PARTNER_DAWSON ===
+Name: DAWSON
+Class: Magma Leader
+Pic: Steven
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Reveillark
+Jolly Nature
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Thunder Wave
+- U-turn
+- Roost
+
+Magnezone
+Modest Nature
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Protect
+
+Arcanine
+Adamant Nature
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Wild Charge
+- Extreme Speed
+- Protect

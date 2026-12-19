@@ -179,6 +179,7 @@ const u32 gObjectEventPic_Lux[] = INCGFX_U32("graphics/object_events/pics/people
 const u16 gObjectEventPal_Sorrel[] = INCGFX_U16("graphics/object_events/palettes/sorrel.pal", ".gbapal");
 const u32 gObjectEventPic_Sorrel[] = INCGFX_U32("graphics/object_events/pics/people/dreamwake/sorrel.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_LetheDaughter[] = INCGFX_U16("graphics/object_events/palettes/lethe_daughter.pal", ".gbapal");
+const u16 gObjectEventPal_CircadraEquinox[] = INCGFX_U16("graphics/object_events/palettes/circadra_equinox.pal", ".gbapal");
 const u32 gObjectEventPic_LetheDaughter[] = INCGFX_U32("graphics/object_events/pics/people/dreamwake/lethe_daughter.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Kyogre[] = INCGFX_U16("graphics/object_events/palettes/kyogre.pal", ".gbapal");
 const u16 gObjectEventPal_KyogreReflection[] = INCGFX_U16("graphics/object_events/palettes/kyogre_reflection.pal", ".gbapal");
@@ -649,3 +650,10 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+// Pokémon Dreamwake: Dream Realm objects
+const u16 gObjectEventPal_DreamRealm[] = INCGFX_U16("graphics/object_events/palettes/dream_realm.pal", ".gbapal");
+const u32 gObjectEventPic_DreamPillow[] = INCGFX_U32("graphics/object_events/pics/dream_realm/pillow.png", ".4bpp");
+const u32 gObjectEventPic_DreamStoneBlock[] = INCGFX_U32("graphics/object_events/pics/dream_realm/stone_block.png", ".4bpp");
+const u32 gObjectEventPic_DreamClock[] = INCGFX_U32("graphics/object_events/pics/dream_realm/clock.png", ".4bpp");
+const u32 gObjectEventPic_DreamRift[] = INCGFX_U32("graphics/object_events/pics/dream_realm/rift.png", ".4bpp");

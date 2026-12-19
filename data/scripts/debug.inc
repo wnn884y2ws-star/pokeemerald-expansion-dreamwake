@@ -250,6 +250,7 @@ Debug_EventScript_Script_3::
 	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 0
 	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	setflag FLAG_SPIRE_DOOR_OPENED
 	warp MAP_SKY_PILLAR_TOP, 0
 	waitstate
 	release
@@ -286,6 +287,35 @@ Debug_EventScript_Script_5::
 	release
 	end
 
+@ Dreamwake: jump to the sealed Sundial Spire door with the Sundial Key.
+@ Unlocking it starts the faction ambush and the tag battle. Which faction
+@ holds the door depends on the legendary choice (Dawnwatch if you caught
+@ Somnyx, Lullaby if you caught Vigilion). With no choice made yet it
+@ pretends you caught Somnyx.
+Debug_EventScript_Dreamwake_SpireDoor::
+	call Debug_EventScript_Dreamwake_SetSootopolisCrisis
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE, Debug_EventScript_Dreamwake_PretendSomnyx
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 4
+	setflag FLAG_WALLACE_GOES_TO_SKY_PILLAR
+	setflag FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE
+	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
+	clearflag FLAG_SPIRE_DOOR_OPENED
+	setvar VAR_SKY_PILLAR_STATE, 0
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 0
+	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
+	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	checkitem ITEM_SUNDIAL_KEY
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveSundialKey
+	setflag FLAG_RECEIVED_SUNDIAL_KEY
+	warp MAP_SKY_PILLAR_OUTSIDE, 14, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveSundialKey::
+	giveitem ITEM_SUNDIAL_KEY
+	return
+
 Debug_EventScript_Dreamwake_PretendSomnyx::
 	setvar VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
@@ -316,6 +346,7 @@ Debug_EventScript_Dreamwake_SetSootopolisCrisis::
 
 Debug_EventScript_Dreamwake_SetPostgame::
 	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_SPIRE_DOOR_OPENED
 	setvar VAR_SKY_PILLAR_STATE, 3
 	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
@@ -382,9 +413,86 @@ Debug_EventScript_Script_7::
 Debug_Text_Dreamwake_ClockNoon:
 	.string "The clock is now set to 12:00 noon.$"
 
+@ Dreamwake: test the four later dreams. Gives the Lens, badges 1-6 and a Lv45 team,
+@ resets every later dream, sets the clock to 10 PM and asks which rift to warp to.
+@ Fields of Rest needs the orbs stolen, so this also marks Mt. Pyre's orb theft as done.
 Debug_EventScript_Script_8::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 45
+	givemon SPECIES_BOKKENBARK, 45
+	givemon SPECIES_TORQUOTTER, 45
+	giveitem ITEM_ULTRA_BALL, 10
+	call_if_lt VAR_MT_PYRE_STATE, 1, Debug_EventScript_Dreamwake_StealOrbs
+	clearflag FLAG_DREAM_SUNDIAL_COMPLETE
+	clearflag FLAG_DREAM_WARD_COMPLETE
+	clearflag FLAG_DREAM_SAINT_COMPLETE
+	clearflag FLAG_DREAM_FIELDS_COMPLETE
+	clearflag FLAG_DREAM_WARD_BANDWISP
+	cleartrainerflag TRAINER_DREAMER_DUSTIN
+	cleartrainerflag TRAINER_DREAMER_NOEL
+	cleartrainerflag TRAINER_DREAMER_OREN
+	cleartrainerflag TRAINER_DREAMER_VESNA
+	clearflag FLAG_HIDDEN_ITEM_DREAM_SUNDIAL_STAR_PIECE
+	clearflag FLAG_HIDDEN_ITEM_DREAM_WARD_DREAM_BALL
+	clearflag FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM
+	clearflag FLAG_HIDDEN_ITEM_DREAM_FIELDS_REVIVE
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	msgbox Debug_Text_Dreamwake_GoSundial, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoSundial
+	msgbox Debug_Text_Dreamwake_GoWard, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoWard
+	msgbox Debug_Text_Dreamwake_GoSaint, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_Dreamwake_GoSaint
+	warp MAP_MT_PYRE_SUMMIT, 23, 9
+	waitstate
 	release
 	end
+
+Debug_EventScript_Dreamwake_StealOrbs::
+	setvar VAR_MT_PYRE_STATE, 1
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
+	return
+
+Debug_EventScript_Dreamwake_GoSundial::
+	warp MAP_ROUTE111, 29, 88
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoWard::
+	warp MAP_ROUTE119_WEATHER_INSTITUTE_2F, 7, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoSaint::
+	warp MAP_ROUTE120, 36, 90
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_GoSundial:
+	.string "Go to The First Sundial rift\n"
+	.string "(Desert Ruins door)?$"
+
+Debug_Text_Dreamwake_GoWard:
+	.string "Go to The Lantern Ward rift\n"
+	.string "(Sleep Institute 2F)?$"
+
+Debug_Text_Dreamwake_GoSaint:
+	.string "Go to The Saint's Dream rift\n"
+	.string "(Dozecub's shrine)? NO = Mt. Pyre.$"
 
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size

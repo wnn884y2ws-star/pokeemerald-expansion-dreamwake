@@ -677,6 +677,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_CLEARAMULETWONTLOWERSTATS]            = COMPOUND_STRING("The effects of the {B_LAST_ITEM} held by {B_SCR_NAME_WITH_PREFIX2} prevents its stats from being lowered!"),
     [STRINGID_FERVENTWISHREACHED]                   = COMPOUND_STRING("{B_ATK_TRAINER_NAME}'s fervent wish has reached {B_ATK_NAME_WITH_PREFIX2}!"),
     [STRINGID_AIRLOCKACTIVATES]                     = COMPOUND_STRING("The effects of the weather disappeared."),
+    [STRINGID_ENDLESSTWILIGHTDROWSY]                = COMPOUND_STRING("The endless twilight made your team drowsy!"),
     [STRINGID_DREAMFOGENTERS]                       = COMPOUND_STRING("A dreamy fog made the opposing Pokémon drowsy!"),
     [STRINGID_CYCLELOCKENTERS]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} holds day and night in balance!"),
     [STRINGID_FIRSTRESPONDERWAKES]                  = COMPOUND_STRING("First aid woke {B_SCR_NAME_WITH_PREFIX2} up!"),
