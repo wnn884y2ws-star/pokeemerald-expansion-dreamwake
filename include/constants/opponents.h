@@ -867,12 +867,16 @@
 // Dreamwake: dreamers in the Dream Realm (hazy versions of people from the real place).
 #define TRAINER_DREAMER_LYLE                857
 #define TRAINER_DREAMER_JAMES               858
+#define TRAINER_DREAMER_DUSTIN              859 // The First Sundial
+#define TRAINER_DREAMER_NOEL                860 // The Lantern Ward
+#define TRAINER_DREAMER_OREN                861 // The Saint's Dream
+#define TRAINER_DREAMER_VESNA               862 // Fields of Rest
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 5 additional trainers before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 1 additional trainer before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     859
+#define TRAINERS_COUNT_EMERALD     863
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
