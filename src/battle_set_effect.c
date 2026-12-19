@@ -1500,7 +1500,8 @@ static void HandleSetEffectTerrain(struct BattleCalcValues *cv, struct SetEffect
         break;
     }
 
-    if (gBattleStruct->isSkyBattle || terrain == gFieldTimers.terrain)
+    if (gBattleStruct->isSkyBattle || terrain == gFieldTimers.terrain
+     || IsAbilityOnField(ABILITY_CYCLE_LOCK)) // Pokémon Dreamwake
         se->effectFailed = TRUE;
 
     if (cv->onlyChecking) return;

@@ -677,6 +677,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_CLEARAMULETWONTLOWERSTATS]            = COMPOUND_STRING("The effects of the {B_LAST_ITEM} held by {B_SCR_NAME_WITH_PREFIX2} prevents its stats from being lowered!"),
     [STRINGID_FERVENTWISHREACHED]                   = COMPOUND_STRING("{B_ATK_TRAINER_NAME}'s fervent wish has reached {B_ATK_NAME_WITH_PREFIX2}!"),
     [STRINGID_AIRLOCKACTIVATES]                     = COMPOUND_STRING("The effects of the weather disappeared."),
+    [STRINGID_DREAMFOGENTERS]                       = COMPOUND_STRING("A dreamy fog made the opposing Pokémon drowsy!"),
+    [STRINGID_CYCLELOCKENTERS]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} holds day and night in balance!"),
     [STRINGID_PRESSUREENTERS]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is exerting its pressure!"),
     [STRINGID_DARKAURAENTERS]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is radiating a dark aura!"),
     [STRINGID_FAIRYAURAENTERS]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is radiating a fairy aura!"),
@@ -1042,6 +1044,8 @@ const u16 gSwitchInAbilityStringIds[] =
     [B_MSG_SWITCHIN_CURIOUS_MEDICINE] = STRINGID_CURIOUSMEDICINEENTERS,
     [B_MSG_SWITCHIN_PASTEL_VEIL] = STRINGID_PKMNHEALEDPOISON,
     [B_MSG_SWITCHIN_NEUTRALIZING_GAS] = STRINGID_NEUTRALIZINGGASENTERS,
+    [B_MSG_SWITCHIN_DREAM_FOG] = STRINGID_DREAMFOGENTERS,
+    [B_MSG_SWITCHIN_CYCLE_LOCK] = STRINGID_CYCLELOCKENTERS,
 };
 
 const u16 gNoEscapeStringIds[] =

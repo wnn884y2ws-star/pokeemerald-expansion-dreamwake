@@ -272,6 +272,7 @@ extern const u8 BattleScript_SolarPowerActivates[];
 extern const u8 BattleScript_CursedBodyActivates[];
 extern const u8 BattleScript_MummyActivates[];
 extern const u8 BattleScript_RemoveTerrain[];
+extern const u8 BattleScript_CycleLockClearsTerrain[];
 extern const u8 BattleScript_PickupActivates[];
 extern const u8 BattleScript_HarvestActivates[];
 extern const u8 BattleScript_ImposterActivates[];
