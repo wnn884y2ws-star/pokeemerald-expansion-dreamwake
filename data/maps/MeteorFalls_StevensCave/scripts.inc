@@ -16,13 +16,32 @@ MeteorFalls_StevensCave_EventScript_Steven::
 	trainerbattle_no_intro TRAINER_STEVEN, MeteorFalls_StevensCave_Text_StevenDefeat
 	msgbox MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_METEOR_FALLS_STEVEN
+	call MeteorFalls_StevensCave_EventScript_TalkAboutLegendaries
 	release
 	end
+
+@ Pokémon Dreamwake: Steven explains that Circadra chose the player, and
+@ points them to the legendary they didn't pick if it's still uncaught.
+MeteorFalls_StevensCave_EventScript_TalkAboutLegendaries::
+	msgbox MeteorFalls_StevensCave_Text_CircadraChoseYou, MSGBOX_DEFAULT
+	goto_if_set FLAG_CAUGHT_OTHER_LEGENDARY, Common_EventScript_NopReturn
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, MeteorFalls_StevensCave_EventScript_VigilionHint
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, MeteorFalls_StevensCave_EventScript_SomnyxHint
+	return
+
+MeteorFalls_StevensCave_EventScript_VigilionHint::
+	msgbox MeteorFalls_StevensCave_Text_VigilionHint, MSGBOX_DEFAULT
+	return
+
+MeteorFalls_StevensCave_EventScript_SomnyxHint::
+	msgbox MeteorFalls_StevensCave_Text_SomnyxHint, MSGBOX_DEFAULT
+	return
 
 MeteorFalls_StevensCave_EventScript_Defeated::
 	applymovement LOCALID_METEOR_FALLS_STEVEN, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MSGBOX_DEFAULT
+	call MeteorFalls_StevensCave_EventScript_TalkAboutLegendaries
 	release
 	end
 
@@ -33,7 +52,7 @@ MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst:
 	.string "just a rock maniac?\p"
 	.string "No, that can't be right.\p"
 	.string "We battled alongside each other at\n"
-	.string "the SOOTOPOLIS SPACE CENTER.\p"
+	.string "the MOSSDEEP SPACE CENTER.\p"
 	.string "You should have a very good idea\n"
 	.string "about how good I am.\p"
 	.string "Okay, {PLAYER}{KUN}, if you're going to mount\n"
@@ -55,3 +74,30 @@ MeteorFalls_StevensCave_Text_MyPredictionCameTrue:
 	.string "… … … … … …\p"
 	.string "Fufufu, even I couldn't tell you that.$"
 
+
+MeteorFalls_StevensCave_Text_CircadraChoseYou:
+	.string "STEVEN: There's something else I've\n"
+	.string "been wondering about.\p"
+	.string "CIRCADRA tested you on the SUNDIAL\n"
+	.string "SPIRE, didn't it? Not WALLACE, not\l"
+	.string "me. You.\p"
+	.string "I think it chose you because you\n"
+	.string "picked a side and still didn't let\l"
+	.string "the other half of the sky go dark.\p"
+	.string "It's said CIRCADRA rests at the top of\n"
+	.string "the SPIRE now, waiting for someone\l"
+	.string "worthy to walk beside it.$"
+
+MeteorFalls_StevensCave_Text_VigilionHint:
+	.string "And VIGILION… After CIRCADRA calmed\n"
+	.string "it, it went back to where it woke.\p"
+	.string "Deep in the DAWNWATCH VAULT, under\n"
+	.string "JAGGED PASS. I'd guess it's still\l"
+	.string "there, burning quietly.$"
+
+MeteorFalls_StevensCave_Text_SomnyxHint:
+	.string "And SOMNYX… After CIRCADRA calmed\n"
+	.string "it, it went back to where it woke.\p"
+	.string "The deepest chamber of the SEAFLOOR\n"
+	.string "CAVERN. I'd guess it's still there,\l"
+	.string "singing to itself.$"
