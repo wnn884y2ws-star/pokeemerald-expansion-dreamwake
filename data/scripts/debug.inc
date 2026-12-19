@@ -250,6 +250,7 @@ Debug_EventScript_Script_3::
 	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 0
 	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	setflag FLAG_SPIRE_DOOR_OPENED
 	warp MAP_SKY_PILLAR_TOP, 0
 	waitstate
 	release
@@ -286,6 +287,35 @@ Debug_EventScript_Script_5::
 	release
 	end
 
+@ Dreamwake: jump to the sealed Sundial Spire door with the Sundial Key.
+@ Unlocking it starts the faction ambush and the tag battle. Which faction
+@ holds the door depends on the legendary choice (Dawnwatch if you caught
+@ Somnyx, Lullaby if you caught Vigilion). With no choice made yet it
+@ pretends you caught Somnyx.
+Debug_EventScript_Dreamwake_SpireDoor::
+	call Debug_EventScript_Dreamwake_SetSootopolisCrisis
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE, Debug_EventScript_Dreamwake_PretendSomnyx
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 4
+	setflag FLAG_WALLACE_GOES_TO_SKY_PILLAR
+	setflag FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE
+	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
+	clearflag FLAG_SPIRE_DOOR_OPENED
+	setvar VAR_SKY_PILLAR_STATE, 0
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 0
+	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
+	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	checkitem ITEM_SUNDIAL_KEY
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveSundialKey
+	setflag FLAG_RECEIVED_SUNDIAL_KEY
+	warp MAP_SKY_PILLAR_OUTSIDE, 14, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveSundialKey::
+	giveitem ITEM_SUNDIAL_KEY
+	return
+
 Debug_EventScript_Dreamwake_PretendSomnyx::
 	setvar VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
@@ -316,6 +346,7 @@ Debug_EventScript_Dreamwake_SetSootopolisCrisis::
 
 Debug_EventScript_Dreamwake_SetPostgame::
 	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_SPIRE_DOOR_OPENED
 	setvar VAR_SKY_PILLAR_STATE, 3
 	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
