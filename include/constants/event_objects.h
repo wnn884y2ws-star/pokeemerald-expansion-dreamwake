@@ -416,6 +416,10 @@ enum
     // Pokémon Dreamwake: the Lullaby admins get their own walking sprites
     OBJ_EVENT_GFX_MORPHA,
     OBJ_EVENT_GFX_HUSH,
+    OBJ_EVENT_GFX_BRAM,
+    OBJ_EVENT_GFX_LUX,
+    OBJ_EVENT_GFX_SORREL,
+    OBJ_EVENT_GFX_LETHE_DAUGHTER,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -623,6 +627,13 @@ enum
 #define OBJ_EVENT_PAL_TAG_LULLABY_ACOLYTE         0x1171
 #define OBJ_EVENT_PAL_TAG_MORPHA                  0x1172
 #define OBJ_EVENT_PAL_TAG_HUSH                    0x1173
+// Pokémon Dreamwake: the Dawnwatch and allies
+#define OBJ_EVENT_PAL_TAG_DAWSON                  0x1174
+#define OBJ_EVENT_PAL_TAG_DAWNWATCH_LINEMAN       0x1175
+#define OBJ_EVENT_PAL_TAG_BRAM                    0x1176
+#define OBJ_EVENT_PAL_TAG_LUX                     0x1177
+#define OBJ_EVENT_PAL_TAG_SORREL                  0x1178
+#define OBJ_EVENT_PAL_TAG_LETHE_DAUGHTER          0x1179
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos
