@@ -179,6 +179,7 @@ const u32 gObjectEventPic_Lux[] = INCGFX_U32("graphics/object_events/pics/people
 const u16 gObjectEventPal_Sorrel[] = INCGFX_U16("graphics/object_events/palettes/sorrel.pal", ".gbapal");
 const u32 gObjectEventPic_Sorrel[] = INCGFX_U32("graphics/object_events/pics/people/dreamwake/sorrel.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_LetheDaughter[] = INCGFX_U16("graphics/object_events/palettes/lethe_daughter.pal", ".gbapal");
+const u16 gObjectEventPal_CircadraEquinox[] = INCGFX_U16("graphics/object_events/palettes/circadra_equinox.pal", ".gbapal");
 const u32 gObjectEventPic_LetheDaughter[] = INCGFX_U32("graphics/object_events/pics/people/dreamwake/lethe_daughter.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Kyogre[] = INCGFX_U16("graphics/object_events/palettes/kyogre.pal", ".gbapal");
 const u16 gObjectEventPal_KyogreReflection[] = INCGFX_U16("graphics/object_events/palettes/kyogre_reflection.pal", ".gbapal");

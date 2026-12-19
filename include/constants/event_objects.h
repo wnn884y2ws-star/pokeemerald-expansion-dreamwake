@@ -634,6 +634,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LUX                     0x1177
 #define OBJ_EVENT_PAL_TAG_SORREL                  0x1178
 #define OBJ_EVENT_PAL_TAG_LETHE_DAUGHTER          0x1179
+#define OBJ_EVENT_PAL_TAG_CIRCADRA_EQUINOX        0x117A
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos
