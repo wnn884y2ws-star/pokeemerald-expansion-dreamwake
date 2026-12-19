@@ -1293,7 +1293,13 @@ SootopolisCity_EventScript_WallaceMoveFromGymWest::
 	return
 
 SootopolisCity_EventScript_GoToSkyPillar::
+	goto_if_unset FLAG_RECEIVED_SUNDIAL_KEY, SootopolisCity_EventScript_WallaceNeedKey
 	msgbox SootopolisCity_Text_HaventYouScaledSkyPillar, MSGBOX_DEFAULT
+	release
+	end
+
+SootopolisCity_EventScript_WallaceNeedKey::
+	msgbox SootopolisCity_Text_WallaceNeedSundialKey, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1312,31 +1318,77 @@ SootopolisCity_Movement_WallaceMoveFromGymWest:
 	walk_in_place_faster_down
 	step_end
 
+@ Dreamwake: Dawson's lines depend on the legendary choice. If the player
+@ caught Vigilion he fought beside them at the Spire; if they caught Somnyx
+@ the Dawnwatch held the Spire against them.
 SootopolisCity_EventScript_Maxie::
 	lockall
 	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_MaxieRayquaza
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, SootopolisCity_EventScript_DawsonVigilionCaught
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, SootopolisCity_EventScript_DawsonVigilionLoose
 	msgbox SootopolisCity_Text_GroudonPleaseStop, MSGBOX_DEFAULT
 	closemessage
 	releaseall
 	end
 
+SootopolisCity_EventScript_DawsonVigilionCaught::
+	msgbox SootopolisCity_Text_DawsonVigilionCaught, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SootopolisCity_EventScript_DawsonVigilionLoose::
+	msgbox SootopolisCity_Text_DawsonVigilionLoose, MSGBOX_DEFAULT
+	releaseall
+	end
+
 SootopolisCity_EventScript_MaxieRayquaza::
-	msgbox SootopolisCity_Text_AfterAllOurScheming, MSGBOX_DEFAULT
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, SootopolisCity_EventScript_DawsonThanksPlayer
+	call_if_ne VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, SootopolisCity_EventScript_DawsonHumbled
 	setflag FLAG_MET_MAXIE_SOOTOPOLIS
 	goto_if_set FLAG_MET_ARCHIE_SOOTOPOLIS, SootopolisCity_EventScript_MaxieArchieLeave
 	releaseall
 	end
 
+@ Dreamwake: Lethe's lines mirror Dawson's.
 SootopolisCity_EventScript_Archie::
 	lockall
 	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_ArchieRayquaza
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, SootopolisCity_EventScript_LetheSomnyxCaught
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, SootopolisCity_EventScript_LetheSomnyxLoose
 	msgbox SootopolisCity_Text_KyogreCalmDown, MSGBOX_DEFAULT
 	closemessage
 	releaseall
 	end
 
-SootopolisCity_EventScript_ArchieRayquaza::
+SootopolisCity_EventScript_LetheSomnyxCaught::
+	msgbox SootopolisCity_Text_LetheSomnyxCaught, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SootopolisCity_EventScript_LetheSomnyxLoose::
+	msgbox SootopolisCity_Text_LetheSomnyxLoose, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SootopolisCity_EventScript_DawsonThanksPlayer::
+	msgbox SootopolisCity_Text_DawsonThanksPlayer, MSGBOX_DEFAULT
+	return
+
+SootopolisCity_EventScript_DawsonHumbled::
+	msgbox SootopolisCity_Text_AfterAllOurScheming, MSGBOX_DEFAULT
+	return
+
+SootopolisCity_EventScript_LetheThanksPlayer::
+	msgbox SootopolisCity_Text_LetheThanksPlayer, MSGBOX_DEFAULT
+	return
+
+SootopolisCity_EventScript_LetheHumbled::
 	msgbox SootopolisCity_Text_TryingMeaninglessToPokemon, MSGBOX_DEFAULT
+	return
+
+SootopolisCity_EventScript_ArchieRayquaza::
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, SootopolisCity_EventScript_LetheThanksPlayer
+	call_if_ne VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, SootopolisCity_EventScript_LetheHumbled
 	setflag FLAG_MET_ARCHIE_SOOTOPOLIS
 	goto_if_set FLAG_MET_MAXIE_SOOTOPOLIS, SootopolisCity_EventScript_MaxieArchieLeave
 	releaseall
@@ -1652,6 +1704,60 @@ SootopolisCity_Text_HaventYouScaledSkyPillar:
 	.string "yet?\p"
 	.string "I'm sure that you can make it to\n"
 	.string "the top of the SKY PILLAR…$"
+
+SootopolisCity_Text_WallaceNeedSundialKey:
+	.string "WALLACE: {PLAYER}{KUN}, the SPIRE's door\n"
+	.string "is still sealed?\p"
+	.string "PROFESSOR COZMO in FALLARBOR TOWN\n"
+	.string "knows the sundial legend better than\l"
+	.string "anyone.\p"
+	.string "If anyone can make a SUNDIAL KEY,\n"
+	.string "it's him. Please hurry!$"
+
+SootopolisCity_Text_DawsonVigilionCaught:
+	.string "DAWSON: VIGILION chose you over me…\p"
+	.string "And now SOMNYX is pulling the whole\n"
+	.string "city into a sleep nobody chose.\p"
+	.string "I spent my life keeping the lights\n"
+	.string "on. I never thought I'd be the one\l"
+	.string "who let the dark win.$"
+
+SootopolisCity_Text_DawsonVigilionLoose:
+	.string "DAWSON: V… VIGILION… Please!\n"
+	.string "Stop!\p"
+	.string "It won't even look at me…\p"
+	.string "If it keeps going, all of HOENN will\n"
+	.string "burn without rest!$"
+
+SootopolisCity_Text_LetheSomnyxCaught:
+	.string "LETHE: SOMNYX went to you…\p"
+	.string "And VIGILION is burning the sky so\n"
+	.string "bright that nobody can rest.\p"
+	.string "All I wanted was a gentle night.\n"
+	.string "Look what we've done instead.$"
+
+SootopolisCity_Text_LetheSomnyxLoose:
+	.string "LETHE: SOMNYX! What's wrong?!\n"
+	.string "Look here! It's the DREAM PEARL!\l"
+	.string "Please, calm down! SOMNYX!\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "It's no good! It won't listen at all!$"
+
+SootopolisCity_Text_DawsonThanksPlayer:
+	.string "DAWSON: Night and day, back where\n"
+	.string "they belong…\p"
+	.string "{PLAYER}, you and VIGILION did what the\n"
+	.string "whole DAWNWATCH couldn't.\p"
+	.string "Thank you. I'll see that my people\n"
+	.string "finally get some sleep.$"
+
+SootopolisCity_Text_LetheThanksPlayer:
+	.string "LETHE: Night and day, back where\n"
+	.string "they belong…\p"
+	.string "{PLAYER}, you and SOMNYX did what the\n"
+	.string "whole LULLABY couldn't.\p"
+	.string "Thank you. When my patients wake,\n"
+	.string "I'll be there to greet them.$"
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 	.string "WALLACE: {PLAYER}{KUN}…\p"

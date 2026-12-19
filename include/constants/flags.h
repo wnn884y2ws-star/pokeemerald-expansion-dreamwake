@@ -94,7 +94,7 @@
 #define FLAG_DREAMWAKE_NO_CATCHING           0x48 // Dreamwake: set during Circadra's story battle so it can't be caught (WE_FLAG_NO_CATCHING)
 #define FLAG_CAUGHT_OTHER_LEGENDARY          0x49 // Dreamwake: caught the legendary you didn't pick, after the Elite Four
 #define FLAG_HEARD_DREAMING_HOLLOW_STORY     0x4A // Dreamwake: Wallace explained the clash in the Dreaming Hollow
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
+#define FLAG_SPIRE_DOOR_OPENED               0x4B // Dreamwake: unlocked the Sundial Spire with the key and beat the faction holding it
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
