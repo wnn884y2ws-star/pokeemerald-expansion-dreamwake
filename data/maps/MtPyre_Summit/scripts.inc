@@ -161,8 +161,28 @@ MtPyre_Summit_EventScript_OldLady::
 	release
 	end
 
+@ Dreamwake: once the leaders bring the relics back, the old lady gives the
+@ player the relic of the legendary they caught in the Dreaming Hollow.
 MtPyre_Summit_EventScript_OldLadyOrbsReturned::
 	msgbox MtPyre_Summit_Text_ThoseTwoMenReturnedOrbs, MSGBOX_DEFAULT
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, MtPyre_Summit_EventScript_GiveDreamPearl
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, MtPyre_Summit_EventScript_GiveDawnEmber
+	setflag FLAG_RETURNED_RED_OR_BLUE_ORB
+	release
+	end
+
+MtPyre_Summit_EventScript_GiveDreamPearl::
+	msgbox MtPyre_Summit_Text_TakeTheDreamPearl, MSGBOX_DEFAULT
+	giveitem ITEM_DREAM_PEARL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RETURNED_RED_OR_BLUE_ORB
+	release
+	end
+
+MtPyre_Summit_EventScript_GiveDawnEmber::
+	msgbox MtPyre_Summit_Text_TakeTheDawnEmber, MSGBOX_DEFAULT
+	giveitem ITEM_DAWN_EMBER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RETURNED_RED_OR_BLUE_ORB
 	release
 	end
@@ -545,9 +565,21 @@ MtPyre_Summit_Text_ThoseTwoMenReturnedOrbs:
 	.string "Those two… Perhaps they only lost\n"
 	.string "their way after all…$"
 
+MtPyre_Summit_Text_TakeTheDreamPearl:
+	.string "And you… SOMNYX chose to stand with\n"
+	.string "you, didn't it?\p"
+	.string "Then the DREAM PEARL belongs with\n"
+	.string "you both. Please, take it.$"
+
+MtPyre_Summit_Text_TakeTheDawnEmber:
+	.string "And you… VIGILION chose to stand\n"
+	.string "with you, didn't it?\p"
+	.string "Then the DAWN EMBER belongs with\n"
+	.string "you both. Please, take it.$"
+
 MtPyre_Summit_Text_SuperAncientPokemonTaughtUs:
-	.string "The embodiments of the land, sea,\n"
-	.string "and the sky…\p"
+	.string "The embodiments of dreams, of\n"
+	.string "waking, and of the turning sky…\p"
 	.string "That is said to be the identities of\n"
 	.string "the super-ancient POKéMON…\p"
 	.string "In the same way that we humans and\n"

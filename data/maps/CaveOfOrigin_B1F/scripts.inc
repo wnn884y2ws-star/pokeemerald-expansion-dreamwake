@@ -4,7 +4,119 @@ CaveOfOrigin_B1F_MapScripts::
 CaveOfOrigin_B1F_EventScript_Wallace::
 	lock
 	faceplayer
+	goto_if_ne VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE, CaveOfOrigin_B1F_EventScript_AskWhereIsCircadra
+	goto_if_set FLAG_HEARD_DREAMING_HOLLOW_STORY, CaveOfOrigin_B1F_EventScript_ReadyToChoose
 	msgbox CaveOfOrigin_B1F_Text_WallaceStory, MSGBOX_DEFAULT
+	setflag FLAG_HEARD_DREAMING_HOLLOW_STORY
+	msgbox CaveOfOrigin_B1F_Text_YouMustChoose, MSGBOX_DEFAULT
+	goto CaveOfOrigin_B1F_EventScript_ChooseLegendary
+	end
+
+CaveOfOrigin_B1F_EventScript_ReadyToChoose::
+	msgbox CaveOfOrigin_B1F_Text_ReadyToChoose, MSGBOX_DEFAULT
+	goto CaveOfOrigin_B1F_EventScript_ChooseLegendary
+	end
+
+@ Dreamwake: the legendary choice. The player battles and catches either
+@ Somnyx or Vigilion here. VAR_DREAMWAKE_LEGEND_CHOICE is only set once the
+@ catch succeeds, so fainting it or running away lets the player try again.
+CaveOfOrigin_B1F_EventScript_ChooseLegendary::
+	message CaveOfOrigin_B1F_Text_WhichWillYouStandWith
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, CaveOfOrigin_B1F_Text_OptionSomnyx, CaveOfOrigin_B1F_Text_OptionVigilion, CaveOfOrigin_B1F_Text_OptionNotYet
+	switch VAR_RESULT
+	case 0, CaveOfOrigin_B1F_EventScript_ChoseSomnyx
+	case 1, CaveOfOrigin_B1F_EventScript_ChoseVigilion
+	goto CaveOfOrigin_B1F_EventScript_NotReady
+	end
+
+CaveOfOrigin_B1F_EventScript_NotReady::
+	msgbox CaveOfOrigin_B1F_Text_TakeYourTime, MSGBOX_DEFAULT
+	release
+	end
+
+CaveOfOrigin_B1F_EventScript_ChoseSomnyx::
+	msgbox CaveOfOrigin_B1F_Text_ConfirmSomnyx, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CaveOfOrigin_B1F_EventScript_ChooseLegendary
+	msgbox CaveOfOrigin_B1F_Text_SomnyxAnswers, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_TEMP_3, DREAMWAKE_CHOICE_SOMNYX
+	setvar VAR_TEMP_4, SPECIES_SOMNYX
+	call CaveOfOrigin_B1F_EventScript_LegendaryRises
+	setwildbattle SPECIES_SOMNYX, 55
+	goto CaveOfOrigin_B1F_EventScript_BattleChosenLegendary
+	end
+
+CaveOfOrigin_B1F_EventScript_ChoseVigilion::
+	msgbox CaveOfOrigin_B1F_Text_ConfirmVigilion, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CaveOfOrigin_B1F_EventScript_ChooseLegendary
+	msgbox CaveOfOrigin_B1F_Text_VigilionAnswers, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_TEMP_3, DREAMWAKE_CHOICE_VIGILION
+	setvar VAR_TEMP_4, SPECIES_VIGILION
+	call CaveOfOrigin_B1F_EventScript_LegendaryRises
+	setwildbattle SPECIES_VIGILION, 55
+	goto CaveOfOrigin_B1F_EventScript_BattleChosenLegendary
+	end
+
+@ VAR_TEMP_4 = species, for its cry
+CaveOfOrigin_B1F_EventScript_LegendaryRises::
+	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	waitse
+	playmoncry VAR_TEMP_4, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 5  @ shake delay
+	special ShakeCamera
+	waitstate
+	waitmoncry
+	return
+
+@ VAR_TEMP_3 = the DREAMWAKE_CHOICE_* to store if the catch succeeds
+CaveOfOrigin_B1F_EventScript_BattleChosenLegendary::
+	special BattleSetup_StartLegendaryBattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, CaveOfOrigin_B1F_EventScript_CaughtChosenLegendary
+	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox CaveOfOrigin_B1F_Text_ItSankBackIntoTheHollow, MSGBOX_DEFAULT
+	release
+	end
+
+CaveOfOrigin_B1F_EventScript_CaughtChosenLegendary::
+	copyvar VAR_DREAMWAKE_LEGEND_CHOICE, VAR_TEMP_3
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, CaveOfOrigin_B1F_EventScript_HideSomnyxInSootopolis
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, CaveOfOrigin_B1F_EventScript_HideVigilionInSootopolis
+	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_FacePlayer
+	waitmovement 0
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, CaveOfOrigin_B1F_EventScript_VigilionBreaksFree
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, CaveOfOrigin_B1F_EventScript_SomnyxBreaksFree
+	goto CaveOfOrigin_B1F_EventScript_AskWhereIsCircadra
+	end
+
+@ Somnyx and Vigilion still use Kyogre's and Groudon's overworld sprites in
+@ Sootopolis, so hide the one the player just caught.
+CaveOfOrigin_B1F_EventScript_HideSomnyxInSootopolis::
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
+	return
+
+CaveOfOrigin_B1F_EventScript_HideVigilionInSootopolis::
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON
+	return
+
+CaveOfOrigin_B1F_EventScript_VigilionBreaksFree::
+	msgbox CaveOfOrigin_B1F_Text_VigilionBreaksFree, MSGBOX_DEFAULT
+	return
+
+CaveOfOrigin_B1F_EventScript_SomnyxBreaksFree::
+	msgbox CaveOfOrigin_B1F_Text_SomnyxBreaksFree, MSGBOX_DEFAULT
+	return
+
+CaveOfOrigin_B1F_EventScript_AskWhereIsCircadra::
+	msgbox CaveOfOrigin_B1F_Text_CircadraLegend, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
@@ -72,8 +184,97 @@ CaveOfOrigin_B1F_Text_WallaceStory:
 	.string "POKéMON clashing here, are the\l"
 	.string "ancient POKéMON of dreams and of\l"
 	.string "waking.\p"
-	.string "But there aren't just two of them.\p"
-	.string "There is one more somewhere.\p"
+	.string "This hollow is where they first\n"
+	.string "dreamed and first woke. Their power\l"
+	.string "flows from here.\p"
+	.string "Neither of them can win. Each one is\n"
+	.string "only tearing the sky further apart.$"
+
+CaveOfOrigin_B1F_Text_YouMustChoose:
+	.string "WALLACE: Listen to me, {PLAYER}{KUN}.\p"
+	.string "One of them is reaching for you\n"
+	.string "through the hollow. Can you feel it?\p"
+	.string "If a TRAINER stands with one of them,\n"
+	.string "its power will settle.\p"
+	.string "But the other one will break free,\n"
+	.string "and nothing will hold it back.\p"
+	.string "I can't make this choice for you.\n"
+	.string "Only a TRAINER they trust can.$"
+
+CaveOfOrigin_B1F_Text_ReadyToChoose:
+	.string "WALLACE: {PLAYER}{KUN}, are you ready to\n"
+	.string "choose?$"
+
+CaveOfOrigin_B1F_Text_WhichWillYouStandWith:
+	.string "Which POKéMON will you stand with?$"
+
+CaveOfOrigin_B1F_Text_OptionSomnyx:
+	.string "SOMNYX$"
+
+CaveOfOrigin_B1F_Text_OptionVigilion:
+	.string "VIGILION$"
+
+CaveOfOrigin_B1F_Text_OptionNotYet:
+	.string "NOT YET$"
+
+CaveOfOrigin_B1F_Text_TakeYourTime:
+	.string "WALLACE: I understand. It isn't a\n"
+	.string "choice to make lightly.\p"
+	.string "Prepare yourself, then come back\n"
+	.string "and speak to me.$"
+
+CaveOfOrigin_B1F_Text_ConfirmSomnyx:
+	.string "SOMNYX, the POKéMON of dreams.\n"
+	.string "The LULLABY's legend.\p"
+	.string "If you stand with SOMNYX, VIGILION\n"
+	.string "will break free and HOENN will burn\l"
+	.string "in endless daylight.\p"
+	.string "Will you stand with SOMNYX?$"
+
+CaveOfOrigin_B1F_Text_ConfirmVigilion:
+	.string "VIGILION, the POKéMON of waking.\n"
+	.string "The DAWNWATCH's legend.\p"
+	.string "If you stand with VIGILION, SOMNYX\n"
+	.string "will break free and HOENN will sink\l"
+	.string "into endless twilight.\p"
+	.string "Will you stand with VIGILION?$"
+
+CaveOfOrigin_B1F_Text_SomnyxAnswers:
+	.string "A soft, sleepy song echoes up from\n"
+	.string "the depths of the hollow…\p"
+	.string "SOMNYX is coming!$"
+
+CaveOfOrigin_B1F_Text_VigilionAnswers:
+	.string "A blinding flash of gold lights up\n"
+	.string "the depths of the hollow…\p"
+	.string "VIGILION is coming!$"
+
+CaveOfOrigin_B1F_Text_ItSankBackIntoTheHollow:
+	.string "WALLACE: It sank back into the\n"
+	.string "depths of the hollow…\p"
+	.string "It's still close. It's still waiting\n"
+	.string "for you.\p"
+	.string "Speak to me when you're ready to try\n"
+	.string "again.$"
+
+CaveOfOrigin_B1F_Text_VigilionBreaksFree:
+	.string "WALLACE: You did it! SOMNYX has\n"
+	.string "chosen you, {PLAYER}{KUN}.\p"
+	.string "…But listen. That roar…\p"
+	.string "VIGILION has broken free! It's\n"
+	.string "carrying endless daylight across\l"
+	.string "HOENN!$"
+
+CaveOfOrigin_B1F_Text_SomnyxBreaksFree:
+	.string "WALLACE: You did it! VIGILION has\n"
+	.string "chosen you, {PLAYER}{KUN}.\p"
+	.string "…But listen. That song…\p"
+	.string "SOMNYX has broken free! It's pulling\n"
+	.string "HOENN into endless twilight!$"
+
+CaveOfOrigin_B1F_Text_CircadraLegend:
+	.string "WALLACE: There is only one POKéMON\n"
+	.string "that can stop it now.\p"
 	.string "A great serpent named CIRCADRA,\n"
 	.string "one half sunlit and one half moonlit.\p"
 	.string "It's said that CIRCADRA once coiled\n"

@@ -24,7 +24,10 @@ SkyPillar_Top_EventScript_SetCleanLayout::
 	setobjectmovementtype LOCALID_RAYQUAZA_SLEEPING, MOVEMENT_TYPE_FACE_DOWN
 	return
 
+@ Dreamwake: Circadra only comes back to the top of the Sundial Spire after
+@ the Elite Four, and it stays until it's caught.
 SkyPillar_Top_EventScript_TryShowRayquaza::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
 	call_if_unset FLAG_DEFEATED_RAYQUAZA, SkyPillar_Top_EventScript_ShowRayquaza
 	return
 
@@ -43,10 +46,10 @@ SkyPillar_Top_EventScript_RayquazaFaceDown::
 SkyPillar_Top_EventScript_Rayquaza::
 	lockall
 	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_CIRCADRA, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_RAYQUAZA, 70
+	setwildbattle SPECIES_CIRCADRA, 70
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -58,21 +61,16 @@ SkyPillar_Top_EventScript_Rayquaza::
 	releaseall
 	end
 
+@ Dreamwake: fainting Circadra doesn't lose it for good. It leaves until
+@ the player comes back up the Spire, like running away does.
 SkyPillar_Top_EventScript_DefeatedRayquaza::
-	setflag FLAG_DEFEATED_RAYQUAZA
-	goto SkyPillar_Top_EventScript_DefeatedRayquaza2
-	end
-
-SkyPillar_Top_EventScript_RanFromRayquaza::
-	setvar VAR_0x8004, SPECIES_RAYQUAZA
+	setvar VAR_0x8004, SPECIES_CIRCADRA
 	goto SkyPillar_Top_EventScript_RanFromRayquaza2
 	end
 
-SkyPillar_Top_EventScript_DefeatedRayquaza2::
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreenswapbuffers FADE_FROM_BLACK
-	releaseall
+SkyPillar_Top_EventScript_RanFromRayquaza::
+	setvar VAR_0x8004, SPECIES_CIRCADRA
+	goto SkyPillar_Top_EventScript_RanFromRayquaza2
 	end
 
 SkyPillar_Top_EventScript_RanFromRayquaza2::
@@ -84,6 +82,9 @@ SkyPillar_Top_EventScript_RanFromRayquaza2::
 	releaseall
 	end
 
+@ Dreamwake: Circadra's test. It battles the player at Lv50 before the
+@ Elite Four, but FLAG_DREAMWAKE_NO_CATCHING (WE_FLAG_NO_CATCHING) stops
+@ Poké Balls from working. The player has to win to move the story on.
 SkyPillar_Top_EventScript_AwakenRayquaza::
 	lockall
 	fadeoutbgm 1
@@ -96,15 +97,30 @@ SkyPillar_Top_EventScript_AwakenRayquaza::
 	applymovement LOCALID_RAYQUAZA_SLEEPING, SkyPillar_Top_Movement_RayquazaStir
 	waitmovement 0
 	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_CIRCADRA, CRY_MODE_ENCOUNTER
 	setvar VAR_0x8004, 1  @ vertical pan
 	setvar VAR_0x8005, 1  @ horizontal pan
 	setvar VAR_0x8006, 8  @ num shakes
 	setvar VAR_0x8007, 3  @ shake delay
 	special ShakeCamera
 	waitstate
+	waitmoncry
+	msgbox SkyPillar_Top_Text_CircadraTestsYou, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_DREAMWAKE_NO_CATCHING
+	setwildbattle SPECIES_CIRCADRA, 50
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_DREAMWAKE_NO_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, SkyPillar_Top_EventScript_CircadraTestNotPassed
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SkyPillar_Top_Movement_CameraPanUp
+	waitmovement 0
+	special RemoveCameraObject
+	msgbox SkyPillar_Top_Text_CircadraAcceptsYou, MSGBOX_DEFAULT
+	closemessage
 	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_CIRCADRA, CRY_MODE_ENCOUNTER
 	setvar VAR_0x8004, 1  @ vertical pan
 	setvar VAR_0x8005, 2  @ horizontal pan
 	setvar VAR_0x8006, 8  @ num shakes
@@ -128,6 +144,31 @@ SkyPillar_Top_EventScript_AwakenRayquaza::
 	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
 	releaseall
 	end
+
+@ Ran away (or teleported). Circadra settles back down and waits, and
+@ the player is stepped back so walking up again restarts the test.
+SkyPillar_Top_EventScript_CircadraTestNotPassed::
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SkyPillar_Top_Movement_CameraPanUp
+	waitmovement 0
+	special RemoveCameraObject
+	msgbox SkyPillar_Top_Text_CircadraStillWaiting, MSGBOX_DEFAULT
+	closemessage
+	fadeinbgm 1
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SkyPillar_Top_Movement_CameraPanDown
+	waitmovement 0
+	special RemoveCameraObject
+	applymovement LOCALID_PLAYER, SkyPillar_Top_Movement_PlayerStepBack
+	waitmovement 0
+	releaseall
+	end
+
+SkyPillar_Top_Movement_PlayerStepBack:
+	lock_facing_direction
+	walk_down
+	unlock_facing_direction
+	step_end
 
 @ Rayquaza has unusual movement frames
 @ See comments, or sAnimTable_Rayquaza
@@ -177,6 +218,21 @@ SkyPillar_Top_Movement_CameraPanDown:
 	walk_slow_down
 	step_end
 
+SkyPillar_Top_Text_CircadraTestsYou:
+	.string "CIRCADRA uncoiled, one eye bright as\n"
+	.string "noon and one dark as midnight…\p"
+	.string "It's testing you!$"
+
+SkyPillar_Top_Text_CircadraAcceptsYou:
+	.string "CIRCADRA lowered its head.\p"
+	.string "It seems to have accepted you.$"
+
+SkyPillar_Top_Text_CircadraStillWaiting:
+	.string "CIRCADRA coiled back up, watching\n"
+	.string "you without blinking…\p"
+	.string "It's still waiting to test you.$"
+
 SkyPillar_Top_Text_RayquazaFlewOff:
-	.string "The awakened RAYQUAZA flew off…$"
+	.string "CIRCADRA flew off toward\n"
+	.string "SOOTOPOLIS CITY…$"
 

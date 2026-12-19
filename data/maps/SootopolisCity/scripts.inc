@@ -1398,9 +1398,9 @@ SootopolisCity_Text_WhatIsThatGreenPokemon:
 	.string "What is that green POKéMON?!$"
 
 SootopolisCity_Text_WhereDidLegendariesGo:
-	.string "SOMNYX and VIGILION… Where did\n"
-	.string "they go?\p"
-	.string "Will they bring endless twilight or\n"
+	.string "The POKéMON that fled the city…\n"
+	.string "Where did it go?\p"
+	.string "Will it bring endless twilight or\n"
 	.string "endless daylight somewhere else?$"
 
 SootopolisCity_Text_TwoPokemonArentAngry:
@@ -1580,8 +1580,8 @@ SootopolisCity_Text_KyogreCalmDown:
 	.string "It's no good! It won't listen at all!$"
 
 SootopolisCity_Text_TryingMeaninglessToPokemon:
-	.string "LETHE: SOMNYX and VIGILION have\n"
-	.string "both gone to who knows where.\p"
+	.string "LETHE: One of them stands with you\n"
+	.string "now, and the other has fled.\p"
 	.string "Night and day are coming back to\n"
 	.string "HOENN…\p"
 	.string "Haha… Hahaha…\p"
