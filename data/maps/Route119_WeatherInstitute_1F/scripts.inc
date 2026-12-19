@@ -52,6 +52,8 @@ Route119_WeatherInstitute_1F_EventScript_InstituteWorker2::
 
 Route119_WeatherInstitute_1F_EventScript_Bed::
 	lockall
+	setvar VAR_0x8005, 1
+	call Route119_WeatherInstitute_1F_EventScript_TryWardEcho
 	msgbox Route119_WeatherInstitute_1F_Text_TakeRestInBed, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -133,4 +135,127 @@ Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 	.string "There's a bed…\n"
 	.string "Let's take a rest.$"
+
+@ Pokémon Dreamwake: the Long Sleep ward side quest.
+@ After the second starter rescue, come back at night with the LUCID LENS.
+@ Each bed shows a dream echo; after all three, Bandwisp drifts out and can be caught.
+Route119_WeatherInstitute_1F_EventScript_WardBed2::
+	lockall
+	setvar VAR_0x8005, 2
+	call Route119_WeatherInstitute_1F_EventScript_TryWardEcho
+	msgbox Route119_WeatherInstitute_1F_Text_PatientSleeping, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route119_WeatherInstitute_1F_EventScript_WardBed3::
+	lockall
+	setvar VAR_0x8005, 3
+	call Route119_WeatherInstitute_1F_EventScript_TryWardEcho
+	msgbox Route119_WeatherInstitute_1F_Text_PatientSleeping, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Returns if the ward quest isn't active; otherwise shows the echo for bed VAR_0x8005 and ends the script.
+Route119_WeatherInstitute_1F_EventScript_TryWardEcho::
+	goto_if_set FLAG_CAUGHT_WARD_BANDWISP, Route119_WeatherInstitute_1F_EventScript_WardReturn
+	goto_if_unset FLAG_RECEIVED_LUCID_LENS, Route119_WeatherInstitute_1F_EventScript_WardReturn
+	goto_if_unset FLAG_RESCUED_STARTER_2, Route119_WeatherInstitute_1F_EventScript_WardReturn
+	gettimeofday
+	goto_if_ne VAR_0x8000, 3, Route119_WeatherInstitute_1F_EventScript_WardReturn  @ TIME_NIGHT
+	switch VAR_0x8005
+	case 1, Route119_WeatherInstitute_1F_EventScript_WardEcho1
+	case 2, Route119_WeatherInstitute_1F_EventScript_WardEcho2
+	case 3, Route119_WeatherInstitute_1F_EventScript_WardEcho3
+Route119_WeatherInstitute_1F_EventScript_WardReturn:
+	return
+
+Route119_WeatherInstitute_1F_EventScript_WardEcho1::
+	goto_if_set FLAG_WARD_ECHO_1, Route119_WeatherInstitute_1F_EventScript_WardEchoFaded
+	msgbox Route119_WeatherInstitute_1F_Text_WardEcho1, MSGBOX_DEFAULT
+	setflag FLAG_WARD_ECHO_1
+	goto Route119_WeatherInstitute_1F_EventScript_TryWardBandwisp
+
+Route119_WeatherInstitute_1F_EventScript_WardEcho2::
+	goto_if_set FLAG_WARD_ECHO_2, Route119_WeatherInstitute_1F_EventScript_WardEchoFaded
+	msgbox Route119_WeatherInstitute_1F_Text_WardEcho2, MSGBOX_DEFAULT
+	setflag FLAG_WARD_ECHO_2
+	goto Route119_WeatherInstitute_1F_EventScript_TryWardBandwisp
+
+Route119_WeatherInstitute_1F_EventScript_WardEcho3::
+	goto_if_set FLAG_WARD_ECHO_3, Route119_WeatherInstitute_1F_EventScript_WardEchoFaded
+	msgbox Route119_WeatherInstitute_1F_Text_WardEcho3, MSGBOX_DEFAULT
+	setflag FLAG_WARD_ECHO_3
+	goto Route119_WeatherInstitute_1F_EventScript_TryWardBandwisp
+
+Route119_WeatherInstitute_1F_EventScript_WardEchoFaded::
+	msgbox Route119_WeatherInstitute_1F_Text_WardEchoFaded, MSGBOX_DEFAULT
+	goto Route119_WeatherInstitute_1F_EventScript_TryWardBandwisp
+
+Route119_WeatherInstitute_1F_EventScript_TryWardBandwisp::
+	goto_if_unset FLAG_WARD_ECHO_1, Route119_WeatherInstitute_1F_EventScript_WardWaitForMore
+	goto_if_unset FLAG_WARD_ECHO_2, Route119_WeatherInstitute_1F_EventScript_WardWaitForMore
+	goto_if_unset FLAG_WARD_ECHO_3, Route119_WeatherInstitute_1F_EventScript_WardWaitForMore
+	msgbox Route119_WeatherInstitute_1F_Text_BandwispAppears, MSGBOX_DEFAULT
+	playmoncry SPECIES_BANDWISP, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_BANDWISP, 30
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route119_WeatherInstitute_1F_EventScript_WardBandwispCaught
+	msgbox Route119_WeatherInstitute_1F_Text_BandwispDriftedBack, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route119_WeatherInstitute_1F_EventScript_WardBandwispCaught::
+	setflag FLAG_CAUGHT_WARD_BANDWISP
+	msgbox Route119_WeatherInstitute_1F_Text_PatientsSleepEasier, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route119_WeatherInstitute_1F_EventScript_WardWaitForMore::
+	releaseall
+	end
+
+Route119_WeatherInstitute_1F_Text_PatientSleeping:
+	.string "A LONG SLEEP patient is sleeping\n"
+	.string "here. They look peaceful.$"
+
+Route119_WeatherInstitute_1F_Text_WardEcho1:
+	.string "The LUCID LENS shows a dream echo\n"
+	.string "above the bed…\p"
+	.string "“A nurse with a blue lantern came\n"
+	.string "again tonight. She checked my\l"
+	.string "pulse and hummed a little song…”$"
+
+Route119_WeatherInstitute_1F_Text_WardEcho2:
+	.string "The LUCID LENS shows a dream echo\n"
+	.string "above the bed…\p"
+	.string "“Her sleeves are bandages. They\n"
+	.string "feel cool, like a hand on a\l"
+	.string "fever…”$"
+
+Route119_WeatherInstitute_1F_Text_WardEcho3:
+	.string "The LUCID LENS shows a dream echo\n"
+	.string "above the bed…\p"
+	.string "“Someone else is watching us now.\n"
+	.string "Nurse, who is that by my bed?”$"
+
+Route119_WeatherInstitute_1F_Text_WardEchoFaded:
+	.string "The dream echo here has faded.$"
+
+Route119_WeatherInstitute_1F_Text_BandwispAppears:
+	.string "A small blue flame flickers out\n"
+	.string "of the patient's dream…\p"
+	.string "It's a POKéMON wrapped in\n"
+	.string "bandages!$"
+
+Route119_WeatherInstitute_1F_Text_BandwispDriftedBack:
+	.string "BANDWISP drifted back into the\n"
+	.string "dream. It might come out again\l"
+	.string "another night.$"
+
+Route119_WeatherInstitute_1F_Text_PatientsSleepEasier:
+	.string "The patients' breathing slows.\n"
+	.string "They seem to be sleeping a little\l"
+	.string "easier tonight.$"
 

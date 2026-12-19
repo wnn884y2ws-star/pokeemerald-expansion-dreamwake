@@ -91,9 +91,9 @@
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
+#define FLAG_DREAMWAKE_NO_CATCHING           0x48 // Dreamwake: set during Circadra's story battle so it can't be caught (WE_FLAG_NO_CATCHING)
+#define FLAG_CAUGHT_OTHER_LEGENDARY          0x49 // Dreamwake: caught the legendary you didn't pick, after the Elite Four
+#define FLAG_HEARD_DREAMING_HOLLOW_STORY     0x4A // Dreamwake: Wallace explained the clash in the Dreaming Hollow
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
@@ -664,37 +664,37 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL  0x264 // Dreamwake: dream echo item
-#define FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING  0x265 // Dreamwake: dream echo item
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_01           (FLAG_HIDDEN_ITEMS_START + 0x70) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_02           (FLAG_HIDDEN_ITEMS_START + 0x71) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_03           (FLAG_HIDDEN_ITEMS_START + 0x72) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_04           (FLAG_HIDDEN_ITEMS_START + 0x73) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_05           (FLAG_HIDDEN_ITEMS_START + 0x74) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_06           (FLAG_HIDDEN_ITEMS_START + 0x75) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_07           (FLAG_HIDDEN_ITEMS_START + 0x76) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_08           (FLAG_HIDDEN_ITEMS_START + 0x77) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_09           (FLAG_HIDDEN_ITEMS_START + 0x78) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_10           (FLAG_HIDDEN_ITEMS_START + 0x79) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_11           (FLAG_HIDDEN_ITEMS_START + 0x7A) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_12           (FLAG_HIDDEN_ITEMS_START + 0x7B) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_13           (FLAG_HIDDEN_ITEMS_START + 0x7C) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_14           (FLAG_HIDDEN_ITEMS_START + 0x7D) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_15           (FLAG_HIDDEN_ITEMS_START + 0x7E) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_16           (FLAG_HIDDEN_ITEMS_START + 0x7F) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_17           (FLAG_HIDDEN_ITEMS_START + 0x80) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_18           (FLAG_HIDDEN_ITEMS_START + 0x81) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_19           (FLAG_HIDDEN_ITEMS_START + 0x82) // Dreamwake: Lucid Lens dream echo
+#define FLAG_HIDDEN_ITEM_DREAM_ECHO_20           (FLAG_HIDDEN_ITEMS_START + 0x83) // Dreamwake: Lucid Lens dream echo
+#define FLAG_ITEM_ROUTE_111_GNOMON_SHARD_1       0x278 // Dreamwake: Gnomon Shard in the Route 111 desert
+#define FLAG_ITEM_ROUTE_111_GNOMON_SHARD_2       0x279 // Dreamwake: Gnomon Shard in the Route 111 desert
+#define FLAG_ITEM_DESERT_RUINS_GNOMON_SHARD      0x27A // Dreamwake: Gnomon Shard in the Desert Ruins
+#define FLAG_RECEIVED_SUNDIAL_KEY                0x27B // Dreamwake: Prof. Cozmo made the Sundial Key
+#define FLAG_WARD_ECHO_1                         0x27C // Dreamwake: Long Sleep ward, first dream echo read
+#define FLAG_WARD_ECHO_2                         0x27D // Dreamwake: Long Sleep ward, second dream echo read
+#define FLAG_WARD_ECHO_3                         0x27E // Dreamwake: Long Sleep ward, third dream echo read
+#define FLAG_CAUGHT_WARD_BANDWISP                0x27F // Dreamwake: caught the Bandwisp from the Long Sleep ward
+#define FLAG_RECEIVED_DREAM_ECHO_REWARD          0x280 // Dreamwake: Dr. Sorrel rewarded all 20 dream echoes
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL  (FLAG_HIDDEN_ITEMS_START + 0x8D) // Dreamwake: dream echo item (0x281)
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING   (FLAG_HIDDEN_ITEMS_START + 0x8E) // Dreamwake: dream echo item (0x282)
 #define FLAG_UNUSED_0x283  0x283 // Unused Flag
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag

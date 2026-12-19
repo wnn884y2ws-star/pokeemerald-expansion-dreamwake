@@ -1,5 +1,58 @@
 SeafloorCavern_Room9_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, SeafloorCavern_Room9_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room9_OnTransition
 	.byte 0
+
+@ Dreamwake: if the player stood with Vigilion in the Dreaming Hollow,
+@ Somnyx retreats here once Circadra calms it, and can be caught at Lv70
+@ after the Elite Four. It still uses Kyogre's overworld sprite.
+SeafloorCavern_Room9_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SeafloorCavern_Room9_EventScript_TryRemoveSomnyx
+	end
+
+SeafloorCavern_Room9_EventScript_TryRemoveSomnyx::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_SEAFLOOR_CAVERN_KYOGRE
+	return
+
+SeafloorCavern_Room9_OnTransition:
+	call SeafloorCavern_Room9_EventScript_TryShowSomnyx
+	end
+
+SeafloorCavern_Room9_EventScript_TryShowSomnyx::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
+	goto_if_ne VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_OTHER_LEGENDARY, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE
+	setvar VAR_TEMP_1, 1
+	return
+
+SeafloorCavern_Room9_EventScript_Somnyx::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_SOMNYX, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setvar VAR_LAST_TALKED, LOCALID_SEAFLOOR_CAVERN_KYOGRE
+	setwildbattle SPECIES_SOMNYX, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	setvar VAR_TEMP_1, 0
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SeafloorCavern_Room9_EventScript_CaughtSomnyx
+	@ Fainted or ran: it leaves for now and is back next time you come in.
+	setvar VAR_0x8004, SPECIES_SOMNYX
+	goto Common_EventScript_LegendaryFlewAway
+	end
+
+SeafloorCavern_Room9_EventScript_CaughtSomnyx::
+	setflag FLAG_CAUGHT_OTHER_LEGENDARY
+	releaseall
+	end
 
 SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre::
 	lockall

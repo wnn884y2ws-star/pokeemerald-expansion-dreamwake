@@ -134,6 +134,7 @@ Route119_WeatherInstitute_2F_EventScript_ExplainCastform::
 	end
 
 Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
+	call Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake
 	goto_if_set FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
 	release
@@ -352,4 +353,67 @@ Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
 	.string "no longer being reported.\p"
 	.string "The occasional rainfall is a blessing,\n"
 	.string "really.$"
+
+@ Pokémon Dreamwake: DR. SORREL points you to the Long Sleep ward and counts your dream echoes.
+Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
+	goto_if_unset FLAG_RECEIVED_LUCID_LENS, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
+	goto_if_unset FLAG_CAUGHT_WARD_BANDWISP, Route119_WeatherInstitute_2F_EventScript_SorrelWardHint
+	goto_if_set FLAG_RECEIVED_DREAM_ECHO_REWARD, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
+	specialvar VAR_RESULT, CountDreamEchoes
+	goto_if_eq VAR_RESULT, 20, Route119_WeatherInstitute_2F_EventScript_SorrelEchoReward
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelEchoCount, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_SorrelWardHint::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelWardHint, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_SorrelEchoReward::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelAllEchoes, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_DREAM_ECHO_REWARD
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelEchoThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_SorrelReturn:
+	return
+
+Route119_WeatherInstitute_2F_Text_SorrelWardHint:
+	.string "DR. SORREL: That LUCID LENS…\n"
+	.string "DEVON made it for my research!\p"
+	.string "The LONG SLEEP ward is on the first\n"
+	.string "floor. Every patient's chart notes\l"
+	.string "the same dream: a nurse with a\l"
+	.string "lantern who tucks them in at night.\p"
+	.string "Would you look at the beds at night\n"
+	.string "with the lens? I'd love to know\l"
+	.string "what they're dreaming.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelEchoCount:
+	.string "DR. SORREL: Dream echoes are left\n"
+	.string "wherever a sleeper's dream once\l"
+	.string "wandered. There are 20 across\l"
+	.string "HOENN.\p"
+	.string "You've found {STR_VAR_1} so far.\n"
+	.string "Please bring me every one!$"
+
+Route119_WeatherInstitute_2F_Text_SorrelAllEchoes:
+	.string "DR. SORREL: All 20 dream echoes!\p"
+	.string "They all share one thing. Every\n"
+	.string "sleeper dreams of the sky turning,\l"
+	.string "day into night and back again.\p"
+	.string "I think the LONG SLEEP is tied to\n"
+	.string "the day-night cycle itself.\p"
+	.string "Please take this. It's the least I\n"
+	.string "can do.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelEchoThanks:
+	.string "DR. SORREL: It changes a POKéMON's\n"
+	.string "ability to its rarest one. Use it\l"
+	.string "well!$"
 
