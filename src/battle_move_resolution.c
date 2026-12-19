@@ -1303,6 +1303,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         break;
     case EFFECT_PROTECT:
     case EFFECT_ENDURE:
+    case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: shares Protect's counter
         TryResetConsecutiveUseCounter(cv->battlerAtk);
         if (IsLastMonToMove(cv->battlerAtk))
         {

@@ -696,7 +696,9 @@ static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *s
     if (st->certain)
         return FALSE;
 
-    if (CanAbilityPreventStatLoss(cv->abilities[cv->battlerDef]))
+    if (CanAbilityPreventStatLoss(cv->abilities[cv->battlerDef])
+     || (cv->abilities[cv->battlerDef] == ABILITY_SWEET_DREAMS // Pokémon Dreamwake: no stat drops while asleep
+      && gBattleMons[cv->battlerDef].status1 & STATUS1_SLEEP))
     {
         if (!st->onlyChecking)
         {

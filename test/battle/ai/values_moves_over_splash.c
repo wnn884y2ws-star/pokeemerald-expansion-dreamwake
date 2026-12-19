@@ -120,6 +120,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 101-200")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
             break;
         default:
             PARAMETRIZE { move = j; }
@@ -206,6 +207,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 201-300")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:
@@ -282,6 +284,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 301-400")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:
@@ -354,6 +357,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 401-500")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:
@@ -425,6 +429,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 501-600")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:
@@ -495,6 +500,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
 
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:
@@ -636,6 +642,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
             break;
         // Skipped on purpose.
         case EFFECT_PROTECT:
+        case EFFECT_BLANKET_SNUGGLE: // Pokémon Dreamwake: only wraps a statused partner in doubles
         case EFFECT_NON_VOLATILE_STATUS:
             break;
         default:

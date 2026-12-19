@@ -1,6 +1,8 @@
 // Pokémon Dreamwake guest designs: Pokémon designed by the developer's family.
 // Aidling, Blazecross and Turtflare were designed by Miles. Cries and footprints
 // are borrowed from the Turtwig line as placeholders.
+// Mewzette and Blankopaws were designed by Beau. Cries are borrowed from Skitty and Pyroar,
+// footprints from Skitty and Litleo.
 
     [SPECIES_AIDLING] =
     {
@@ -235,4 +237,120 @@
         FOOTPRINT(Cherrihog)
         .levelUpLearnset = sCherrihogLevelUpLearnset,
         .teachableLearnset = sCherrihogTeachableLearnset,
+    },
+
+    [SPECIES_MEWZETTE] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 50,
+        .baseDefense   = 45,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 55,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .catchRate = 120,
+        .expYield = 70,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
+        .abilities = { ABILITY_SWEET_DREAMS, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PINK,
+        .speciesName = _("Mewzette"),
+        .cryId = CRY_SKITTY,
+        .natDexNum = NATIONAL_DEX_MEWZETTE,
+        .categoryName = _("Dream Kitten"),
+        .height = 4,
+        .weight = 52,
+        .description = COMPOUND_STRING(
+            "Mewzette drapes a soft blanket over\n"
+            "its back and drifts off near warm\n"
+            "places. Small dream bubbles float\n"
+            "above its head as it sleeps."),
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Mewzette,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Mewzette,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_Mewzette,
+        .shinyPalette = gMonShinyPalette_Mewzette,
+        .iconSprite = gMonIcon_Mewzette,
+        .iconPalIndex = 0,
+        SHADOW(0, 4, SHADOW_SIZE_S)
+        FOOTPRINT(Mewzette)
+        .levelUpLearnset = sMewzetteLevelUpLearnset,
+        .teachableLearnset = sMewzetteTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_BLANKOPAWS}),
+    },
+
+    [SPECIES_BLANKOPAWS] =
+    {
+        .baseHP        = 115,
+        .baseAttack    = 110,
+        .baseDefense   = 85,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .catchRate = 45,
+        .expYield = 175,
+        .evYield_HP = 1,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
+        .abilities = { ABILITY_SWEET_DREAMS, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Blankopaws"),
+        .cryId = CRY_PYROAR,
+        .natDexNum = NATIONAL_DEX_BLANKOPAWS,
+        .categoryName = _("Quilt Tiger"),
+        .height = 14,
+        .weight = 860,
+        .description = COMPOUND_STRING(
+            "It crawls in bursts around campfires\n"
+            "and nursing stations, then lets out a\n"
+            "surprisingly booming mew before it\n"
+            "curls up in its blanket mantle."),
+        .pokemonScale = 256,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Blankopaws,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .backPic = gMonBackPic_Blankopaws,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_Blankopaws,
+        .shinyPalette = gMonShinyPalette_Blankopaws,
+        .iconSprite = gMonIcon_Blankopaws,
+        .iconPalIndex = 3,
+        SHADOW(0, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Blankopaws)
+        .levelUpLearnset = sBlankopawsLevelUpLearnset,
+        .teachableLearnset = sBlankopawsTeachableLearnset,
     },
