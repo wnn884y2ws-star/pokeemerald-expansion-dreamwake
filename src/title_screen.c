@@ -612,7 +612,8 @@ void CB2_InitTitleScreen(void)
         LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
         LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
-        LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
+        // The Dreamwake banner is 8bpp and uses 31 colors, so it fills OBJ palettes 0 and 1
+        LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
         gMain.state = 2;
         break;
@@ -858,14 +859,15 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
+// Pulses Circadra's sun mark between bright gold and deep amber
 static void UpdateLegendaryMarkingColor(u8 frameNum)
 {
     if ((frameNum % 4) == 0) // Change color every 4th frame
     {
         s32 intensity = Cos(frameNum, Q_8_8(0.5)) + Q_8_8(0.5);
-        u32 r = 31 - Q_8_8_TO_INT(intensity * 31);
-        u32 g = 31 - Q_8_8_TO_INT(intensity * 22);
-        u32 b = 12;
+        u32 r = 31 - Q_8_8_TO_INT(intensity * 5);
+        u32 g = 31 - Q_8_8_TO_INT(intensity * 16);
+        u32 b = 12 - Q_8_8_TO_INT(intensity * 10);
 
         u16 color = RGB(r, g, b);
         LoadPalette(&color, BG_PLTT_ID(14) + 15, sizeof(color));
