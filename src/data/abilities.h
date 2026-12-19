@@ -2601,4 +2601,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Screens heal allies; regrows a Berry."),
         .aiRating = 5,
     },
+
+    [ABILITY_SWEET_DREAMS] =
+    {
+        .name = _("Sweet Dreams"),
+        .description = COMPOUND_STRING("Heals asleep; no stat drops then."),
+        .aiRating = 4,
+    },
 };

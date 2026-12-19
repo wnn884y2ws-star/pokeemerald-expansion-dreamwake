@@ -1757,6 +1757,9 @@ enum __attribute__((packed)) Species
     SPECIES_TURTFLARE,
     // Pokémon Dreamwake guest designs (Cherrihog)
     SPECIES_CHERRIHOG,
+    // Pokémon Dreamwake guest designs (Beau's Mewzette line)
+    SPECIES_MEWZETTE,
+    SPECIES_BLANKOPAWS,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
