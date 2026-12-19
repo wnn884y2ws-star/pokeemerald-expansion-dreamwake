@@ -76,6 +76,7 @@ Route119_WeatherInstitute_2F_EventScript_ShellyDefeated::
 	applymovement LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer
 	waitmovement 0
 	copyobjectxytoperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST
+	call Dreamwake_EventScript_RescueStarter2
 	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
 	end
 
