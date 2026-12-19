@@ -1083,12 +1083,16 @@ enum NationalDexOrder
     // Pokémon Dreamwake ghost nurse
     NATIONAL_DEX_BANDWISP,
     NATIONAL_DEX_NOCTURSE,
+    // Pokémon Dreamwake guest designs (Miles's Aidling line)
+    NATIONAL_DEX_AIDLING,
+    NATIONAL_DEX_BLAZECROSS,
+    NATIONAL_DEX_TURTFLARE,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_NOCTURSE
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_TURTFLARE
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1258,6 +1262,9 @@ enum NationalDexOrder
     F(SLUGMA) \
     F(MAGCARGO) \
     F(TORKOAL) \
+    F(AIDLING) \
+    F(BLAZECROSS) \
+    F(TURTFLARE) \
     F(CAPYSTEAM) \
     F(ONSENBARA) \
     F(GRIMER) \

@@ -54,11 +54,11 @@
 #define FLAG_RESCUED_STARTER_1    0x20 // Dreamwake: starter rescued at the Oceanic Museum
 #define FLAG_RESCUED_STARTER_2    0x21 // Dreamwake: starter rescued at the Weather Institute
 #define FLAG_DREAM_WOODS_COMPLETE 0x22 // Dreamwake: you met Fern in the Whispering Woods dream
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
+#define FLAG_DREAM_SUNDIAL_COMPLETE  0x23 // Dreamwake: you met the Sundial Keeper in The First Sundial dream
+#define FLAG_DREAM_WARD_COMPLETE     0x24 // Dreamwake: you met Wren in The Lantern Ward dream
+#define FLAG_DREAM_SAINT_COMPLETE    0x25 // Dreamwake: Dozecub's dream self gave you Leftovers
+#define FLAG_DREAM_FIELDS_COMPLETE   0x26 // Dreamwake: you met Mira in the Fields of Rest dream
+#define FLAG_DREAM_WARD_BANDWISP     0x27 // Dreamwake: the dream Bandwisp in The Lantern Ward is gone
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
@@ -695,10 +695,10 @@
 #define FLAG_RECEIVED_DREAM_ECHO_REWARD          0x280 // Dreamwake: Dr. Sorrel rewarded all 20 dream echoes
 #define FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL  (FLAG_HIDDEN_ITEMS_START + 0x8D) // Dreamwake: dream echo item (0x281)
 #define FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING   (FLAG_HIDDEN_ITEMS_START + 0x8E) // Dreamwake: dream echo item (0x282)
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
+#define FLAG_HIDDEN_ITEM_DREAM_SUNDIAL_STAR_PIECE (FLAG_HIDDEN_ITEMS_START + 0x8F) // Dreamwake: dream item (0x283)
+#define FLAG_HIDDEN_ITEM_DREAM_WARD_DREAM_BALL   (FLAG_HIDDEN_ITEMS_START + 0x90) // Dreamwake: dream item (0x284)
+#define FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM (FLAG_HIDDEN_ITEMS_START + 0x91) // Dreamwake: dream item (0x285)
+#define FLAG_HIDDEN_ITEM_DREAM_FIELDS_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x92) // Dreamwake: dream item (0x286)
 #define FLAG_UNUSED_0x287  0x287 // Unused Flag
 #define FLAG_UNUSED_0x288  0x288 // Unused Flag
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag

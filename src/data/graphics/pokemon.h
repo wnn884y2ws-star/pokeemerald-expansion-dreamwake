@@ -27687,6 +27687,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_PECHARUNT
 
 #include "pokemon_dreamwake_wild.h" // Pokémon Dreamwake new wild lines
+#include "pokemon_dreamwake_guest.h" // Pokémon Dreamwake guest designs
 
 // Pokémon Dreamwake starters (placeholder art made from the concept sheet)
     const u32 gMonFrontPic_Embrit[] = INCGFX_U32("graphics/pokemon/embrit/anim_front.png", ".4bpp.smol");
@@ -27845,6 +27846,31 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_CircadraEquinox[] = INCGFX_U16("graphics/pokemon/circadra_equinox/normal.pal", ".gbapal");
     const u32 gMonBackPic_CircadraEquinox[] = INCGFX_U32("graphics/pokemon/circadra_equinox/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_CircadraEquinox[] = INCGFX_U16("graphics/pokemon/circadra_equinox/shiny.pal", ".gbapal");
+// Pokémon Dreamwake Dream forms: dream palettes over the base sprites
+    const u16 gMonPalette_SlakothDream[] = INCGFX_U16("graphics/pokemon/slakoth/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_SlakothDream[] = INCGFX_U16("graphics/pokemon/slakoth/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_VigorothDream[] = INCGFX_U16("graphics/pokemon/vigoroth/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_VigorothDream[] = INCGFX_U16("graphics/pokemon/vigoroth/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_SlakingDream[] = INCGFX_U16("graphics/pokemon/slaking/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_SlakingDream[] = INCGFX_U16("graphics/pokemon/slaking/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_WhismurDream[] = INCGFX_U16("graphics/pokemon/whismur/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_WhismurDream[] = INCGFX_U16("graphics/pokemon/whismur/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_LoudredDream[] = INCGFX_U16("graphics/pokemon/loudred/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_LoudredDream[] = INCGFX_U16("graphics/pokemon/loudred/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_ExploudDream[] = INCGFX_U16("graphics/pokemon/exploud/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ExploudDream[] = INCGFX_U16("graphics/pokemon/exploud/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_BaltoyDream[] = INCGFX_U16("graphics/pokemon/baltoy/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_BaltoyDream[] = INCGFX_U16("graphics/pokemon/baltoy/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_ClaydolDream[] = INCGFX_U16("graphics/pokemon/claydol/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ClaydolDream[] = INCGFX_U16("graphics/pokemon/claydol/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_ChinglingDream[] = INCGFX_U16("graphics/pokemon/chingling/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ChinglingDream[] = INCGFX_U16("graphics/pokemon/chingling/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_ChimechoDream[] = INCGFX_U16("graphics/pokemon/chimecho/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ChimechoDream[] = INCGFX_U16("graphics/pokemon/chimecho/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_MunchlaxDream[] = INCGFX_U16("graphics/pokemon/munchlax/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_MunchlaxDream[] = INCGFX_U16("graphics/pokemon/munchlax/dream/shiny.pal", ".gbapal");
+    const u16 gMonPalette_SnorlaxDream[] = INCGFX_U16("graphics/pokemon/snorlax/dream/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_SnorlaxDream[] = INCGFX_U16("graphics/pokemon/snorlax/dream/shiny.pal", ".gbapal");
 
 // Pokémon Dreamwake ghost nurse (cut from the user's sprite sheets)
     const u32 gMonFrontPic_Bandwisp[] = INCGFX_U32("graphics/pokemon/bandwisp/anim_front.png", ".4bpp.smol");

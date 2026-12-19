@@ -420,6 +420,11 @@ enum
     OBJ_EVENT_GFX_LUX,
     OBJ_EVENT_GFX_SORREL,
     OBJ_EVENT_GFX_LETHE_DAUGHTER,
+    // Pokémon Dreamwake: Dream Realm objects (from the user's dream tiles sheet)
+    OBJ_EVENT_GFX_DREAM_PILLOW,
+    OBJ_EVENT_GFX_DREAM_STONE_BLOCK,
+    OBJ_EVENT_GFX_DREAM_CLOCK,
+    OBJ_EVENT_GFX_DREAM_RIFT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -611,6 +616,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_BEAST              0x1169
 // Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
+// Pokémon Dreamwake
+#define OBJ_EVENT_PAL_TAG_DREAM_REALM             0x116B
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

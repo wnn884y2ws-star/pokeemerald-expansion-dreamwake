@@ -1610,4 +1610,9 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleTvScore = 2,
     },
+
+    [EFFECT_LIFELINE_FLARE] =
+    {
+        .battleTvScore = 2,
+    },
 };
