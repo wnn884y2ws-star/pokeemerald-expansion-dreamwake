@@ -91,9 +91,9 @@
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
+#define FLAG_DREAMWAKE_NO_CATCHING           0x48 // Dreamwake: set during Circadra's story battle so it can't be caught (WE_FLAG_NO_CATCHING)
+#define FLAG_CAUGHT_OTHER_LEGENDARY          0x49 // Dreamwake: caught the legendary you didn't pick, after the Elite Four
+#define FLAG_HEARD_DREAMING_HOLLOW_STORY     0x4A // Dreamwake: Wallace explained the clash in the Dreaming Hollow
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag

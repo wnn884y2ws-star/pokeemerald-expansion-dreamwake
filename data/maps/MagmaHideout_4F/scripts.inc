@@ -1,5 +1,59 @@
 MagmaHideout_4F_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, MagmaHideout_4F_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, MagmaHideout_4F_OnTransition
 	.byte 0
+
+@ Dreamwake: if the player stood with Somnyx in the Dreaming Hollow,
+@ Vigilion retreats here to the Dawnwatch Vault once Circadra calms it,
+@ and can be caught at Lv70 after the Elite Four. It still uses Groudon's
+@ overworld sprite.
+MagmaHideout_4F_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, MagmaHideout_4F_EventScript_TryRemoveVigilion
+	end
+
+MagmaHideout_4F_EventScript_TryRemoveVigilion::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_MAGMA_HIDEOUT_4F_GROUDON
+	return
+
+MagmaHideout_4F_OnTransition:
+	call MagmaHideout_4F_EventScript_TryShowVigilion
+	end
+
+MagmaHideout_4F_EventScript_TryShowVigilion::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
+	goto_if_ne VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_OTHER_LEGENDARY, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON
+	setvar VAR_TEMP_1, 1
+	return
+
+MagmaHideout_4F_EventScript_Vigilion::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_VIGILION, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setvar VAR_LAST_TALKED, LOCALID_MAGMA_HIDEOUT_4F_GROUDON
+	setwildbattle SPECIES_VIGILION, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	setvar VAR_TEMP_1, 0
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, MagmaHideout_4F_EventScript_CaughtVigilion
+	@ Fainted or ran: it leaves for now and is back next time you come in.
+	setvar VAR_0x8004, SPECIES_VIGILION
+	goto Common_EventScript_LegendaryFlewAway
+	end
+
+MagmaHideout_4F_EventScript_CaughtVigilion::
+	setflag FLAG_CAUGHT_OTHER_LEGENDARY
+	releaseall
+	end
 
 MagmaHideout_4F_EventScript_Maxie::
 	lockall

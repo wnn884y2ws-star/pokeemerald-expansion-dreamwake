@@ -219,21 +219,122 @@ Debug_EventScript_Script_1::
 	release
 	end
 
+@ Dreamwake: jump to the legendary choice in the Dreaming Hollow (Cave of
+@ Origin B1F). Sets up the Sootopolis crisis as if Lethe had just woken
+@ Somnyx, gives badges 1-7 and 20 Ultra Balls, and resets the choice.
 Debug_EventScript_Script_2::
+	call Debug_EventScript_Dreamwake_SetSootopolisCrisis
+	setvar VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE
+	clearflag FLAG_HEARD_DREAMING_HOLLOW_STORY
+	clearflag FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 2
+	setflag FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN
+	giveitem ITEM_ULTRA_BALL, 20
+	warp MAP_CAVE_OF_ORIGIN_B1F, 0
+	waitstate
 	release
 	end
 
+@ Dreamwake: jump to Circadra's test at the top of the Sundial Spire (Sky
+@ Pillar). If no legendary was chosen yet, it pretends you caught Somnyx so
+@ the Sootopolis scene afterwards makes sense.
 Debug_EventScript_Script_3::
+	call Debug_EventScript_Dreamwake_SetSootopolisCrisis
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE, Debug_EventScript_Dreamwake_PretendSomnyx
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 4
+	setflag FLAG_WALLACE_GOES_TO_SKY_PILLAR
+	setflag FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE
+	setvar VAR_SKY_PILLAR_STATE, 0
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 0
+	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
+	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	warp MAP_SKY_PILLAR_TOP, 0
+	waitstate
 	release
 	end
 
+@ Dreamwake: after the Elite Four, the legendary you didn't pick. Turns on
+@ Game Clear, clears the story NPCs out of both lairs and warps you next to
+@ it: the Dawnwatch Vault if you caught Somnyx, the Seafloor Cavern if you
+@ caught Vigilion. With no choice made yet it pretends you caught Somnyx.
 Debug_EventScript_Script_4::
+	call Debug_EventScript_Dreamwake_SetPostgame
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_NONE, Debug_EventScript_Dreamwake_PretendSomnyx
+	clearflag FLAG_CAUGHT_OTHER_LEGENDARY
+	giveitem ITEM_ULTRA_BALL, 20
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, Debug_EventScript_Dreamwake_WarpToSomnyx
+	warp MAP_MAGMA_HIDEOUT_4F, 1
+	waitstate
 	release
 	end
 
-Debug_EventScript_Script_5::
+Debug_EventScript_Dreamwake_WarpToSomnyx::
+	warp MAP_SEAFLOOR_CAVERN_ROOM9, 17, 43
+	waitstate
 	release
 	end
+
+@ Dreamwake: after the Elite Four, Circadra at the top of the Sundial Spire.
+Debug_EventScript_Script_5::
+	call Debug_EventScript_Dreamwake_SetPostgame
+	clearflag FLAG_DEFEATED_RAYQUAZA
+	giveitem ITEM_ULTRA_BALL, 20
+	warp MAP_SKY_PILLAR_TOP, 0
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_PretendSomnyx::
+	setvar VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
+	return
+
+@ The flags SeafloorCavern_Room9 sets once Somnyx wakes and heads for Sootopolis.
+Debug_EventScript_Dreamwake_SetSootopolisCrisis::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	clearflag FLAG_SYS_GAME_CLEAR
+	setvar VAR_ROUTE128_STATE, 1
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
+	setflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
+	setflag FLAG_SYS_WEATHER_CTRL
+	setflag FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN
+	setvar VAR_SEAFLOOR_CAVERN_STATE, 1
+	call Debug_EventScript_Dreamwake_ClearLairs
+	return
+
+Debug_EventScript_Dreamwake_SetPostgame::
+	setflag FLAG_SYS_GAME_CLEAR
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
+	setvar VAR_SEAFLOOR_CAVERN_STATE, 1
+	call Debug_EventScript_Dreamwake_ClearLairs
+	return
+
+@ Hide the faction leaders, grunts and sleeping legendaries from the story
+@ scenes in Seafloor Cavern Room 9 and Magma Hideout 4F.
+Debug_EventScript_Dreamwake_ClearLairs::
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAXIE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP
+	setflag FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS
+	setflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON
+	setflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP
+	return
 
 Debug_EventScript_Script_6::
 	release
