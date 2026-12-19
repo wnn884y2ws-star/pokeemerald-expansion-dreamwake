@@ -202,6 +202,9 @@ Route120_EventScript_AskRingDawnChime::
 	delay 20
 	applymovement LOCALID_ROUTE120_DOZECUB, Common_Movement_ExclamationMark
 	waitmovement 0
+	@ the sideways frame of Dozecub's overworld sprite is it sitting up, rubbing its eyes
+	applymovement LOCALID_ROUTE120_DOZECUB, Common_Movement_FaceLeft
+	waitmovement 0
 	msgbox Route120_Text_DozecubWokeUp, MSGBOX_DEFAULT
 	closemessage
 	waitse
