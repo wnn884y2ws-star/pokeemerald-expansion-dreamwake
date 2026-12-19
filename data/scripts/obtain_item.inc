@@ -228,6 +228,7 @@ EventScript_PutHiddenItemInPocket::
 	special TryPutTreasureInvestigatorsOnAir
 	special SetHiddenItemFlag
 	callnative Script_UpdateDowseState
+	call EventScript_TryShowDreamEcho
 	releaseall
 	end
 

@@ -992,6 +992,18 @@ void SetHiddenItemFlag(void)
     FlagSet(gSpecialVar_0x8004);
 }
 
+// Pokémon Dreamwake: how many of the 20 Lucid Lens dream echoes the player has found.
+u16 CountDreamEchoes(void)
+{
+    u32 flag, count = 0;
+    for (flag = FLAG_HIDDEN_ITEM_DREAM_ECHO_01; flag <= FLAG_HIDDEN_ITEM_DREAM_ECHO_20; flag++)
+    {
+        if (FlagGet(flag))
+            count++;
+    }
+    return count;
+}
+
 u16 GetWeekCount(void)
 {
     u16 weekCount = gLocalTime.days / 7;

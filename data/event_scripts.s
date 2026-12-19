@@ -1687,6 +1687,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/dreamwake_rescued_starters.inc"
+	.include "data/scripts/dreamwake_dream_echoes.inc"
 	.include "data/scripts/questionnaire.inc"
 	.include "data/scripts/abnormal_weather.inc"
 	.include "data/scripts/trainer_script.inc"
