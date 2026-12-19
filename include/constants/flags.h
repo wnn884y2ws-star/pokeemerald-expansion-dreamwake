@@ -51,8 +51,8 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
+#define FLAG_RESCUED_STARTER_1    0x20 // Dreamwake: starter rescued at the Oceanic Museum
+#define FLAG_RESCUED_STARTER_2    0x21 // Dreamwake: starter rescued at the Weather Institute
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
