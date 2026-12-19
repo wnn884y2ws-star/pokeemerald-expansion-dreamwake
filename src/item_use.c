@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dream_realm.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -365,6 +366,42 @@ void ItemUseOutOfBattle_Itemfinder(u8 var)
     IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
     sItemUseOnFieldCB = ItemUseOnFieldCB_Itemfinder;
     SetUpItemUseOnFieldCallback(var);
+}
+
+// Pokémon Dreamwake: the Lucid Lens.
+// Inside a dream it wakes you up. At a dream rift it tries to open the dream
+// (the script checks that it is evening or night). Anywhere else it works like the Itemfinder.
+static void ItemUseOnFieldCB_LucidLensWake(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(DreamRealm_EventScript_LensWakeUp);
+    DestroyTask(taskId);
+}
+
+static void ItemUseOnFieldCB_LucidLensRift(u8 taskId)
+{
+    LockPlayerFieldControls();
+    gSpecialVar_0x8004 = GetDreamRiftAtPlayer();
+    ScriptContext_SetupScript(DreamRealm_EventScript_LensAtRift);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_LucidLens(u8 taskId)
+{
+    if (IsInDreamRealm())
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_LucidLensWake;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else if (GetDreamRiftAtPlayer() != DREAM_RIFT_NONE)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_LucidLensRift;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else
+    {
+        ItemUseOutOfBattle_Itemfinder(taskId);
+    }
 }
 
 static void ItemUseOnFieldCB_Itemfinder(u8 taskId)

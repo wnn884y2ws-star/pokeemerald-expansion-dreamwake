@@ -1,0 +1,10 @@
+#ifndef GUARD_DREAM_REALM_H
+#define GUARD_DREAM_REALM_H
+
+#include "constants/dream_realm.h"
+
+bool32 IsInDreamRealm(void);
+u32 GetDreamRiftAtPlayer(void);
+extern const struct BlendSettings gDreamRealmBlend;
+
+#endif // GUARD_DREAM_REALM_H

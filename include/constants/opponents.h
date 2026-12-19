@@ -864,12 +864,15 @@
 // carry Faexen / Torquotter; these carry Bokkenbark instead.
 #define TRAINER_MORPHA_MUSEUM_BOKKENBARK    855
 #define TRAINER_LUX_WEATHER_INSTITUTE_BOKKENBARK 856
+// Dreamwake: dreamers in the Dream Realm (hazy versions of people from the real place).
+#define TRAINER_DREAMER_LYLE                857
+#define TRAINER_DREAMER_JAMES               858
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 7 additional trainers before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 5 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     857
+#define TRAINERS_COUNT_EMERALD     859
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

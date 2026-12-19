@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dream_realm.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1704,6 +1705,20 @@ const struct BlendSettings gTimeOfDayBlend[] =
 void UpdateTimeOfDay(bool32 updateBlend)
 {
     s32 hours, minutes;
+
+    // Pokémon Dreamwake: dreams are always night, with their own violet tint.
+    if (IsInDreamRealm())
+    {
+        if (updateBlend)
+        {
+            gTimeBlend.weight = DEFAULT_WEIGHT;
+            gTimeBlend.altWeight = 0;
+            gTimeBlend.startBlend = gTimeBlend.endBlend = gDreamRealmBlend;
+        }
+        gTimeOfDay = TIME_NIGHT;
+        return;
+    }
+
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;

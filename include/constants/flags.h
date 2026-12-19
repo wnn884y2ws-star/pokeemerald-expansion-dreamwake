@@ -53,7 +53,7 @@
 
 #define FLAG_RESCUED_STARTER_1    0x20 // Dreamwake: starter rescued at the Oceanic Museum
 #define FLAG_RESCUED_STARTER_2    0x21 // Dreamwake: starter rescued at the Weather Institute
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_DREAM_WOODS_COMPLETE 0x22 // Dreamwake: you met Fern in the Whispering Woods dream
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
@@ -664,8 +664,8 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL  0x264 // Dreamwake: dream echo item
+#define FLAG_HIDDEN_ITEM_DREAM_WOODS_AWAKENING  0x265 // Dreamwake: dream echo item
 #define FLAG_UNUSED_0x266  0x266 // Unused Flag
 #define FLAG_UNUSED_0x267  0x267 // Unused Flag
 #define FLAG_UNUSED_0x268  0x268 // Unused Flag
