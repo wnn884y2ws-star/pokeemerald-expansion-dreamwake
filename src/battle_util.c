@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dream_realm.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2785,7 +2786,18 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;
         }
+        else if (IsInDreamRealm() && gFieldTimers.terrain != B_TERRAIN_PSYCHIC)
+        {
+            // Pokémon Dreamwake: Dream Haze. Every battle in a dream starts in Psychic Terrain
+            // (instead of the Misty Terrain the dream fog would give, which would block sleep).
+            gFieldTimers.terrain = B_TERRAIN_PSYCHIC;
+            gFieldTimers.terrainTimer = 0;
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_PSYCHIC;
+            BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
+            effect = TRUE;
+        }
         else if (B_OVERWORLD_FOG >= GEN_8
+              && !IsInDreamRealm()
               && (GetCurrentWeather() == WEATHER_FOG_HORIZONTAL || GetCurrentWeather() == WEATHER_FOG_DIAGONAL)
               && gFieldTimers.terrain != B_TERRAIN_MISTY)
         {
@@ -10663,6 +10675,14 @@ static bool32 CanMoveSkipAccuracyCheck(enum BattlerId battlerAtk, enum Move move
     return MoveAlwaysHitsOnSameType(move) && IS_BATTLER_OF_TYPE(battlerAtk, GetMoveType(move));
 }
 
+// Pokémon Dreamwake: moves that only put the target to sleep (Sleep Powder, Hypnosis, Dark Void...).
+static bool32 IsSleepMove(enum Move move)
+{
+    enum BattleMoveEffects effect = GetMoveEffect(move);
+    return (effect == EFFECT_NON_VOLATILE_STATUS && GetMoveNonVolatileStatus(move) == MOVE_EFFECT_SLEEP)
+        || effect == EFFECT_DARK_VOID;
+}
+
 bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum ResultOption option)
 {
     bool32 effect = FALSE;
@@ -10715,6 +10735,14 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
         effect = TRUE;
     }
     else if (GetMoveAccuracy(cv->move) == 0)
+    {
+        effect = TRUE;
+    }
+    // Pokémon Dreamwake: Dream Haze. In the Dream Realm, sleep moves never miss
+    // (a target that is flying, digging and so on can still dodge them).
+    else if (IsInDreamRealm()
+          && IsSleepMove(cv->move)
+          && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
     {
         effect = TRUE;
     }
@@ -11579,6 +11607,8 @@ u32 GetWeatherFromOverworldWeather(u32 owWeather)
 
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather)
 {
+    if (IsInDreamRealm())
+        return B_TERRAIN_PSYCHIC; // Pokémon Dreamwake: Dream Haze
     switch (owWeather)
     {
     case WEATHER_NONE:                  return B_TERRAIN_NONE;

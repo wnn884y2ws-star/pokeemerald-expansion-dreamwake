@@ -920,6 +920,14 @@ static const struct SpriteFrameImage sPicTable_MayDecorating[] = {
     obj_frame_tiles(gObjectEventPic_MayDecorating),
 };
 
+static const struct SpriteFrameImage sPicTable_Morpha[] = {
+    overworld_ascending_frames(gObjectEventPic_Morpha, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Hush[] = {
+    overworld_ascending_frames(gObjectEventPic_Hush, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Archie[] = {
     overworld_ascending_frames(gObjectEventPic_Archie, 2, 4),
 };

@@ -1737,6 +1737,7 @@ enum __attribute__((packed)) Species
     SPECIES_NOCTURSE,
     // Pokémon Dreamwake forms
     SPECIES_CIRCADRA_NIGHT,
+    SPECIES_CIRCADRA_EQUINOX,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

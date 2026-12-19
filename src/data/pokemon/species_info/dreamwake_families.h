@@ -912,13 +912,13 @@
         ),
         .frontAnimId = ANIM_ROTATE_UP_SLAM_DOWN,
         .backPic = gMonBackPic_Circadra,
-        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
         .palette = gMonPalette_Circadra,
         .shinyPalette = gMonShinyPalette_Circadra,
         .iconSprite = gMonIcon_Circadra,
-        .iconPalIndex = 5,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Circadra)
@@ -967,7 +967,7 @@
         .trainerScale = 448,
         .trainerOffset = 12,
         .frontPic = gMonFrontPic_CircadraNight,
-        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
         .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 10),
@@ -978,7 +978,7 @@
         ),
         .frontAnimId = ANIM_ROTATE_UP_SLAM_DOWN,
         .backPic = gMonBackPic_CircadraNight,
-        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
         .palette = gMonPalette_CircadraNight,
@@ -995,6 +995,74 @@
         .teachableLearnset = sCircadraTeachableLearnset,
         .formSpeciesIdTable = sCircadraFormSpeciesIdTable,
         .formChangeTable = sCircadraFormChangeTable,
+    },
+
+    // Equinox Form: the uncatchable fused form fought in the Sundial Spire story battle.
+    // No form change table, so it never turns into Day or Night.
+    [SPECIES_CIRCADRA_EQUINOX] =
+    {
+        .baseHP        = 120,
+        .baseAttack    = 135,
+        .baseDefense   = 115,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 135,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_NORMAL),
+        .catchRate = 3,
+        .expYield = 360,
+        .evYield_Attack = 1,
+        .evYield_SpAttack = 1,
+        .evYield_HP = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_CYCLE_LOCK, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Circadra"),
+        .cryId = CRY_RAYQUAZA,
+        .natDexNum = NATIONAL_DEX_CIRCADRA,
+        .categoryName = _("Equinox"),
+        .height = 70,
+        .weight = 2100,
+        .description = COMPOUND_STRING(
+            "Its first form, with day and night held\n"
+            "in one ring. It takes this shape only to\n"
+            "set the world back in balance, and no\n"
+            "Poké Ball has ever held it."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 448,
+        .trainerOffset = 12,
+        .frontPic = gMonFrontPic_CircadraEquinox,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_ROTATE_UP_SLAM_DOWN,
+        .backPic = gMonBackPic_CircadraEquinox,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
+        .palette = gMonPalette_CircadraEquinox,
+        .shinyPalette = gMonShinyPalette_CircadraEquinox,
+        .iconSprite = gMonIcon_Circadra,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Circadra)
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sCircadraLevelUpLearnset,
+        .teachableLearnset = sCircadraTeachableLearnset,
+        .formSpeciesIdTable = sCircadraFormSpeciesIdTable,
     },
 
 // Pokémon Dreamwake: the ghost nurse of the Long Sleep ward.
