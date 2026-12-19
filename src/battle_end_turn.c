@@ -1355,6 +1355,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_BAD_DREAMS:
         case ABILITY_BALL_FETCH:
         case ABILITY_HARVEST:
+        case ABILITY_ORCHARD_BREEZE:
         case ABILITY_MOODY:
         case ABILITY_PICKUP:
         case ABILITY_SPEED_BOOST:
@@ -1363,6 +1364,32 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
             break;
         default:
             break;
+        }
+        gBattleStruct->eventState.endTurnBlock++;
+        break;
+    }
+    case THIRD_EVENT_BLOCK_ORCHARD_BREEZE:
+    {
+        // Pokémon Dreamwake: Orchard Breeze heals Cherrihog and its partner by 1/16
+        // of their max HP at the end of each turn while a screen protects their side.
+        enum BattlerId holder = battler;
+        if (cv->abilities[battler] != ABILITY_ORCHARD_BREEZE && IsDoubleBattle())
+            holder = GetPartnerBattler(battler);
+
+        if (IsBattlerAlive(battler)
+         && IsBattlerAlive(holder)
+         && cv->abilities[holder] == ABILITY_ORCHARD_BREEZE
+         && (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_SCREEN_ANY)
+         && !IsBattlerAtMaxHp(battler)
+         && !gBattleMons[battler].volatiles.healBlockTimer)
+        {
+            s32 amount = GetNonDynamaxMaxHP(battler) / 16;
+            gBattlerAttacker = battler;
+            gBattlerAbility = holder;
+            gLastUsedAbility = ABILITY_ORCHARD_BREEZE;
+            SetHealAmount(battler, amount > 0 ? amount : 1);
+            BattleScriptCall(BattleScript_OrchardBreezeHeal);
+            effect = TRUE;
         }
         gBattleStruct->eventState.endTurnBlock++;
         break;

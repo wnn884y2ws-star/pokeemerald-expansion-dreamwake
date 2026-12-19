@@ -2594,4 +2594,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Wakes allies; ally peril ups Atk."),
         .aiRating = 4,
     },
+
+    [ABILITY_ORCHARD_BREEZE] =
+    {
+        .name = _("Orchard Breeze"),
+        .description = COMPOUND_STRING("Screens heal allies; regrows a Berry."),
+        .aiRating = 5,
+    },
 };

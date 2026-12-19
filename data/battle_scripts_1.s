@@ -4588,6 +4588,34 @@ BattleScript_LifelineFlareCureRet:
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_CalmingQuillsSootheAndHeal::
+	call BattleScript_CalmingQuillsSoothe
+	goto BattleScript_RestoreHpEffectBattler
+
+BattleScript_CalmingQuillsSoothe::
+	printstring STRINGID_CALMINGQUILLSSOOTHE
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OrchardBreezeHeal::
+	call BattleScript_AbilityPopUp
+	playanimation BS_ATTACKER, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_ORCHARDBREEZEHEALS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OrchardBreezeRestoresBerry::
+	pause 5
+	tryrecycleitem BattleScript_OrchardBreezeRestoresBerryEnd
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ORCHARDBREEZEBERRY
+	waitmessage B_WAIT_TIME_LONG
+	tryactivateitem BS_ATTACKER, ACTIVATION_ON_HARVEST
+BattleScript_OrchardBreezeRestoresBerryEnd:
+	return
+
 BattleScript_CycleLockClearsTerrain::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

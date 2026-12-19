@@ -55,3 +55,21 @@ static const struct LevelUpMove sTurtflareLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_DOUBLE_EDGE),
     LEVEL_UP_END
 };
+
+// Cherrihog, designed by the developer's wife. Learnset exactly as she gave it.
+static const struct LevelUpMove sCherrihogLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_GUST),
+    LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
+    LEVEL_UP_MOVE( 6, MOVE_ABSORB),
+    LEVEL_UP_MOVE(11, MOVE_SAFEGUARD),
+    LEVEL_UP_MOVE(16, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(21, MOVE_REFLECT),
+    LEVEL_UP_MOVE(21, MOVE_LIGHT_SCREEN),
+    LEVEL_UP_MOVE(27, MOVE_CALMING_QUILLS),
+    LEVEL_UP_MOVE(33, MOVE_WISH),
+    LEVEL_UP_MOVE(39, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(44, MOVE_AROMATHERAPY),
+    LEVEL_UP_MOVE(50, MOVE_TAILWIND),
+    LEVEL_UP_MOVE(56, MOVE_HEAL_PULSE),
+    LEVEL_UP_END
+};

@@ -1,5 +1,6 @@
 BerryTreeScript::
 	special ObjectEventInteractionGetBerryTreeData
+	call BerryTree_EventScript_TryCherrihog
 	switch VAR_0x8004
 	case BERRY_STAGE_SPARKLING, BerryTree_EventScript_Sparkling
 	case BERRY_STAGE_NO_BERRY, BerryTree_EventScript_CheckSoil
@@ -463,3 +464,26 @@ BerryTree_EventScript_EncounterPests::
 BerryTree_Text_APokemonAppeared:
 	.string "A Pokémon appeared!$"
 .endif
+
+@ Pokémon Dreamwake: a Cherrihog may flutter down from a blooming or fruiting
+@ Cheri Berry tree by day. After the battle the tree can be checked again.
+BerryTree_EventScript_TryCherrihog::
+	specialvar VAR_RESULT, TryCherrihogBerryTreeEncounter
+	goto_if_eq VAR_RESULT, TRUE, BerryTree_EventScript_Cherrihog
+	return
+
+BerryTree_EventScript_Cherrihog::
+	lockall
+	playmoncry SPECIES_CHERRIHOG, CRY_MODE_ENCOUNTER
+	msgbox BerryTree_Text_CherrihogRustle, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_CHERRIHOG, 5
+	special CreateCherrihogAtBerryTree
+	dowildbattle
+	releaseall
+	end
+
+BerryTree_Text_CherrihogRustle:
+	.string "The cherry blossoms rustled…\n"
+	.string "A sweet scent drifted down!$"

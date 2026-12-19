@@ -1430,6 +1430,76 @@ static void HandleSetEffectPollenPuff(struct BattleCalcValues *cv, struct SetEff
     SetEffectHealPulse(cv, se);
 }
 
+// Pokémon Dreamwake: Calming Quills (Cherrihog).
+// Used on an ally it deals no damage, restores 1/3 of its max HP and clears its stat drops.
+static void HandleSetEffectCalmingQuillsSoothe(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (!cv->isStatusMove) return;
+
+    bool32 hasDrops = FALSE;
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+    {
+        if (gBattleMons[se->effectBattler].statStages[stat] < DEFAULT_STAT_STAGE)
+            hasDrops = TRUE;
+    }
+    bool32 healBlocked = gBattleMons[cv->battlerAtk].volatiles.healBlockTimer
+                      || gBattleMons[se->effectBattler].volatiles.healBlockTimer;
+    bool32 canHeal = !healBlocked && gBattleMons[se->effectBattler].hp < gBattleMons[se->effectBattler].maxHP;
+
+    if (!hasDrops && !canHeal)
+    {
+        if (healBlocked)
+            SetEffectFail(BattleScript_MoveUsedHealBlockPreventsRet, TRUE);
+        else
+            SetEffectFail(BattleScript_EffBattlerAtFullHp, TRUE);
+        return;
+    }
+    if (cv->onlyChecking)
+        return;
+
+    if (hasDrops)
+    {
+        for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+        {
+            if (gBattleMons[se->effectBattler].statStages[stat] < DEFAULT_STAT_STAGE)
+                gBattleMons[se->effectBattler].statStages[stat] = DEFAULT_STAT_STAGE;
+        }
+    }
+    if (canHeal)
+    {
+        s32 healAmount = GetMaxHpWithRounding(se->effectBattler) / 3;
+        SetHealAmount(se->effectBattler, healAmount > 0 ? healAmount : 1);
+    }
+
+    if (hasDrops && canHeal)
+        BattleScriptPushAndSet(se->script, BattleScript_CalmingQuillsSootheAndHeal);
+    else if (canHeal)
+        BattleScriptPushAndSet(se->script, BattleScript_RestoreHpEffectBattler);
+    else
+        BattleScriptPushAndSet(se->script, BattleScript_CalmingQuillsSoothe);
+}
+
+static void HandleSetEffectYawn(struct BattleCalcValues *cv, struct SetEffect *se);
+
+// Used on a foe it may leave it drowsy. Fails silently when the foe can't fall asleep.
+static void HandleSetEffectCalmingQuillsDrowsy(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (cv->isStatusMove) return;
+
+    if (gBattleMons[se->effectBattler].volatiles.yawn
+     || !CanSetNonVolatileStatus(cv->battlerAtk,
+                                 se->effectBattler,
+                                 cv->abilities[cv->battlerAtk],
+                                 cv->abilities[se->effectBattler],
+                                 MOVE_EFFECT_SLEEP,
+                                 CHECK_TRIGGER))
+    {
+        se->effectFailed = TRUE;
+        return;
+    }
+    HandleSetEffectYawn(cv, se);
+}
+
 static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     enum BattleWeather weather = 0;
@@ -4294,6 +4364,8 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_RESTORE_HP_DYNAMAX] = HandleSetEffectRestoreHp,
     [MOVE_EFFECT_HEAL_PULSE] = HandleSetEffectHealPulse,
     [MOVE_EFFECT_POLLEN_PUFF] = HandleSetEffectPollenPuff,
+    [MOVE_EFFECT_CALMING_QUILLS_SOOTHE] = HandleSetEffectCalmingQuillsSoothe,
+    [MOVE_EFFECT_CALMING_QUILLS_DROWSY] = HandleSetEffectCalmingQuillsDrowsy,
     [MOVE_EFFECT_FLORAL_HEALING] = HandleSetEffectHealPulse,
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,

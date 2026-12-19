@@ -62,6 +62,8 @@ gSpecials::
 	def_special ChoosePartyForBattle, waitstate=1
 	def_special Script_ShowLinkTrainerCard, waitstate=1
 	def_special ObjectEventInteractionGetBerryTreeData
+	def_special TryCherrihogBerryTreeEncounter
+	def_special CreateCherrihogAtBerryTree
 	def_special ObjectEventInteractionGetBerryName
 	def_special ObjectEventInteractionGetBerryCountString
 	def_special Bag_ChooseBerry, waitstate=1
