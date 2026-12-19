@@ -421,6 +421,7 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
 static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 {
     switch (move) {
+        case MOVE_LULLABY_TIDE: // Pokémon Dreamwake
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:
@@ -553,6 +554,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_ENERGY_BALL:
         case MOVE_FIERY_DANCE:
         case MOVE_FIERY_WRATH:
+        case MOVE_FOXFIRE_VEIL: // Pokémon Dreamwake
         case MOVE_FREEZING_GLARE:
         case MOVE_FIRE_LASH:
         #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS

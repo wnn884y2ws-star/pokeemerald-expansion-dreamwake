@@ -136,6 +136,9 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    // Pokémon Dreamwake: boosts moves that share a type with the legendary
+    // whose species is the item's secondaryId (Dream Pearl, Dawn Ember)
+    HOLD_EFFECT_DREAMWAKE_RELIC,
     HOLD_EFFECT_COUNT
 };
 

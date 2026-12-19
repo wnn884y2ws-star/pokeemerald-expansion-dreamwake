@@ -2534,5 +2534,13 @@ static const struct FormChange sTerapagosFormChangeTable[] =
 };
 #endif //P_FAMILY_TERAPAGOS
 
+// Pokémon Dreamwake: Circadra follows the clock (Night Form 20:00-5:59).
+static const struct FormChange sCircadraFormChangeTable[] =
+{
+    {FORM_CHANGE_TIME_OF_DAY, SPECIES_CIRCADRA_NIGHT, NIGHT},
+    {FORM_CHANGE_TIME_OF_DAY, SPECIES_CIRCADRA_DAY,   DAY},
+    {FORM_CHANGE_TERMINATOR},
+};
+
 #undef WHEN_LEARNED
 #undef WHEN_FORGOTTEN

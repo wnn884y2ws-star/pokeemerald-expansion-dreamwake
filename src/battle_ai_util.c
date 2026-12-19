@@ -734,6 +734,13 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
         maximum = minimum = median = random;
         gBattleStruct->beatUpSlot = 0;
     }
+    else if (effect == EFFECT_RIVET_CANNON && RivetCannonHitsTwice(ctx->battlerAtk)) // Pokémon Dreamwake
+    {
+        median *= 2;
+        minimum *= 2;
+        maximum *= 2;
+        random *= 2;
+    }
     else if (strikeCount > 1)
     {
         bool32 multiplyDamage = FALSE;
@@ -1945,6 +1952,7 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     {
     case ABILITY_ELECTRIC_SURGE:
     case ABILITY_HADRON_ENGINE:
+    case ABILITY_DAWNBREAK:
         newTerrain = B_TERRAIN_ELECTRIC;
         break;
     case ABILITY_GRASSY_SURGE:

@@ -283,6 +283,10 @@ enum  BattleMoveEffects
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,
+    // Pokémon Dreamwake
+    EFFECT_IAI_SLASH,          // +1 priority on the user's first turn out
+    EFFECT_RIVET_CANNON,       // Hits twice while the user is below half HP
+    EFFECT_LANDSLIDE_SLUMBER,  // Usable while asleep, like Snore
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

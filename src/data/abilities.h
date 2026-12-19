@@ -2562,4 +2562,27 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Special Order"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    // Pokémon Dreamwake legendary abilities
+
+    [ABILITY_DREAM_FOG] =
+    {
+        .name = _("Dream Fog"),
+        .description = COMPOUND_STRING("Foes get drowsy. Heals in sleep."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_DAWNBREAK] =
+    {
+        .name = _("Dawnbreak"),
+        .description = COMPOUND_STRING("Makes the field electrified."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_CYCLE_LOCK] =
+    {
+        .name = _("Cycle Lock"),
+        .description = COMPOUND_STRING("Stops terrain and Dream Fog."),
+        .aiRating = 6,
+    },
 };

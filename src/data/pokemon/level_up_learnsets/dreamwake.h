@@ -1,7 +1,6 @@
 // Level-up learnsets for Pokémon Dreamwake's custom species.
 // Level 0 means the move is learned on evolution.
-// The signature moves from the design doc (Foxfire Veil, Iai Slash, Rivet Cannon) aren't in yet;
-// Fiery Dance, Sacred Sword and Heavy Slam stand in for them as the evolution moves.
+// Each final starter learns its signature move (Foxfire Veil, Iai Slash, Rivet Cannon) on evolving.
 
 static const struct LevelUpMove sEmbritLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
@@ -41,7 +40,7 @@ static const struct LevelUpMove sFaexenLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sKyuurionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_FIERY_DANCE),
+    LEVEL_UP_MOVE( 0, MOVE_FOXFIRE_VEIL),
     LEVEL_UP_MOVE( 1, MOVE_MYSTICAL_FIRE),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
@@ -97,7 +96,7 @@ static const struct LevelUpMove sBokkenbarkLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBushidoakLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_SACRED_SWORD),
+    LEVEL_UP_MOVE( 0, MOVE_IAI_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_TROP_KICK),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -153,7 +152,8 @@ static const struct LevelUpMove sTorquotterLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sDreadnautLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_HEAVY_SLAM),
+    LEVEL_UP_MOVE( 0, MOVE_RIVET_CANNON),
+    LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE( 1, MOVE_RAZOR_SHELL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -173,8 +173,7 @@ static const struct LevelUpMove sDreadnautLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-// Dozecub line. The design doc's signature move Landslide Slumber isn't in yet;
-// Headlong Rush stands in for it as Behemoss's evolution move.
+// Dozecub line. Behemoss learns its signature move Landslide Slumber on evolving.
 
 static const struct LevelUpMove sDozecubLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
@@ -218,7 +217,7 @@ static const struct LevelUpMove sLumbruinLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBehemossLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_HEADLONG_RUSH),
+    LEVEL_UP_MOVE( 0, MOVE_LANDSLIDE_SLUMBER),
     LEVEL_UP_MOVE( 1, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
@@ -240,5 +239,97 @@ static const struct LevelUpMove sBehemossLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE(66, MOVE_HIGH_HORSEPOWER),
     LEVEL_UP_MOVE(72, MOVE_GIGA_IMPACT),
+    LEVEL_UP_END
+};
+
+// Legendaries. Each learns its signature move at 54/54/50 so the story
+// encounters (Lv 55 and Lv 50) and the post-game ones (Lv 70) know it.
+
+static const struct LevelUpMove sSomnyxLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 1, MOVE_YAWN),
+    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE( 1, MOVE_MIST),
+    LEVEL_UP_MOVE( 9, MOVE_AQUA_RING),
+    LEVEL_UP_MOVE(18, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE(27, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(36, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(45, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(54, MOVE_LULLABY_TIDE),
+    LEVEL_UP_MOVE(63, MOVE_REST),
+    LEVEL_UP_MOVE(72, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(81, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(90, MOVE_MISTY_TERRAIN),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sVigilionLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SPARK),
+    LEVEL_UP_MOVE( 1, MOVE_EMBER),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 1, MOVE_ROAR),
+    LEVEL_UP_MOVE( 9, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(18, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(27, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(36, MOVE_BULK_UP),
+    LEVEL_UP_MOVE(45, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(54, MOVE_REVEILLE),
+    LEVEL_UP_MOVE(63, MOVE_EXTREME_SPEED),
+    LEVEL_UP_MOVE(72, MOVE_SACRED_FIRE),
+    LEVEL_UP_MOVE(81, MOVE_ELECTRIC_TERRAIN),
+    LEVEL_UP_MOVE(90, MOVE_VOLT_TACKLE),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sCircadraLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TWISTER),
+    LEVEL_UP_MOVE( 1, MOVE_WRAP),
+    LEVEL_UP_MOVE( 1, MOVE_GLARE),
+    LEVEL_UP_MOVE( 1, MOVE_SAFEGUARD),
+    LEVEL_UP_MOVE(10, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(30, MOVE_DRAGON_PULSE),
+    LEVEL_UP_MOVE(40, MOVE_COIL),
+    LEVEL_UP_MOVE(45, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE(50, MOVE_TWILIGHT_COIL),
+    LEVEL_UP_MOVE(60, MOVE_DRAGON_DANCE),
+    LEVEL_UP_MOVE(70, MOVE_MOONLIGHT),
+    LEVEL_UP_MOVE(80, MOVE_OUTRAGE),
+    LEVEL_UP_MOVE(90, MOVE_DRACO_METEOR),
+    LEVEL_UP_END
+};
+
+// Ghost nurse of the Long Sleep ward
+static const struct LevelUpMove sBandwispLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 4, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE( 8, MOVE_YAWN),
+    LEVEL_UP_MOVE(12, MOVE_NIGHT_SHADE),
+    LEVEL_UP_MOVE(16, MOVE_LIFE_DEW),
+    LEVEL_UP_MOVE(20, MOVE_HEX),
+    LEVEL_UP_MOVE(24, MOVE_WISH),
+    LEVEL_UP_MOVE(28, MOVE_HEAL_BELL),
+    LEVEL_UP_MOVE(32, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(36, MOVE_HEAL_PULSE),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sNocturseLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE( 1, MOVE_YAWN),
+    LEVEL_UP_MOVE(12, MOVE_NIGHT_SHADE),
+    LEVEL_UP_MOVE(16, MOVE_LIFE_DEW),
+    LEVEL_UP_MOVE(20, MOVE_HEX),
+    LEVEL_UP_MOVE(24, MOVE_WISH),
+    LEVEL_UP_MOVE(28, MOVE_HEAL_BELL),
+    LEVEL_UP_MOVE(32, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(36, MOVE_HEAL_PULSE),
+    LEVEL_UP_MOVE(42, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(48, MOVE_HEALING_WISH),
+    LEVEL_UP_MOVE(54, MOVE_LUNAR_BLESSING),
     LEVEL_UP_END
 };
