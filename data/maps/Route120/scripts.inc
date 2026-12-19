@@ -14,11 +14,11 @@ Route120_EventScript_RemoveKecleonObject::
 	call_if_between VAR_0x8009, 1, 5, Route120_EventScript_RemoveKecleon
 	return
 
+@ Dreamwake: VAR_0x8009 == 0 now means the sleeping Dozecub
 Route120_EventScript_RemoveBridgeKecleon::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
-	removeobject LOCALID_BRIDGE_KECLEON
-	removeobject LOCALID_BRIDGE_KECLEON_SHADOW
+	removeobject LOCALID_ROUTE120_DOZECUB
 	return
 
 Route120_EventScript_RemoveKecleon::
@@ -29,9 +29,15 @@ Route120_EventScript_RemoveKecleon::
 
 Route120_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route120_EventScript_CloseAncientTomb
-	call_if_set FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeClearMetatiles
-	call_if_unset FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeKecleonMovement
+	@ Dreamwake: no Kecleon weighs down the Fortree bridge any more
+	call Route120_EventScript_SetBridgeClearMetatiles
+	call_if_set FLAG_DOZECUB_WOKEN, Route120_EventScript_MoveDozecubOffPath
 	end
+
+@ Once Dozecub has been woken (and not caught), it naps beside the path instead of on it
+Route120_EventScript_MoveDozecubOffPath::
+	setobjectxyperm LOCALID_ROUTE120_DOZECUB, 38, 92
+	return
 
 Route120_EventScript_CloseAncientTomb::
 	setmetatile 7, 54, METATILE_General_RockWall_RockBase, TRUE
@@ -45,14 +51,25 @@ Route120_EventScript_SetBridgeClearMetatiles::
 	setmetatile 13, 17, METATILE_General_ReflectiveWater, FALSE
 	return
 
-Route120_EventScript_SetBridgeKecleonMovement::
-	setobjectmovementtype LOCALID_BRIDGE_KECLEON_SHADOW, MOVEMENT_TYPE_FACE_RIGHT
-	return
-
 Route120_OnTransition:
 	call GabbyAndTy_EventScript_UpdateLocation
+	call Route120_EventScript_SetShrineVisitors
 	call Route120_EventScript_SetWeather
 	end
+
+@ Dreamwake: Steven, the Lullaby acolyte and the Dawnwatch lineman wait at
+@ Dozecub's shrine from the sixth badge until Dozecub is first woken.
+Route120_EventScript_SetShrineVisitors::
+	goto_if_set FLAG_DOZECUB_WOKEN, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE06_GET, Route120_EventScript_HideShrineVisitors
+	clearflag FLAG_HIDE_ROUTE_120_STEVEN
+	clearflag FLAG_HIDE_ROUTE_120_SHRINE_VISITORS
+	return
+
+Route120_EventScript_HideShrineVisitors::
+	setflag FLAG_HIDE_ROUTE_120_STEVEN
+	setflag FLAG_HIDE_ROUTE_120_SHRINE_VISITORS
+	return
 
 Route120_EventScript_SetWeather::
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
@@ -147,107 +164,142 @@ Route120_EventScript_BerryNotLove::
 	msgbox Route120_Text_MakeYourOwnImpressions, MSGBOX_DEFAULT
 	return
 
+@ ---------------------------------------------------------------------------
+@ Dreamwake: the sleeping Dozecub of Route 120
+@ ---------------------------------------------------------------------------
+
 Route120_EventScript_Steven::
 	lock
 	faceplayer
-	goto_if_set FLAG_NOT_READY_FOR_BATTLE_ROUTE_120, Route120_EventScript_StevenAskReadyForBattle
-	msgbox Route120_Text_StevenGreeting, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Route120_EventScript_StevenNotReady
-	goto Route120_EventScript_StevenBattleKecleon
-	end
-
-Route120_EventScript_StevenNotReady::
-	msgbox Route120_Text_StevenIllWaitHere, MSGBOX_DEFAULT
-	setflag FLAG_NOT_READY_FOR_BATTLE_ROUTE_120
+	goto_if_set FLAG_RECEIVED_DAWN_CHIME, Route120_EventScript_StevenRingIt
+	msgbox Route120_Text_StevenGiveDawnChime, MSGBOX_DEFAULT
+	giveitem ITEM_DAWN_CHIME
+	setflag FLAG_RECEIVED_DAWN_CHIME
+	msgbox Route120_Text_StevenRingItWhenReady, MSGBOX_DEFAULT
 	release
 	end
 
-Route120_EventScript_StevenAskReadyForBattle::
-	msgbox Route120_Text_StevenReadyForBattle, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Route120_EventScript_StevenNotReady
-	goto Route120_EventScript_StevenBattleKecleon
+Route120_EventScript_StevenRingIt::
+	msgbox Route120_Text_StevenRingItWhenReady, MSGBOX_DEFAULT
+	release
 	end
 
-Route120_EventScript_StevenBattleKecleon::
-	msgbox Route120_Text_StevenShowMeYourPower, MSGBOX_DEFAULT
+Route120_EventScript_Dozecub::
+	lock
+	goto_if_set FLAG_RECEIVED_DAWN_CHIME, Route120_EventScript_AskRingDawnChime
+	msgbox Route120_Text_DozecubFastAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+Route120_EventScript_AskRingDawnChime::
+	msgbox Route120_Text_RingDawnChime, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route120_EventScript_LeaveDozecubAsleep
+	call_if_unset FLAG_HIDE_ROUTE_120_SHRINE_VISITORS, Route120_EventScript_VisitorsObject
+	msgbox Route120_Text_PlayerRangDawnChime, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_FACING, DIR_NORTH, Route120_EventScript_PlayerApproachKecleonNorth
-	call_if_eq VAR_FACING, DIR_WEST, Route120_EventScript_PlayerApproachKecleonWest
-	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 20
-	msgbox Route120_Text_StevenUsedDevonScope, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_BRIDGE_KECLEON, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	applymovement LOCALID_BRIDGE_KECLEON, Movement_KecleonAppears
-	waitmovement 0
+	playse SE_M_HEAL_BELL
 	waitse
-	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
+	delay 20
+	applymovement LOCALID_ROUTE120_DOZECUB, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Route120_Text_DozecubWokeUp, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_DOZECUB, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_KECLEON, 30
+	setwildbattle SPECIES_DOZECUB, 30
 	setvar VAR_0x8009, 0
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route120_EventScript_RemoveBridgeKecleonPostBattle
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route120_EventScript_RemoveBridgeKecleonPostBattle
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route120_EventScript_RemoveBridgeKecleonPostBattle
-	goto Route120_EventScript_StevenGiveDeconScope
+	copyvar VAR_0x8005, VAR_RESULT
+	call_if_unset FLAG_HIDE_ROUTE_120_SHRINE_VISITORS, Route120_EventScript_ShrineAftermath
+	setflag FLAG_DOZECUB_WOKEN
+	goto Route120_EventScript_DozecubAfterBattle
 	end
 
-Route120_EventScript_RemoveBridgeKecleonPostBattle::
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject LOCALID_BRIDGE_KECLEON
-	removeobject LOCALID_BRIDGE_KECLEON_SHADOW
-	fadescreenswapbuffers FADE_FROM_BLACK
-	goto Route120_EventScript_StevenGiveDeconScope
+Route120_EventScript_LeaveDozecubAsleep::
+	release
 	end
 
-Route120_EventScript_StevenGiveDeconScope::
-	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+Route120_EventScript_DozecubAfterBattle::
+	goto_if_eq VAR_0x8005, B_OUTCOME_CAUGHT, Route120_EventScript_DozecubCaught
+	fadescreen FADE_TO_BLACK
+	setobjectxy LOCALID_ROUTE120_DOZECUB, 38, 92
+	setobjectxyperm LOCALID_ROUTE120_DOZECUB, 38, 92
+	fadescreen FADE_FROM_BLACK
+	msgbox Route120_Text_DozecubNappingAgain, MSGBOX_DEFAULT
+	release
+	end
+
+Route120_EventScript_DozecubCaught::
+	msgbox Route120_Text_RoadToLilycoveOpen, MSGBOX_DEFAULT
+	release
+	end
+
+@ The acolyte and the lineman both turn to the player as the chime is raised
+Route120_EventScript_VisitorsObject::
+	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	msgbox Route120_Text_StevenGiveDevonScope, MSGBOX_DEFAULT
-	giveitem ITEM_DEVON_SCOPE
-	setflag FLAG_RECEIVED_DEVON_SCOPE
-	msgbox Route120_Text_StevenGoodbye, MSGBOX_DEFAULT
+	playse SE_PIN
+	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Route120_Text_AcolyteSacrilege, MSGBOX_DEFAULT
+	applymovement LOCALID_ROUTE120_LINEMAN, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Route120_Text_LinemanDoIt, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_ROUTE120_LINEMAN, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	delay 50
+	return
+
+@ The turning point: both factions react, then Steven warns the player and leaves
+Route120_EventScript_ShrineAftermath::
+	applymovement LOCALID_ROUTE120_ACOLYTE, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Route120_Text_AcolyteAftermath, MSGBOX_DEFAULT
+	applymovement LOCALID_ROUTE120_LINEMAN, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Route120_Text_LinemanAftermath, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_ROUTE120_ACOLYTE
+	removeobject LOCALID_ROUTE120_LINEMAN
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Route120_Text_StevenTurningPoint, MSGBOX_DEFAULT
+	closemessage
+	delay 30
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
 	delay 15
 	removeobject LOCALID_ROUTE120_STEVEN
 	waitfieldeffect FLDEFF_NPCFLY_OUT
-	setmetatile 13, 15, METATILE_Fortree_WoodBridge1_Top, FALSE
-	setmetatile 12, 16, METATILE_Fortree_WoodBridge1_Bottom, FALSE
-	setmetatile 12, 17, METATILE_General_ReflectiveWater, FALSE
-	setmetatile 13, 17, METATILE_General_ReflectiveWater, FALSE
-	special DrawWholeMapView
+	return
+
+Route120_EventScript_Acolyte::
+	msgbox Route120_Text_AcolyteShrine, MSGBOX_NPC
+	end
+
+Route120_EventScript_Lineman::
+	msgbox Route120_Text_LinemanAlarm, MSGBOX_NPC
+	end
+
+Route120_EventScript_ShrineKeeper::
+	lock
+	faceplayer
+	goto_if_set FLAG_DOZECUB_WOKEN, Route120_EventScript_ShrineKeeperAfter
+	msgbox Route120_Text_ShrineKeeperLore, MSGBOX_DEFAULT
 	release
 	end
 
-Route120_EventScript_PlayerApproachKecleonNorth::
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	return
-
-Route120_EventScript_PlayerApproachKecleonWest::
-	applymovement LOCALID_PLAYER, Route120_Movement_ApproachKecleonWest
-	waitmovement 0
-	return
-
-Route120_Movement_ApproachKecleonWest:
-	walk_down
-	walk_left
-	step_end
-
-Route120_EventScript_BridgeKecleon::
-	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_NPC
+Route120_EventScript_ShrineKeeperAfter::
+	msgbox Route120_Text_ShrineKeeperAfter, MSGBOX_DEFAULT
+	release
 	end
 
 Route120_EventScript_RouteSignFortree::
@@ -355,65 +407,153 @@ Route120_EventScript_Callie::
 	msgbox Route120_Text_CalliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_Text_StevenGreeting:
+Route120_Text_StevenGiveDawnChime:
 	.string "STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
 	.string "It's been a while.\p"
-	.string "There's something here that you can't\n"
-	.string "see, right?\p"
-	.string "Now, if I were to use this device on\n"
-	.string "the invisible obstacle…\p"
-	.string "No, no. Rather than describing it,\n"
-	.string "I should just show you.\l"
-	.string "That would be more fun.\p"
-	.string "{PLAYER}{KUN}, are your POKéMON ready for\n"
-	.string "battle?$"
+	.string "I heard you earned WINONA's badge.\n"
+	.string "Congratulations.\p"
+	.string "Have you met the little one sleeping\n"
+	.string "on the path? That's DOZECUB.\p"
+	.string "He's napped on this spot for longer\n"
+	.string "than anyone in FORTREE can remember.\p"
+	.string "People gave up on getting past him\n"
+	.string "long ago. They go around by boat.\p"
+	.string "Now the LULLABY pray at his feet,\n"
+	.string "and the DAWNWATCH want to blast him\l"
+	.string "awake with a giant alarm.\p"
+	.string "Neither of them should get to decide\n"
+	.string "what happens to him. So…\p"
+	.string "I'd like you to have this.$"
 
-Route120_Text_StevenIllWaitHere:
-	.string "STEVEN: No?\p"
-	.string "I'll wait here, so you can get ready.$"
+Route120_Text_StevenRingItWhenReady:
+	.string "STEVEN: That's the DAWN CHIME.\n"
+	.string "Its note can wake any sleeper.\p"
+	.string "Ring it beside DOZECUB when your\n"
+	.string "POKéMON are ready.\p"
+	.string "Once he's awake, he'll battle.\n"
+	.string "If you can catch him, the road to\l"
+	.string "LILYCOVE CITY opens up again.$"
 
-Route120_Text_StevenReadyForBattle:
-	.string "STEVEN: {PLAYER}{KUN}, are your POKéMON\n"
-	.string "ready for battle?$"
+Route120_Text_DozecubFastAsleep:
+	.string "A DOZECUB is curled up asleep right\n"
+	.string "in the middle of the path.\p"
+	.string "Berries and wildflowers are piled\n"
+	.string "around its leaf pillow.\p"
+	.string "It's snoring softly. It won't budge\n"
+	.string "an inch.$"
 
-Route120_Text_StevenShowMeYourPower:
-	.string "STEVEN: {PLAYER}{KUN}, show me your true\n"
-	.string "power as a TRAINER!$"
+Route120_Text_RingDawnChime:
+	.string "DOZECUB is sleeping soundly.\p"
+	.string "Ring the DAWN CHIME?$"
 
-Route120_Text_StevenUsedDevonScope:
-	.string "STEVEN used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became completely\n"
-	.string "visible!\p"
-	.string "The startled POKéMON attacked!$"
+Route120_Text_AcolyteSacrilege:
+	.string "LULLABY ACOLYTE: Stop! You would wake\n"
+	.string "the saint?\p"
+	.string "He has slept without one bad dream\n"
+	.string "for a hundred years! It's sacrilege!$"
 
-Route120_Text_StevenGiveDevonScope:
-	.string "STEVEN: I see…\n"
-	.string "Your battle style is intriguing.\p"
-	.string "Your POKéMON have obviously grown\n"
-	.string "since I first met you in DEWFORD.\p"
-	.string "I'd like you to have this\n"
-	.string "DEVON SCOPE.\p"
-	.string "Who knows, there may be other\n"
-	.string "concealed POKéMON.$"
+Route120_Text_LinemanDoIt:
+	.string "DAWNWATCH LINEMAN: Ha! Ignore her,\n"
+	.string "kid. Ring it!\p"
+	.string "Show everyone that anything can be\n"
+	.string "woken up!$"
 
-Route120_Text_StevenGoodbye:
-	.string "STEVEN: {PLAYER}{KUN}.\p"
-	.string "I enjoy seeing POKéMON and TRAINERS\n"
-	.string "who strive together.\p"
-	.string "I think you're doing great.\p"
-	.string "Well, let's meet again somewhere.$"
+Route120_Text_PlayerRangDawnChime:
+	.string "{PLAYER} rang the DAWN CHIME!\p"
+	.string "A clear, bright note rang out\n"
+	.string "across the route…$"
+
+Route120_Text_DozecubWokeUp:
+	.string "DOZECUB's eyes slowly opened…\p"
+	.string "DOZECUB stretched, yawned, and\n"
+	.string "grumpily rolled off its pillow!$"
+
+Route120_Text_AcolyteAftermath:
+	.string "LULLABY ACOLYTE: He… woke.\n"
+	.string "The saint woke up…\p"
+	.string "Then no sleep is safe. Not even his.\p"
+	.string "MATRON LETHE must hear of this.\n"
+	.string "Only SOMNYX can make the dream last\l"
+	.string "forever now.$"
+
+Route120_Text_LinemanAftermath:
+	.string "DAWNWATCH LINEMAN: Proof! If that bear\n"
+	.string "can wake, anyone can!\p"
+	.string "DIRECTOR DAWSON's going to love this.\n"
+	.string "Time to wake up the whole region!$"
+
+Route120_Text_StevenTurningPoint:
+	.string "STEVEN: Did you see their faces?\p"
+	.string "To the LULLABY, DOZECUB was a promise\n"
+	.string "that sleep could last forever.\p"
+	.string "To the DAWNWATCH, he was proof that\n"
+	.string "anything can be woken.\p"
+	.string "You just answered both of them at\n"
+	.string "once. I don't think either side will\l"
+	.string "wait any longer.\p"
+	.string "Keep your guard up, {PLAYER}{KUN}.\n"
+	.string "Let's meet again somewhere.$"
+
+Route120_Text_DozecubNappingAgain:
+	.string "DOZECUB lumbered off the path and\n"
+	.string "curled up in the grass nearby.\p"
+	.string "It's already fast asleep again…\p"
+	.string "At least the road to LILYCOVE CITY\n"
+	.string "is open now.$"
+
+Route120_Text_RoadToLilycoveOpen:
+	.string "The path where DOZECUB slept is\n"
+	.string "clear. The road to LILYCOVE CITY is\l"
+	.string "open again!$"
+
+Route120_Text_AcolyteShrine:
+	.string "LULLABY ACOLYTE: Hush…\n"
+	.string "The saint is sleeping.\p"
+	.string "He has dreamed here, untroubled,\n"
+	.string "since before FORTREE was built.\p"
+	.string "He is proof that sleep need never\n"
+	.string "end. We of the LULLABY keep his\l"
+	.string "shrine. Do not disturb him.$"
+
+Route120_Text_LinemanAlarm:
+	.string "DAWNWATCH LINEMAN: We're rigging the\n"
+	.string "loudest alarm HOENN has ever heard.\p"
+	.string "If the DAWNWATCH can wake this bear,\n"
+	.string "we can wake anybody.\p"
+	.string "…If those acolytes would quit\n"
+	.string "unplugging it, anyway.$"
+
+Route120_Text_ShrineKeeperLore:
+	.string "This little one has napped on this\n"
+	.string "path since before my grandmother\l"
+	.string "was born.\p"
+	.string "We stopped trying to get past him\n"
+	.string "long ago. FORTREE folk take the long\l"
+	.string "way round by boat now.\p"
+	.string "We leave him berries and flowers.\n"
+	.string "Children are told never to wake him.\p"
+	.string "They say as long as DOZECUB sleeps,\n"
+	.string "HOENN dreams sweetly.$"
+
+Route120_Text_ShrineKeeperAfter:
+	.string "You woke him…\n"
+	.string "I never thought I'd see his eyes.\p"
+	.string "Maybe it was time. Even a saint has\n"
+	.string "to wake up someday.\p"
+	.string "I'll keep leaving berries all the\n"
+	.string "same. Old habits, dear.$"
 
 Kecleon_Text_SomethingUnseeable:
 	.string "Something unseeable is in the way.$"
 
 Kecleon_Text_WantToUseDevonScope:
 	.string "Something unseeable is in the way.\p"
-	.string "Want to use the DEVON SCOPE?$"
+	.string "Want to ring the DAWN CHIME?$"
 
 Kecleon_Text_UseDevonScopeMonAttacked:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became completely\n"
-	.string "visible!\p"
+	.string "{PLAYER} rang the DAWN CHIME.\p"
+	.string "The clear note startled an invisible\n"
+	.string "POKéMON into view!\p"
 	.string "The startled POKéMON attacked!$"
 
 Route120_Text_RouteSignFortree:

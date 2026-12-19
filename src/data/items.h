@@ -14596,6 +14596,25 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_DevonScope,
     },
 
+    // Pokémon Dreamwake: Steven's gift on Route 120. Wakes the sleeping Dozecub
+    // and, like the old Devon Scope, startles hidden Kecleon into view.
+    // Placeholder icon: the Soothe Bell's.
+    [ITEM_DAWN_CHIME] =
+    {
+        .name = ITEM_NAME("Dawn Chime"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A bright chime\n"
+            "whose clear note\n"
+            "wakes any sleeper."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SootheBell,
+        .iconPalette = gItemIconPalette_SootheBell,
+    },
+
     [ITEM_BASEMENT_KEY] =
     {
         .name = ITEM_NAME("Basement Key"),

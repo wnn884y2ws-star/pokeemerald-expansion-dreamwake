@@ -1059,6 +1059,7 @@ enum __attribute__((packed)) Item
     ITEM_SUNDIAL_KEY = 877,
     ITEM_LUCID_LENS = 878,
     ITEM_WAKING_BELL = 879,
+    ITEM_DAWN_CHIME = 880,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

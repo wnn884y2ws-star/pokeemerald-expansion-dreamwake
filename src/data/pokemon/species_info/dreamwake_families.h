@@ -601,6 +601,15 @@
         .iconPalIndex = 5,
         SHADOW(0, 0, SHADOW_SIZE_M)
         FOOTPRINT(Dozecub)
+        OVERWORLD(
+            sPicTable_Dozecub,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Dozecub,
+            gShinyOverworldPalette_Dozecub
+        )
         .levelUpLearnset = sDozecubLevelUpLearnset,
         .teachableLearnset = sDozecubTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_LUMBRUIN}),

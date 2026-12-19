@@ -27779,6 +27779,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Dozecub[] = INCGFX_U8("graphics/pokemon/dozecub/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    // Sleeping overworld sprite for the Route 120 blocker, shrunk from the front sprite.
+    const u32 gObjectEventPic_Dozecub[] = INCGFX_COMP("graphics/pokemon/dozecub/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Dozecub[] = INCGFX_U16("graphics/pokemon/dozecub/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Dozecub[] = INCGFX_U16("graphics/pokemon/dozecub/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 
     const u32 gMonFrontPic_Lumbruin[] = INCGFX_U32("graphics/pokemon/lumbruin/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Lumbruin[] = INCGFX_U16("graphics/pokemon/lumbruin/normal.pal", ".gbapal");

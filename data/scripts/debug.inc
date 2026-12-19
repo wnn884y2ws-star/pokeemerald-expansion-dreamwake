@@ -204,7 +204,18 @@ Debug_EventScript_Text_OffensiveIVs:
 Debug_EventScript_Text_DefensiveIVs:
 	.string "HP IVs: {STR_VAR_1}, DEF IVs: {STR_VAR_2}, SPDEF IVs: {STR_VAR_3}$"
 
+@ Dreamwake: jump straight to the Route 120 Dozecub event for testing.
+@ Gives the sixth badge and some Ultra Balls, then warps next to the shrine.
 Debug_EventScript_Script_1::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	giveitem ITEM_ULTRA_BALL, 10
+	warp MAP_ROUTE120, 35, 90
+	waitstate
 	release
 	end
 
