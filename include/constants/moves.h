@@ -907,7 +907,14 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
 
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    // Pokémon Dreamwake starter and Behemoss signature moves
+    MOVE_FOXFIRE_VEIL = MOVES_COUNT_GEN9,
+    MOVE_IAI_SLASH,
+    MOVE_RIVET_CANNON,
+    MOVE_LANDSLIDE_SLUMBER,
+    MOVES_COUNT_DREAMWAKE_SIGNATURES,
+
+    MOVES_COUNT = MOVES_COUNT_DREAMWAKE_SIGNATURES,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,
