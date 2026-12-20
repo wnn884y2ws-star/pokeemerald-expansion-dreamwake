@@ -32,6 +32,7 @@ DreamRealm_EventScript_StepIn::
 	return
 
 DreamRealm_EventScript_EnterWhisperingWoods::
+	call_if_unset FLAG_DREAM_BALLS_WOODS, DreamRealm_EventScript_DreamBallsWhisperingWoods
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_WHISPERING_WOODS, 34, 9
 	waitstate
@@ -40,6 +41,7 @@ DreamRealm_EventScript_EnterWhisperingWoods::
 @ Each later dream only lets you in once you are strong enough for it.
 DreamRealm_EventScript_EnterFirstSundial::
 	goto_if_unset FLAG_BADGE04_GET, DreamRealm_EventScript_RiftTooDeep
+	call_if_unset FLAG_DREAM_BALLS_SUNDIAL, DreamRealm_EventScript_DreamBallsFirstSundial
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_FIRST_SUNDIAL, 29, 88
 	waitstate
@@ -47,6 +49,7 @@ DreamRealm_EventScript_EnterFirstSundial::
 
 DreamRealm_EventScript_EnterLanternWard::
 	goto_if_unset FLAG_BADGE05_GET, DreamRealm_EventScript_RiftTooDeep
+	call_if_unset FLAG_DREAM_BALLS_WARD, DreamRealm_EventScript_DreamBallsLanternWard
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_LANTERN_WARD, 7, 6
 	waitstate
@@ -54,6 +57,7 @@ DreamRealm_EventScript_EnterLanternWard::
 
 DreamRealm_EventScript_EnterSaintsDream::
 	goto_if_unset FLAG_BADGE06_GET, DreamRealm_EventScript_RiftTooDeep
+	call_if_unset FLAG_DREAM_BALLS_SAINT, DreamRealm_EventScript_DreamBallsSaintsDream
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_SAINTS_DREAM, 36, 90
 	waitstate
@@ -62,6 +66,7 @@ DreamRealm_EventScript_EnterSaintsDream::
 @ Opens once the Dream Pearl and Dawn Ember have been stolen from the summit.
 DreamRealm_EventScript_EnterFieldsOfRest::
 	goto_if_lt VAR_MT_PYRE_STATE, 1, DreamRealm_EventScript_RiftTooDeep
+	call_if_unset FLAG_DREAM_BALLS_FIELDS, DreamRealm_EventScript_DreamBallsFieldsOfRest
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_FIELDS_OF_REST, 23, 9
 	waitstate
@@ -212,3 +217,47 @@ DreamRealm_Text_RealRiftNoLens:
 	.string "a road at night.\p"
 	.string "Something is on the other side, but\n"
 	.string "you can't quite see it.$"
+
+@ Dreamwake: the first time you enter each dream, a few Dream Balls drift out of the rift,
+@ so you have some before you start exploring. The Whispering Woods (first dream) gives more.
+DreamRealm_EventScript_DreamBallsWhisperingWoods::
+	setflag FLAG_DREAM_BALLS_WOODS
+	msgbox DreamRealm_Text_DreamBallsFirst, MSGBOX_DEFAULT
+	giveitem ITEM_DREAM_BALL, 5
+	msgbox DreamRealm_Text_DreamBallsTip, MSGBOX_DEFAULT
+	closemessage
+	return
+
+DreamRealm_EventScript_DreamBallsFirstSundial::
+	setflag FLAG_DREAM_BALLS_SUNDIAL
+	goto DreamRealm_EventScript_DreamBallsThree
+
+DreamRealm_EventScript_DreamBallsLanternWard::
+	setflag FLAG_DREAM_BALLS_WARD
+	goto DreamRealm_EventScript_DreamBallsThree
+
+DreamRealm_EventScript_DreamBallsSaintsDream::
+	setflag FLAG_DREAM_BALLS_SAINT
+	goto DreamRealm_EventScript_DreamBallsThree
+
+DreamRealm_EventScript_DreamBallsFieldsOfRest::
+	setflag FLAG_DREAM_BALLS_FIELDS
+	goto DreamRealm_EventScript_DreamBallsThree
+
+DreamRealm_EventScript_DreamBallsThree::
+	msgbox DreamRealm_Text_DreamBallsAgain, MSGBOX_DEFAULT
+	giveitem ITEM_DREAM_BALL, 3
+	closemessage
+	return
+
+DreamRealm_Text_DreamBallsFirst:
+	.string "Something soft drifts out of the\n"
+	.string "rift and lands in your hands…$"
+
+DreamRealm_Text_DreamBallsTip:
+	.string "DREAM BALLS work best on POKéMON\n"
+	.string "that are fast asleep.$"
+
+DreamRealm_Text_DreamBallsAgain:
+	.string "A few DREAM BALLS drift out of\n"
+	.string "the rift to meet you…$"

@@ -84,11 +84,11 @@
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
 #define FLAG_EXP_ALL_ON      0x40 // Dreamwake: Gen 6+ EXP. ALL toggle (on/off from bag)
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
+#define FLAG_DREAM_BALLS_WOODS   0x41 // Dreamwake: got the Dream Balls waiting at the Whispering Woods dream entrance
+#define FLAG_DREAM_BALLS_SUNDIAL 0x42 // Dreamwake: got the Dream Balls waiting at the First Sundial dream entrance
+#define FLAG_DREAM_BALLS_WARD    0x43 // Dreamwake: got the Dream Balls waiting at the Lantern Ward dream entrance
+#define FLAG_DREAM_BALLS_SAINT   0x44 // Dreamwake: got the Dream Balls waiting at the Saint's Dream dream entrance
+#define FLAG_DREAM_BALLS_FIELDS  0x45 // Dreamwake: got the Dream Balls waiting at the Fields of Rest dream entrance
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_DREAMWAKE_NO_CATCHING           0x48 // Dreamwake: set during Circadra's story battle so it can't be caught (WE_FLAG_NO_CATCHING)
