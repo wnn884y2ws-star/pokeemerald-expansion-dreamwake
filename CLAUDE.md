@@ -4,6 +4,13 @@ A ROM hack of Pokémon Emerald built on pokeemerald-expansion. New story (sleep 
 starters, new legendaries and factions, many new Pokémon lines. The owner is new to ROM hacking,
 so explain steps plainly and keep changes small and reviewable.
 
+## Where things are
+
+- `docs/design/`: the design docs (what the game should do) and `ids.md` (free flags, vars, trainer slots,
+  palette tags). Read these before building a feature.
+- `docs/tasks/`: the task board. Each task is one PR; `DECISIONS.md` holds open design questions and their
+  defaults. Follow `docs/tasks/README.md` when working a task.
+
 ## Working rules
 
 - The owner's Mac account is a **standard (non-admin) user on purpose**. Never use `sudo`. Install apps
