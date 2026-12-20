@@ -71,3 +71,6 @@ tools/aif2pcm/aif2pcm
 __pycache__
 .map_version
 memory
+
+# Raw AI art sheets waiting to be cut (see tools/art/README.md)
+art-inbox/
