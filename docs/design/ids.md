@@ -12,6 +12,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_RECEIVED_MIRA_CLEANSE_TAG`, `FLAG_RECEIVED_MIRA_EGG`, `FLAG_SLEEPER_KEEPER_SETTLED`,
   `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
   `FLAG_SLEEPER_LILYCOVE_AWAKE`).
+- Dream entrance Dream Ball gifts: `0x41`-`0x45` (`FLAG_DREAM_BALLS_WOODS`, `_SUNDIAL`, `_WARD`, `_SAINT`,
+  `_FIELDS`). Reserved: `0x40` for EXP. ALL, `0x48`-`0x4C` for Task 03.
 - **Next free normal flags: `0x3B` onward** (`FLAG_UNUSED_0x03B`, `0x03C`, `0x03D`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
