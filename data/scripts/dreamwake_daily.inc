@@ -129,8 +129,10 @@ Dreamwake_EventScript_SlateportNightMarket::
 	faceplayer
 	callnative Script_GetBrokenCycle
 	goto_if_ne VAR_RESULT, 0, Dreamwake_EventScript_NightMarketCycleBroken
-	gettimeofday
-	goto_if_ne VAR_0x8000, TIME_EVENING, Dreamwake_EventScript_NightMarketClosed
+	@ Open 6 PM to 9:59 PM ("evening" alone is only one hour).
+	callnative Script_GetClockHour
+	goto_if_lt VAR_RESULT, 18, Dreamwake_EventScript_NightMarketClosed
+	goto_if_ge VAR_RESULT, 22, Dreamwake_EventScript_NightMarketClosed
 	message Dreamwake_Text_NightMarketWelcome
 	waitmessage
 	callnative Script_GetClockDayParity
@@ -187,8 +189,8 @@ Dreamwake_Text_NightMarketGoodbye:
 	.string "Safe travels through the dusk!$"
 
 Dreamwake_Text_NightMarketClosed:
-	.string "I only unpack my lantern stall in\n"
-	.string "the evening, right around dusk.\p"
+	.string "I only unpack my lantern stall\n"
+	.string "from 6 to 10 in the evening.\p"
 	.string "Stop by at evening for DUSK and\n"
 	.string "DREAM BALLS and sleepy-time goods!$"
 
