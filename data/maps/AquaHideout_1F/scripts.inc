@@ -26,7 +26,12 @@ AquaHideout_1F_EventScript_Lethe::
 	goto AquaHideout_1F_EventScript_LetheRematch
 
 AquaHideout_1F_EventScript_LetheAsksForHelp::
+	goto_if_lt VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_BEFORE_WILLA, AquaHideout_1F_EventScript_LetheWaitForOthers
 	msgbox AquaHideout_1F_Text_LetheMorningCame, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_LetheRematch
+
+AquaHideout_1F_EventScript_LetheWaitForOthers::
+	msgbox AquaHideout_1F_Text_LetheDreamTooDeep, MSGBOX_DEFAULT
 	goto AquaHideout_1F_EventScript_LetheRematch
 
 AquaHideout_1F_EventScript_LetheThanks::
@@ -231,14 +236,28 @@ AquaHideout_1F_Text_LetheClinic:
 	.string "DR. SORREL says the Long Sleep can't\n"
 	.string "lift while night and day are broken.$"
 
-AquaHideout_1F_Text_LetheMorningCame:
+AquaHideout_1F_Text_LetheDreamTooDeep:
 	.string "LETHE: You set night and day right\n"
-	.string "again. The others are waking, one by\l"
-	.string "one… but not WILLA.\p"
-	.string "I think she's lost somewhere she\n"
-	.string "can't find her way back from.\p"
+	.string "again, and the LONG SLEEP is lifting…\p"
+	.string "Yet WILLA's dream is still too deep.\n"
+	.string "She has slept longer than anyone.\p"
+	.string "While other sleepers across HOENN\n"
+	.string "remain lost, her dream won't let\l"
+	.string "anyone in.\p"
+	.string "DR. SORREL at the SLEEP INSTITUTE\n"
+	.string "is keeping track of them. Please,\l"
+	.string "help the others first, then come\l"
+	.string "back for WILLA.$"
+
+AquaHideout_1F_Text_LetheMorningCame:
+	.string "LETHE: Word reached the clinic…\n"
+	.string "Every other sleeper in HOENN has\l"
+	.string "found peace at last.\p"
+	.string "And just now, the air beside WILLA's\n"
+	.string "bed grew lighter.\p"
 	.string "That strange lens of yours…\n"
-	.string "Could you look for her? Please.$"
+	.string "Could you look for her tonight?\l"
+	.string "Please, bring my daughter home.$"
 
 AquaHideout_1F_Text_LetheThankYou:
 	.string "LETHE: She woke up. She looked right\n"
@@ -253,6 +272,9 @@ AquaHideout_1F_Text_LetheThankYou:
 AquaHideout_1F_Text_LetheShinyCharm:
 	.string "LETHE: That charm draws rare and\n"
 	.string "shining POKéMON close.\p"
+	.string "You should tell DR. SORREL at the\n"
+	.string "SLEEP INSTITUTE that WILLA is awake.\l"
+	.string "She'll want to celebrate with you.\p"
 	.string "May every morning you wake to be a\n"
 	.string "bright one.$"
 

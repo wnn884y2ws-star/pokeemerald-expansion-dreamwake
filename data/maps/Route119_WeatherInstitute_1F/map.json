@@ -122,6 +122,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route119_WeatherInstitute_1F_EventScript_Patient2",
       "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_WEATHER_INSTITUTE_1F_FERN",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 4,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route119_WeatherInstitute_1F_EventScript_FinaleFern",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_WEATHER_INSTITUTE_1F_WILLA",
+      "graphics_id": "OBJ_EVENT_GFX_LETHE_DAUGHTER",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route119_WeatherInstitute_1F_EventScript_FinaleWilla",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_WEATHER_INSTITUTE_1F_MIRA",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route119_WeatherInstitute_1F_EventScript_FinaleMira",
+      "flag": "FLAG_TEMP_15"
     }
   ],
   "warp_events": [

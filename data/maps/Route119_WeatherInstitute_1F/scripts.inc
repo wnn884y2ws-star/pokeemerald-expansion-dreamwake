@@ -5,10 +5,21 @@ Route119_WeatherInstitute_1F_MapScripts::
 Route119_WeatherInstitute_1F_OnTransition:
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
 	call_if_unset FLAG_SLEEPER_WREN_AWAKE, Route119_WeatherInstitute_1F_EventScript_HideAwakePatients
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, Route119_WeatherInstitute_1F_EventScript_HideFinaleGuests
+	call_if_unset FLAG_SLEEPER_MIRA_AWAKE, Route119_WeatherInstitute_1F_EventScript_HideFinaleMira
 	end
 
 Route119_WeatherInstitute_1F_EventScript_HideAwakePatients::
 	setflag FLAG_TEMP_13
+	return
+
+Route119_WeatherInstitute_1F_EventScript_HideFinaleGuests::
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	return
+
+Route119_WeatherInstitute_1F_EventScript_HideFinaleMira::
+	setflag FLAG_TEMP_15
 	return
 
 Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
@@ -180,16 +191,52 @@ Route119_WeatherInstitute_1F_EventScript_Wren::
 	end
 
 Route119_WeatherInstitute_1F_EventScript_WrenAfter::
+	goto_if_set FLAG_SLEEPERS_FINALE_DONE, Route119_WeatherInstitute_1F_EventScript_WrenFinale
 	msgbox Route119_WeatherInstitute_1F_Text_WrenAfter, MSGBOX_DEFAULT
 	release
 	end
 
+Route119_WeatherInstitute_1F_EventScript_WrenFinale::
+	msgbox Route119_WeatherInstitute_1F_Text_WrenFinale, MSGBOX_DEFAULT
+	release
+	end
+
 Route119_WeatherInstitute_1F_EventScript_Patient1::
-	msgbox Route119_WeatherInstitute_1F_Text_Patient1Awake, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_SLEEPERS_FINALE_DONE, Route119_WeatherInstitute_1F_EventScript_Patient1Finale
+	msgbox Route119_WeatherInstitute_1F_Text_Patient1Awake, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_Patient1Finale::
+	msgbox Route119_WeatherInstitute_1F_Text_Patient1Finale, MSGBOX_DEFAULT
+	release
 	end
 
 Route119_WeatherInstitute_1F_EventScript_Patient2::
-	msgbox Route119_WeatherInstitute_1F_Text_Patient2Awake, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_SLEEPERS_FINALE_DONE, Route119_WeatherInstitute_1F_EventScript_Patient2Finale
+	msgbox Route119_WeatherInstitute_1F_Text_Patient2Awake, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_Patient2Finale::
+	msgbox Route119_WeatherInstitute_1F_Text_Patient2Finale, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_FinaleFern::
+	msgbox Route119_WeatherInstitute_1F_Text_FinaleFern, MSGBOX_NPC
+	end
+
+Route119_WeatherInstitute_1F_EventScript_FinaleWilla::
+	msgbox Route119_WeatherInstitute_1F_Text_FinaleWilla, MSGBOX_NPC
+	end
+
+Route119_WeatherInstitute_1F_EventScript_FinaleMira::
+	msgbox Route119_WeatherInstitute_1F_Text_FinaleMira, MSGBOX_NPC
 	end
 
 @ Returns if the ward quest isn't active; otherwise shows the echo for bed VAR_0x8005 and ends the script.
@@ -326,4 +373,39 @@ Route119_WeatherInstitute_1F_Text_Patient2Awake:
 	.string "The sunlight through these windows\n"
 	.string "feels wonderful. I can't wait to\l"
 	.string "see my family again!$"
+
+Route119_WeatherInstitute_1F_Text_WrenFinale:
+	.string "WREN: DR. SORREL says this ward is\n"
+	.string "a normal hospital wing from today!\p"
+	.string "No more LONG SLEEP. Just ordinary\n"
+	.string "naps and bright mornings.$"
+
+Route119_WeatherInstitute_1F_Text_Patient1Finale:
+	.string "Everyone from the LONG SLEEP came\n"
+	.string "by to see the ward reopen!\p"
+	.string "It feels good to stand here awake.$"
+
+Route119_WeatherInstitute_1F_Text_Patient2Finale:
+	.string "We're all heading home soon, now\n"
+	.string "that DR. SORREL gave us a clean\l"
+	.string "bill of health. Thank you, {PLAYER}!$"
+
+Route119_WeatherInstitute_1F_Text_FinaleFern:
+	.string "FERN: My sister walked me all the\n"
+	.string "way here from PETALBURG WOODS!\p"
+	.string "I brought LUM BERRIES for everyone\n"
+	.string "in the new hospital wing!$"
+
+Route119_WeatherInstitute_1F_Text_FinaleWilla:
+	.string "WILLA: Hi, {PLAYER}! Mom let me\n"
+	.string "visit the INSTITUTE with everyone!\p"
+	.string "Now that I'm wide awake, I'm going\n"
+	.string "to battle for real at the DREAM\l"
+	.string "PALACE. Come challenge me!$"
+
+Route119_WeatherInstitute_1F_Text_FinaleMira:
+	.string "MIRA: Walking down MT. PYRE to see\n"
+	.string "all these bright faces…\p"
+	.string "My husband would have loved today.\n"
+	.string "Thank you for bringing me back.$"
 

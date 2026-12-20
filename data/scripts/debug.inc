@@ -656,6 +656,62 @@ Debug_EventScript_Dreamwake_WakeSleepers::
 	.byte 22
 	goto Debug_EventScript_Dreamwake_SleepersWarp
 
+@ Dreamwake: test Sorrel's sleepers finale, Willa last (D1), Dream form egg (D3),
+@ and both Dream Palace Brain versions. Marks every sleeper except Willa settled
+@ (VAR_SLEEPERS_AWAKE = DREAM_SLEEPERS_BEFORE_WILLA), registers 3 sample Dream lines
+@ in the Pokedex, sets 10 PM, and warps to Willa's dream entrance in Aqua Hideout 1F.
+Debug_EventScript_Dreamwake_SleepersFinale::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_DEFEATED_RAYQUAZA
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE
+	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+	setvar VAR_WEATHER_INSTITUTE_STATE, 1
+	setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+	setflag FLAG_RECEIVED_CASTFORM
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	giveitem ITEM_ULTRA_BALL, 10
+	setflag FLAG_DREAM_WOODS_COMPLETE
+	setflag FLAG_DREAM_SUNDIAL_COMPLETE
+	setflag FLAG_DREAM_WARD_COMPLETE
+	setflag FLAG_DREAM_SAINT_COMPLETE
+	setflag FLAG_DREAM_FIELDS_COMPLETE
+	setflag FLAG_SLEEPER_FERN_AWAKE
+	setflag FLAG_SLEEPER_WREN_AWAKE
+	setflag FLAG_SLEEPER_MIRA_AWAKE
+	clearflag FLAG_SLEEPER_MIRA_RESTING
+	setflag FLAG_SLEEPER_KEEPER_SETTLED
+	setflag FLAG_SLEEPER_WALLY_SETTLED
+	setflag FLAG_SLEEPER_FALLARBOR_AWAKE
+	setflag FLAG_SLEEPER_PACIFIDLOG_AWAKE
+	setflag FLAG_SLEEPER_LILYCOVE_AWAKE
+	setvar VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_BEFORE_WILLA
+	clearflag FLAG_DREAM_MATRON_COMPLETE
+	clearflag FLAG_RECEIVED_MATRON_REWARD
+	clearflag FLAG_SLEEPERS_FINALE_DONE
+	clearflag FLAG_RECEIVED_DREAM_FORM_EGG
+	cleartrainerflag TRAINER_DREAMER_CALLUM
+	callnative Debug_Dreamwake_RegisterSampleDreamLines
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	warp MAP_AQUA_HIDEOUT_1F, 11, 10
+	waitstate
+	release
+	end
+
 @ Dreamwake: warp to any sleeper location without resetting flags or counter.
 Debug_EventScript_Dreamwake_SleepersWarp::
 	lock

@@ -55,6 +55,7 @@ DreamMatronsDaughter_EventScript_Rift::
 	msgbox DreamMatronsDaughter_Text_WillaHearsMom, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_DREAM_MATRON_COMPLETE
+	call DreamRealm_EventScript_SleeperWoke
 	msgbox DreamWhisperingWoods_Text_DreamFades, MSGBOX_DEFAULT
 	closemessage
 	goto DreamRealm_EventScript_WakeAtRift

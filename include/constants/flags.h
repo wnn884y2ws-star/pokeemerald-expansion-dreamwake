@@ -78,8 +78,8 @@
 #define FLAG_SLEEPER_FALLARBOR_AWAKE    0x38 // Dreamwake: you woke the extra sleeper in Fallarbor Town (D4 default)
 #define FLAG_SLEEPER_PACIFIDLOG_AWAKE   0x39 // Dreamwake: you woke the extra sleeper in Pacifidlog Town (D4 default)
 #define FLAG_SLEEPER_LILYCOVE_AWAKE     0x3A // Dreamwake: you woke the extra sleeper in Lilycove City (D4 default)
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
+#define FLAG_SLEEPERS_FINALE_DONE       0x3B // Dreamwake: Dr. Sorrel's finale played after all sleepers were settled
+#define FLAG_RECEIVED_DREAM_FORM_EGG    0x3C // Dreamwake: Dr. Sorrel gave you your chosen Dream form egg (D3 default)
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
