@@ -159,6 +159,7 @@ Dreamwake_EventScript_NightMarketCycleBroken::
 	.align 2
 Dreamwake_Pokemart_NightMarketA:
 	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_DREAM_BALL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_CHESTO_BERRY
 	.2byte ITEM_BLUE_FLUTE
@@ -169,6 +170,7 @@ Dreamwake_Pokemart_NightMarketA:
 	.align 2
 Dreamwake_Pokemart_NightMarketB:
 	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_DREAM_BALL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_CHESTO_BERRY
 	.2byte ITEM_BLUE_FLUTE
@@ -187,8 +189,8 @@ Dreamwake_Text_NightMarketGoodbye:
 Dreamwake_Text_NightMarketClosed:
 	.string "I only unpack my lantern stall in\n"
 	.string "the evening, right around dusk.\p"
-	.string "Stop by at evening for DUSK BALLS\n"
-	.string "and sleepy-time goods!$"
+	.string "Stop by at evening for DUSK and\n"
+	.string "DREAM BALLS and sleepy-time goods!$"
 
 Dreamwake_Text_NightMarketCycleBroken:
 	.string "Can't tell when evening even is\n"
