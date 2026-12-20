@@ -80,23 +80,23 @@
 #define FLAG_SLEEPER_LILYCOVE_AWAKE     0x3A // Dreamwake: you woke the extra sleeper in Lilycove City (D4 default)
 #define FLAG_SLEEPERS_FINALE_DONE       0x3B // Dreamwake: Dr. Sorrel's finale played after all sleepers were settled
 #define FLAG_RECEIVED_DREAM_FORM_EGG    0x3C // Dreamwake: Dr. Sorrel gave you your chosen Dream form egg (D3 default)
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_ITEM_DREAM_WOODS_CHESTO_BERRY   0x3D // Dreamwake: Chesto Berry x3 item ball in Whispering Woods dream
+#define FLAG_ITEM_DREAM_SUNDIAL_STARDUST     0x3E // Dreamwake: Stardust item ball in The First Sundial dream
+#define FLAG_ITEM_DREAM_WARD_REVIVE          0x3F // Dreamwake: Revive item ball in The Lantern Ward dream
 #define FLAG_EXP_ALL_ON      0x40 // Dreamwake: Gen 6+ EXP. ALL toggle (on/off from bag)
 #define FLAG_DREAM_BALLS_WOODS   0x41 // Dreamwake: got the Dream Balls waiting at the Whispering Woods dream entrance
 #define FLAG_DREAM_BALLS_SUNDIAL 0x42 // Dreamwake: got the Dream Balls waiting at the First Sundial dream entrance
 #define FLAG_DREAM_BALLS_WARD    0x43 // Dreamwake: got the Dream Balls waiting at the Lantern Ward dream entrance
 #define FLAG_DREAM_BALLS_SAINT   0x44 // Dreamwake: got the Dream Balls waiting at the Saint's Dream dream entrance
 #define FLAG_DREAM_BALLS_FIELDS  0x45 // Dreamwake: got the Dream Balls waiting at the Fields of Rest dream entrance
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
+#define FLAG_ITEM_DREAM_SAINT_BIG_ROOT       0x46 // Dreamwake: Big Root item ball in The Saint's Dream
+#define FLAG_ITEM_DREAM_FIELDS_PURE_INCENSE  0x47 // Dreamwake: Pure Incense item ball in Fields of Rest dream
 #define FLAG_DREAMWAKE_NO_CATCHING           0x48 // Dreamwake: set during Circadra's story battle so it can't be caught (WE_FLAG_NO_CATCHING)
 #define FLAG_CAUGHT_OTHER_LEGENDARY          0x49 // Dreamwake: caught the legendary you didn't pick, after the Elite Four
 #define FLAG_HEARD_DREAMING_HOLLOW_STORY     0x4A // Dreamwake: Wallace explained the clash in the Dreaming Hollow
 #define FLAG_SPIRE_DOOR_OPENED               0x4B // Dreamwake: unlocked the Sundial Spire with the key and beat the faction holding it
 #define FLAG_SAW_CIRCADRA_SPLIT              0x4C // Dreamwake: saw postgame Circadra explained as split into Day and Night forms
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
+#define FLAG_ITEM_DREAM_MATRON_DREAM_BALLS   0x4D // Dreamwake: Dream Ball x5 item ball in The Matron's Daughter dream
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 

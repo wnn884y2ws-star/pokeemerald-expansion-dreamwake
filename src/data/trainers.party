@@ -18018,7 +18018,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_DREAMER_LYLE ===
 Name: LYLE
-Class: Bug Catcher
+Class: Dreamer
 Pic: Bug Catcher
 Gender: Male
 Music: Male
@@ -18039,7 +18039,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_DREAMER_JAMES ===
 Name: JAMES
-Class: Bug Catcher
+Class: Dreamer
 Pic: Bug Catcher
 Gender: Male
 Music: Male
@@ -18140,7 +18140,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_DREAMER_DUSTIN ===
 Name: DUSTIN
-Class: Ruin Maniac
+Class: Dreamer
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
@@ -18161,7 +18161,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DREAMER_NOEL ===
 Name: NOEL
-Class: Psychic
+Class: Dreamer
 Pic: Psychic M
 Gender: Male
 Music: Intense
@@ -18186,7 +18186,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DREAMER_OREN ===
 Name: OREN
-Class: Hiker
+Class: Dreamer
 Pic: Hiker
 Gender: Male
 Music: Hiker
@@ -18207,7 +18207,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DREAMER_VESNA ===
 Name: VESNA
-Class: Hex Maniac
+Class: Dreamer
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
@@ -18232,7 +18232,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DREAMER_CALLUM ===
 Name: CALLUM
-Class: Psychic
+Class: Dreamer
 Pic: Psychic M
 Gender: Male
 Music: Intense

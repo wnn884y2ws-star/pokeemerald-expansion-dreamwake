@@ -121,6 +121,11 @@ DreamRealm_EventScript_DreamObject::
 	msgbox DreamRealm_Text_DreamObject, MSGBOX_SIGN
 	end
 
+@ Blocking stones at dream exits, doors and map edges.
+DreamRealm_EventScript_DreamEdge::
+	msgbox DreamRealm_Text_DreamEdge, MSGBOX_SIGN
+	end
+
 DreamRealm_EventScript_Release::
 	releaseall
 	end
@@ -223,6 +228,9 @@ DreamRealm_Text_RiftObject:
 DreamRealm_Text_DreamObject:
 	.string "It drifts a little, as if it isn't\n"
 	.string "quite sure it's really here.$"
+
+DreamRealm_Text_DreamEdge:
+	.string "The dream fades into mist here.$"
 
 DreamRealm_Text_RealRiftUseLens:
 	.string "The air here shimmers, like heat over\n"

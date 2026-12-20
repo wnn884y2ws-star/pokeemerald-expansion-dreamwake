@@ -13,11 +13,16 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
   `FLAG_SLEEPER_LILYCOVE_AWAKE`), `0x3B`-`0x3C` (`FLAG_SLEEPERS_FINALE_DONE`,
   `FLAG_RECEIVED_DREAM_FORM_EGG`).
+- `0x3D`-`0x3F`: dream item balls (`FLAG_ITEM_DREAM_WOODS_CHESTO_BERRY`,
+  `FLAG_ITEM_DREAM_SUNDIAL_STARDUST`, `FLAG_ITEM_DREAM_WARD_REVIVE`).
 - `0x40`: `FLAG_EXP_ALL_ON` (Gen 6+ EXP. ALL Key Item toggle).
 - Dream entrance Dream Ball gifts: `0x41`-`0x45` (`FLAG_DREAM_BALLS_WOODS`, `_SUNDIAL`, `_WARD`, `_SAINT`,
   `_FIELDS`).
+- `0x46`-`0x47`: dream item balls (`FLAG_ITEM_DREAM_SAINT_BIG_ROOT`,
+  `FLAG_ITEM_DREAM_FIELDS_PURE_INCENSE`).
 - `0x48`-`0x4C`: Dreamwake story flags (`FLAG_DREAMWAKE_NO_CATCHING` through `FLAG_SAW_CIRCADRA_SPLIT`).
-- **Next free normal flags: `0x3D`-`0x3F`, `0x46`-`0x47`, `0x4D` onward** (`FLAG_UNUSED_0x03D`, ...). Rename the
+- `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
+- **Next free normal flags: `0x4E` onward** (`FLAG_UNUSED_0x04E`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
