@@ -158,14 +158,14 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
                 "listened to your heart…"),          //Silver
             COMPOUND_STRING(
                 "Hehe, you beat us fair and square!\n"
-                "That felt better than any dream!")  //Gold
+                "That was the best game ever!")  //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
                 "My POKéMON whispered what to do.\n"
                 "Did you hear yours?"),              //Silver
             COMPOUND_STRING(
-                "We fought together wide awake!\n"
+                "We fought together, heart to heart!\n"
                 "Thank you for playing with us!")    //Gold
         },
         .battledBit = {1 << 4, 1 << 5},
@@ -293,7 +293,7 @@ static const u8 *const sPyramidKeeperUnsettledLostTexts[2] =
 static const u8 *const sPyramidKeeperUnsettledWonTexts[2] =
 {
     COMPOUND_STRING(
-        "My body dreams beneath the desert.\n"
+        "My true self waits in the desert.\n"
         "Seek the First Sundial, then return."), //Silver
     COMPOUND_STRING(
         "You fell to only my shadow.\n"
@@ -2614,6 +2614,15 @@ enum TrainerClassID GetFrontierBrainTrainerClass(void)
     return GetTrainerClassFromId(gFrontierBrainInfo[facility].trainerId);
 }
 
+// Dreamwake: before Sorrel's finale, Willa at the Dream Palace is the echo of the
+// sleeping girl, so she wears her nightgown sprite; afterwards she is really there.
+static u16 GetFrontierBrainObjEventGfx(s32 facility)
+{
+    if (facility == FRONTIER_FACILITY_PALACE && !FlagGet(FLAG_SLEEPERS_FINALE_DONE))
+        return OBJ_EVENT_GFX_LETHE_DAUGHTER;
+    return gFrontierBrainInfo[facility].objEventGfx;
+}
+
 void CopyFrontierBrainTrainerName(u8 *dst)
 {
     s32 i;
@@ -2641,7 +2650,7 @@ bool8 IsFrontierBrainFemale(void)
 void SetFrontierBrainObjEventGfx_2(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
+    VarSet(VAR_OBJ_GFX_ID_0, GetFrontierBrainObjEventGfx(facility));
 }
 
 #define FRONTIER_BRAIN_OTID 61226
@@ -2706,7 +2715,7 @@ enum Species GetFrontierBrainMonSpecies(u8 monId)
 void SetFrontierBrainObjEventGfx(u8 facility)
 {
     TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
+    VarSet(VAR_OBJ_GFX_ID_0, GetFrontierBrainObjEventGfx(facility));
 }
 
 u16 GetFrontierBrainMonMove(u8 monId, enum MoveSlot moveSlotId)

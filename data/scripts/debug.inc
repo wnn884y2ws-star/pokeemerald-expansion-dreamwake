@@ -1045,6 +1045,51 @@ Debug_Text_Dreamwake_ExpAllReady:
 	.string "Battle a wild POKéMON, then toggle\l"
 	.string "it off in your BAG to compare EXP.$"
 
+@ Dreamwake: replay the opening TV news report or the witnessed lab raid.
+Debug_EventScript_Dreamwake_OpeningIntro::
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_IntroTV, Debug_Text_Dreamwake_IntroRaid
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_ReplayIntroTV
+	case 1, Debug_EventScript_Dreamwake_ReplayIntroRaid
+	release
+	end
+
+Debug_EventScript_Dreamwake_ReplayIntroTV::
+	clearflag FLAG_SYS_TV_HOME
+	setvar VAR_LITTLEROOT_INTRO_STATE, 6
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, Debug_EventScript_Dreamwake_ReplayIntroTVFemale
+	warp MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 2
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_ReplayIntroTVFemale::
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 2
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_ReplayIntroRaid::
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setvar VAR_BIRCH_LAB_STATE, 4
+	setvar VAR_LITTLEROOT_TOWN_STATE, 2
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	warp MAP_LITTLEROOT_TOWN, 10, 10
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_IntroTV:
+	.string "TV news report$"
+Debug_Text_Dreamwake_IntroRaid:
+	.string "Lab raid scene$"
+
 @ Dreamwake: give all 8 HMs, all 8 badges, key Fly flags, and warp next to a cuttable tree on Route 116.
 Debug_EventScript_Dreamwake_HmUnlockTest::
 	checkitem ITEM_HM01

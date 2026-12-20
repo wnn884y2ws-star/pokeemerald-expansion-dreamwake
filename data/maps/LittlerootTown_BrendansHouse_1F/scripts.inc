@@ -311,13 +311,14 @@ PlayersHouse_1F_Text_OhComeQuickly:
 	.string "Quick! Come quickly!$"
 
 PlayersHouse_1F_Text_MaybeDadWillBeOn:
-	.string "MOM: Look! It's PETALBURG GYM!\n"
-	.string "Maybe DAD will be on!$"
+	.string "MOM: Look! It's a special report\n"
+	.string "on the news!$"
 
 PlayersHouse_1F_Text_ItsOverWeMissedHim:
-	.string "MOM: Oh… It's over.\p"
-	.string "I think DAD was on, but we missed him.\n"
-	.string "Too bad.$"
+	.string "MOM: Oh, dear… Those two groups\n"
+	.string "used to help so many people.\p"
+	.string "Your DAD would know more as a\n"
+	.string "GYM LEADER. I hope it's nothing.$"
 
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
 	.string "Oh, yes.\n"
@@ -368,8 +369,23 @@ PlayersHouse_1F_Text_Vigoroth2:
 	.string "Huggoh, uggo uggo…$"
 
 PlayersHouse_1F_Text_ReportFromPetalburgGym:
-	.string "INTERVIEWER: …We brought you this\n"
-	.string "report from in front of PETALBURG GYM.$"
+	.string "REPORTER: Tomorrow marks ten years\n"
+	.string "since the LONG SLEEP, the sickness\l"
+	.string "that left hundreds unable to wake.\p"
+	.string "Two groups grew out of the crisis.\n"
+	.string "The LULLABY began as a hospice\l"
+	.string "order caring for those sleepers.\p"
+	.string "Now the LULLABY preach that sleep\n"
+	.string "is a mercy for all of HOENN.\p"
+	.string "The DAWNWATCH, HOENN's power\n"
+	.string "company, kept hospitals lit back\l"
+	.string "then. Now they call rest wasted.\p"
+	.string "Lately, both act strangely.\n"
+	.string "Acolytes “escort” folks to rest\l"
+	.string "at their SANCTUARY.\p"
+	.string "Linemen work all night on odd\n"
+	.string "projects. Both want to tip sleep\l"
+	.string "and waking in their favor.$"
 
 PlayersHouse_1F_Text_TheresAMovieOnTV:
 	.string "There is a movie on TV.\p"

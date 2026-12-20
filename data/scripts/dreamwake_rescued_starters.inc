@@ -117,19 +117,20 @@ Dreamwake_EventScript_RescuedStarterDone::
 	return
 
 Dreamwake_Text_BirchEggsStolen:
-	.string "PROF. BIRCH: …There's one more thing,\n"
-	.string "and I'm afraid it's bad news.\p"
+	.string "PROF. BIRCH: …There's one more\n"
+	.string "thing, and it's bad news.\p"
+	.string "You saw them running out, too?\n"
+	.string "They broke into my incubator!\p"
 	.string "I keep a spare egg of each of the\n"
-	.string "three POKéMON in my incubator.\p"
-	.string "While we were out on ROUTE 103,\n"
-	.string "someone broke in and took two of them.\p"
-	.string "The {STR_VAR_1} egg and the\n"
-	.string "{STR_VAR_2} egg are both gone.\p"
-	.string "My AIDE saw two different groups\n"
-	.string "running off in opposite directions.\p"
-	.string "If you come across those eggs on\n"
-	.string "your journey, please look out for\l"
-	.string "them, {PLAYER}{KUN}.$"
+	.string "three POKéMON in there.\p"
+	.string "The LULLABY took the {STR_VAR_1}\n"
+	.string "egg. The DAWNWATCH took the\l"
+	.string "{STR_VAR_2} egg.\p"
+	.string "I can't believe those two groups\n"
+	.string "would steal from a LAB…\p"
+	.string "If you cross their paths on your\n"
+	.string "journey, please look out for those\l"
+	.string "eggs, {PLAYER}{KUN}.$"
 
 Dreamwake_Text_StolenStarterLeftBehind:
 	.string "A POKé BALL was left behind, and\n"
