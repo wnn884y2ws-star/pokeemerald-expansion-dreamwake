@@ -73,6 +73,8 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_WonHardBattle::
 	waitmovement 0
 	lock
 	faceplayer
+	playmoncry SPECIES_NOCTURSE, CRY_MODE_NORMAL
+	waitmoncry
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth, MSGBOX_DEFAULT
 	playfanfare MUS_HEAL
 	waitfanfare
@@ -213,6 +215,9 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_EnterFullHealRoom::
 	delay 16
 	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_ApproachPlayer
 	waitmovement 0
+	@ Pokémon Dreamwake: Lantern Pike. A NOCTURSE heals you instead of the usual attendant.
+	playmoncry SPECIES_NOCTURSE, CRY_MODE_NORMAL
+	waitmoncry
 	message BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth
 	waitmessage
 	playfanfare MUS_HEAL
@@ -634,14 +639,15 @@ BattleFrontier_BattlePikeRoomNormal_Movement_CameraPanDown:
 	step_end
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth:
-	.string "Welcome…\n"
-	.string "You must be commended for your luck…\p"
-	.string "Your POKéMON shall be restored\n"
-	.string "to full health…$"
+	.string "A NOCTURSE drifts in, swinging a\n"
+	.string "lantern with a pale light…\p"
+	.string "It hums a soft tune and tucks your\n"
+	.string "POKéMON in, one by one…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "Your POKéMON wake up rested and\n"
+	.string "ready. NOCTURSE rings its bell and\l"
+	.string "floats back into the dark…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreOneMon:
 	.string "Ah, you're a lucky one.\n"
@@ -743,64 +749,65 @@ BattleFrontier_BattlePikeRoomNormal_Text_BattleSomewhatToughTrainer:
 	.string "a somewhat-tough TRAINER…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth:
-	.string "How wonderful…\p"
-	.string "To honor your victory, your POKéMON\n"
-	.string "shall be restored to full health…$"
+	.string "A NOCTURSE floats down from the\n"
+	.string "ceiling, its lantern glowing…\p"
+	.string "It checks on your tired POKéMON\n"
+	.string "like a nurse on her night rounds…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "Your POKéMON are fully rested.\n"
+	.string "NOCTURSE rings its bell and fades\l"
+	.string "into the dark…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
-	.string "I am LUCY…\n"
-	.string "I am the law here…\l"
-	.string "For I am the PIKE QUEEN…\p"
-	.string "You already know it, but to advance,\n"
-	.string "you must defeat me…\p"
-	.string "…I'm not one for idle chatter.\n"
-	.string "Hurry. Come on…$"
+	.string "I am VESPER…\n"
+	.string "I keep the lamps of the LANTERN PIKE,\l"
+	.string "and I am its PIKE QUEEN.\p"
+	.string "Every corridor here is a roll of\n"
+	.string "dusk and fortune.\p"
+	.string "You walked this far without losing\n"
+	.string "your nerve. Let us test that calm.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck:
-	.string "Your luck…\n"
-	.string "I hope you didn't use it all up here…$"
+	.string "Hold your lantern steady…\n"
+	.string "Let us see if fortune stays with you.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass:
-	.string "LUCY: … … … … … …\n"
-	.string "Show me your FRONTIER PASS…$"
+	.string "VESPER: …A steady hand indeed.\n"
+	.string "Show me your FRONTIER PASS.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol:
 	.string "The Luck Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear:
-	.string "…That's all there is…\n"
-	.string "Disappear already…$"
+	.string "Walk safely through the dusk.\n"
+	.string "Our lanterns will cross again.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain:
-	.string "LUCY: …You again…\p"
-	.string "… … … … … …\p"
-	.string "…I've trampled flowers and braved\n"
-	.string "storms to get to where I am…\p"
-	.string "I don't feel any compulsion to keep\n"
-	.string "losing to the same opponent…\p"
-	.string "… … … … … …\n"
-	.string "Fine… I'll do it…$"
+	.string "VESPER: …You walked the winding\n"
+	.string "halls back to me.\p"
+	.string "Few TRAINERS keep their composure\n"
+	.string "so long in the dark.\p"
+	.string "This time, I will not dim my light.\n"
+	.string "Let us see whose flame endures.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn:
-	.string "Now!\n"
-	.string "Come on!$"
+	.string "Step into the lantern light…\n"
+	.string "Begin.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass:
-	.string "LUCY: … … … … … …\p"
-	.string "…FRONTIER PASS…$"
+	.string "VESPER: …Remarkable.\n"
+	.string "Your light never flickered once.\p"
+	.string "Your FRONTIER PASS, please.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine:
 	.string "The Luck Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_IWontForget:
-	.string "…You, I won't forget…\n"
-	.string "…Ever…$"
+	.string "You carry your own dawn with you…\n"
+	.string "I will not forget this night.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal:
 	.string "I welcome you…\p"

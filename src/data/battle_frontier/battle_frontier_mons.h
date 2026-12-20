@@ -7055,5 +7055,797 @@ const struct TrainerMon gBattleFrontierMons[NUM_FRONTIER_MONS] =
         .ev = TRAINER_PARTY_EVS(170, 0, 170, 0, 0, 170),
         .nature = NATURE_MODEST,
         .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LULLARVA] = {
+        .species = SPECIES_LULLARVA,
+        .moves = {MOVE_TACKLE, MOVE_STRING_SHOT, MOVE_BUG_BITE, MOVE_NONE},
+        .heldItem = ITEM_ORAN_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 0, 0),
+        .nature = NATURE_HARDY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CROWLARK] = {
+        .species = SPECIES_CROWLARK,
+        .moves = {MOVE_PECK, MOVE_QUICK_ATTACK, MOVE_WAKE_UP_SLAP, MOVE_AGILITY},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_GLEAMITE] = {
+        .species = SPECIES_GLEAMITE,
+        .moves = {MOVE_ROCK_TOMB, MOVE_DRAINING_KISS, MOVE_HARDEN, MOVE_STEALTH_ROCK},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_RELAXED,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PUGSEAL] = {
+        .species = SPECIES_PUGSEAL,
+        .moves = {MOVE_MACH_PUNCH, MOVE_AQUA_JET, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_BLACK_BELT,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 0, 4),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SNITCHET] = {
+        .species = SPECIES_SNITCHET,
+        .moves = {MOVE_SPARK, MOVE_THIEF, MOVE_BITE, MOVE_SNARL},
+        .heldItem = ITEM_MAGNET,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_GLOWMOTE] = {
+        .species = SPECIES_GLOWMOTE,
+        .moves = {MOVE_CHARGE_BEAM, MOVE_STRUGGLE_BUG, MOVE_CONFUSE_RAY, MOVE_SIGNAL_BEAM},
+        .heldItem = ITEM_SILVER_POWDER,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CAPYSTEAM] = {
+        .species = SPECIES_CAPYSTEAM,
+        .moves = {MOVE_SCALD, MOVE_INCINERATE, MOVE_YAWN, MOVE_SLACK_OFF},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PILLOWISP] = {
+        .species = SPECIES_PILLOWISP,
+        .moves = {MOVE_HEX, MOVE_DRAINING_KISS, MOVE_YAWN, MOVE_HYPNOSIS},
+        .heldItem = ITEM_SPELL_TAG,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 4),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_GNOMON] = {
+        .species = SPECIES_GNOMON,
+        .moves = {MOVE_PSYBEAM, MOVE_ANCIENT_POWER, MOVE_MORNING_SUN, MOVE_CALM_MIND},
+        .heldItem = ITEM_TWISTED_SPOON,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 4, 0),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SNOWSY] = {
+        .species = SPECIES_SNOWSY,
+        .moves = {MOVE_ICE_SHARD, MOVE_ICY_WIND, MOVE_DRAINING_KISS, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 4, 252),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BANDWISP] = {
+        .species = SPECIES_BANDWISP,
+        .moves = {MOVE_NIGHT_SHADE, MOVE_DISARMING_VOICE, MOVE_YAWN, MOVE_WISH},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_MEWZETTE] = {
+        .species = SPECIES_MEWZETTE,
+        .moves = {MOVE_FAKE_OUT, MOVE_BLANKET_SNUGGLE, MOVE_DRAINING_KISS, MOVE_YAWN},
+        .heldItem = ITEM_SILK_SCARF,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_EMBRIT] = {
+        .species = SPECIES_EMBRIT,
+        .moves = {MOVE_FLAME_BURST, MOVE_DRAINING_KISS, MOVE_CALM_MIND, MOVE_CONFUSE_RAY},
+        .heldItem = ITEM_CHARCOAL,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TWIGGIT] = {
+        .species = SPECIES_TWIGGIT,
+        .moves = {MOVE_BULLET_SEED, MOVE_BRICK_BREAK, MOVE_SWORDS_DANCE, MOVE_DETECT},
+        .heldItem = ITEM_MIRACLE_SEED,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_RIVETTER] = {
+        .species = SPECIES_RIVETTER,
+        .moves = {MOVE_IRON_HEAD, MOVE_AQUA_TAIL, MOVE_IRON_DEFENSE, MOVE_BITE},
+        .heldItem = ITEM_MYSTIC_WATER,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DOZECUB] = {
+        .species = SPECIES_DOZECUB,
+        .moves = {MOVE_BODY_SLAM, MOVE_BULLDOZE, MOVE_YAWN, MOVE_SLACK_OFF},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_AIDLING] = {
+        .species = SPECIES_AIDLING,
+        .moves = {MOVE_FLAME_WHEEL, MOVE_BODY_SLAM, MOVE_SYNTHESIS, MOVE_PROTECT},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_FAEXEN_1] = {
+        .species = SPECIES_FAEXEN,
+        .moves = {MOVE_MYSTICAL_FIRE, MOVE_DAZZLING_GLEAM, MOVE_WILL_O_WISP, MOVE_CALM_MIND},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_FAEXEN_2] = {
+        .species = SPECIES_FAEXEN,
+        .moves = {MOVE_FLAMETHROWER, MOVE_MOONBLAST, MOVE_SHADOW_BALL, MOVE_NASTY_PLOT},
+        .heldItem = ITEM_PETAYA_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BOKKENBARK_1] = {
+        .species = SPECIES_BOKKENBARK,
+        .moves = {MOVE_LEAF_BLADE, MOVE_BRICK_BREAK, MOVE_TROP_KICK, MOVE_SWORDS_DANCE},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BOKKENBARK_2] = {
+        .species = SPECIES_BOKKENBARK,
+        .moves = {MOVE_DRAIN_PUNCH, MOVE_HORN_LEECH, MOVE_ROCK_SLIDE, MOVE_BULK_UP},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TORQUOTTER_1] = {
+        .species = SPECIES_TORQUOTTER,
+        .moves = {MOVE_RAZOR_SHELL, MOVE_IRON_HEAD, MOVE_ICE_PUNCH, MOVE_AQUA_JET},
+        .heldItem = ITEM_MYSTIC_WATER,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TORQUOTTER_2] = {
+        .species = SPECIES_TORQUOTTER,
+        .moves = {MOVE_SCALD, MOVE_FLASH_CANNON, MOVE_IRON_DEFENSE, MOVE_BODY_PRESS},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMBRUIN_1] = {
+        .species = SPECIES_LUMBRUIN,
+        .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_YAWN, MOVE_SLACK_OFF},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMBRUIN_2] = {
+        .species = SPECIES_LUMBRUIN,
+        .moves = {MOVE_STOMPING_TANTRUM, MOVE_HAMMER_ARM, MOVE_CURSE, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 4, 252, 0, 0, 0),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLAZECROSS_1] = {
+        .species = SPECIES_BLAZECROSS,
+        .moves = {MOVE_FLAME_CHARGE, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_SYNTHESIS},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLAZECROSS_2] = {
+        .species = SPECIES_BLAZECROSS,
+        .moves = {MOVE_FLARE_BLITZ, MOVE_HEAVY_SLAM, MOVE_WILL_O_WISP, MOVE_PROTECT},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 4, 252, 0, 0, 0),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_KYUURION_1] = {
+        .species = SPECIES_KYUURION,
+        .moves = {MOVE_FOXFIRE_VEIL, MOVE_MOONBLAST, MOVE_SHADOW_BALL, MOVE_CALM_MIND},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BUSHIDOAK_1] = {
+        .species = SPECIES_BUSHIDOAK,
+        .moves = {MOVE_IAI_SLASH, MOVE_CLOSE_COMBAT, MOVE_NIGHT_SLASH, MOVE_SWORDS_DANCE},
+        .heldItem = ITEM_SCOPE_LENS,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREADNAUT_1] = {
+        .species = SPECIES_DREADNAUT,
+        .moves = {MOVE_RIVET_CANNON, MOVE_LIQUIDATION, MOVE_AQUA_JET, MOVE_EARTHQUAKE},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_REVEILLARK_1] = {
+        .species = SPECIES_REVEILLARK,
+        .moves = {MOVE_DRILL_PECK, MOVE_DOUBLE_EDGE, MOVE_QUICK_ATTACK, MOVE_ROOST},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SOMNIMOTH_1] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_QUIVER_DANCE, MOVE_BUG_BUZZ, MOVE_PSYCHIC},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PRISMALITH_1] = {
+        .species = SPECIES_PRISMALITH,
+        .moves = {MOVE_STONE_EDGE, MOVE_PLAY_ROUGH, MOVE_EARTHQUAKE, MOVE_ROCK_POLISH},
+        .heldItem = ITEM_HARD_STONE,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BRAWLRUS_1] = {
+        .species = SPECIES_BRAWLRUS,
+        .moves = {MOVE_JET_PUNCH, MOVE_CLOSE_COMBAT, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLACKOON_1] = {
+        .species = SPECIES_BLACKOON,
+        .moves = {MOVE_WILD_CHARGE, MOVE_CRUNCH, MOVE_PARTING_SHOT, MOVE_VOLT_SWITCH},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMIVOLT_1] = {
+        .species = SPECIES_LUMIVOLT,
+        .moves = {MOVE_THUNDERBOLT, MOVE_BUG_BUZZ, MOVE_AIR_SLASH, MOVE_TAIL_GLOW},
+        .heldItem = ITEM_MAGNET,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_ONSENBARA_1] = {
+        .species = SPECIES_ONSENBARA,
+        .moves = {MOVE_SCALD, MOVE_FLAMETHROWER, MOVE_YAWN, MOVE_SLACK_OFF},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 4, 124),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREAMVEIL_1] = {
+        .species = SPECIES_DREAMVEIL,
+        .moves = {MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_MYSTICAL_FIRE, MOVE_CALM_MIND},
+        .heldItem = ITEM_SPELL_TAG,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SUNDIALITH_1] = {
+        .species = SPECIES_SUNDIALITH,
+        .moves = {MOVE_POWER_GEM, MOVE_PSYCHIC, MOVE_MORNING_SUN, MOVE_CALM_MIND},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 4, 0),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_HIBERMOUSE_1] = {
+        .species = SPECIES_HIBERMOUSE,
+        .moves = {MOVE_ICE_BEAM, MOVE_MOONBLAST, MOVE_REST, MOVE_SLEEP_TALK},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_NOCTURSE_1] = {
+        .species = SPECIES_NOCTURSE,
+        .moves = {MOVE_SHADOW_BALL, MOVE_HYPER_VOICE, MOVE_WILL_O_WISP, MOVE_WISH},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TURTFLARE_1] = {
+        .species = SPECIES_TURTFLARE,
+        .moves = {MOVE_FLARE_BLITZ, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_SYNTHESIS},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CHERRIHOG_1] = {
+        .species = SPECIES_CHERRIHOG,
+        .moves = {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_ROOST, MOVE_CALMING_QUILLS},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 4, 124),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLANKOPAWS_1] = {
+        .species = SPECIES_BLANKOPAWS,
+        .moves = {MOVE_PLAY_ROUGH, MOVE_BODY_SLAM, MOVE_CRUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_KYUURION_2] = {
+        .species = SPECIES_KYUURION,
+        .moves = {MOVE_FLAMETHROWER, MOVE_DAZZLING_GLEAM, MOVE_WILL_O_WISP, MOVE_PSYSHOCK},
+        .heldItem = ITEM_BRIGHT_POWDER,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BUSHIDOAK_2] = {
+        .species = SPECIES_BUSHIDOAK,
+        .moves = {MOVE_LEAF_BLADE, MOVE_DRAIN_PUNCH, MOVE_ROCK_SLIDE, MOVE_BULK_UP},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREADNAUT_2] = {
+        .species = SPECIES_DREADNAUT,
+        .moves = {MOVE_SHELL_SMASH, MOVE_LIQUIDATION, MOVE_IRON_HEAD, MOVE_ICE_PUNCH},
+        .heldItem = ITEM_WHITE_HERB,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_REVEILLARK_2] = {
+        .species = SPECIES_REVEILLARK,
+        .moves = {MOVE_BRAVE_BIRD, MOVE_DOUBLE_EDGE, MOVE_U_TURN, MOVE_SWORDS_DANCE},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SOMNIMOTH_2] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_DREAM_EATER, MOVE_POLLEN_PUFF, MOVE_MOONLIGHT},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 4, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PRISMALITH_2] = {
+        .species = SPECIES_PRISMALITH,
+        .moves = {MOVE_BODY_PRESS, MOVE_IRON_DEFENSE, MOVE_MOONBLAST, MOVE_POWER_GEM},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BRAWLRUS_2] = {
+        .species = SPECIES_BRAWLRUS,
+        .moves = {MOVE_DRAIN_PUNCH, MOVE_WAVE_CRASH, MOVE_ICE_PUNCH, MOVE_EARTHQUAKE},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLACKOON_2] = {
+        .species = SPECIES_BLACKOON,
+        .moves = {MOVE_THUNDERBOLT, MOVE_DARK_PULSE, MOVE_NASTY_PLOT, MOVE_SNARL},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMIVOLT_2] = {
+        .species = SPECIES_LUMIVOLT,
+        .moves = {MOVE_PARABOLIC_CHARGE, MOVE_BUG_BUZZ, MOVE_ENERGY_BALL, MOVE_AGILITY},
+        .heldItem = ITEM_SHELL_BELL,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_ONSENBARA_2] = {
+        .species = SPECIES_ONSENBARA,
+        .moves = {MOVE_STEAM_ERUPTION, MOVE_HEAT_WAVE, MOVE_EARTH_POWER, MOVE_CALM_MIND},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 4),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREAMVEIL_2] = {
+        .species = SPECIES_DREAMVEIL,
+        .moves = {MOVE_HYPNOSIS, MOVE_DREAM_EATER, MOVE_MOONBLAST, MOVE_WILL_O_WISP},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SUNDIALITH_2] = {
+        .species = SPECIES_SUNDIALITH,
+        .moves = {MOVE_METEOR_BEAM, MOVE_EXPANDING_FORCE, MOVE_EARTH_POWER, MOVE_ROCK_POLISH},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_HIBERMOUSE_2] = {
+        .species = SPECIES_HIBERMOUSE,
+        .moves = {MOVE_BLIZZARD, MOVE_DAZZLING_GLEAM, MOVE_CALM_MIND, MOVE_CHILLY_RECEPTION},
+        .heldItem = ITEM_BRIGHT_POWDER,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 4),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_NOCTURSE_2] = {
+        .species = SPECIES_NOCTURSE,
+        .moves = {MOVE_CALM_MIND, MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_HEAL_BELL},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 128, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TURTFLARE_2] = {
+        .species = SPECIES_TURTFLARE,
+        .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_LIFELINE_FLARE, MOVE_FLARE_BLITZ},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CHERRIHOG_2] = {
+        .species = SPECIES_CHERRIHOG,
+        .moves = {MOVE_REFLECT, MOVE_LIGHT_SCREEN, MOVE_AIR_SLASH, MOVE_TAILWIND},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 128, 0, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLANKOPAWS_2] = {
+        .species = SPECIES_BLANKOPAWS,
+        .moves = {MOVE_BLANKET_SNUGGLE, MOVE_PLAY_ROUGH, MOVE_EARTHQUAKE, MOVE_SLACK_OFF},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_KYUURION_3] = {
+        .species = SPECIES_KYUURION,
+        .moves = {MOVE_FIRE_BLAST, MOVE_MOONBLAST, MOVE_ENERGY_BALL, MOVE_NASTY_PLOT},
+        .heldItem = ITEM_PETAYA_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BUSHIDOAK_3] = {
+        .species = SPECIES_BUSHIDOAK,
+        .moves = {MOVE_IAI_SLASH, MOVE_SACRED_SWORD, MOVE_KNOCK_OFF, MOVE_TRIPLE_AXEL},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREADNAUT_3] = {
+        .species = SPECIES_DREADNAUT,
+        .moves = {MOVE_FLASH_CANNON, MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_IRON_DEFENSE},
+        .heldItem = ITEM_QUICK_CLAW,
+        .ev = TRAINER_PARTY_EVS(252, 0, 4, 0, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_REVEILLARK_3] = {
+        .species = SPECIES_REVEILLARK,
+        .moves = {MOVE_BRAVE_BIRD, MOVE_BOOMBURST, MOVE_ROOST, MOVE_SWORDS_DANCE},
+        .heldItem = ITEM_FOCUS_BAND,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_NAIVE,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SOMNIMOTH_3] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_QUIVER_DANCE, MOVE_HURRICANE, MOVE_BUG_BUZZ, MOVE_ENERGY_BALL},
+        .heldItem = ITEM_PETAYA_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PRISMALITH_3] = {
+        .species = SPECIES_PRISMALITH,
+        .moves = {MOVE_HEAD_SMASH, MOVE_PLAY_ROUGH, MOVE_EARTHQUAKE, MOVE_STEALTH_ROCK},
+        .heldItem = ITEM_QUICK_CLAW,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BRAWLRUS_3] = {
+        .species = SPECIES_BRAWLRUS,
+        .moves = {MOVE_BELLY_DRUM, MOVE_AQUA_JET, MOVE_DRAIN_PUNCH, MOVE_ICE_PUNCH},
+        .heldItem = ITEM_SALAC_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLACKOON_3] = {
+        .species = SPECIES_BLACKOON,
+        .moves = {MOVE_SUCKER_PUNCH, MOVE_THUNDER_PUNCH, MOVE_KNOCK_OFF, MOVE_PLAY_ROUGH},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMIVOLT_3] = {
+        .species = SPECIES_LUMIVOLT,
+        .moves = {MOVE_THUNDER, MOVE_BUG_BUZZ, MOVE_DAZZLING_GLEAM, MOVE_TAIL_GLOW},
+        .heldItem = ITEM_PETAYA_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_ONSENBARA_3] = {
+        .species = SPECIES_ONSENBARA,
+        .moves = {MOVE_OVERHEAT, MOVE_HYDRO_PUMP, MOVE_EARTH_POWER, MOVE_WILL_O_WISP},
+        .heldItem = ITEM_WHITE_HERB,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 4),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREAMVEIL_3] = {
+        .species = SPECIES_DREAMVEIL,
+        .moves = {MOVE_TRICK, MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_PSYCHIC},
+        .heldItem = ITEM_BRIGHT_POWDER,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SUNDIALITH_3] = {
+        .species = SPECIES_SUNDIALITH,
+        .moves = {MOVE_TRICK_ROOM, MOVE_PSYCHIC, MOVE_POWER_GEM, MOVE_EARTH_POWER},
+        .heldItem = ITEM_QUICK_CLAW,
+        .ev = TRAINER_PARTY_EVS(252, 0, 4, 0, 252, 0),
+        .nature = NATURE_QUIET,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_HIBERMOUSE_3] = {
+        .species = SPECIES_HIBERMOUSE,
+        .moves = {MOVE_ICE_SHARD, MOVE_ICE_BEAM, MOVE_SURF, MOVE_WISH},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 4, 0, 252, 0),
+        .nature = NATURE_QUIET,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_NOCTURSE_3] = {
+        .species = SPECIES_NOCTURSE,
+        .moves = {MOVE_HEX, MOVE_THUNDER_WAVE, MOVE_LUNAR_BLESSING, MOVE_BOOMBURST},
+        .heldItem = ITEM_BRIGHT_POWDER,
+        .ev = TRAINER_PARTY_EVS(252, 0, 4, 0, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TURTFLARE_3] = {
+        .species = SPECIES_TURTFLARE,
+        .moves = {MOVE_HEAT_WAVE, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_AROMATHERAPY},
+        .heldItem = ITEM_QUICK_CLAW,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 4, 0),
+        .nature = NATURE_BRAVE,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CHERRIHOG_3] = {
+        .species = SPECIES_CHERRIHOG,
+        .moves = {MOVE_HURRICANE, MOVE_ENERGY_BALL, MOVE_U_TURN, MOVE_ROOST},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLANKOPAWS_3] = {
+        .species = SPECIES_BLANKOPAWS,
+        .moves = {MOVE_HYPER_VOICE, MOVE_MOONBLAST, MOVE_CALM_MIND, MOVE_WISH},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 128, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_KYUURION_4] = {
+        .species = SPECIES_KYUURION,
+        .moves = {MOVE_FOXFIRE_VEIL, MOVE_FIRE_BLAST, MOVE_MOONBLAST, MOVE_NASTY_PLOT},
+        .heldItem = ITEM_SALAC_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BUSHIDOAK_4] = {
+        .species = SPECIES_BUSHIDOAK,
+        .moves = {MOVE_IAI_SLASH, MOVE_WOOD_HAMMER, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREADNAUT_4] = {
+        .species = SPECIES_DREADNAUT,
+        .moves = {MOVE_RIVET_CANNON, MOVE_WAVE_CRASH, MOVE_EARTHQUAKE, MOVE_SHELL_SMASH},
+        .heldItem = ITEM_WHITE_HERB,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_REVEILLARK_4] = {
+        .species = SPECIES_REVEILLARK,
+        .moves = {MOVE_BRAVE_BIRD, MOVE_DOUBLE_EDGE, MOVE_QUICK_ATTACK, MOVE_ROOST},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SOMNIMOTH_4] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_QUIVER_DANCE, MOVE_BUG_BUZZ, MOVE_SHADOW_BALL},
+        .heldItem = ITEM_SCOPE_LENS,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_PRISMALITH_4] = {
+        .species = SPECIES_PRISMALITH,
+        .moves = {MOVE_STONE_EDGE, MOVE_PLAY_ROUGH, MOVE_EXPLOSION, MOVE_LIGHT_SCREEN},
+        .heldItem = ITEM_SCOPE_LENS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BRAWLRUS_4] = {
+        .species = SPECIES_BRAWLRUS,
+        .moves = {MOVE_CLOSE_COMBAT, MOVE_WAVE_CRASH, MOVE_JET_PUNCH, MOVE_THUNDER_PUNCH},
+        .heldItem = ITEM_LIECHI_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLACKOON_4] = {
+        .species = SPECIES_BLACKOON,
+        .moves = {MOVE_WILD_CHARGE, MOVE_CRUNCH, MOVE_SUCKER_PUNCH, MOVE_TAUNT},
+        .heldItem = ITEM_LIECHI_BERRY,
+        .ev = TRAINER_PARTY_EVS(4, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_LUMIVOLT_4] = {
+        .species = SPECIES_LUMIVOLT,
+        .moves = {MOVE_ZAP_CANNON, MOVE_BUG_BUZZ, MOVE_VOLT_SWITCH, MOVE_AIR_SLASH},
+        .heldItem = ITEM_SCOPE_LENS,
+        .ev = TRAINER_PARTY_EVS(4, 0, 0, 252, 252, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_ONSENBARA_4] = {
+        .species = SPECIES_ONSENBARA,
+        .moves = {MOVE_STEAM_ERUPTION, MOVE_FLAMETHROWER, MOVE_REST, MOVE_SLEEP_TALK},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_BOLD,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_DREAMVEIL_4] = {
+        .species = SPECIES_DREAMVEIL,
+        .moves = {MOVE_PERISH_SONG, MOVE_PROTECT, MOVE_SHADOW_BALL, MOVE_MOONBLAST},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CALM,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_SUNDIALITH_4] = {
+        .species = SPECIES_SUNDIALITH,
+        .moves = {MOVE_EXPLOSION, MOVE_STONE_EDGE, MOVE_ZEN_HEADBUTT, MOVE_TRICK_ROOM},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_BRAVE,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_HIBERMOUSE_4] = {
+        .species = SPECIES_HIBERMOUSE,
+        .moves = {MOVE_AURORA_VEIL, MOVE_BLIZZARD, MOVE_MOONBLAST, MOVE_YAWN},
+        .heldItem = ITEM_LUM_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 4),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_NOCTURSE_4] = {
+        .species = SPECIES_NOCTURSE,
+        .moves = {MOVE_TRICK_ROOM, MOVE_SHADOW_BALL, MOVE_HEALING_WISH, MOVE_WILL_O_WISP},
+        .heldItem = ITEM_FOCUS_BAND,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 4),
+        .nature = NATURE_RELAXED,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_TURTFLARE_4] = {
+        .species = SPECIES_TURTFLARE,
+        .moves = {MOVE_OVERHEAT, MOVE_EARTHQUAKE, MOVE_LIFELINE_FLARE, MOVE_WIDE_GUARD},
+        .heldItem = ITEM_WHITE_HERB,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_BRAVE,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_CHERRIHOG_4] = {
+        .species = SPECIES_CHERRIHOG,
+        .moves = {MOVE_AIR_SLASH, MOVE_HEAL_PULSE, MOVE_AROMATHERAPY, MOVE_ENCORE},
+        .heldItem = ITEM_BRIGHT_POWDER,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 128, 0, 0),
+        .nature = NATURE_TIMID,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BLANKOPAWS_4] = {
+        .species = SPECIES_BLANKOPAWS,
+        .moves = {MOVE_PLAY_ROUGH, MOVE_DOUBLE_EDGE, MOVE_FIRE_FANG, MOVE_THUNDER_WAVE},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BEHEMOSS_1] = {
+        .species = SPECIES_BEHEMOSS,
+        .moves = {MOVE_LANDSLIDE_SLUMBER, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_SLACK_OFF},
+        .heldItem = ITEM_LEFTOVERS,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BEHEMOSS_2] = {
+        .species = SPECIES_BEHEMOSS,
+        .moves = {MOVE_HEADLONG_RUSH, MOVE_DOUBLE_EDGE, MOVE_HAMMER_ARM, MOVE_HEAVY_SLAM},
+        .heldItem = ITEM_CHOICE_BAND,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BEHEMOSS_3] = {
+        .species = SPECIES_BEHEMOSS,
+        .moves = {MOVE_CURSE, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 128, 0, 0, 128),
+        .nature = NATURE_CAREFUL,
+        .ball = BALL_POKE
+    },
+    [FRONTIER_MON_BEHEMOSS_4] = {
+        .species = SPECIES_BEHEMOSS,
+        .moves = {MOVE_BELLY_DRUM, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_YAWN},
+        .heldItem = ITEM_SITRUS_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 252, 4, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
     }
 };

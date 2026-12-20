@@ -4,7 +4,12 @@ MtPyre_Summit_MapScripts::
 
 MtPyre_Summit_OnTransition:
 	call_if_eq VAR_MT_PYRE_STATE, 2, MtPyre_Summit_EventScript_SetArchieMaxiePositions
+	call_if_unset FLAG_SLEEPER_MIRA_AWAKE, MtPyre_Summit_EventScript_HideMira
 	end
+
+MtPyre_Summit_EventScript_HideMira::
+	setflag FLAG_TEMP_13
+	return
 
 MtPyre_Summit_EventScript_SetArchieMaxiePositions::
 	setobjectxyperm LOCALID_MT_PYRE_SUMMIT_MAXIE, 23, 6
@@ -657,4 +662,80 @@ MtPyre_Summit_Text_HoennTrioTale:
 	.string "becalmed the two enraged POKéMON.\p"
 	.string "Then, its duty done, the green POKéMON\n"
 	.string "flew off into the wild blue yonder…$"
+
+@ Pokémon Dreamwake: awake MIRA on Mt. Pyre Summit by her husband's grave.
+MtPyre_Summit_EventScript_Mira::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_MIRA_EGG, MtPyre_Summit_EventScript_MiraAfter
+	goto_if_set FLAG_RECEIVED_MIRA_CLEANSE_TAG, MtPyre_Summit_EventScript_MiraOfferEgg
+	msgbox MtPyre_Summit_Text_MiraAwake, MSGBOX_DEFAULT
+	giveitem ITEM_CLEANSE_TAG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_MIRA_CLEANSE_TAG
+MtPyre_Summit_EventScript_MiraOfferEgg::
+	msgbox MtPyre_Summit_Text_MiraOfferEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_MiraDeclineEgg
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, MtPyre_Summit_EventScript_MiraNoRoomForEgg
+	setflag FLAG_RECEIVED_MIRA_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message MtPyre_Summit_Text_ReceivedMiraEgg
+	waitfanfare
+	giveegg SPECIES_CHIMECHO
+	msgbox MtPyre_Summit_Text_MiraEggGiven, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_MiraDeclineEgg::
+	msgbox MtPyre_Summit_Text_MiraDeclineEgg, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_MiraNoRoomForEgg::
+	msgbox MtPyre_Summit_Text_MiraNoRoomForEgg, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_MiraAfter::
+	msgbox MtPyre_Summit_Text_MiraAfter, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_Text_MiraAwake:
+	.string "MIRA: Look at the view from up here.\n"
+	.string "It really is morning again!\p"
+	.string "I left fresh flowers by my husband's\n"
+	.string "grave. Soon I'll head down the\l"
+	.string "mountain to see my grandchildren.\p"
+	.string "First, please take this charm.\n"
+	.string "It keeps restless spirits gentle.$"
+
+MtPyre_Summit_Text_MiraOfferEgg:
+	.string "MIRA: One more thing, dear.\n"
+	.string "My husband's old partner POKéMON\l"
+	.string "left an EGG by his stone.\p"
+	.string "Will you raise it and show it the\n"
+	.string "sunlight?$"
+
+MtPyre_Summit_Text_ReceivedMiraEgg:
+	.string "{PLAYER} received the EGG from MIRA!$"
+
+MtPyre_Summit_Text_MiraEggGiven:
+	.string "MIRA: Its chimes always brought him\n"
+	.string "peace. I know it's in good hands.$"
+
+MtPyre_Summit_Text_MiraDeclineEgg:
+	.string "MIRA: Whenever you're ready, dear.\n"
+	.string "I'll hold onto it a little longer.$"
+
+MtPyre_Summit_Text_MiraNoRoomForEgg:
+	.string "MIRA: Oh, your party is full!\n"
+	.string "Make room for one more and come\l"
+	.string "right back, dear.$"
+
+MtPyre_Summit_Text_MiraAfter:
+	.string "MIRA: My grandchildren are going to\n"
+	.string "be so surprised when I walk up the\l"
+	.string "path. Thank you for waking me.$"
 

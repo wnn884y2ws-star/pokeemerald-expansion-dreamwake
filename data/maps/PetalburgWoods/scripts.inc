@@ -1,5 +1,14 @@
 PetalburgWoods_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_OnTransition
 	.byte 0
+
+PetalburgWoods_OnTransition:
+	call_if_unset FLAG_SLEEPER_FERN_AWAKE, PetalburgWoods_EventScript_HideFern
+	end
+
+PetalburgWoods_EventScript_HideFern::
+	setflag FLAG_TEMP_13
+	return
 
 PetalburgWoods_EventScript_DevonResearcherLeft::
 	lockall
@@ -257,6 +266,7 @@ PetalburgWoods_EventScript_Girl::
 	end
 
 PetalburgWoods_EventScript_ExplainMiracleSeed::
+	goto_if_set FLAG_SLEEPER_FERN_AWAKE, PetalburgWoods_EventScript_GirlFernAwake
 	goto_if_set FLAG_DREAM_WOODS_COMPLETE, PetalburgWoods_EventScript_GirlFernIsOkay
 	goto_if_set FLAG_RECEIVED_LUCID_LENS, PetalburgWoods_EventScript_GirlTellsAboutFern
 	msgbox PetalburgWoods_Text_MiracleSeedExplanation, MSGBOX_DEFAULT
@@ -271,6 +281,28 @@ PetalburgWoods_EventScript_GirlTellsAboutFern::
 
 PetalburgWoods_EventScript_GirlFernIsOkay::
 	msgbox PetalburgWoods_Text_GirlFernIsOkay, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgWoods_EventScript_GirlFernAwake::
+	msgbox PetalburgWoods_Text_GirlFernAwake, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgWoods_EventScript_Fern::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_FERN_DREAM_BALLS, PetalburgWoods_EventScript_FernAfter
+	msgbox PetalburgWoods_Text_FernAwake, MSGBOX_DEFAULT
+	giveitem ITEM_DREAM_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_FERN_DREAM_BALLS
+	msgbox PetalburgWoods_Text_FernLumBerry, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgWoods_EventScript_FernAfter::
+	msgbox PetalburgWoods_Text_FernAfter, MSGBOX_DEFAULT
 	release
 	end
 
@@ -501,3 +533,30 @@ PetalburgWoods_Text_GirlFernIsOkay:
 	.string "And she's waiting for the morning?\p"
 	.string "Then I'll keep waiting with her.\n"
 	.string "Thank you.$"
+
+PetalburgWoods_Text_GirlFernAwake:
+	.string "She woke up! Ten years, and FERN is\n"
+	.string "right here beside me again!\p"
+	.string "She says you led her all the way out\n"
+	.string "of the woods in her dream.\p"
+	.string "I don't know how to ever repay you.\n"
+	.string "Thank you, truly!$"
+
+PetalburgWoods_Text_FernAwake:
+	.string "FERN: Morning really came back, and\n"
+	.string "I'm awake with my big sister!\p"
+	.string "The sky looks so bright. I forgot\n"
+	.string "how warm sunlight feels.\p"
+	.string "Here, I still had these in my pocket\n"
+	.string "from the dream. Please take them!$"
+
+PetalburgWoods_Text_FernLumBerry:
+	.string "FERN: Oh! I planted a LUM BERRY bush\n"
+	.string "in my dream, too.\p"
+	.string "My sister says we should plant a\n"
+	.string "real one right here in the woods.$"
+
+PetalburgWoods_Text_FernAfter:
+	.string "FERN: My sister and I are going to\n"
+	.string "plant a LUM BERRY bush right here.\p"
+	.string "No more ten-year naps for me!$"

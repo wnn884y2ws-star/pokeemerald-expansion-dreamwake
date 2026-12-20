@@ -6,20 +6,29 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Flags (`include/constants/flags.h`)
 
 - Dreamwake story flags so far: `0x22`-`0x2D` (dreams, Sanctuary clinic, Matron reward, Vault night shift,
-  Dozecub woken, shrine Ultra Balls).
-- **Next free normal flags: `0x2E` onward** (`FLAG_UNUSED_0x02E`, `0x02F`, `0x030`, ...). Rename the
+  Dozecub woken, shrine Ultra Balls), `0x2E`-`0x2F` (`FLAG_SLEEPER_FERN_AWAKE`,
+  `FLAG_RECEIVED_FERN_DREAM_BALLS`), `0x30`-`0x3A` (other sleepers: `FLAG_SLEEPER_WREN_AWAKE`,
+  `FLAG_RECEIVED_WREN_MAX_REVIVES`, `FLAG_SLEEPER_MIRA_AWAKE`, `FLAG_SLEEPER_MIRA_RESTING`,
+  `FLAG_RECEIVED_MIRA_CLEANSE_TAG`, `FLAG_RECEIVED_MIRA_EGG`, `FLAG_SLEEPER_KEEPER_SETTLED`,
+  `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
+  `FLAG_SLEEPER_LILYCOVE_AWAKE`).
+- **Next free normal flags: `0x3B` onward** (`FLAG_UNUSED_0x03B`, `0x03C`, `0x03D`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
-- **Daily flags** (reset each real day): `FLAG_UNUSED_0x93D` to `FLAG_UNUSED_0x94B` are free.
+- **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
+  (`FLAG_DAILY_DAWN_CHORUS_GIFT`, `FLAG_DAILY_DOZECUB_SHRINE_BERRY`,
+  `FLAG_DAILY_SPACE_CENTER_STARGAZING`, `FLAG_DAILY_SUNDIAL_SPIRE_LIGHT`).
+  `FLAG_UNUSED_0x941` to `FLAG_UNUSED_0x94B` (and up to `0x95F`) are free.
   Use these for once-a-day events.
 - Key existing flags: `FLAG_SYS_GAME_CLEAR` (Elite Four beaten), `FLAG_DEFEATED_RAYQUAZA` (**Circadra
   caught** postgame), `FLAG_DEFEATED_KYOGRE` / `FLAG_DEFEATED_GROUDON` (Somnyx / Vigilion caught).
 
 ## Vars (`include/constants/vars.h`)
 
-- `VAR_DREAM_RIFT` `0x404E` is taken. Vanilla "Unused Var" slots (e.g. `VAR_DEWFORD_TOWN_STATE` 0x4052,
-  `VAR_VERDANTURF_TOWN_STATE` 0x4055, `VAR_PACIFIDLOG_TOWN_STATE` 0x4056) can be renamed for new counters;
-  grep that they are really unused first.
+- `VAR_DREAM_RIFT` `0x404E` is taken.
+- `VAR_SLEEPERS_AWAKE` `0x4052` is taken (renamed from unused `VAR_DEWFORD_TOWN_STATE`).
+- Vanilla "Unused Var" slots (e.g. `VAR_VERDANTURF_TOWN_STATE` 0x4055, `VAR_PACIFIDLOG_TOWN_STATE` 0x4056)
+  can be renamed for new counters; grep that they are really unused first.
 
 ## Trainers
 
@@ -33,8 +42,14 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 - Used up to `0x117C` (Circadra Day/Night). **Next free: `0x117D`.**
 
+## Recorded battles (`include/recorded_battle.h`)
+
+- `RecordedBattleSave.twilightNight` took the struct's last spare bit (`padding:1`). No spare bits are left
+  in that bitfield.
+
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
-Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm
-test, Clock to noon, Later dreams test, Matron's dream. Add one entry per new feature so it can be tested
-without replaying the game.
+Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm test,
+Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
+Matron's dream, Wake sleepers test, Sleepers warp, Bed sleep test, Frontier Brains, Frontier BP shop, Frontier
+twists. Add one entry per new feature so it can be tested without replaying the game.

@@ -12,6 +12,8 @@ const u16 gSlateportBattleTentTrainerMons_Jolie[] =
     SLATEPORT_TENT_MON_SHROOMISH_1,
     SLATEPORT_TENT_MON_SHROOMISH_2,
     SLATEPORT_TENT_MON_BRELOOM,
+    SLATEPORT_TENT_MON_SOMNIMOTH,
+    SLATEPORT_TENT_MON_CAPYSTEAM,
     -1
 };
 
@@ -28,6 +30,8 @@ const u16 gSlateportBattleTentTrainerMons_Malachi[] =
     SLATEPORT_TENT_MON_NUMEL_2,
     SLATEPORT_TENT_MON_TRAPINCH_2,
     SLATEPORT_TENT_MON_SKITTY,
+    SLATEPORT_TENT_MON_GLEAMITE,
+    SLATEPORT_TENT_MON_CROWLARK,
     -1
 };
 
@@ -44,6 +48,8 @@ const u16 gSlateportBattleTentTrainerMons_Kelsie[] =
     SLATEPORT_TENT_MON_KECLEON_1,
     SLATEPORT_TENT_MON_WINGULL_2,
     SLATEPORT_TENT_MON_SKITTY,
+    SLATEPORT_TENT_MON_PUGSEAL,
+    SLATEPORT_TENT_MON_SNITCHET,
     -1
 };
 
@@ -61,6 +67,8 @@ const u16 gSlateportBattleTentTrainerMons_Davon[] =
     SLATEPORT_TENT_MON_KECLEON_2,
     SLATEPORT_TENT_MON_SHROOMISH_2,
     SLATEPORT_TENT_MON_PELIPPER_2,
+    SLATEPORT_TENT_MON_PUGSEAL,
+    SLATEPORT_TENT_MON_CAPYSTEAM,
     -1
 };
 
@@ -79,6 +87,8 @@ const u16 gSlateportBattleTentTrainerMons_Glenda[] =
     SLATEPORT_TENT_MON_PLUSLE_1,
     SLATEPORT_TENT_MON_PLUSLE_2,
     SLATEPORT_TENT_MON_ELECTRIKE_2,
+    SLATEPORT_TENT_MON_SNITCHET,
+    SLATEPORT_TENT_MON_SOMNIMOTH,
     -1
 };
 
@@ -95,6 +105,8 @@ const u16 gSlateportBattleTentTrainerMons_Helena[] =
     SLATEPORT_TENT_MON_SEVIPER_2,
     SLATEPORT_TENT_MON_SWALOT,
     SLATEPORT_TENT_MON_BRELOOM,
+    SLATEPORT_TENT_MON_CROWLARK,
+    SLATEPORT_TENT_MON_GLEAMITE,
     -1
 };
 
@@ -1312,6 +1324,54 @@ const struct TrainerMon gSlateportBattleTentMons[NUM_SLATEPORT_TENT_MONS] =
         .ev = TRAINER_PARTY_EVS(170, 0, 170, 0, 0, 170),
         .nature = NATURE_MODEST,
         .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_CROWLARK] = {
+        .species = SPECIES_CROWLARK,
+        .moves = {MOVE_PECK, MOVE_QUICK_ATTACK, MOVE_WING_ATTACK, MOVE_AGILITY},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_SOMNIMOTH] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_PSYBEAM, MOVE_SILVER_WIND, MOVE_MOONLIGHT},
+        .heldItem = ITEM_SILVER_POWDER,
+        .ev = TRAINER_PARTY_EVS(0, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_GLEAMITE] = {
+        .species = SPECIES_GLEAMITE,
+        .moves = {MOVE_ROCK_TOMB, MOVE_DRAINING_KISS, MOVE_HARDEN, MOVE_ANCIENT_POWER},
+        .heldItem = ITEM_HARD_STONE,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 0),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_PUGSEAL] = {
+        .species = SPECIES_PUGSEAL,
+        .moves = {MOVE_MACH_PUNCH, MOVE_AQUA_JET, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_BLACK_BELT,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_SNITCHET] = {
+        .species = SPECIES_SNITCHET,
+        .moves = {MOVE_SPARK, MOVE_THIEF, MOVE_BITE, MOVE_SNARL},
+        .heldItem = ITEM_MAGNET,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [SLATEPORT_TENT_MON_CAPYSTEAM] = {
+        .species = SPECIES_CAPYSTEAM,
+        .moves = {MOVE_SCALD, MOVE_INCINERATE, MOVE_YAWN, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
     }
 };
 
@@ -1323,6 +1383,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Brenna[] =
     VERDANTURF_TENT_MON_BALTOY,
     VERDANTURF_TENT_MON_LOTAD,
     VERDANTURF_TENT_MON_NUZLEAF,
+    VERDANTURF_TENT_MON_CROWLARK,
+    VERDANTURF_TENT_MON_SOMNIMOTH,
     -1
 };
 
@@ -1333,6 +1395,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Dilan[] =
     VERDANTURF_TENT_MON_BALTOY,
     VERDANTURF_TENT_MON_SOLROCK,
     VERDANTURF_TENT_MON_MACHOKE,
+    VERDANTURF_TENT_MON_GLEAMITE,
+    VERDANTURF_TENT_MON_PUGSEAL,
     -1
 };
 
@@ -1343,6 +1407,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Eliana[] =
     VERDANTURF_TENT_MON_GOLDEEN_1,
     VERDANTURF_TENT_MON_LOTAD,
     VERDANTURF_TENT_MON_WAILMER,
+    VERDANTURF_TENT_MON_SNITCHET,
+    VERDANTURF_TENT_MON_CAPYSTEAM,
     -1
 };
 
@@ -1353,6 +1419,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Markus[] =
     VERDANTURF_TENT_MON_LOTAD,
     VERDANTURF_TENT_MON_GOLDEEN_2,
     VERDANTURF_TENT_MON_TENTACOOL,
+    VERDANTURF_TENT_MON_PUGSEAL,
+    VERDANTURF_TENT_MON_CROWLARK,
     -1
 };
 
@@ -1364,6 +1432,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Caitlyn[] =
     VERDANTURF_TENT_MON_MIGHTYENA,
     VERDANTURF_TENT_MON_SKARMORY,
     VERDANTURF_TENT_MON_CACNEA,
+    VERDANTURF_TENT_MON_SOMNIMOTH,
+    VERDANTURF_TENT_MON_GLEAMITE,
     -1
 };
 
@@ -1374,6 +1444,8 @@ const u16 gVerdanturfBattleTentTrainerMons_Desiree[] =
     VERDANTURF_TENT_MON_SEVIPER,
     VERDANTURF_TENT_MON_SKARMORY,
     VERDANTURF_TENT_MON_KADABRA,
+    VERDANTURF_TENT_MON_CAPYSTEAM,
+    VERDANTURF_TENT_MON_SNITCHET,
     -1
 };
 
@@ -2235,6 +2307,54 @@ const struct TrainerMon gVerdanturfBattleTentMons[NUM_VERDANTURF_TENT_MONS] =
         .ev = TRAINER_PARTY_EVS(170, 0, 170, 0, 0, 170),
         .nature = NATURE_SERIOUS,
         .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_CROWLARK] = {
+        .species = SPECIES_CROWLARK,
+        .moves = {MOVE_PECK, MOVE_QUICK_ATTACK, MOVE_WING_ATTACK, MOVE_AGILITY},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_SOMNIMOTH] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_PSYBEAM, MOVE_SILVER_WIND, MOVE_MOONLIGHT},
+        .heldItem = ITEM_SILVER_POWDER,
+        .ev = TRAINER_PARTY_EVS(0, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_GLEAMITE] = {
+        .species = SPECIES_GLEAMITE,
+        .moves = {MOVE_ROCK_TOMB, MOVE_DRAINING_KISS, MOVE_HARDEN, MOVE_ANCIENT_POWER},
+        .heldItem = ITEM_HARD_STONE,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 0),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_PUGSEAL] = {
+        .species = SPECIES_PUGSEAL,
+        .moves = {MOVE_MACH_PUNCH, MOVE_AQUA_JET, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_BLACK_BELT,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_SNITCHET] = {
+        .species = SPECIES_SNITCHET,
+        .moves = {MOVE_SPARK, MOVE_THIEF, MOVE_BITE, MOVE_SNARL},
+        .heldItem = ITEM_MAGNET,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [VERDANTURF_TENT_MON_CAPYSTEAM] = {
+        .species = SPECIES_CAPYSTEAM,
+        .moves = {MOVE_SCALD, MOVE_INCINERATE, MOVE_YAWN, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
     }
 };
 
@@ -2247,6 +2367,8 @@ const u16 gFallarborBattleTentTrainerMons_Amber[] =
     FALLARBOR_TENT_MON_LOMBRE,
     FALLARBOR_TENT_MON_NUZLEAF,
     FALLARBOR_TENT_MON_CACNEA,
+    FALLARBOR_TENT_MON_CROWLARK,
+    FALLARBOR_TENT_MON_SOMNIMOTH,
     -1
 };
 
@@ -2258,6 +2380,8 @@ const u16 gFallarborBattleTentTrainerMons_Javier[] =
     FALLARBOR_TENT_MON_GRAVELER,
     FALLARBOR_TENT_MON_SANDSHREW,
     FALLARBOR_TENT_MON_CACNEA,
+    FALLARBOR_TENT_MON_GLEAMITE,
+    FALLARBOR_TENT_MON_PUGSEAL,
     -1
 };
 
@@ -2268,6 +2392,8 @@ const u16 gFallarborBattleTentTrainerMons_Natalie[] =
     FALLARBOR_TENT_MON_BARBOACH,
     FALLARBOR_TENT_MON_MARILL,
     FALLARBOR_TENT_MON_GOLDEEN_2,
+    FALLARBOR_TENT_MON_SNITCHET,
+    FALLARBOR_TENT_MON_CAPYSTEAM,
     -1
 };
 
@@ -2278,6 +2404,8 @@ const u16 gFallarborBattleTentTrainerMons_Treve[] =
     FALLARBOR_TENT_MON_BARBOACH,
     FALLARBOR_TENT_MON_MARILL,
     FALLARBOR_TENT_MON_GOLDEEN_1,
+    FALLARBOR_TENT_MON_PUGSEAL,
+    FALLARBOR_TENT_MON_CROWLARK,
     -1
 };
 
@@ -2288,6 +2416,8 @@ const u16 gFallarborBattleTentTrainerMons_Arianna[] =
     FALLARBOR_TENT_MON_MIGHTYENA,
     FALLARBOR_TENT_MON_GOLBAT,
     FALLARBOR_TENT_MON_CACNEA,
+    FALLARBOR_TENT_MON_SOMNIMOTH,
+    FALLARBOR_TENT_MON_GLEAMITE,
     -1
 };
 
@@ -2299,6 +2429,8 @@ const u16 gFallarborBattleTentTrainerMons_Jadyn[] =
     FALLARBOR_TENT_MON_GOLBAT,
     FALLARBOR_TENT_MON_MARILL,
     FALLARBOR_TENT_MON_SWALOT,
+    FALLARBOR_TENT_MON_CAPYSTEAM,
+    FALLARBOR_TENT_MON_SNITCHET,
     -1
 };
 
@@ -3160,6 +3292,54 @@ const struct TrainerMon gFallarborBattleTentMons[NUM_FALLARBOR_TENT_MONS] =
         .heldItem = ITEM_BRIGHT_POWDER,
         .ev = TRAINER_PARTY_EVS(128, 0, 128, 128, 0, 128),
         .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_CROWLARK] = {
+        .species = SPECIES_CROWLARK,
+        .moves = {MOVE_PECK, MOVE_QUICK_ATTACK, MOVE_WING_ATTACK, MOVE_AGILITY},
+        .heldItem = ITEM_SHARP_BEAK,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_SOMNIMOTH] = {
+        .species = SPECIES_SOMNIMOTH,
+        .moves = {MOVE_SLEEP_POWDER, MOVE_PSYBEAM, MOVE_SILVER_WIND, MOVE_MOONLIGHT},
+        .heldItem = ITEM_SILVER_POWDER,
+        .ev = TRAINER_PARTY_EVS(0, 0, 0, 252, 252, 0),
+        .nature = NATURE_MODEST,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_GLEAMITE] = {
+        .species = SPECIES_GLEAMITE,
+        .moves = {MOVE_ROCK_TOMB, MOVE_DRAINING_KISS, MOVE_HARDEN, MOVE_ANCIENT_POWER},
+        .heldItem = ITEM_HARD_STONE,
+        .ev = TRAINER_PARTY_EVS(252, 0, 252, 0, 0, 0),
+        .nature = NATURE_IMPISH,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_PUGSEAL] = {
+        .species = SPECIES_PUGSEAL,
+        .moves = {MOVE_MACH_PUNCH, MOVE_AQUA_JET, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+        .heldItem = ITEM_BLACK_BELT,
+        .ev = TRAINER_PARTY_EVS(252, 252, 0, 0, 0, 0),
+        .nature = NATURE_ADAMANT,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_SNITCHET] = {
+        .species = SPECIES_SNITCHET,
+        .moves = {MOVE_SPARK, MOVE_THIEF, MOVE_BITE, MOVE_SNARL},
+        .heldItem = ITEM_MAGNET,
+        .ev = TRAINER_PARTY_EVS(0, 252, 0, 252, 0, 0),
+        .nature = NATURE_JOLLY,
+        .ball = BALL_POKE
+    },
+    [FALLARBOR_TENT_MON_CAPYSTEAM] = {
+        .species = SPECIES_CAPYSTEAM,
+        .moves = {MOVE_SCALD, MOVE_INCINERATE, MOVE_YAWN, MOVE_REST},
+        .heldItem = ITEM_CHESTO_BERRY,
+        .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 252, 0),
+        .nature = NATURE_MODEST,
         .ball = BALL_POKE
     }
 };

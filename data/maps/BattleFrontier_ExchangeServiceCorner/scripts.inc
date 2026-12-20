@@ -216,7 +216,15 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
 	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_Zinc
 	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Carbos
 	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_HPUp
-	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_AdamantMint
+	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_JollyMint
+	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ModestMint
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_TimidMint
+	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_BoldMint
+	case 11, BattleFrontier_ExchangeServiceCorner_EventScript_ImpishMint
+	case 12, BattleFrontier_ExchangeServiceCorner_EventScript_CalmMint
+	case 13, BattleFrontier_ExchangeServiceCorner_EventScript_CarefulMint
+	case 14, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -251,6 +259,38 @@ BattleFrontier_ExchangeServiceCorner_EventScript_HPUp::
 	setitemandprice ITEM_HP_UP, 1
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
 
+BattleFrontier_ExchangeServiceCorner_EventScript_AdamantMint::
+	setitemandprice ITEM_ADAMANT_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_JollyMint::
+	setitemandprice ITEM_JOLLY_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ModestMint::
+	setitemandprice ITEM_MODEST_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_TimidMint::
+	setitemandprice ITEM_TIMID_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_BoldMint::
+	setitemandprice ITEM_BOLD_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ImpishMint::
+	setitemandprice ITEM_IMPISH_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_CalmMint::
+	setitemandprice ITEM_CALM_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
+BattleFrontier_ExchangeServiceCorner_EventScript_CarefulMint::
+	setitemandprice ITEM_CAREFUL_MINT, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
 
 BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk::
 	lock
@@ -275,7 +315,11 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
 	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
 	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
 	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
-	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_DreamBall
+	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_BottleCap
+	case 11, BattleFrontier_ExchangeServiceCorner_EventScript_GoldBottleCap
+	case 12, BattleFrontier_ExchangeServiceCorner_EventScript_AbilityPatch
+	case 13, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -320,6 +364,22 @@ BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand::
 
 BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
 	setitemandprice ITEM_SCOPE_LENS, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_DreamBall::
+	setitemandprice ITEM_DREAM_BALL, 4
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_BottleCap::
+	setitemandprice ITEM_BOTTLE_CAP, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_GoldBottleCap::
+	setitemandprice ITEM_GOLD_BOTTLE_CAP, 80
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_AbilityPatch::
+	setitemandprice ITEM_ABILITY_PATCH, 64
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
 
 BattleFrontier_ExchangeServiceCorner_EventScript_Man::
@@ -482,6 +542,38 @@ BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc::
 BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc::
 	.string "Raises the HP of one POKéMON.$"
 
+BattleFrontier_ExchangeServiceCorner_Text_AdamantMintDesc::
+	.string "Raises ATTACK growth and lowers\n"
+	.string "SP. ATK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_JollyMintDesc::
+	.string "Raises SPEED growth and lowers\n"
+	.string "SP. ATK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_ModestMintDesc::
+	.string "Raises SP. ATK growth and lowers\n"
+	.string "ATTACK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_TimidMintDesc::
+	.string "Raises SPEED growth and lowers\n"
+	.string "ATTACK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_BoldMintDesc::
+	.string "Raises DEFENSE growth and lowers\n"
+	.string "ATTACK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_ImpishMintDesc::
+	.string "Raises DEFENSE growth and lowers\n"
+	.string "SP. ATK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_CalmMintDesc::
+	.string "Raises SP. DEF growth and lowers\n"
+	.string "ATTACK growth of one POKéMON.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_CarefulMintDesc::
+	.string "Raises SP. DEF growth and lowers\n"
+	.string "SP. ATK growth of one POKéMON.$"
+
 BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc::
 	.string "A hold item that gradually restores\n"
 	.string "HP in battle.$"
@@ -517,3 +609,19 @@ BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc::
 BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc::
 	.string "A hold item that raises the\n"
 	.string "critical-hit rate.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_DreamBallDesc::
+	.string "A special BALL that works better\n"
+	.string "on POKéMON that are asleep.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc::
+	.string "A silver bottle cap used to max\n"
+	.string "out one stat in Hyper Training.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc::
+	.string "A golden bottle cap used to max\n"
+	.string "out all stats in Hyper Training.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc::
+	.string "Changes a POKéMON's regular\n"
+	.string "Ability to its Hidden Ability.$"

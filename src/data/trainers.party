@@ -16752,10 +16752,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 
 === TRAINER_ANABEL ===
-Name: ANABEL
+Name: WALLY
 Class: Salon Maiden
-Pic: Salon Maiden Anabel
-Gender: Female
+Pic: Wally
+Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
@@ -16765,7 +16765,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TUCKER ===
-Name: TUCKER
+Name: COZMO
 Class: Dome Ace
 Pic: Dome Ace Tucker
 Gender: Male
@@ -16778,10 +16778,10 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SPENSER ===
-Name: SPENSER
+Name: WILLA
 Class: Palace Maven
 Pic: Palace Maven Spenser
-Gender: Male
+Gender: Female
 Music: Male
 Double Battle: No
 AI: Basic Trainer
@@ -16791,7 +16791,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRETA ===
-Name: GRETA
+Name: TESSA
 Class: Arena Tycoon
 Pic: Arena Tycoon Greta
 Gender: Female
@@ -16804,10 +16804,10 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_NOLAND ===
-Name: NOLAND
+Name: DR. SORREL
 Class: Factory Head
 Pic: Factory Head Noland
-Gender: Male
+Gender: Female
 Music: Male
 Double Battle: No
 AI: Basic Trainer
@@ -16817,7 +16817,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LUCY ===
-Name: LUCY
+Name: VESPER
 Class: Pike Queen
 Pic: Pike Queen Lucy
 Gender: Female
@@ -16830,7 +16830,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRANDON ===
-Name: BRANDON
+Name: KEEPER
 Class: Pyramid King
 Pic: Pyramid King Brandon
 Gender: Male

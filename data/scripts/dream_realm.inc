@@ -112,6 +112,11 @@ DreamRealm_EventScript_Release::
 	releaseall
 	end
 
+@ Dreamwake: adds 1 to the count of Long Sleep dreamers woken or settled.
+DreamRealm_EventScript_SleeperWoke::
+	addvar VAR_SLEEPERS_AWAKE, 1
+	return
+
 DreamRealm_EventScript_LensWakeUp::
 	lockall
 	msgbox DreamRealm_Text_WakeUp, MSGBOX_YESNO

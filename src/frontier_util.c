@@ -98,15 +98,23 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_TOWER] =
     {
         .trainerId = TRAINER_ANABEL,
-        .objEventGfx = OBJ_EVENT_GFX_ANABEL,
-        .isFemale = TRUE,
+        .objEventGfx = OBJ_EVENT_GFX_WALLY,
+        .isFemale = FALSE,
         .lostTexts = {
-            COMPOUND_STRING("Okay, I understand…"), //Silver
-            COMPOUND_STRING("Thank you…")           //Gold
+            COMPOUND_STRING(
+                "Whoa… You're as strong\n"
+                "as ever, {PLAYER}!"),              //Silver
+            COMPOUND_STRING(
+                "What a battle!\n"
+                "Thank you for going all out!")      //Gold
         },
         .wonTexts = {
-            COMPOUND_STRING("It's very disappointing…"), //Silver
-            COMPOUND_STRING("I'm terribly sorry…")       //Gold
+            COMPOUND_STRING(
+                "I've been training hard since\n"
+                "I got better!"),                    //Silver
+            COMPOUND_STRING(
+                "That was so close!\n"
+                "Let's battle again soon!")          //Gold
         },
         .battledBit = {1 << 0, 1 << 1},
         .streakAppearances = {35, 70, 35, 1},
@@ -120,17 +128,19 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .isFemale = FALSE,
         .lostTexts = {
             COMPOUND_STRING(
-                "Grr…\n"
-                "What the…"),        //Silver
+                "Astonishing!\n"
+                "Your timing was beyond my charts!"), //Silver
             COMPOUND_STRING(
-                "Ahahaha!\n"
-                "You're inspiring!") //Gold
+                "Magnificent!\n"
+                "Like watching a comet blaze!")       //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Ahahaha! Aren't you embarrassed?\n"
-                "Everyone's watching!"),                              //Silver
-            COMPOUND_STRING("My DOME ACE title isn't just for show!") //Gold
+                "Haha! The shadow on the sundial\n"
+                "never lies!"),                       //Silver
+            COMPOUND_STRING(
+                "Every star aligned for that win!\n"
+                "What splendid data!")                //Gold
         },
         .battledBit = {1 << 2, 1 << 3},
         .streakAppearances = {4, 9, 5, 0},
@@ -140,23 +150,23 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_PALACE] =
     {
         .trainerId = TRAINER_SPENSER,
-        .objEventGfx = OBJ_EVENT_GFX_SPENSER,
-        .isFemale = FALSE,
+        .objEventGfx = OBJ_EVENT_GFX_LETHE_DAUGHTER,
+        .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
-                "Ah…\n"
-                "Now this is something else…"), //Silver
+                "Oh! Your POKéMON really\n"
+                "listened to your heart…"),          //Silver
             COMPOUND_STRING(
-                "Gwah!\n"
-                "Hahahaha!")                    //Gold
+                "Hehe, you beat us fair and square!\n"
+                "That felt better than any dream!")  //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Your POKéMON are wimpy because\n"
-                "you're wimpy as a TRAINER!"),           //Silver
+                "My POKéMON whispered what to do.\n"
+                "Did you hear yours?"),              //Silver
             COMPOUND_STRING(
-                "Gwahahaha!\n"
-                "My brethren, we have nothing to fear!") //Gold
+                "We fought together wide awake!\n"
+                "Thank you for playing with us!")    //Gold
         },
         .battledBit = {1 << 4, 1 << 5},
         .streakAppearances = {21, 42, 21, 1},
@@ -170,19 +180,19 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
-                "No way!\n"
-                "Good job!"),        //Silver
+                "Whoa, sharp reflexes!\n"
+                "You didn't blink once!"),           //Silver
             COMPOUND_STRING(
-                "Huh?\n"
-                "Are you serious?!") //Gold
+                "Hah! Clean knockout!\n"
+                "Now THAT'S a wake-up call!")        //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Oh, come on!\n"
-                "You have to try harder than that!"), //Silver
+                "Still half-asleep out there?\n"
+                "Shake it off and try again!"),      //Silver
             COMPOUND_STRING(
-                "Heheh!\n"
-                "What did you expect?")               //Gold
+                "Three turns, zero hesitation!\n"
+                "That's the WAKING ARENA way!")      //Gold
         },
         .battledBit = {1 << 6, 1 << 7},
         .streakAppearances = {28, 56, 28, 1},
@@ -192,21 +202,23 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_FACTORY] =
     {
         .trainerId = TRAINER_NOLAND,
-        .objEventGfx = OBJ_EVENT_GFX_NOLAND,
-        .isFemale = FALSE,
+        .objEventGfx = OBJ_EVENT_GFX_SORREL,
+        .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
-                "Good job!\n"
-                "You know what you're doing!"),    //Silver
-            COMPOUND_STRING("What happened here?") //Gold
+                "Well done! My notes didn't\n"
+                "predict that line of play!"),       //Silver
+            COMPOUND_STRING(
+                "Fascinating… I'll need a nap\n"
+                "just to process that match!")       //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Way to work!\n"
-                "That was a good lesson, eh?"), //Silver
+                "Good field test! Review your\n"
+                "rental swaps and come back."),      //Silver
             COMPOUND_STRING(
-                "Hey, hey, hey!\n"
-                "You're finished already?")     //Gold
+                "Hypothesis confirmed! Don't worry,\n"
+                "every researcher revises.")         //Gold
         },
         .battledBit = {1 << 8, 1 << 9},
         .streakAppearances = {21, 42, 21, 1},
@@ -219,12 +231,20 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .objEventGfx = OBJ_EVENT_GFX_LUCY,
         .isFemale = TRUE,
         .lostTexts = {
-            COMPOUND_STRING("Urk…"), //Silver
-            COMPOUND_STRING("Darn!") //Gold
+            COMPOUND_STRING(
+                "Hm… Your lantern burned\n"
+                "steadier than mine."),              //Silver
+            COMPOUND_STRING(
+                "Even in the deepest turn,\n"
+                "you kept your footing…")            //Gold
         },
         .wonTexts = {
-            COMPOUND_STRING("Humph…"), //Silver
-            COMPOUND_STRING("Hah!")    //Gold
+            COMPOUND_STRING(
+                "The dark halls turn quickly.\n"
+                "Watch your step next time."),       //Silver
+            COMPOUND_STRING(
+                "Fortune favors a calm flame.\n"
+                "Rest, then walk the Pike again.")   //Gold
         },
         .battledBit = {1 << 10, 1 << 11},
         .streakAppearances = {28, 140, 56, 1},
@@ -238,19 +258,19 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .isFemale = FALSE,
         .lostTexts = {
             COMPOUND_STRING(
-                "That's it! You've done great!\n"
-                "You've worked hard for this!"), //Silver
+                "Well fought, waking child.\n"
+                "The light within you holds true."), //Silver
             COMPOUND_STRING(
-                "That's it! You've done it!\n"
-                "You kept working for this!")    //Gold
+                "Splendid! Neither shadow nor\n"
+                "slumber can unseat your will.")     //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Hey! What's wrong with you!\n"
-                "Let's see some effort! Get up!"),       //Silver
+                "Darkness tests every step.\n"
+                "Return when your resolve is firm."), //Silver
             COMPOUND_STRING(
-                "Hey! Don't you give up now!\n"
-                "Get up! Don't lose faith in yourself!") //Gold
+                "Do not despair of the night.\n"
+                "Dawn always meets those who climb.") //Gold
         },
         .battledBit = {1 << 12, 1 << 13},
         .streakAppearances = {21, 70, 35, 0},
@@ -259,404 +279,407 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     },
 };
 
+// EV order: {HP, Atk, Def, Speed, SpAtk, SpDef}
 static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZE] =
 {
-    [FRONTIER_FACILITY_TOWER] =
+    [FRONTIER_FACILITY_TOWER] = // Twilight Tower: Wally
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_ALAKAZAM,
-                .heldItem = ITEM_BRIGHT_POWDER,
+                .species = SPECIES_GARDEVOIR,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 24,
                 .nature = NATURE_MODEST,
-                .evs = {106, 0, 152, 152, 100, 0},
-                .moves = {MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH, MOVE_ICE_PUNCH, MOVE_DISABLE},
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_CALM_MIND, MOVE_THUNDERBOLT},
             },
             {
-                .species = SPECIES_ENTEI,
+                .species = SPECIES_ALTARIA,
                 .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = 24,
-                .nature = NATURE_LONELY,
-                .evs = {100, 152, 152, 0, 100, 6},
-                .moves = {MOVE_FIRE_BLAST, MOVE_CALM_MIND, MOVE_RETURN, MOVE_ROAR},
+                .nature = NATURE_ADAMANT,
+                .evs = {100, 252, 0, 156, 0, 0},
+                .moves = {MOVE_DRAGON_DANCE, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_ROOST},
             },
             {
-                .species = SPECIES_SNORLAX,
-                .heldItem = ITEM_QUICK_CLAW,
+                .species = SPECIES_LUMIVOLT,
+                .heldItem = ITEM_BRIGHT_POWDER,
                 .fixedIV = 24,
-                .nature = NATURE_ADAMANT,
-                .evs = {152, 152, 0, 0, 106, 100},
-                .moves = {MOVE_BODY_SLAM, MOVE_BELLY_DRUM, MOVE_YAWN, MOVE_SHADOW_BALL},
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_THUNDERBOLT, MOVE_BUG_BUZZ, MOVE_AIR_SLASH, MOVE_TAIL_GLOW},
             },
         },
         // Gold Symbol.
         {
             {
-                .species = SPECIES_RAIKOU,
+                .species = SPECIES_GARDEVOIR,
                 .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MODEST,
-                .evs = {158, 0, 252, 100, 0, 0},
-                .moves = {MOVE_THUNDERBOLT, MOVE_CALM_MIND, MOVE_REFLECT, MOVE_REST},
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_SHADOW_BALL, MOVE_CALM_MIND},
             },
             {
-                .species = SPECIES_LATIOS,
-                .heldItem = ITEM_BRIGHT_POWDER,
+                .species = SPECIES_KYUURION,
+                .heldItem = ITEM_PETAYA_BERRY,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MODEST,
-                .evs = {252, 0, 252, 6, 0, 0},
-                .moves = {MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_RECOVER, MOVE_DRAGON_CLAW},
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_FOXFIRE_VEIL, MOVE_MOONBLAST, MOVE_SHADOW_BALL, MOVE_NASTY_PLOT},
             },
             {
-                .species = SPECIES_SNORLAX,
-                .heldItem = ITEM_CHESTO_BERRY,
+                .species = SPECIES_BEHEMOSS,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = MAX_PER_STAT_IVS,
                 .nature = NATURE_ADAMANT,
-                .evs = {252, 252, 0, 0, 6, 0},
-                .moves = {MOVE_CURSE, MOVE_RETURN, MOVE_REST, MOVE_SHADOW_BALL},
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_LANDSLIDE_SLUMBER, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_SLACK_OFF},
             },
         },
     },
-    [FRONTIER_FACILITY_DOME] =
+    [FRONTIER_FACILITY_DOME] = // Sundial Dome: Prof. Cozmo
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_SWAMPERT,
+                .species = SPECIES_SOLROCK,
                 .heldItem = ITEM_FOCUS_BAND,
                 .fixedIV = 20,
-                .nature = NATURE_BRAVE,
-                .evs = {152, 152, 106, 0, 100, 0},
-                .moves = {MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_COUNTER},
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 252, 104, 0, 0, 0},
+                .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_ZEN_HEADBUTT, MOVE_MORNING_SUN},
             },
             {
-                .species = SPECIES_SALAMENCE,
+                .species = SPECIES_LUNATONE,
                 .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = 20,
-                .nature = NATURE_ADAMANT,
-                .evs = {152, 152, 106, 100, 0, 0},
-                .moves = {MOVE_EARTHQUAKE, MOVE_BRICK_BREAK, MOVE_DRAGON_CLAW, MOVE_AERIAL_ACE},
+                .nature = NATURE_MODEST,
+                .evs = {152, 0, 0, 104, 252, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_MOONBLAST, MOVE_CALM_MIND},
             },
             {
-                .species = SPECIES_CHARIZARD,
-                .heldItem = ITEM_WHITE_HERB,
+                .species = SPECIES_SUNDIALITH,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 20,
-                .nature = NATURE_QUIET,
-                .evs = {100, 152, 106, 152, 0, 0},
-                .moves = {MOVE_OVERHEAT, MOVE_ROCK_SLIDE, MOVE_AERIAL_ACE, MOVE_EARTHQUAKE},
+                .nature = NATURE_BOLD,
+                .evs = {252, 0, 252, 0, 4, 0},
+                .moves = {MOVE_POWER_GEM, MOVE_PSYCHIC, MOVE_MORNING_SUN, MOVE_CALM_MIND},
             },
         },
         // Gold Symbol.
         {
             {
-                .species = SPECIES_SWAMPERT,
-                .heldItem = ITEM_LEFTOVERS,
+                .species = SPECIES_SUNDIALITH,
+                .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 252, 6, 0, 0, 0},
-                .moves = {MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_MIRROR_COAT},
+                .nature = NATURE_MODEST,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_METEOR_BEAM, MOVE_EXPANDING_FORCE, MOVE_EARTH_POWER, MOVE_ROCK_POLISH},
+            },
+            {
+                .species = SPECIES_PRISMALITH,
+                .heldItem = ITEM_SCOPE_LENS,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_STONE_EDGE, MOVE_PLAY_ROUGH, MOVE_EARTHQUAKE, MOVE_ROCK_POLISH},
             },
             {
                 .species = SPECIES_METAGROSS,
-                .heldItem = ITEM_QUICK_CLAW,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 252, 6, 0, 0, 0},
-                .moves = {MOVE_PSYCHIC, MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_PROTECT},
-            },
-            {
-                .species = SPECIES_LATIAS,
-                .heldItem = ITEM_CHESTO_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MODEST,
-                .evs = {252, 0, 252, 6, 0, 0},
-                .moves = {MOVE_THUNDERBOLT, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_REST},
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_ZEN_HEADBUTT, MOVE_AGILITY},
             },
         },
     },
-    [FRONTIER_FACILITY_PALACE] =
+    [FRONTIER_FACILITY_PALACE] = // Dream Palace: Willa
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_CROBAT,
-                .heldItem = ITEM_BRIGHT_POWDER,
+                .species = SPECIES_BLANKOPAWS,
+                .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = 16,
                 .nature = NATURE_ADAMANT,
-                .evs = {152, 0, 0, 152, 100, 106},
-                .moves = {MOVE_CONFUSE_RAY, MOVE_DOUBLE_TEAM, MOVE_TOXIC, MOVE_FLY},
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_PLAY_ROUGH, MOVE_BODY_SLAM, MOVE_CRUNCH, MOVE_BULK_UP},
             },
             {
-                .species = SPECIES_SLAKING,
-                .heldItem = ITEM_SCOPE_LENS,
+                .species = SPECIES_SOMNIMOTH,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
-                .nature = NATURE_HARDY,
-                .evs = {152, 152, 0, 106, 100, 0},
-                .moves = {MOVE_EARTHQUAKE, MOVE_SWAGGER, MOVE_SHADOW_BALL, MOVE_BRICK_BREAK},
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_SLEEP_POWDER, MOVE_QUIVER_DANCE, MOVE_BUG_BUZZ, MOVE_PSYCHIC},
+            },
+            {
+                .species = SPECIES_HIBERMOUSE,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 16,
+                .nature = NATURE_CALM,
+                .evs = {252, 0, 128, 0, 0, 128},
+                .moves = {MOVE_ICE_BEAM, MOVE_MOONBLAST, MOVE_REST, MOVE_SLEEP_TALK},
+            },
+        },
+        // Gold Symbol.
+        {
+            {
+                .species = SPECIES_BLANKOPAWS,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_BLANKET_SNUGGLE, MOVE_PLAY_ROUGH, MOVE_EARTHQUAKE, MOVE_SLACK_OFF},
+            },
+            {
+                .species = SPECIES_DREAMVEIL,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_HYPNOSIS, MOVE_DREAM_EATER, MOVE_MOONBLAST, MOVE_SHADOW_BALL},
             },
             {
                 .species = SPECIES_LAPRAS,
-                .heldItem = ITEM_QUICK_CLAW,
-                .fixedIV = 16,
-                .nature = NATURE_QUIET,
-                .evs = {0, 0, 252, 0, 106, 152},
-                .moves = {MOVE_ICE_BEAM, MOVE_HORN_DRILL, MOVE_CONFUSE_RAY, MOVE_PROTECT},
-            },
-        },
-        // Gold Symbol.
-        {
-            {
-                .species = SPECIES_ARCANINE,
-                .heldItem = ITEM_WHITE_HERB,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_HASTY,
-                .evs = {6, 252, 252, 0, 0, 0},
-                .moves = {MOVE_OVERHEAT, MOVE_EXTREME_SPEED, MOVE_ROAR, MOVE_PROTECT},
-            },
-            {
-                .species = SPECIES_SLAKING,
-                .heldItem = ITEM_SCOPE_LENS,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_HARDY,
-                .evs = {6, 252, 0, 252, 0, 0},
-                .moves = {MOVE_HYPER_BEAM, MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_YAWN},
-            },
-            {
-                .species = SPECIES_SUICUNE,
-                .heldItem = ITEM_KINGS_ROCK,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_HASTY,
-                .evs = {252, 0, 252, 6, 0, 0},
-                .moves = {MOVE_BLIZZARD, MOVE_SURF, MOVE_BITE, MOVE_CALM_MIND},
-            },
-        },
-    },
-    [FRONTIER_FACILITY_ARENA] =
-    {
-        // Silver Symbol.
-        {
-            {
-                .species = SPECIES_HERACROSS,
-                .heldItem = ITEM_SALAC_BERRY,
-                .fixedIV = 20,
-                .nature = NATURE_JOLLY,
-                .evs = {106, 152, 0, 152, 0, 100},
-                .moves = {MOVE_MEGAHORN, MOVE_ROCK_TOMB, MOVE_ENDURE, MOVE_REVERSAL},
-            },
-            {
-                .species = SPECIES_UMBREON,
-                .heldItem = ITEM_LEFTOVERS,
-                .fixedIV = 20,
-                .nature = NATURE_CALM,
-                .evs = {152, 0, 100, 0, 152, 106},
-                .moves = {MOVE_BODY_SLAM, MOVE_CONFUSE_RAY, MOVE_PSYCHIC, MOVE_FEINT_ATTACK},
-            },
-            {
-                .species = SPECIES_SHEDINJA,
-                .heldItem = ITEM_BRIGHT_POWDER,
-                .fixedIV = 20,
-                .nature = NATURE_ADAMANT,
-                .evs = {0, 252, 6, 252, 0, 0},
-                .moves = {MOVE_SHADOW_BALL, MOVE_RETURN, MOVE_CONFUSE_RAY, MOVE_AERIAL_ACE},
-            },
-        },
-        // Gold Symbol.
-        {
-            {
-                .species = SPECIES_UMBREON,
-                .heldItem = ITEM_CHESTO_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_CALM,
-                .evs = {252, 0, 0, 0, 252, 6},
-                .moves = {MOVE_DOUBLE_EDGE, MOVE_CONFUSE_RAY, MOVE_REST, MOVE_PSYCHIC},
-            },
-            {
-                .species = SPECIES_GENGAR,
                 .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = MAX_PER_STAT_IVS,
                 .nature = NATURE_MODEST,
-                .evs = {252, 0, 252, 0, 6, 0},
-                .moves = {MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_DREAM_EATER, MOVE_DESTINY_BOND},
-            },
-            {
-                .species = SPECIES_BRELOOM,
-                .heldItem = ITEM_LUM_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_JOLLY,
-                .evs = {6, 252, 0, 252, 0, 0},
-                .moves = {MOVE_SPORE, MOVE_FOCUS_PUNCH, MOVE_GIGA_DRAIN, MOVE_HEADBUTT},
+                .evs = {252, 0, 0, 4, 252, 0},
+                .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_THUNDERBOLT, MOVE_SING},
             },
         },
     },
-    [FRONTIER_FACILITY_FACTORY] =
-    {
-        // Because Factory's Pokémon are random, this facility's Brain also uses random Pokémon.
-        // What is interesting, this team is actually the one Steven uses in the multi tag battle alongside the player.
-        {
-            {
-                .species = SPECIES_METANG,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {0, 252, 252, 0, 6, 0},
-                .moves = {MOVE_LIGHT_SCREEN, MOVE_PSYCHIC, MOVE_REFLECT, MOVE_METAL_CLAW},
-            },
-            {
-                .species = SPECIES_SKARMORY,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_IMPISH,
-                .evs = {252, 0, 0, 0, 6, 252},
-                .moves = {MOVE_TOXIC, MOVE_AERIAL_ACE, MOVE_PROTECT, MOVE_STEEL_WING},
-            },
-            {
-                .species = SPECIES_AGGRON,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_ADAMANT,
-                .evs = {0, 252, 0, 0, 252, 6},
-                .moves = {MOVE_THUNDERBOLT, MOVE_PROTECT, MOVE_SOLAR_BEAM, MOVE_DRAGON_CLAW},
-            },
-        },
-        {
-            {
-                .species = SPECIES_METANG,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {0, 252, 252, 0, 6, 0},
-                .moves = {MOVE_LIGHT_SCREEN, MOVE_PSYCHIC, MOVE_REFLECT, MOVE_METAL_CLAW},
-            },
-            {
-                .species = SPECIES_SKARMORY,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_IMPISH,
-                .evs = {252, 0, 0, 0, 6, 252},
-                .moves = {MOVE_TOXIC, MOVE_AERIAL_ACE, MOVE_PROTECT, MOVE_STEEL_WING},
-            },
-            {
-                .species = SPECIES_AGGRON,
-                .heldItem = ITEM_SITRUS_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_ADAMANT,
-                .evs = {0, 252, 0, 0, 252, 6},
-                .moves = {MOVE_THUNDERBOLT, MOVE_PROTECT, MOVE_SOLAR_BEAM, MOVE_DRAGON_CLAW},
-            },
-        },
-    },
-    [FRONTIER_FACILITY_PIKE] =
+    [FRONTIER_FACILITY_ARENA] = // Waking Arena: Tessa
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_SEVIPER,
-                .heldItem = ITEM_QUICK_CLAW,
-                .fixedIV = 16,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 0, 252, 0, 6, 0},
-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_FANG, MOVE_GIGA_DRAIN},
+                .species = SPECIES_REVEILLARK,
+                .heldItem = ITEM_SHARP_BEAK,
+                .fixedIV = 20,
+                .nature = NATURE_JOLLY,
+                .evs = {4, 252, 0, 252, 0, 0},
+                .moves = {MOVE_BRAVE_BIRD, MOVE_DOUBLE_EDGE, MOVE_QUICK_ATTACK, MOVE_ROOST},
             },
             {
-                .species = SPECIES_SHUCKLE,
-                .heldItem = ITEM_CHESTO_BERRY,
+                .species = SPECIES_BRAWLRUS,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 20,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_JET_PUNCH, MOVE_CLOSE_COMBAT, MOVE_ICE_PUNCH, MOVE_BULK_UP},
+            },
+            {
+                .species = SPECIES_BUSHIDOAK,
+                .heldItem = ITEM_SCOPE_LENS,
+                .fixedIV = 20,
+                .nature = NATURE_JOLLY,
+                .evs = {4, 252, 0, 252, 0, 0},
+                .moves = {MOVE_IAI_SLASH, MOVE_CLOSE_COMBAT, MOVE_NIGHT_SLASH, MOVE_SWORDS_DANCE},
+            },
+        },
+        // Gold Symbol.
+        {
+            {
+                .species = SPECIES_BUSHIDOAK,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_JOLLY,
+                .evs = {4, 252, 0, 252, 0, 0},
+                .moves = {MOVE_IAI_SLASH, MOVE_WOOD_HAMMER, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH},
+            },
+            {
+                .species = SPECIES_BRAWLRUS,
+                .heldItem = ITEM_CHOICE_BAND,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_DRAIN_PUNCH, MOVE_WAVE_CRASH, MOVE_ICE_PUNCH, MOVE_EARTHQUAKE},
+            },
+            {
+                .species = SPECIES_TURTFLARE,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_FLARE_BLITZ, MOVE_EARTHQUAKE, MOVE_BODY_PRESS, MOVE_SYNTHESIS},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_FACTORY] = // Research Factory: Dr. Sorrel
+    {
+        // Note: Research Factory uses random rental Pokémon in normal facility play.
+        // These themed teams are provided for reference and direct debug battles.
+        // Silver Symbol.
+        {
+            {
+                .species = SPECIES_LUMIVOLT,
+                .heldItem = ITEM_MAGNET,
+                .fixedIV = 20,
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_THUNDERBOLT, MOVE_BUG_BUZZ, MOVE_AIR_SLASH, MOVE_TAIL_GLOW},
+            },
+            {
+                .species = SPECIES_CHERRIHOG,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 20,
+                .nature = NATURE_CALM,
+                .evs = {252, 0, 128, 0, 4, 124},
+                .moves = {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_ROOST, MOVE_CALMING_QUILLS},
+            },
+            {
+                .species = SPECIES_ONSENBARA,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 20,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 0, 0, 252, 4},
+                .moves = {MOVE_SCALD, MOVE_FLAMETHROWER, MOVE_YAWN, MOVE_SLACK_OFF},
+            },
+        },
+        // Gold Symbol.
+        {
+            {
+                .species = SPECIES_LUMIVOLT,
+                .heldItem = ITEM_PETAYA_BERRY,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_THUNDER, MOVE_BUG_BUZZ, MOVE_DAZZLING_GLEAM, MOVE_TAIL_GLOW},
+            },
+            {
+                .species = SPECIES_NOCTURSE,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 128, 0, 128, 0},
+                .moves = {MOVE_CALM_MIND, MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_HEAL_BELL},
+            },
+            {
+                .species = SPECIES_DREADNAUT,
+                .heldItem = ITEM_WHITE_HERB,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_JOLLY,
+                .evs = {4, 252, 0, 252, 0, 0},
+                .moves = {MOVE_RIVET_CANNON, MOVE_WAVE_CRASH, MOVE_EARTHQUAKE, MOVE_SHELL_SMASH},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_PIKE] = // Lantern Pike: Vesper
+    {
+        // Silver Symbol.
+        {
+            {
+                .species = SPECIES_NOCTURSE,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 16,
+                .nature = NATURE_CALM,
+                .evs = {252, 0, 128, 0, 0, 128},
+                .moves = {MOVE_SHADOW_BALL, MOVE_HYPER_VOICE, MOVE_WILL_O_WISP, MOVE_WISH},
+            },
+            {
+                .species = SPECIES_BLACKOON,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 16,
+                .nature = NATURE_JOLLY,
+                .evs = {4, 252, 0, 252, 0, 0},
+                .moves = {MOVE_WILD_CHARGE, MOVE_CRUNCH, MOVE_SUCKER_PUNCH, MOVE_PARTING_SHOT},
+            },
+            {
+                .species = SPECIES_ONSENBARA,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
                 .nature = NATURE_BOLD,
-                .evs = {252, 0, 0, 0, 106, 252},
-                .moves = {MOVE_TOXIC, MOVE_SANDSTORM, MOVE_PROTECT, MOVE_REST},
+                .evs = {252, 0, 128, 0, 4, 124},
+                .moves = {MOVE_SCALD, MOVE_FLAMETHROWER, MOVE_YAWN, MOVE_SLACK_OFF},
+            },
+        },
+        // Gold Symbol.
+        {
+            {
+                .species = SPECIES_NOCTURSE,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 128, 0, 128, 0},
+                .moves = {MOVE_CALM_MIND, MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_HEAL_BELL},
+            },
+            {
+                .species = SPECIES_DREAMVEIL,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_SHADOW_BALL, MOVE_MOONBLAST, MOVE_MYSTICAL_FIRE, MOVE_CALM_MIND},
             },
             {
                 .species = SPECIES_MILOTIC,
                 .heldItem = ITEM_LEFTOVERS,
-                .fixedIV = 16,
-                .nature = NATURE_MODEST,
-                .evs = {152, 0, 100, 0, 152, 106},
-                .moves = {MOVE_ICE_BEAM, MOVE_MIRROR_COAT, MOVE_SURF, MOVE_RECOVER},
-            },
-        },
-        // Gold Symbol.
-        {
-            {
-                .species = SPECIES_SEVIPER,
-                .heldItem = ITEM_FOCUS_BAND,
                 .fixedIV = MAX_PER_STAT_IVS,
                 .nature = NATURE_BOLD,
-                .evs = {252, 0, 0, 0, 252, 6},
-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_SLUDGE_BOMB, MOVE_GIGA_DRAIN},
-            },
-            {
-                .species = SPECIES_STEELIX,
-                .heldItem = ITEM_BRIGHT_POWDER,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 0, 0, 0, 6, 252},
-                .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_EXPLOSION, MOVE_SCREECH},
-            },
-            {
-                .species = SPECIES_GYARADOS,
-                .heldItem = ITEM_CHESTO_BERRY,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_ADAMANT,
-                .evs = {252, 6, 0, 0, 0, 252},
-                .moves = {MOVE_DRAGON_DANCE, MOVE_RETURN, MOVE_ROAR, MOVE_REST},
+                .evs = {252, 0, 252, 0, 4, 0},
+                .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_TOXIC, MOVE_RECOVER},
             },
         },
     },
-    [FRONTIER_FACILITY_PYRAMID] =
+    [FRONTIER_FACILITY_PYRAMID] = // Dream Pyramid: The Sundial Keeper
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_REGIROCK,
-                .heldItem = ITEM_QUICK_CLAW,
+                .species = SPECIES_SUNDIALITH,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
-                .nature = NATURE_ADAMANT,
-                .evs = {152, 152, 0, 0, 106, 100},
-                .moves = {MOVE_EXPLOSION, MOVE_SUPERPOWER, MOVE_EARTHQUAKE, MOVE_ANCIENT_POWER},
+                .nature = NATURE_BOLD,
+                .evs = {252, 0, 252, 0, 4, 0},
+                .moves = {MOVE_POWER_GEM, MOVE_PSYCHIC, MOVE_MORNING_SUN, MOVE_CALM_MIND},
             },
             {
-                .species = SPECIES_REGISTEEL,
+                .species = SPECIES_DREADNAUT,
                 .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
                 .nature = NATURE_ADAMANT,
-                .evs = {152, 152, 0, 0, 6, 200},
-                .moves = {MOVE_EARTHQUAKE, MOVE_METAL_CLAW, MOVE_TOXIC, MOVE_IRON_DEFENSE},
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_RIVET_CANNON, MOVE_LIQUIDATION, MOVE_AQUA_JET, MOVE_EARTHQUAKE},
             },
             {
-                .species = SPECIES_REGICE,
-                .heldItem = ITEM_CHESTO_BERRY,
+                .species = SPECIES_CHERRIHOG,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
-                .nature = NATURE_MODEST,
-                .evs = {106, 0, 152, 0, 100, 152},
-                .moves = {MOVE_ICE_BEAM, MOVE_AMNESIA, MOVE_THUNDER, MOVE_REST},
+                .nature = NATURE_CALM,
+                .evs = {252, 0, 128, 0, 4, 124},
+                .moves = {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_ROOST, MOVE_CALMING_QUILLS},
             },
         },
         // Gold Symbol.
         {
             {
-                .species = SPECIES_ARTICUNO,
-                .heldItem = ITEM_SCOPE_LENS,
+                .species = SPECIES_SUNDIALITH,
+                .heldItem = ITEM_QUICK_CLAW,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MILD,
-                .evs = {6, 0, 252, 252, 0, 0},
-                .moves = {MOVE_BLIZZARD, MOVE_WATER_PULSE, MOVE_AERIAL_ACE, MOVE_REFLECT},
+                .nature = NATURE_QUIET,
+                .evs = {252, 0, 4, 0, 252, 0},
+                .moves = {MOVE_TRICK_ROOM, MOVE_PSYCHIC, MOVE_POWER_GEM, MOVE_EARTH_POWER},
             },
             {
-                .species = SPECIES_ZAPDOS,
+                .species = SPECIES_BEHEMOSS,
+                .heldItem = ITEM_CHOICE_BAND,
+                .fixedIV = MAX_PER_STAT_IVS,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 4, 0, 0, 0},
+                .moves = {MOVE_HEADLONG_RUSH, MOVE_DOUBLE_EDGE, MOVE_HAMMER_ARM, MOVE_HEAVY_SLAM},
+            },
+            {
+                .species = SPECIES_KYUURION,
                 .heldItem = ITEM_LUM_BERRY,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MILD,
-                .evs = {6, 0, 252, 252, 0, 0},
-                .moves = {MOVE_THUNDER, MOVE_DETECT, MOVE_DRILL_PECK, MOVE_LIGHT_SCREEN},
-            },
-            {
-                .species = SPECIES_MOLTRES,
-                .heldItem = ITEM_BRIGHT_POWDER,
-                .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_MILD,
-                .evs = {6, 0, 252, 252, 0, 0},
-                .moves = {MOVE_FIRE_BLAST, MOVE_HYPER_BEAM, MOVE_AERIAL_ACE, MOVE_SAFEGUARD},
+                .nature = NATURE_TIMID,
+                .evs = {4, 0, 0, 252, 252, 0},
+                .moves = {MOVE_FOXFIRE_VEIL, MOVE_FIRE_BLAST, MOVE_MOONBLAST, MOVE_NASTY_PLOT},
             },
         },
     },
@@ -3223,7 +3246,7 @@ u16 GetRandomFrontierMonFromSet(u16 trainerId)
         // "High tier" Pokémon are only allowed on open level mode
         // 20 is not a possible value for level here
         monId = monSet[Random() % numMons];
-    } while ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && monId > FRONTIER_MONS_HIGH_TIER);
+    } while ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && IS_FRONTIER_MON_HIGH_TIER(monId));
 
     return monId;
 }

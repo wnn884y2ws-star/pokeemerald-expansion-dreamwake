@@ -2416,7 +2416,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 7;
+        task->tNumItems = 15;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2426,7 +2426,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 10;
+        task->tNumItems = 14;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2577,6 +2577,14 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("ZINC{CLEAR_TO 100}1BP"),
         COMPOUND_STRING("CARBOS{CLEAR_TO 100}1BP"),
         COMPOUND_STRING("HP UP{CLEAR_TO 100}1BP"),
+        COMPOUND_STRING("ADAMANT MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("JOLLY MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("MODEST MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("TIMID MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("BOLD MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("IMPISH MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("CALM MINT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("CAREFUL MINT{CLEAR_TO 94}24BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR] =
@@ -2590,6 +2598,10 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("KING'S ROCK{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("FOCUS BAND{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("SCOPE LENS{CLEAR_TO 94}64BP"),
+        COMPOUND_STRING("DREAM BALL{CLEAR_TO 100}4BP"),
+        COMPOUND_STRING("BOTTLE CAP{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("GOLD BOTTLE CAP{CLEAR_TO 94}80BP"),
+        COMPOUND_STRING("ABILITY PATCH{CLEAR_TO 94}64BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =

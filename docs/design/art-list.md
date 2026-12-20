@@ -55,6 +55,12 @@ This is everything still drawn with a stand-in, checked against the game’s cod
 | Yes | Dawn Chime bag icon | Soothe Bell icon | Medium |
 | Yes, ready for the dream it appears in | Lethe’s daughter overworld | Not in the game yet | Low |
 | Art in, being added to the game | Dream Realm tiles (floating stairs, clock faces, pillows, rift) | Plain recoloured maps | Low |
+| No | Prof. Cozmo (Sundial Dome Brain: battle picture + overworld) | Dome Ace Tucker | Medium |
+| No | Willa (Dream Palace Brain: battle picture only) | Palace Maven Spenser | Medium |
+| No | Tessa (Waking Arena Brain: battle picture + overworld) | Arena Tycoon Greta | Medium |
+| No | Dr. Sorrel (Research Factory Brain: battle picture only) | Factory Head Noland | Medium |
+| No | Vesper (Lantern Pike Brain: battle picture + overworld) | Pike Queen Lucy | Medium |
+| No | The Sundial Keeper (Dream Pyramid Brain: battle picture + overworld) | Pyramid King Brandon | Medium |
 
 Two things on the old list don’t need Gemini: footprints are tiny 16×16 one-colour stamps I can draw myself, and cries are sound, not art. Shiny colours for the new Pokémon are an automatic hue shift right now; tell me any shiny colours you want and I’ll set them by hand.
 
@@ -124,6 +130,17 @@ Their look: a power company that never sleeps, in hi-vis orange and charcoal wit
 
 - **Dr. Sorrel** (walking sprite only, use the walking half of the template). “Dr. Sorrel, head researcher of a sleep research institute. A woman in her forties with dark skin, curly black hair tied up with a pencil through it, round glasses, a white lab coat over a teal sweater, holding a sleep chart.”
 - **Lethe’s daughter** (walking sprite only). “A girl of about ten in a white hospital nightgown, long silver-grey hair like her mother’s, barefoot, eyes half open as if just waking, holding a small plush whale.”
+
+### Dreamwake Frontier Brains
+
+Wally keeps his existing Emerald battle portrait and walking sprite. Willa and Dr. Sorrel already have walking sprites above and only need battle portraits (use the top half of the character sheet template).
+
+- **Prof. Cozmo (Sundial Dome Brain).** “Professor Cozmo, a cheerful astronomer and sundial scholar in his forties. Messy light-brown hair, round wire-rimmed glasses, a crisp white lab coat over a navy starry waistcoat and gold tie, holding a small brass astrolabe or sandstone sundial disc, enthusiastic smile.”
+- **Willa (Dream Palace Brain, battle portrait only).** “Willa, Lethe’s ten-year-old daughter, now wide awake and happy. Long silver-grey hair tied back with a pale blue ribbon, a cozy pale blue cardigan over a white dress, bright curious eyes, smiling warmly while cradling a small plush blue whale.”
+- **Tessa (Waking Arena Brain).** “Tessa, a sharp, energetic sunrise martial artist in her twenties. Spiky dark hair tied in a high ponytail with a bright sunrise-orange headband, sleeveless charcoal and amber martial arts gi with wrapped forearms and a sun-ray belt sash, confident fighting stance and wide-awake grin.”
+- **Dr. Sorrel (Research Factory Brain, battle portrait only).** “Dr. Sorrel, head researcher of the Sleep Research Institute, matching her walking sprite. A woman in her forties with dark skin, curly black hair tied up with a pencil through it, round glasses, a white lab coat over a teal sweater, holding a sleep research clipboard with a confident, witty smile.”
+- **Vesper (Lantern Pike Brain).** “Vesper, a calm, enigmatic night watchwoman in her thirties. Long dark indigo hair swept over one shoulder, a sleek twilight-purple coat with silver crescent trim and dark scarf, cool composed eyes, holding a softly lit old brass lantern.”
+- **The Sundial Keeper (Dream Pyramid Brain).** “The Sundial Keeper, a solemn ancient spirit of the First Sundial. A tall elderly sage with a long white beard and gentle glowing amber eyes, wearing weathered sandstone-and-gold ceremonial robes etched with sundial hour notches and a deep indigo mantle, holding a stone gnomon staff.”
 
 ## Title screen and smaller items
 

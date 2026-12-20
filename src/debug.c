@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_setup.h"
+#include "frontier_util.h"
 #include "berry.h"
 #include "clock.h"
 #include "coins.h"
@@ -391,6 +392,16 @@ extern const u8 Debug_EventScript_Script_7[];
 extern const u8 Debug_EventScript_Script_8[];
 extern const u8 Debug_EventScript_Dreamwake_SpireDoor[];
 extern const u8 Debug_EventScript_Dreamwake_MatronDream[];
+extern const u8 Debug_EventScript_Dreamwake_WakeSleepers[];
+extern const u8 Debug_EventScript_Dreamwake_SleepersWarp[];
+extern const u8 Debug_EventScript_Dreamwake_ClockMorning[];
+extern const u8 Debug_EventScript_Dreamwake_ClockEvening[];
+extern const u8 Debug_EventScript_Dreamwake_ClockMidnight[];
+extern const u8 Debug_EventScript_Dreamwake_DailyReset[];
+extern const u8 Debug_EventScript_Dreamwake_BedTest[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierBrains[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierBPShop[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierTwists[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -694,9 +705,19 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Postgame legend"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 },
     { COMPOUND_STRING("Postgame Circadra"), DebugAction_ExecuteScript, Debug_EventScript_Script_5 },
     { COMPOUND_STRING("Dream Realm test"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
+    { COMPOUND_STRING("Clock to morning"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockMorning },
     { COMPOUND_STRING("Clock to noon"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
+    { COMPOUND_STRING("Clock to evening"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockEvening },
+    { COMPOUND_STRING("Clock to midnight"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockMidnight },
+    { COMPOUND_STRING("Daily events reset"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DailyReset },
     { COMPOUND_STRING("Later dreams test"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
+    { COMPOUND_STRING("Wake sleepers test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_WakeSleepers },
+    { COMPOUND_STRING("Sleepers warp"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_SleepersWarp },
+    { COMPOUND_STRING("Bed sleep test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_BedTest },
+    { COMPOUND_STRING("Frontier Brains"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBrains },
+    { COMPOUND_STRING("Frontier BP shop"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBPShop },
+    { COMPOUND_STRING("Frontier twists"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierTwists },
     { NULL }
 };
 
@@ -1880,6 +1901,77 @@ void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
     RtcCalcLocalTime();
     RtcCalcLocalTimeOffset(gLocalTime.days, hour, 0, 0);
     RtcCalcLocalTime();
+}
+
+// Dreamwake: the bed only works once the clock is set, as after the wall clock in the intro.
+void Dreamwake_DebugInitClock(struct ScriptContext *ctx)
+{
+    InitTimeBasedEvents();
+}
+
+// Dreamwake: sets up Frontier Brain battle state for the facility in VAR_0x8004
+// (0..6) and tier in VAR_0x8005 (0 = Silver, 1 = Gold), both for immediate
+// battles and for entering the facility lobby with the Brain ready.
+void Debug_Dreamwake_SetupFrontierBrain(struct ScriptContext *ctx)
+{
+    u8 facility = VarGet(VAR_0x8004);
+    u8 isGold = VarGet(VAR_0x8005) ? 1 : 0;
+    u16 targetStreak;
+
+    if (facility >= NUM_FRONTIER_FACILITIES)
+        return;
+
+    VarSet(VAR_FRONTIER_FACILITY, facility);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+
+    if (isGold)
+    {
+        FlagSet(gFrontierBrainInfo[facility].silverSymbolFlag);
+        FlagClear(gFrontierBrainInfo[facility].goldSymbolFlag);
+    }
+    else
+    {
+        FlagClear(gFrontierBrainInfo[facility].silverSymbolFlag);
+        FlagClear(gFrontierBrainInfo[facility].goldSymbolFlag);
+    }
+
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
+    targetStreak = gFrontierBrainInfo[facility].streakAppearances[isGold];
+
+    switch (facility)
+    {
+    case FRONTIER_FACILITY_TOWER:
+        gSaveBlock2Ptr->frontier.towerWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_DOME:
+        gSaveBlock2Ptr->frontier.domeWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak;
+        gSaveBlock2Ptr->frontier.domeTrainers[0].trainerId = TRAINER_FRONTIER_BRAIN;
+        break;
+    case FRONTIER_FACILITY_PALACE:
+        gSaveBlock2Ptr->frontier.palaceWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_ARENA:
+        gSaveBlock2Ptr->frontier.arenaWinStreaks[FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_FACTORY:
+        gSaveBlock2Ptr->frontier.factoryWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_PIKE:
+        gSaveBlock2Ptr->frontier.pikeWinStreaks[FRONTIER_LVL_50] = targetStreak - 1;
+        break;
+    case FRONTIER_FACILITY_PYRAMID:
+        gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = targetStreak - 7;
+        break;
+    }
+}
+
+// Dreamwake: puts both Battle Pyramid win streaks at the start of round 5 (Levitate),
+// so the first floor's wild Pokémon include the Dream forms of Chimecho and Claydol.
+void Debug_Dreamwake_SetPyramidDreamRound(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_OPEN] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)

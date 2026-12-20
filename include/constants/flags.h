@@ -65,19 +65,19 @@
 #define FLAG_HIDE_VAULT_NIGHT_SHIFT  0x2B // Dreamwake: Dawson, Bram and Lux at the Dawnwatch Vault (shown after the game is cleared)
 #define FLAG_DOZECUB_WOKEN       0x2C // Dreamwake: Dozecub on Route 120 has been woken at least once
 #define FLAG_RECEIVED_SHRINE_ULTRA_BALLS 0x2D // Dreamwake: the Route 120 acolyte gave you 5 Ultra Balls for Dozecub
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
+#define FLAG_SLEEPER_FERN_AWAKE         0x2E // Dreamwake: Fern walked out of the Whispering Woods dream
+#define FLAG_RECEIVED_FERN_DREAM_BALLS  0x2F // Dreamwake: Fern gave you 5 Dream Balls in Petalburg Woods
+#define FLAG_SLEEPER_WREN_AWAKE         0x30 // Dreamwake: Wren and 2 ward patients walked out of The Lantern Ward dream
+#define FLAG_RECEIVED_WREN_MAX_REVIVES  0x31 // Dreamwake: Wren gave you 3 Max Revives at the Sleep Research Institute 1F
+#define FLAG_SLEEPER_MIRA_AWAKE         0x32 // Dreamwake: Mira walked out of the Fields of Rest dream
+#define FLAG_SLEEPER_MIRA_RESTING       0x33 // Dreamwake: Mira was allowed to keep dreaming with her husband (D2 default)
+#define FLAG_RECEIVED_MIRA_CLEANSE_TAG  0x34 // Dreamwake: Mira gave you a Cleanse Tag on Mt. Pyre Summit
+#define FLAG_RECEIVED_MIRA_EGG          0x35 // Dreamwake: Mira gave you her husband's partner Pokemon Egg on Mt. Pyre Summit
+#define FLAG_SLEEPER_KEEPER_SETTLED     0x36 // Dreamwake: the Sundial Keeper gave you a Sun or Moon Stone and faded
+#define FLAG_SLEEPER_WALLY_SETTLED      0x37 // Dreamwake: you visited and battled cured Wally at his house in Petalburg
+#define FLAG_SLEEPER_FALLARBOR_AWAKE    0x38 // Dreamwake: you woke the extra sleeper in Fallarbor Town (D4 default)
+#define FLAG_SLEEPER_PACIFIDLOG_AWAKE   0x39 // Dreamwake: you woke the extra sleeper in Pacifidlog Town (D4 default)
+#define FLAG_SLEEPER_LILYCOVE_AWAKE     0x3A // Dreamwake: you woke the extra sleeper in Lilycove City (D4 default)
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
@@ -1601,10 +1601,10 @@
 #define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
 #define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
+#define FLAG_DAILY_DAWN_CHORUS_GIFT                 (DAILY_FLAGS_START + 0x1D) // Dreamwake: received Dawn Chorus Wing/berry today
+#define FLAG_DAILY_DOZECUB_SHRINE_BERRY             (DAILY_FLAGS_START + 0x1E) // Dreamwake: received Dozecub shrine morning berry today
+#define FLAG_DAILY_SPACE_CENTER_STARGAZING          (DAILY_FLAGS_START + 0x1F) // Dreamwake: received Space Center 2F stargazing gift tonight
+#define FLAG_DAILY_SUNDIAL_SPIRE_LIGHT              (DAILY_FLAGS_START + 0x20) // Dreamwake: received Sundial Spire noon/midnight stone today
 #define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
 #define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
 #define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag

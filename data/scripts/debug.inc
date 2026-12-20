@@ -401,6 +401,18 @@ Debug_EventScript_Dreamwake_GiveLucidLens::
 	giveitem ITEM_LUCID_LENS
 	return
 
+@ Dreamwake: set the clock to morning (7:00 AM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockMorning::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 7
+	msgbox Debug_Text_Dreamwake_ClockMorning, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockMorning:
+	.string "The clock is now set to 7:00 AM\n"
+	.string "(morning).$"
+
 @ Dreamwake: set the clock to noon, to check the Lucid Lens's daytime message
 @ or daytime wild Pokémon. Takes effect on the next map change.
 Debug_EventScript_Script_7::
@@ -412,6 +424,114 @@ Debug_EventScript_Script_7::
 
 Debug_Text_Dreamwake_ClockNoon:
 	.string "The clock is now set to 12:00 noon.$"
+
+@ Dreamwake: set the clock to evening (7:00 PM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockEvening::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 19
+	msgbox Debug_Text_Dreamwake_ClockEvening, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockEvening:
+	.string "The clock is now set to 7:00 PM\n"
+	.string "(evening).$"
+
+@ Dreamwake: set the clock to midnight (12:00 AM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockMidnight::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 0
+	msgbox Debug_Text_Dreamwake_ClockMidnight, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockMidnight:
+	.string "The clock is now set to 12:00 AM\n"
+	.string "(midnight).$"
+
+@ Dreamwake: reset all Task 05 daily event flags and pick a time of day to test.
+Debug_EventScript_Dreamwake_DailyReset::
+	lockall
+	clearflag FLAG_DAILY_DAWN_CHORUS_GIFT
+	clearflag FLAG_DAILY_DOZECUB_SHRINE_BERRY
+	clearflag FLAG_DAILY_SPACE_CENTER_STARGAZING
+	clearflag FLAG_DAILY_SUNDIAL_SPIRE_LIGHT
+	dynmultipush Debug_Text_Dreamwake_DailyMorning, 0
+	dynmultipush Debug_Text_Dreamwake_DailyNoon, 1
+	dynmultipush Debug_Text_Dreamwake_DailyEvening, 2
+	dynmultipush Debug_Text_Dreamwake_DailyMidnight, 3
+	dynmultipush Debug_Text_Dreamwake_DailyKeepTime, 4
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_DailyResetMorning
+	case 1, Debug_EventScript_Dreamwake_DailyResetNoon
+	case 2, Debug_EventScript_Dreamwake_DailyResetEvening
+	case 3, Debug_EventScript_Dreamwake_DailyResetMidnight
+	msgbox Debug_Text_Dreamwake_DailyFlagsCleared, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetMorning::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 7
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedMorning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetNoon::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 12
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedNoon, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetEvening::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 19
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedEvening, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetMidnight::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 0
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedMidnight, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_DailyMorning:
+	.string "Morning (7:00 AM)$"
+
+Debug_Text_Dreamwake_DailyNoon:
+	.string "Noon (12:00 PM)$"
+
+Debug_Text_Dreamwake_DailyEvening:
+	.string "Evening (7:00 PM)$"
+
+Debug_Text_Dreamwake_DailyMidnight:
+	.string "Midnight (12:00 AM)$"
+
+Debug_Text_Dreamwake_DailyKeepTime:
+	.string "Reset flags only$"
+
+Debug_Text_Dreamwake_DailyFlagsCleared:
+	.string "Daily event flags cleared!$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedMorning:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 7:00 AM (morning).$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedNoon:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 12:00 noon.$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedEvening:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 7:00 PM (evening).$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedMidnight:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 12:00 AM (midnight).$"
 
 @ Dreamwake: test the four later dreams. Gives the Lens, badges 1-6 and a Lv45 team,
 @ resets every later dream, sets the clock to 10 PM and asks which rift to warp to.
@@ -483,6 +603,345 @@ Debug_EventScript_Dreamwake_MatronDream::
 	waitstate
 	release
 	end
+
+@ Dreamwake: test waking the sleepers after Circadra is caught.
+@ Sets postgame + all dreams complete, gives the Lens and a Lv65 team, resets
+@ all sleeper flags and counter, sets 10 PM and opens the sleeper warp menu.
+Debug_EventScript_Dreamwake_WakeSleepers::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_DEFEATED_RAYQUAZA
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	giveitem ITEM_ULTRA_BALL, 10
+	setvar VAR_PETALBURG_WOODS_STATE, 1
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
+	setflag FLAG_RECEIVED_MIRACLE_SEED
+	setvar VAR_WEATHER_INSTITUTE_STATE, 1
+	setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+	call_if_lt VAR_MT_PYRE_STATE, 1, Debug_EventScript_Dreamwake_StealOrbs
+	setflag FLAG_DREAM_WOODS_COMPLETE
+	setflag FLAG_DREAM_SUNDIAL_COMPLETE
+	setflag FLAG_DREAM_WARD_COMPLETE
+	setflag FLAG_DREAM_SAINT_COMPLETE
+	setflag FLAG_DREAM_FIELDS_COMPLETE
+	setflag FLAG_DREAM_MATRON_COMPLETE
+	clearflag FLAG_SLEEPER_FERN_AWAKE
+	clearflag FLAG_RECEIVED_FERN_DREAM_BALLS
+	clearflag FLAG_SLEEPER_WREN_AWAKE
+	clearflag FLAG_RECEIVED_WREN_MAX_REVIVES
+	clearflag FLAG_SLEEPER_MIRA_AWAKE
+	clearflag FLAG_SLEEPER_MIRA_RESTING
+	clearflag FLAG_RECEIVED_MIRA_CLEANSE_TAG
+	clearflag FLAG_RECEIVED_MIRA_EGG
+	clearflag FLAG_SLEEPER_KEEPER_SETTLED
+	clearflag FLAG_SLEEPER_WALLY_SETTLED
+	clearflag FLAG_SLEEPER_FALLARBOR_AWAKE
+	clearflag FLAG_SLEEPER_PACIFIDLOG_AWAKE
+	clearflag FLAG_SLEEPER_LILYCOVE_AWAKE
+	setvar VAR_SLEEPERS_AWAKE, 0
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	goto Debug_EventScript_Dreamwake_SleepersWarp
+
+@ Dreamwake: warp to any sleeper location without resetting flags or counter.
+Debug_EventScript_Dreamwake_SleepersWarp::
+	lock
+	msgbox Debug_Text_Dreamwake_PickSleeper, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_SleeperFern, Debug_Text_SleeperWren, Debug_Text_SleeperMira, Debug_Text_SleeperKeeper, Debug_Text_SleeperWally, Debug_Text_SleeperFallarbor, Debug_Text_SleeperPacifidlog, Debug_Text_SleeperLilycove
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_WarpFern
+	case 1, Debug_EventScript_Dreamwake_GoWard
+	case 2, Debug_EventScript_Dreamwake_WarpMira
+	case 3, Debug_EventScript_Dreamwake_GoSundial
+	case 4, Debug_EventScript_Dreamwake_WarpWally
+	case 5, Debug_EventScript_Dreamwake_WarpFallarbor
+	case 6, Debug_EventScript_Dreamwake_WarpPacifidlog
+	case 7, Debug_EventScript_Dreamwake_WarpLilycove
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpFern::
+	warp MAP_PETALBURG_WOODS, 34, 10
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpMira::
+	warp MAP_MT_PYRE_SUMMIT, 25, 9
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpWally::
+	warp MAP_PETALBURG_CITY_WALLYS_HOUSE, 4, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpFallarbor::
+	warp MAP_FALLARBOR_TOWN_MOVE_RELEARNERS_HOUSE, 4, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpPacifidlog::
+	warp MAP_PACIFIDLOG_TOWN_HOUSE1, 5, 7
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpLilycove::
+	warp MAP_LILYCOVE_CITY_HOUSE4, 4, 7
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_PickSleeper:
+	.string "Warp to which sleeper?$"
+
+Debug_Text_SleeperFern:
+	.string "Fern (Woods)$"
+
+Debug_Text_SleeperWren:
+	.string "Wren (Ward)$"
+
+Debug_Text_SleeperMira:
+	.string "Mira (Pyre)$"
+
+Debug_Text_SleeperKeeper:
+	.string "Keeper (Desert)$"
+
+Debug_Text_SleeperWally:
+	.string "Wally (House)$"
+
+Debug_Text_SleeperFallarbor:
+	.string "Fallarbor$"
+
+Debug_Text_SleeperPacifidlog:
+	.string "Pacifidlog$"
+
+Debug_Text_SleeperLilycove:
+	.string "Lilycove$"
+
+@ Dreamwake: test the bed (task 06). Makes sure the clock has been set, then warps
+@ beside the bed in your room at home. Face the bed and press A. To test the clinic bed,
+@ use "Matron's dream" and talk to the nurse on the left.
+Debug_EventScript_Dreamwake_BedTest::
+	goto_if_set FLAG_SYS_CLOCK_SET, Debug_EventScript_Dreamwake_BedWarp
+	callnative Dreamwake_DebugInitClock
+Debug_EventScript_Dreamwake_BedWarp::
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, Debug_EventScript_Dreamwake_BedWarpMay
+	warp MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 3, 5
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_BedWarpMay::
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 5, 5
+	waitstate
+	release
+	end
+
+@ Dreamwake: test any of the 7 Frontier Brains (Silver or Gold), either via an
+@ instant battle or by setting the win streak and warping to the facility lobby.
+Debug_EventScript_Dreamwake_FrontierBrains::
+	lockall
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_SYS_FRONTIER_PASS
+	getpartysize
+	call_if_lt VAR_RESULT, 3, Debug_EventScript_Dreamwake_GiveFrontierTeam
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainTower, Debug_Text_Dreamwake_BrainDome, Debug_Text_Dreamwake_BrainPalace, Debug_Text_Dreamwake_BrainArena, Debug_Text_Dreamwake_BrainFactory, Debug_Text_Dreamwake_BrainPike, Debug_Text_Dreamwake_BrainPyramid
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	copyvar VAR_0x8004, VAR_RESULT
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainSilver, Debug_Text_Dreamwake_BrainGold
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Debug_Dreamwake_SetupFrontierBrain
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainFightNow, Debug_Text_Dreamwake_BrainWarpLobby
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	goto_if_eq VAR_RESULT, 1, Debug_EventScript_Dreamwake_FrontierBrainsWarp
+	special HealPlayerParty
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+	waitstate
+	special HealPlayerParty
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_GiveFrontierTeam::
+	givemon SPECIES_KYUURION, 50
+	givemon SPECIES_BUSHIDOAK, 50
+	givemon SPECIES_DREADNAUT, 50
+	return
+
+Debug_EventScript_Dreamwake_FrontierBrainsWarp::
+	switch VAR_0x8004
+	case FRONTIER_FACILITY_TOWER, Debug_EventScript_Dreamwake_WarpTower
+	case FRONTIER_FACILITY_DOME, Debug_EventScript_Dreamwake_WarpDome
+	case FRONTIER_FACILITY_PALACE, Debug_EventScript_Dreamwake_WarpPalace
+	case FRONTIER_FACILITY_ARENA, Debug_EventScript_Dreamwake_WarpArena
+	case FRONTIER_FACILITY_FACTORY, Debug_EventScript_Dreamwake_WarpFactory
+	case FRONTIER_FACILITY_PIKE, Debug_EventScript_Dreamwake_WarpPike
+	case FRONTIER_FACILITY_PYRAMID, Debug_EventScript_Dreamwake_WarpPyramid
+Debug_EventScript_Dreamwake_FrontierBrainsEnd::
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpTower::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 8
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpDome::
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY, 11, 10
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPalace::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 5, 9
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpArena::
+	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 9
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpFactory::
+	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY, 4, 10
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPike::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 8
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPyramid::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 7, 13
+	waitstate
+	releaseall
+	end
+
+Debug_Text_Dreamwake_BrainTower:
+	.string "TOWER: WALLY$"
+
+Debug_Text_Dreamwake_BrainDome:
+	.string "DOME: PROF. COZMO$"
+
+Debug_Text_Dreamwake_BrainPalace:
+	.string "PALACE: WILLA$"
+
+Debug_Text_Dreamwake_BrainArena:
+	.string "ARENA: TESSA$"
+
+Debug_Text_Dreamwake_BrainFactory:
+	.string "FACTORY: DR. SORREL$"
+
+Debug_Text_Dreamwake_BrainPike:
+	.string "PIKE: VESPER$"
+
+Debug_Text_Dreamwake_BrainPyramid:
+	.string "PYRAMID: KEEPER$"
+
+Debug_Text_Dreamwake_BrainSilver:
+	.string "SILVER TEAM$"
+
+Debug_Text_Dreamwake_BrainGold:
+	.string "GOLD TEAM$"
+
+Debug_Text_Dreamwake_BrainFightNow:
+	.string "FIGHT NOW$"
+
+Debug_Text_Dreamwake_BrainWarpLobby:
+	.string "WARP TO LOBBY$"
+
+@ Dreamwake: give a pile of Battle Points and warp to the Frontier exchange corner.
+Debug_EventScript_Dreamwake_FrontierBPShop::
+	setvar VAR_0x8004, 1000
+	special GiveFrontierBattlePoints
+	warp MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER, 7, 8
+	waitstate
+	release
+	end
+
+@ Dreamwake: test the Dreamwake Frontier twists. Marks the game cleared, gives the Lens and a
+@ Lv65 team, then warps to the chosen facility's lobby. For the Pyramid it also sets the
+@ win streak to round 5 (Levitate), where CHIMECHO and CLAYDOL appear in their Dream forms.
+Debug_EventScript_Dreamwake_FrontierTwists::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	getpartysize
+	call_if_lt VAR_RESULT, 3, Debug_EventScript_Dreamwake_FrontierTeam
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_TwilightTower, Debug_Text_Dreamwake_DreamPalace, Debug_Text_Dreamwake_LanternPike, Debug_Text_Dreamwake_DreamPyramid
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_GoTower
+	case 1, Debug_EventScript_Dreamwake_GoPalace
+	case 2, Debug_EventScript_Dreamwake_GoPike
+	case 3, Debug_EventScript_Dreamwake_GoPyramid
+	release
+	end
+
+Debug_EventScript_Dreamwake_FrontierTeam::
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	return
+
+Debug_EventScript_Dreamwake_GoTower::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPalace::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 5, 7
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPike::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPyramid::
+	callnative Debug_Dreamwake_SetPyramidDreamRound
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 7, 13
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_TwilightTower:
+	.string "Twilight Tower$"
+Debug_Text_Dreamwake_DreamPalace:
+	.string "Dream Palace$"
+Debug_Text_Dreamwake_LanternPike:
+	.string "Lantern Pike$"
+Debug_Text_Dreamwake_DreamPyramid:
+	.string "Dream Pyramid$"
 
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
