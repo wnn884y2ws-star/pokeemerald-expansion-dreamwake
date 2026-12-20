@@ -55,7 +55,7 @@ DreamFieldsOfRest_EventScript_MiraResting::
 DreamFieldsOfRest_EventScript_MiraChoice::
 	msgbox DreamFieldsOfRest_Text_MiraMorningCame, MSGBOX_DEFAULT
 	msgbox DreamFieldsOfRest_Text_WakeMiraPrompt, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, DreamFieldsOfRest_EventScript_MiraLetRest
+	goto_if_eq VAR_RESULT, NO, DreamFieldsOfRest_EventScript_MiraConfirmRest
 	msgbox DreamFieldsOfRest_Text_MiraFollow, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -65,6 +65,14 @@ DreamFieldsOfRest_EventScript_MiraChoice::
 	addobject LOCALID_DREAM_FIELDS_MIRA_AT_RIFT
 	fadescreen FADE_FROM_BLACK
 	msgbox DreamFieldsOfRest_Text_MiraGoneToRift, MSGBOX_DEFAULT
+	release
+	end
+
+@ Letting Mira rest is permanent, so ask once more in case of a stray button press.
+DreamFieldsOfRest_EventScript_MiraConfirmRest::
+	msgbox DreamFieldsOfRest_Text_ConfirmLetMiraRest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, DreamFieldsOfRest_EventScript_MiraLetRest
+	msgbox DreamFieldsOfRest_Text_MiraTakeYourTime, MSGBOX_DEFAULT
 	release
 	end
 
@@ -138,6 +146,15 @@ DreamFieldsOfRest_Text_MiraMorningCame:
 	.string "to see my grandchildren…\p"
 	.string "Still, my husband is right here beside\n"
 	.string "me. It's so peaceful in this dream.$"
+
+DreamFieldsOfRest_Text_ConfirmLetMiraRest:
+	.string "Let MIRA keep dreaming with her\n"
+	.string "husband? You won't be able to\l"
+	.string "wake her later.$"
+
+DreamFieldsOfRest_Text_MiraTakeYourTime:
+	.string "MIRA: Take your time, dear.\n"
+	.string "We're not going anywhere.$"
 
 DreamFieldsOfRest_Text_WakeMiraPrompt:
 	.string "Wake MIRA and guide her home?$"
