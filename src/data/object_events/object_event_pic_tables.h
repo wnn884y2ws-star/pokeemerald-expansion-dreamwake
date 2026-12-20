@@ -2560,3 +2560,36 @@ static const struct SpriteFrameImage sPicTable_CircadraNightStill[] = {
     obj_frame_tiles(gObjectEventPic_CircadraNightStill),
     obj_frame_tiles(gObjectEventPic_CircadraNightStill),
 };
+
+static const struct SpriteFrameImage sPicTable_Cozmo[] = {
+    overworld_ascending_frames(gObjectEventPic_Cozmo, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Tessa[] = {
+    overworld_ascending_frames(gObjectEventPic_Tessa, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Vesper[] = {
+    overworld_ascending_frames(gObjectEventPic_Vesper, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SundialKeeper[] = {
+    overworld_ascending_frames(gObjectEventPic_SundialKeeper, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_WillaAwake[] = {
+    overworld_ascending_frames(gObjectEventPic_WillaAwake, 2, 4),
+};
+
+// Nocturse only has front-facing art: it faces the camera in every direction and bobs as it floats
+static const struct SpriteFrameImage sPicTable_Nocturse[] = {
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 2),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 3),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 3),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Nocturse, 4, 4, 3),
+};

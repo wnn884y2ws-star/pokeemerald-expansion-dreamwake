@@ -37,7 +37,7 @@ so explain steps plainly and keep changes small and reviewable.
 AI art arrives as large sheets on a white background. Turn it into GBA graphics with the scripts in
 `tools/art/` (see `tools/art/README.md`). Put raw sheets in `art-inbox/`, which git ignores.
 Every palette is 16 colours with slot 0 = transparent (152,208,160).
-New overworld people need their own palette tag (next free: `0x117D`). Followers are off, so wild
+New overworld people need their own palette tag (next free: `0x1183`). Followers are off, so wild
 Pokémon need no overworld sprites.
 
 ## Gemini / Antigravity

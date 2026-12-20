@@ -43,7 +43,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 ## Object event palette tags (`include/constants/event_objects.h`)
 
-- Used up to `0x117C` (Circadra Day/Night). **Next free: `0x117D`.**
+- Used up to `0x1182`. **Next free: `0x1183`.**
+- `0x117D` Prof. Cozmo, `0x117E` Tessa, `0x117F` Vesper, `0x1180` Sundial Keeper, `0x1181` awake Willa,
+  `0x1182` Nocturse (Frontier Brains and Nocturse art).
 
 ## Recorded battles (`include/recorded_battle.h`)
 

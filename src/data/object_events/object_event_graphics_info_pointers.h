@@ -345,6 +345,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamClock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DreamRift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CircadraDay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CircadraNight;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cozmo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tessa;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Vesper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SundialKeeper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WillaAwake;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nocturse;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PushableBoulderFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FossilFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ruby;
@@ -816,6 +822,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DREAM_RIFT] = &gObjectEventGraphicsInfo_DreamRift,
     [OBJ_EVENT_GFX_CIRCADRA_DAY] = &gObjectEventGraphicsInfo_CircadraDay,
     [OBJ_EVENT_GFX_CIRCADRA_NIGHT] = &gObjectEventGraphicsInfo_CircadraNight,
+    [OBJ_EVENT_GFX_COZMO] = &gObjectEventGraphicsInfo_Cozmo,
+    [OBJ_EVENT_GFX_TESSA] = &gObjectEventGraphicsInfo_Tessa,
+    [OBJ_EVENT_GFX_VESPER] = &gObjectEventGraphicsInfo_Vesper,
+    [OBJ_EVENT_GFX_SUNDIAL_KEEPER] = &gObjectEventGraphicsInfo_SundialKeeper,
+    [OBJ_EVENT_GFX_WILLA_AWAKE] = &gObjectEventGraphicsInfo_WillaAwake,
+    [OBJ_EVENT_GFX_NOCTURSE] = &gObjectEventGraphicsInfo_Nocturse,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {
