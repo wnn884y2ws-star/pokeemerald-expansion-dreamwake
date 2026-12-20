@@ -18,6 +18,7 @@ LittlerootTown_MapScripts::
 	@ 5: Entered 2F to set clock
 	@ 6: Set clock
 	@ 7: Told to go meet rival
+	@ 8: Witnessed lab raid
 
 	@ State descriptions for VAR_LITTLEROOT_HOUSES_STATE_MAY
 	@                    and VAR_LITTLEROOT_HOUSES_STATE_BRENDAN
@@ -36,6 +37,8 @@ LittlerootTown_MapScripts::
 
 LittlerootTown_OnTransition:
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
 	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
@@ -1013,4 +1016,258 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I gave you?\p"
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
+
+@ Dreamwake: witnessed lab raid after defeating the rival on Route 103.
+@ Fires once on row y=12 while VAR_BIRCH_LAB_STATE == 4 and
+@ VAR_LITTLEROOT_INTRO_STATE < 8.
+LittlerootTown_EventScript_LabRaidTrigger::
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 8, LittlerootTown_EventScript_LabRaidDone
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	special SpawnCameraObject
+	call LittlerootTown_EventScript_LabRaidPanToLab
+	playbgm MUS_ENCOUNTER_SUSPICIOUS, FALSE
+	opendoor 7, 16
+	waitdooranim
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_LITTLEROOT_ACOLYTE
+	applymovement LOCALID_LITTLEROOT_ACOLYTE, LittlerootTown_Movement_AcolyteExitLab
+	waitmovement 0
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_LITTLEROOT_LINEMAN
+	applymovement LOCALID_LITTLEROOT_LINEMAN, LittlerootTown_Movement_LinemanExitLab
+	waitmovement 0
+	closedoor 7, 16
+	waitdooranim
+	playse SE_PIN
+	applymovement LOCALID_LITTLEROOT_ACOLYTE, LittlerootTown_Movement_RaidStartleRight
+	applymovement LOCALID_LITTLEROOT_LINEMAN, LittlerootTown_Movement_RaidStartleLeft
+	waitmovement 0
+	delay 16
+	msgbox LittlerootTown_Text_RaidNoticeEggs, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_RaidAcolyteLine, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_RaidLinemanLine, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_LITTLEROOT_ACOLYTE, LittlerootTown_Movement_RaidNoticePlayer
+	applymovement LOCALID_LITTLEROOT_LINEMAN, LittlerootTown_Movement_RaidNoticePlayer
+	waitmovement 0
+	delay 30
+	msgbox LittlerootTown_Text_RaidSpotted, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LITTLEROOT_ACOLYTE, LittlerootTown_Movement_AcolyteFlee
+	applymovement LOCALID_LITTLEROOT_LINEMAN, LittlerootTown_Movement_LinemanFlee
+	waitmovement 0
+	removeobject LOCALID_LITTLEROOT_ACOLYTE
+	removeobject LOCALID_LITTLEROOT_LINEMAN
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	fadedefaultbgm
+	call LittlerootTown_EventScript_LabRaidPanBack
+	special RemoveCameraObject
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	releaseall
+	end
+
+LittlerootTown_EventScript_LabRaidDone::
+	end
+
+LittlerootTown_EventScript_LabRaidPanToLab::
+	goto_if_lt VAR_0x8004, 3, LittlerootTown_EventScript_LabRaidPanFromFarWest
+	goto_if_le VAR_0x8004, 12, LittlerootTown_EventScript_LabRaidPanFromCenter
+	goto_if_le VAR_0x8004, 15, LittlerootTown_EventScript_LabRaidPanFromEast
+	setvar VAR_0x8008, 3
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanFarEastToLab
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanFromFarWest::
+	setvar VAR_0x8008, 0
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanFarWestToLab
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanFromCenter::
+	setvar VAR_0x8008, 1
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanCenterToLab
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanFromEast::
+	setvar VAR_0x8008, 2
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanEastToLab
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanBack::
+	switch VAR_0x8008
+	case 0, LittlerootTown_EventScript_LabRaidPanBackFarWest
+	case 1, LittlerootTown_EventScript_LabRaidPanBackCenter
+	case 2, LittlerootTown_EventScript_LabRaidPanBackEast
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanLabToFarEast
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanBackFarWest::
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanLabToFarWest
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanBackCenter::
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanLabToCenter
+	waitmovement 0
+	return
+
+LittlerootTown_EventScript_LabRaidPanBackEast::
+	applymovement LOCALID_CAMERA, LittlerootTown_Movement_LabRaidPanLabToEast
+	waitmovement 0
+	return
+
+LittlerootTown_Movement_LabRaidPanFarWestToLab:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+LittlerootTown_Movement_LabRaidPanLabToFarWest:
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootTown_Movement_LabRaidPanCenterToLab:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+LittlerootTown_Movement_LabRaidPanLabToCenter:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootTown_Movement_LabRaidPanEastToLab:
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+LittlerootTown_Movement_LabRaidPanLabToEast:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootTown_Movement_LabRaidPanFarEastToLab:
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+LittlerootTown_Movement_LabRaidPanLabToFarEast:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootTown_Movement_AcolyteExitLab:
+	walk_fast_down
+	walk_fast_right
+	walk_in_place_faster_left
+	step_end
+
+LittlerootTown_Movement_LinemanExitLab:
+	walk_fast_down
+	step_end
+
+LittlerootTown_Movement_RaidStartleRight:
+	emote_exclamation_mark
+	jump_in_place_left
+	step_end
+
+LittlerootTown_Movement_RaidStartleLeft:
+	walk_in_place_faster_right
+	emote_exclamation_mark
+	jump_in_place_right
+	step_end
+
+LittlerootTown_Movement_RaidNoticePlayer:
+	walk_in_place_faster_up
+	emote_exclamation_mark
+	step_end
+
+LittlerootTown_Movement_AcolyteFlee:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+LittlerootTown_Movement_LinemanFlee:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+LittlerootTown_Text_RaidNoticeEggs:
+	.string "They're both clutching a spare\n"
+	.string "POKéMON EGG!$"
+
+LittlerootTown_Text_RaidAcolyteLine:
+	.string "LULLABY ACOLYTE: Watch it, lineman!\n"
+	.string "Sleep is a mercy, and this little\l"
+	.string "one will learn it.$"
+
+LittlerootTown_Text_RaidLinemanLine:
+	.string "DAWNWATCH LINEMAN: Hah! Rest is\n"
+	.string "wasted life! This one's going to\l"
+	.string "work!$"
+
+LittlerootTown_Text_RaidSpotted:
+	.string "LULLABY ACOLYTE: …Someone saw us.\n"
+	.string "Split up! Now!$"
 
