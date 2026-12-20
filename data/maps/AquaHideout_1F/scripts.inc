@@ -43,6 +43,21 @@ AquaHideout_1F_EventScript_LetheAfter::
 	msgbox AquaHideout_1F_Text_LetheAfter, MSGBOX_DEFAULT
 	goto AquaHideout_1F_EventScript_LetheRematch
 
+@ Dreamwake: task 06. The clinic's spare bed works like the bed at home
+@ (sleep until a chosen time, see data/scripts/dreamwake_bed.inc).
+AquaHideout_1F_EventScript_ClinicNurse::
+	lock
+	faceplayer
+	msgbox AquaHideout_1F_Text_ClinicNurseOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_ClinicNurseDecline
+	closemessage
+	goto Common_EventScript_DreamwakeBed
+
+AquaHideout_1F_EventScript_ClinicNurseDecline::
+	msgbox AquaHideout_1F_Text_ClinicNurseDecline, MSGBOX_DEFAULT
+	release
+	end
+
 AquaHideout_1F_EventScript_Willa::
 	lock
 	goto_if_set FLAG_DREAM_MATRON_COMPLETE, AquaHideout_1F_EventScript_WillaAwake
@@ -366,3 +381,11 @@ AquaHideout_1F_Text_Grunt1PostBattle:
 	.string "I lost, but I kept you quiet for a\n"
 	.string "while… That's my job.$"
 
+AquaHideout_1F_Text_ClinicNurseOffer:
+	.string "Welcome to the clinic. These days\n"
+	.string "we help people sleep, and wake.\p"
+	.string "A spare bed is free. Would you\n"
+	.string "like to rest a while?$"
+
+AquaHideout_1F_Text_ClinicNurseDecline:
+	.string "Sleep well tonight, then.$"

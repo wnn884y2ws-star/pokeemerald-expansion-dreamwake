@@ -397,6 +397,7 @@ extern const u8 Debug_EventScript_Dreamwake_ClockMorning[];
 extern const u8 Debug_EventScript_Dreamwake_ClockEvening[];
 extern const u8 Debug_EventScript_Dreamwake_ClockMidnight[];
 extern const u8 Debug_EventScript_Dreamwake_DailyReset[];
+extern const u8 Debug_EventScript_Dreamwake_BedTest[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -709,6 +710,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
     { COMPOUND_STRING("Wake sleepers test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_WakeSleepers },
     { COMPOUND_STRING("Sleepers warp"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_SleepersWarp },
+    { COMPOUND_STRING("Bed sleep test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_BedTest },
     { NULL }
 };
 
@@ -1892,6 +1894,12 @@ void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
     RtcCalcLocalTime();
     RtcCalcLocalTimeOffset(gLocalTime.days, hour, 0, 0);
     RtcCalcLocalTime();
+}
+
+// Dreamwake: the bed only works once the clock is set, as after the wall clock in the intro.
+void Dreamwake_DebugInitClock(struct ScriptContext *ctx)
+{
+    InitTimeBasedEvents();
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)

@@ -3,8 +3,10 @@
 #include "event_data.h"
 #include "fpmath.h"
 #include "palette.h"
+#include "clock.h"
 #include "rtc.h"
 #include "script.h"
+#include "constants/rtc.h"
 #include "constants/vars.h"
 #include "constants/map_groups.h"
 
@@ -24,6 +26,43 @@ enum BrokenCycle GetBrokenCycle(void)
     default:
         return BROKEN_CYCLE_NONE;
     }
+}
+
+// Bed scripts: VAR_RESULT = TRUE while the cycle is broken, so the bed can't be used.
+void Dreamwake_CheckCycleBroken(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = (GetBrokenCycle() != BROKEN_CYCLE_NONE);
+}
+
+static const u8 sTimeOfDayStartHour[TIMES_OF_DAY_COUNT] =
+{
+    [TIME_MORNING] = MORNING_HOUR_BEGIN,
+    [TIME_DAY]     = DAY_HOUR_BEGIN,
+    [TIME_EVENING] = EVENING_HOUR_BEGIN,
+    [TIME_NIGHT]   = NIGHT_HOUR_BEGIN,
+};
+
+// Bed scripts: "Sleep until morning / day / evening / night". VAR_0x8004 holds a TIME_* value.
+// Moves the game's clock offset (saved in SaveBlock2, like the wall clock), never the real clock.
+// Time only goes forward: if that hour has already passed today, the player sleeps until tomorrow,
+// so berries grow and daily events reset just as if the time had really passed.
+void Dreamwake_SleepUntilTimeOfDay(struct ScriptContext *ctx)
+{
+    u32 timeOfDay = gSpecialVar_0x8004;
+    s32 days, hour;
+
+    if (timeOfDay >= TIMES_OF_DAY_COUNT)
+        return;
+
+    hour = sTimeOfDayStartHour[timeOfDay];
+    RtcCalcLocalTime();
+    days = gLocalTime.days;
+    if (gLocalTime.hours >= hour)
+        days++;
+
+    RtcCalcLocalTimeOffset(days, hour, 0, 0);
+    RtcCalcLocalTime();
+    DoTimeBasedEvents();
 }
 
 // The Sundial Spire's outside and top. The leftover clash weather from the
@@ -46,20 +85,3 @@ bool32 IsOnSundialSpire(void)
 
 const struct BlendSettings gEndlessDaylightBlend = {.coeff = 6,  .blendColor = TINT_ENDLESS_DAYLIGHT, .isTint = TRUE};
 const struct BlendSettings gEndlessTwilightBlend = {.coeff = 11, .blendColor = TINT_ENDLESS_TWILIGHT, .isTint = TRUE};
-
-void Script_GetBrokenCycle(struct ScriptContext *ctx)
-{
-    gSpecialVar_Result = GetBrokenCycle();
-}
-
-void Script_GetClockHour(struct ScriptContext *ctx)
-{
-    RtcCalcLocalTime();
-    gSpecialVar_Result = gLocalTime.hours;
-}
-
-void Script_GetClockDayParity(struct ScriptContext *ctx)
-{
-    RtcCalcLocalTime();
-    gSpecialVar_Result = gLocalTime.days & 1;
-}
