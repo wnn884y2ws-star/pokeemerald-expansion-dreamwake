@@ -49,3 +49,12 @@ gText_ThankYouForWaiting::
 
 gText_WeHopeToSeeYouAgain2::
 	.string "We hope to see you again!$"
+
+gText_Dreamwake_NurseHeal::
+	.string "Heal POKéMON$"
+
+gText_Dreamwake_NurseRest::
+	.string "Rest until…$"
+
+gText_Dreamwake_NurseNoThanks::
+	.string "No thanks$"

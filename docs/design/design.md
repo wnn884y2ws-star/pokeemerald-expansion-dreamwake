@@ -479,7 +479,7 @@ Hoenn should feel different at dawn, by day, at dusk and at night, since the who
 | Faction patrols | Towns near each base | Lullaby at night, Dawnwatch in the morning | Reformed members with new lines after the Elite Four; coordinate with the faction rematch thread so no one battles twice |
 | Evening tide | Pacifidlog and Route 132 | 6–10 PM | Better fishing odds and a rare evening-only Feebas tile |
 
-**Sleep until a time.** Your bed at home (and the Lullaby clinic bed postgame) could offer “Sleep until morning / day / evening / night”. It moves an in-game clock offset rather than the Mac’s clock, so players on mGBA can reach night events without waiting. This fits the sleep theme, but it also makes night events easy to farm.
+**Sleep until a time.** Built: your bed at home, the Lullaby clinic bed postgame, and every Pokémon Center nurse ("Rest until…") offer “Sleep until morning / day / evening / night”. It moves an in-game clock offset rather than the Mac’s clock, so players on mGBA can reach night events without waiting. This fits the sleep theme, but it also makes night events easy to farm.
 
 **Technical notes.** Time tables use the expansion’s encounter tables per time of day, already switched on. Daily events use Emerald’s daily flags, which reset each real day. No new trainers are needed. A debug entry to jump to each time of day already exists for noon and 10 PM; morning and evening entries would be added.
 
