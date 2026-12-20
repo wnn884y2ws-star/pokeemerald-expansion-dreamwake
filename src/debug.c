@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_setup.h"
+#include "frontier_util.h"
 #include "berry.h"
 #include "clock.h"
 #include "coins.h"
@@ -391,6 +392,7 @@ extern const u8 Debug_EventScript_Script_7[];
 extern const u8 Debug_EventScript_Script_8[];
 extern const u8 Debug_EventScript_Dreamwake_SpireDoor[];
 extern const u8 Debug_EventScript_Dreamwake_MatronDream[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierBrains[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -697,6 +699,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Clock to noon"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Later dreams test"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
+    { COMPOUND_STRING("Frontier Brains"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBrains },
     { NULL }
 };
 
@@ -1880,6 +1883,63 @@ void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
     RtcCalcLocalTime();
     RtcCalcLocalTimeOffset(gLocalTime.days, hour, 0, 0);
     RtcCalcLocalTime();
+}
+
+// Dreamwake: sets up Frontier Brain battle state for the facility in VAR_0x8004
+// (0..6) and tier in VAR_0x8005 (0 = Silver, 1 = Gold), both for immediate
+// battles and for entering the facility lobby with the Brain ready.
+void Debug_Dreamwake_SetupFrontierBrain(struct ScriptContext *ctx)
+{
+    u8 facility = VarGet(VAR_0x8004);
+    u8 isGold = VarGet(VAR_0x8005) ? 1 : 0;
+    u16 targetStreak;
+
+    if (facility >= NUM_FRONTIER_FACILITIES)
+        return;
+
+    VarSet(VAR_FRONTIER_FACILITY, facility);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+
+    if (isGold)
+    {
+        FlagSet(gFrontierBrainInfo[facility].silverSymbolFlag);
+        FlagClear(gFrontierBrainInfo[facility].goldSymbolFlag);
+    }
+    else
+    {
+        FlagClear(gFrontierBrainInfo[facility].silverSymbolFlag);
+        FlagClear(gFrontierBrainInfo[facility].goldSymbolFlag);
+    }
+
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
+    targetStreak = gFrontierBrainInfo[facility].streakAppearances[isGold];
+
+    switch (facility)
+    {
+    case FRONTIER_FACILITY_TOWER:
+        gSaveBlock2Ptr->frontier.towerWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_DOME:
+        gSaveBlock2Ptr->frontier.domeWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak;
+        gSaveBlock2Ptr->frontier.domeTrainers[0].trainerId = TRAINER_FRONTIER_BRAIN;
+        break;
+    case FRONTIER_FACILITY_PALACE:
+        gSaveBlock2Ptr->frontier.palaceWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_ARENA:
+        gSaveBlock2Ptr->frontier.arenaWinStreaks[FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_FACTORY:
+        gSaveBlock2Ptr->frontier.factoryWinStreaks[FRONTIER_MODE_SINGLES][FRONTIER_LVL_50] = targetStreak - 2;
+        break;
+    case FRONTIER_FACILITY_PIKE:
+        gSaveBlock2Ptr->frontier.pikeWinStreaks[FRONTIER_LVL_50] = targetStreak - 1;
+        break;
+    case FRONTIER_FACILITY_PYRAMID:
+        gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = targetStreak - 7;
+        break;
+    }
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)

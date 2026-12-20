@@ -557,33 +557,33 @@ BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon:
 
 BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta:
 	.string "REFEREE: The ARENA TYCOON!\n"
-	.string "Make way for GRETA!$"
+	.string "Make way for TESSA!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger:
-	.string "GRETA: Hey!\n"
-	.string "Howdy!\p"
-	.string "…Wait, are you the challenger?$"
+	.string "TESSA: Morning!\n"
+	.string "Hope you stretched before coming in!\p"
+	.string "…Wait, you're the challenger?$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight:
-	.string "Is that right? Hmm…\n"
-	.string "Hmhm…$"
+	.string "Let's check your stance…\n"
+	.string "Hmm, not bad!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy:
-	.string "I don't know how to say it, but…\n"
-	.string "To put it bluntly, you look pretty weak.\l"
-	.string "Are you sure you're up for me?\p"
-	.string "Hmm…\p"
-	.string "Well, all right!\n"
-	.string "We'll take things easy to start with!$"
+	.string "Look, in the WAKING ARENA, you only\n"
+	.string "get three turns to prove yourself.\p"
+	.string "Mind, Skill, Body--no room for\n"
+	.string "drowsy hesitation!\p"
+	.string "Alright, let's see if you're really\n"
+	.string "wide awake!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle:
-	.string "Okay! Let's see you ignite my passion\n"
-	.string "for battle!$"
+	.string "Show me your sharpest moves\n"
+	.string "right from turn one!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll:
-	.string "GRETA: Ow, wait a second!\n"
-	.string "You are tough after all!\p"
-	.string "I like you!\n"
+	.string "TESSA: Whoa, hold on!\n"
+	.string "That was crisp! Not a wasted step!\p"
+	.string "I like your rhythm!\n"
 	.string "Let's see your FRONTIER PASS.$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol:
@@ -591,39 +591,38 @@ BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol:
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime:
-	.string "Hmm…\p"
-	.string "It's going to be fun the next time!\n"
-	.string "I'm looking forward to it!$"
+	.string "Heh…\p"
+	.string "Next time we spar, I'm bringing my\n"
+	.string "dawn-training squad. Don't sleep in!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain:
-	.string "GRETA: Hey! Howdy!\n"
-	.string "You finally won your way up to me!\p"
-	.string "I was getting worried waiting for you!\n"
-	.string "I was really looking forward to seeing\l"
-	.string "you again!$"
+	.string "TESSA: Hah! Right on time!\n"
+	.string "I knew you'd fight your way back!\p"
+	.string "I've been drilling at sunrise every\n"
+	.string "single day waiting for our rematch!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady:
-	.string "… … …\n"
-	.string "So, are you ready?$"
+	.string "Deep breath… eyes open…\n"
+	.string "Are you ready?$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort:
-	.string "I won't allow a halfhearted effort!\n"
-	.string "Be ready for a thrashing!$"
+	.string "No halfhearted swings this time!\n"
+	.string "Give me everything in three turns!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted:
 	.string "Come on, REFEREE!\n"
-	.string "Let's get this started!$"
+	.string "Ring the bell!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway:
-	.string "GRETA: Gaaah! Blown away!\n"
-	.string "Let's see your FRONTIER PASS!$"
+	.string "TESSA: Hah! Clean sweep!\n"
+	.string "Hand over that FRONTIER PASS!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine:
 	.string "The Guts Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose:
-	.string "Arrrgh!\n"
-	.string "This is so infuriating!\p"
-	.string "If we ever battle again, I won't lose!\n"
-	.string "Don't you forget it! Bye-bye!$"
+	.string "Man, what a rush!\n"
+	.string "That woke me right up!\p"
+	.string "Come spar again anytime--next time,\n"
+	.string "I'm taking the win!$"

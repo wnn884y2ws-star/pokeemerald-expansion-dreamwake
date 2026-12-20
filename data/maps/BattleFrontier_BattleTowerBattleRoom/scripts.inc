@@ -490,72 +490,72 @@ BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved::
 
 BattleFrontier_BattleTowerBattleRoom_Text_SalonMaidenOnHerWay:
 	.string "Excuse me, but…\p"
-	.string "Our leader, the SALON MAIDEN, is on\n"
-	.string "her way here in hopes of battling you.\p"
-	.string "She should be arriving very shortly.$"
+	.string "Our leader, the TOWER MASTER, is on\n"
+	.string "his way here in hopes of battling you.\p"
+	.string "He should be arriving very shortly.$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_ReadyForSalonMaiden:
-	.string "You will be facing the SALON MAIDEN.\n"
+	.string "You will be facing the TOWER MASTER.\n"
 	.string "Are you prepared?$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_GreetingsImAnabel:
-	.string "Greetings…\n"
-	.string "My name is ANABEL.\p"
-	.string "I am the SALON MAIDEN, and I am in\n"
-	.string "charge of running the TWILIGHT TOWER…\p"
-	.string "I have heard several rumors\n"
-	.string "about you…\p"
-	.string "In all honesty, what I have heard does\n"
-	.string "not seem attractive in any way…\p"
-	.string "The reason I've come to see you…\n"
-	.string "Well, there is but one reason…$"
+	.string "WALLY: {PLAYER}!\n"
+	.string "I knew you'd make it up here!\p"
+	.string "I'm the TOWER MASTER of the\n"
+	.string "TWILIGHT TOWER now.\p"
+	.string "Ever since day and night came back,\n"
+	.string "my Long Sleep hasn't returned once.\p"
+	.string "I finally have the strength to stand\n"
+	.string "at the top and wait for you!\p"
+	.string "I've been training with my POKéMON\n"
+	.string "every dawn and every dusk…$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_LetMeSeeYourTalent:
-	.string "Let me see your talent in\n"
-	.string "its entirety…$"
+	.string "Show me everything you've got,\n"
+	.string "{PLAYER}!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_AnabelTalentShallBeRecognized:
-	.string "ANABEL: Fufufu, nicely done…\p"
-	.string "Your FRONTIER PASS, please…\n"
-	.string "Your talent shall be recognized.$"
+	.string "WALLY: Whew… You really are\n"
+	.string "amazing, {PLAYER}!\p"
+	.string "Your FRONTIER PASS, please.\n"
+	.string "You've earned this!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_ReceivedAbilitySymbol:
 	.string "The Ability Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_UntilNextTime:
-	.string "… … … … … …\p"
-	.string "You have confidence in your POKéMON\n"
-	.string "battling talent, don't you?\p"
-	.string "I urge you to keep battling and\n"
-	.string "keep on winning.\p"
-	.string "I will be waiting for you.\n"
-	.string "Until the next time we meet…$"
+	.string "You know, back in PETALBURG,\n"
+	.string "I never dreamed I'd stand here.\p"
+	.string "Keep climbing and keep winning,\n"
+	.string "{PLAYER}!\p"
+	.string "Next time, I'll be even stronger.\n"
+	.string "I'll be waiting for you!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_AnabelYouCameBack:
-	.string "ANABEL: You really did come back to\n"
-	.string "see me…\p"
-	.string "… … … … … …\p"
-	.string "You've won straight matches to see me…\n"
-	.string "I won't have to hold back against you…\p"
-	.string "It's been too long now…\p"
-	.string "Too long since I've been able to battle\n"
-	.string "without thinking about anything…$"
+	.string "WALLY: You came all the way back\n"
+	.string "for another match, {PLAYER}!\p"
+	.string "All those straight wins just to\n"
+	.string "reach me again…\p"
+	.string "My heart's pounding, and not from\n"
+	.string "being sick--just pure excitement!\p"
+	.string "I won't hold back a single bit\n"
+	.string "this time!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_LetsBeginShallWe:
-	.string "Let's begin, shall we?$"
+	.string "Here I come, {PLAYER}!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_AnabelCongratsYourPassPlease:
-	.string "ANABEL: Fufu, congratulations…\n"
-	.string "Your FRONTIER PASS, please…$"
+	.string "WALLY: Haha… You beat me at my\n"
+	.string "very best! Your FRONTIER PASS!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_AbilitySymbolTookGoldenShine:
 	.string "The Ability Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain:
-	.string "That was fun…\p"
-	.string "I have never had a POKéMON battle\n"
-	.string "so enjoyable before…\p"
-	.string "I wish I could battle with you again…$"
+	.string "Thank you, {PLAYER}…\p"
+	.string "Being healthy enough to battle you\n"
+	.string "like this means everything to me.\p"
+	.string "Come back and challenge me anytime!$"
 

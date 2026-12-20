@@ -230,98 +230,85 @@ BattleFrontier_BattlePyramidTop_Text_PlayerConqueredPyramid:
 
 BattleFrontier_BattlePyramidTop_Text_ChiefBeatYouHere:
 	.string "It is a delight to see you here!\p"
-	.string "Unfortunately, you were second by\n"
-	.string "a mere fraction of time!\p"
-	.string "Our chief has already conquered\n"
-	.string "the PYRAMID ahead of you.\p"
-	.string "However, my young explorer…\n"
-	.string "You are a TRAINER!\p"
-	.string "Assert your power and take the glory\n"
-	.string "of the pinnacle from our chief!\p"
-	.string "Now, please! When you are ready,\n"
+	.string "Yet someone already stands upon the\n"
+	.string "summit ahead of you.\p"
+	.string "The SUNDIAL KEEPER awaits at the\n"
+	.string "pinnacle of the DREAM PYRAMID.\p"
+	.string "When you are ready, young explorer,\n"
 	.string "take one more step of courage!$"
 
 BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure:
-	.string "Young adventurer…\p"
-	.string "Wouldn't you agree that explorations\n"
-	.string "are the grandest of adventures?\p"
-	.string "Your own wits!\p"
-	.string "Your own strength!\p"
-	.string "Your own POKéMON!\p"
-	.string "And, above all, only your own courage\n"
-	.string "to lead you through unknown worlds…$"
+	.string "Waking child…\p"
+	.string "You climbed through shadow and dream\n"
+	.string "with only your own light to guide you.\p"
+	.string "Your own wits.\p"
+	.string "Your own courage.\p"
+	.string "Your own POKéMON.\p"
+	.string "Ages ago, I watched the First Sundial\n"
+	.string "keep day and night in balance…$"
 
 BattleFrontier_BattlePyramidTop_Text_ImPyramidKingBrandon:
-	.string "Aah, yes, indeed this life is grand!\n"
-	.string "Grand, it is! Eh?\p"
-	.string "I'm BRANDON!\p"
-	.string "I'm the PYRAMID KING, which means\n"
-	.string "I'm in charge here.\p"
-	.string "Most people call me the chief!\p"
-	.string "You coming here means you have\n"
-	.string "that much confidence in yourself,\l"
-	.string "am I right?\p"
-	.string "Hahahah!\n"
-	.string "This should be exciting!$"
+	.string "I am the SUNDIAL KEEPER.\p"
+	.string "Though my age has long passed, my\n"
+	.string "spirit watches over this DREAM PYRAMID.\p"
+	.string "You restored the turning of the sky,\n"
+	.string "and now you stand upon this summit.\p"
+	.string "Let us see if your resolve endures\n"
+	.string "when tested in battle!$"
 
 BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle:
-	.string "Now, then!\n"
-	.string "Bring your courage to our battle!$"
+	.string "Come, waking child!\n"
+	.string "Bring your courage to this summit!$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease:
-	.string "BRANDON: Hahahah! Grand it was!\n"
-	.string "Grand, yes, indeed!\p"
-	.string "Well done! You've earned recognition!\n"
-	.string "Your FRONTIER PASS, please!$"
+	.string "SUNDIAL KEEPER: Well done indeed.\p"
+	.string "Your light burns clear even at the\n"
+	.string "edge of dream and shadow.\p"
+	.string "Present your FRONTIER PASS.$"
 
 BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol:
 	.string "The Brave Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting:
-	.string "Young explorer!\n"
-	.string "I look forward to our next meeting!$"
+	.string "Waking child…\n"
+	.string "I shall await your return to the peak.$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned:
-	.string "BRANDON: …You've finally returned,\n"
-	.string "young explorer…\p"
-	.string "Your love of adventure seems to come\n"
-	.string "deep from within your heart…\p"
-	.string "Yes… You are exactly as I was in\n"
-	.string "my own youth…\p"
-	.string "… … …Ah…\p"
-	.string "The passionate!\p"
-	.string "The dangerous!\p"
-	.string "The desperate!\p"
-	.string "Those days of death-defying,\n"
-	.string "life-affirming adventures are back…$"
+	.string "SUNDIAL KEEPER: …You have climbed\n"
+	.string "the DREAM PYRAMID once more.\p"
+	.string "Not out of duty, nor out of fear,\n"
+	.string "but for the sheer joy of the climb.\p"
+	.string "That is the spirit that first kept\n"
+	.string "the sundial turning.\p"
+	.string "The shadow lengthens…\n"
+	.string "The hour strikes…$"
 
 BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter:
 	.string "Now, then!\p"
-	.string "I sense my own courage is off\n"
-	.string "the meter!$"
+	.string "I shall meet you with the full weight\n"
+	.string "of the ancient sundial!$"
 
 BattleFrontier_BattlePyramidTop_Text_EverythingYouHave:
-	.string "Everything you have!\n"
-	.string "I'm braced for it all!$"
+	.string "Bring everything you have!\n"
+	.string "Let dawn and dusk bear witness!$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis:
-	.string "BRANDON: Hahahah!\n"
-	.string "Remarkable!\l"
-	.string "Yes, it's grand, indeed!\p"
-	.string "Young explorer!\p"
-	.string "You've bested me through and through!\n"
-	.string "Here! I want you to have this!$"
+	.string "SUNDIAL KEEPER: Magnificent…\p"
+	.string "You have surpassed even the memory\n"
+	.string "of the First Sundial.\p"
+	.string "Present your FRONTIER PASS.\n"
+	.string "You have earned its golden mark.$"
 
 BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine:
 	.string "The Brave Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattlePyramidTop_Text_FarewellForNow:
-	.string "Ah, yes! It just goes to show that\n"
-	.string "I have much to learn still!\p"
-	.string "May our paths cross again!\n"
-	.string "Farewell for now, young explorer!$"
+	.string "The turning of the world is in\n"
+	.string "good hands, waking child.\p"
+	.string "May your days be bright and your\n"
+	.string "nights peaceful. Farewell for now.$"
 
 BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady:
 	.string "Now, when you are ready, take courage\n"
