@@ -873,14 +873,26 @@
 #define TRAINER_MORPHA_SPIRE                860
 #define TRAINER_DAWSON_SPIRE                861
 #define TRAINER_BRAM_SPIRE                  862
-// Dreamwake: the dreamer in The Matron's Daughter (the last free trainer slot).
+// Dreamwake: the dreamer in The Matron's Daughter (the last vanilla trainer flag slot).
 #define TRAINER_DREAMER_CALLUM              863
+// Dreamwake: extra dreamers in the later dreams. Their defeated flags map to
+// FLAG_EXT_TRAINER_FLAGS_START (0x8E5..0x8EE) via GetTrainerFlagId so SYSTEM_FLAGS never shifts.
+#define TRAINER_DREAMER_SOLEN               864
+#define TRAINER_DREAMER_AMARA               865
+#define TRAINER_DREAMER_MARA                866
+#define TRAINER_DREAMER_THEO                867
+#define TRAINER_DREAMER_ALDEN               868
+#define TRAINER_DREAMER_IRENE               869
+#define TRAINER_DREAMER_LINDA               870
+#define TRAINER_DREAMER_ELIAS               871
+#define TRAINER_DREAMER_SELENE              872
+#define TRAINER_DREAMER_GARETH              873
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is no space for additional trainers before trainer flag space overflows
-//       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
-//       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+// NOTE: MAX_TRAINERS_COUNT_EMERALD stays 864 so TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860)
+//       do not shift. Trainers in [MAX_TRAINERS_COUNT_EMERALD, TRAINERS_COUNT_EMERALD) use
+//       FLAG_EXT_TRAINER_FLAGS_START (0x8E5..0x8EE).
 
-#define TRAINERS_COUNT_EMERALD     864
+#define TRAINERS_COUNT_EMERALD     874
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
@@ -890,6 +902,6 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
-#define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
+#define TRAINER_PARTNER(partner)           (TRAINERS_COUNT + partner)
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

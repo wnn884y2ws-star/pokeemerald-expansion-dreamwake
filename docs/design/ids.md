@@ -42,10 +42,19 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 ## Trainers
 
-- **Every trainer slot is used** (last new one: 863 CALLUM). A new battle must reuse a never-referenced
-  vanilla slot. Still free: Cindy_2 117, Amy&Liv_3 485, Gina&Mia_2 486 (only three left).
-  Already reused: 568, 173, 581, 462 (dreamers); RED, LEAF, BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER,
-  LUCAS_2, MIKE_1 (faction rematches). Grep `data/maps` and `src` before taking one, and list it here.
+- Vanilla trainer flag slots `0`–`863` are all used (`MAX_TRAINERS_COUNT_EMERALD` stays `864` so
+  `SYSTEM_FLAGS` never shifts). Three vanilla slots are still free: Cindy_2 `117`, Amy&Liv_3 `485`,
+  Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462` (dreamers); RED, LEAF,
+  BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
+- Extended trainer slots `864`–`873` (`TRAINERS_COUNT_EMERALD` = `874`) map to unused system flags
+  `FLAG_EXT_TRAINER_FLAGS_START`–`FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) via `GetTrainerFlagId()`
+  in `src/battle_setup.c`:
+  - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
+  - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
+  - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
+  - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
+  - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
+  Unused system flags `0x8EF`–`0x917` remain free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
 ## Object event palette tags (`include/constants/event_objects.h`)

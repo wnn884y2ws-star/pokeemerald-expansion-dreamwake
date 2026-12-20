@@ -10,6 +10,28 @@ DreamFirstSundial_EventScript_Dustin::
 	msgbox DreamFirstSundial_Text_DustinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+DreamFirstSundial_EventScript_Solen::
+	trainerbattle_single TRAINER_DREAMER_SOLEN, DreamFirstSundial_Text_SolenIntro, DreamFirstSundial_Text_SolenDefeat
+	msgbox DreamFirstSundial_Text_SolenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamFirstSundial_EventScript_Amara::
+	trainerbattle_single TRAINER_DREAMER_AMARA, DreamFirstSundial_Text_AmaraIntro, DreamFirstSundial_Text_AmaraDefeat
+	msgbox DreamFirstSundial_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamFirstSundial_EventScript_Memory1::
+	msgbox DreamFirstSundial_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamFirstSundial_EventScript_Memory2::
+	msgbox DreamFirstSundial_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamFirstSundial_EventScript_Memory3::
+	msgbox DreamFirstSundial_Text_Memory3, MSGBOX_SIGN
+	end
+
 DreamFirstSundial_EventScript_Keeper::
 	lock
 	faceplayer
@@ -78,6 +100,58 @@ DreamFirstSundial_Text_DustinPostBattle:
 	.string "See that clock over the door? It only\n"
 	.string "has one hand. It points at the sun,\l"
 	.string "even though there isn't one.$"
+
+DreamFirstSundial_Text_SolenIntro:
+	.string "I carved the first sundial's stones\n"
+	.string "in this city of hours.\p"
+	.string "Even asleep, my hands remember the\n"
+	.string "lines of dusk and dawn.$"
+
+DreamFirstSundial_Text_SolenDefeat:
+	.string "A sharp shadow… just like the old\n"
+	.string "noons we used to fear.$"
+
+DreamFirstSundial_Text_SolenPostBattle:
+	.string "Before the Long Sleep, our elders\n"
+	.string "built the Spire to still the sky.$"
+
+DreamFirstSundial_Text_AmaraIntro:
+	.string "We sang CIRCADRA into the Spire so\n"
+	.string "nobody would burn or freeze again.\p"
+	.string "I still hum that lullaby whenever\n"
+	.string "the sand grows quiet.$"
+
+DreamFirstSundial_Text_AmaraDefeat:
+	.string "Your voice broke my rhythm… Maybe\n"
+	.string "the morning song is louder now.$"
+
+DreamFirstSundial_Text_AmaraPostBattle:
+	.string "When the gnomon broke, we all laid\n"
+	.string "down beside it and forgot to wake.$"
+
+DreamFirstSundial_Text_Memory1:
+	.string "A cracked stone dial hums faintly\n"
+	.string "beneath the drifting sand.\p"
+	.string "This desert once held a proud city\n"
+	.string "that measured life by one shadow.\p"
+	.string "Its people feared endless glare\n"
+	.string "as much as endless night.$"
+
+DreamFirstSundial_Text_Memory2:
+	.string "A choir's echo lingers inside the\n"
+	.string "hollow face of the clock.\p"
+	.string "To stop the sky's wild swings, the\n"
+	.string "elders led CIRCADRA to the Spire.\p"
+	.string "They sang it between sun and moon\n"
+	.string "until the great serpent slept.$"
+
+DreamFirstSundial_Text_Memory3:
+	.string "A soft pillow rests near the stone\n"
+	.string "doorway, warm like sunset sand.\p"
+	.string "The moment the gnomon snapped, the\n"
+	.string "city fell asleep mid-sentence.\p"
+	.string "Its shadow never moved again, and\n"
+	.string "its keeper waited in the dunes.$"
 
 DreamFirstSundial_Text_KeeperWho:
 	.string "…A waking one. It has been a long\n"

@@ -1507,16 +1507,18 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
-#define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
-#define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
-#define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
-#define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
-#define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
-#define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
+// Dreamwake: extended trainer flags for trainers >= MAX_TRAINERS_COUNT (864..873).
+// Keeps TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860) unshifted so existing saves stay valid.
+#define FLAG_EXT_TRAINER_FLAGS_START                (SYSTEM_FLAGS + 0x85) // 0x8E5
+#define FLAG_EXT_TRAINER_0x8E6                      (SYSTEM_FLAGS + 0x86)
+#define FLAG_EXT_TRAINER_0x8E7                      (SYSTEM_FLAGS + 0x87)
+#define FLAG_EXT_TRAINER_0x8E8                      (SYSTEM_FLAGS + 0x88)
+#define FLAG_EXT_TRAINER_0x8E9                      (SYSTEM_FLAGS + 0x89)
+#define FLAG_EXT_TRAINER_0x8EA                      (SYSTEM_FLAGS + 0x8A)
+#define FLAG_EXT_TRAINER_0x8EB                      (SYSTEM_FLAGS + 0x8B)
+#define FLAG_EXT_TRAINER_0x8EC                      (SYSTEM_FLAGS + 0x8C)
+#define FLAG_EXT_TRAINER_0x8ED                      (SYSTEM_FLAGS + 0x8D)
+#define FLAG_EXT_TRAINER_0x8EE                      (SYSTEM_FLAGS + 0x8E)
 #define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
 #define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
 #define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag

@@ -2395,7 +2395,7 @@ static void ParseObjectEventScript(const u8 *script)
     sDebugMenuListData->data[0] = TRAINER_BATTLE_PARAM.opponentA;
     sDebugMenuListData->data[2] = TRAINER_BATTLE_PARAM.opponentB;
     if (gPartnerTrainerId)
-        sDebugMenuListData->data[4] = gPartnerTrainerId - MAX_TRAINERS_COUNT;
+        sDebugMenuListData->data[4] = gPartnerTrainerId - TRAINERS_COUNT;
     InitTrainerBattleParameter();
     gPartnerTrainerId = 0;
 }
@@ -2589,7 +2589,7 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
 
     if (rematchId == -1)
     {
-        FlagToggle(TRAINER_FLAGS_START + sDebugMenuListData->data[0]);
+        FlagToggle(GetTrainerFlagId(sDebugMenuListData->data[0]));
         return;
     }
 
