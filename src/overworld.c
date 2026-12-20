@@ -20,6 +20,7 @@
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_message_box.h"
+#include "field_move.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_special_scene.h"
@@ -1115,11 +1116,22 @@ bool32 Overworld_IsBikingAllowed(void)
 void SetDefaultFlashLevel(void)
 {
     if (!gMapHeader.cave)
+    {
         gSaveBlock1Ptr->flashLevel = 0;
+    }
     else if (FlagGet(FLAG_SYS_USE_FLASH))
+    {
         gSaveBlock1Ptr->flashLevel = 1;
+    }
+    else if (IsFieldMoveUnlocked(FIELD_MOVE_FLASH))
+    {
+        FlagSet(FLAG_SYS_USE_FLASH);
+        gSaveBlock1Ptr->flashLevel = 1;
+    }
     else
+    {
         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;
+    }
 }
 
 void SetFlashLevel(s32 flashLevel)

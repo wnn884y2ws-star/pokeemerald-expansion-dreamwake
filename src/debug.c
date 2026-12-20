@@ -405,6 +405,7 @@ extern const u8 Debug_EventScript_Dreamwake_FrontierBPShop[];
 extern const u8 Debug_EventScript_Dreamwake_FrontierTwists[];
 extern const u8 Debug_EventScript_Dreamwake_ExpAllTest[];
 extern const u8 Debug_EventScript_Dreamwake_OpeningIntro[];
+extern const u8 Debug_EventScript_Dreamwake_HmUnlockTest[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -724,6 +725,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Frontier twists"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierTwists },
     { COMPOUND_STRING("EXP All test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ExpAllTest },
     { COMPOUND_STRING("Opening intro test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_OpeningIntro },
+    { COMPOUND_STRING("HM unlock test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_HmUnlockTest },
     { NULL }
 };
 
