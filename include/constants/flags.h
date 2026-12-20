@@ -1601,10 +1601,10 @@
 #define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
 #define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
+#define FLAG_DAILY_DAWN_CHORUS_GIFT                 (DAILY_FLAGS_START + 0x1D) // Dreamwake: received Dawn Chorus Wing/berry today
+#define FLAG_DAILY_DOZECUB_SHRINE_BERRY             (DAILY_FLAGS_START + 0x1E) // Dreamwake: received Dozecub shrine morning berry today
+#define FLAG_DAILY_SPACE_CENTER_STARGAZING          (DAILY_FLAGS_START + 0x1F) // Dreamwake: received Space Center 2F stargazing gift tonight
+#define FLAG_DAILY_SUNDIAL_SPIRE_LIGHT              (DAILY_FLAGS_START + 0x20) // Dreamwake: received Sundial Spire noon/midnight stone today
 #define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
 #define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
 #define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag

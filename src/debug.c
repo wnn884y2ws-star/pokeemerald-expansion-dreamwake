@@ -393,6 +393,10 @@ extern const u8 Debug_EventScript_Dreamwake_SpireDoor[];
 extern const u8 Debug_EventScript_Dreamwake_MatronDream[];
 extern const u8 Debug_EventScript_Dreamwake_WakeSleepers[];
 extern const u8 Debug_EventScript_Dreamwake_SleepersWarp[];
+extern const u8 Debug_EventScript_Dreamwake_ClockMorning[];
+extern const u8 Debug_EventScript_Dreamwake_ClockEvening[];
+extern const u8 Debug_EventScript_Dreamwake_ClockMidnight[];
+extern const u8 Debug_EventScript_Dreamwake_DailyReset[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -696,7 +700,11 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Postgame legend"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 },
     { COMPOUND_STRING("Postgame Circadra"), DebugAction_ExecuteScript, Debug_EventScript_Script_5 },
     { COMPOUND_STRING("Dream Realm test"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
+    { COMPOUND_STRING("Clock to morning"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockMorning },
     { COMPOUND_STRING("Clock to noon"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
+    { COMPOUND_STRING("Clock to evening"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockEvening },
+    { COMPOUND_STRING("Clock to midnight"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_ClockMidnight },
+    { COMPOUND_STRING("Daily events reset"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DailyReset },
     { COMPOUND_STRING("Later dreams test"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
     { COMPOUND_STRING("Wake sleepers test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_WakeSleepers },

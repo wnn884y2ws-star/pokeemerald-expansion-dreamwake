@@ -401,6 +401,18 @@ Debug_EventScript_Dreamwake_GiveLucidLens::
 	giveitem ITEM_LUCID_LENS
 	return
 
+@ Dreamwake: set the clock to morning (7:00 AM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockMorning::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 7
+	msgbox Debug_Text_Dreamwake_ClockMorning, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockMorning:
+	.string "The clock is now set to 7:00 AM\n"
+	.string "(morning).$"
+
 @ Dreamwake: set the clock to noon, to check the Lucid Lens's daytime message
 @ or daytime wild Pokémon. Takes effect on the next map change.
 Debug_EventScript_Script_7::
@@ -412,6 +424,114 @@ Debug_EventScript_Script_7::
 
 Debug_Text_Dreamwake_ClockNoon:
 	.string "The clock is now set to 12:00 noon.$"
+
+@ Dreamwake: set the clock to evening (7:00 PM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockEvening::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 19
+	msgbox Debug_Text_Dreamwake_ClockEvening, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockEvening:
+	.string "The clock is now set to 7:00 PM\n"
+	.string "(evening).$"
+
+@ Dreamwake: set the clock to midnight (12:00 AM). Takes effect on the next map change.
+Debug_EventScript_Dreamwake_ClockMidnight::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 0
+	msgbox Debug_Text_Dreamwake_ClockMidnight, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_ClockMidnight:
+	.string "The clock is now set to 12:00 AM\n"
+	.string "(midnight).$"
+
+@ Dreamwake: reset all Task 05 daily event flags and pick a time of day to test.
+Debug_EventScript_Dreamwake_DailyReset::
+	lockall
+	clearflag FLAG_DAILY_DAWN_CHORUS_GIFT
+	clearflag FLAG_DAILY_DOZECUB_SHRINE_BERRY
+	clearflag FLAG_DAILY_SPACE_CENTER_STARGAZING
+	clearflag FLAG_DAILY_SUNDIAL_SPIRE_LIGHT
+	dynmultipush Debug_Text_Dreamwake_DailyMorning, 0
+	dynmultipush Debug_Text_Dreamwake_DailyNoon, 1
+	dynmultipush Debug_Text_Dreamwake_DailyEvening, 2
+	dynmultipush Debug_Text_Dreamwake_DailyMidnight, 3
+	dynmultipush Debug_Text_Dreamwake_DailyKeepTime, 4
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_DailyResetMorning
+	case 1, Debug_EventScript_Dreamwake_DailyResetNoon
+	case 2, Debug_EventScript_Dreamwake_DailyResetEvening
+	case 3, Debug_EventScript_Dreamwake_DailyResetMidnight
+	msgbox Debug_Text_Dreamwake_DailyFlagsCleared, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetMorning::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 7
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedMorning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetNoon::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 12
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedNoon, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetEvening::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 19
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedEvening, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DailyResetMidnight::
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 0
+	msgbox Debug_Text_Dreamwake_DailyFlagsClearedMidnight, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_DailyMorning:
+	.string "Morning (7:00 AM)$"
+
+Debug_Text_Dreamwake_DailyNoon:
+	.string "Noon (12:00 PM)$"
+
+Debug_Text_Dreamwake_DailyEvening:
+	.string "Evening (7:00 PM)$"
+
+Debug_Text_Dreamwake_DailyMidnight:
+	.string "Midnight (12:00 AM)$"
+
+Debug_Text_Dreamwake_DailyKeepTime:
+	.string "Reset flags only$"
+
+Debug_Text_Dreamwake_DailyFlagsCleared:
+	.string "Daily event flags cleared!$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedMorning:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 7:00 AM (morning).$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedNoon:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 12:00 noon.$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedEvening:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 7:00 PM (evening).$"
+
+Debug_Text_Dreamwake_DailyFlagsClearedMidnight:
+	.string "Daily event flags cleared!\n"
+	.string "Clock set to 12:00 AM (midnight).$"
 
 @ Dreamwake: test the four later dreams. Gives the Lens, badges 1-6 and a Lv45 team,
 @ resets every later dream, sets the clock to 10 PM and asks which rift to warp to.

@@ -11,8 +11,13 @@ enum BrokenCycle
     BROKEN_CYCLE_TWILIGHT, // Somnyx runs wild (you caught Vigilion): endless night
 };
 
+#include "script.h"
+
 enum BrokenCycle GetBrokenCycle(void);
 bool32 IsOnSundialSpire(void);
+void Script_GetBrokenCycle(struct ScriptContext *ctx);
+void Script_GetClockHour(struct ScriptContext *ctx);
+void Script_GetClockDayParity(struct ScriptContext *ctx);
 extern const struct BlendSettings gEndlessDaylightBlend;
 extern const struct BlendSettings gEndlessTwilightBlend;
 
