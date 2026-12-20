@@ -573,8 +573,10 @@ Dreamwake_EventScript_PacifidlogEveningTide::
 	faceplayer
 	callnative Script_GetBrokenCycle
 	goto_if_ne VAR_RESULT, 0, Dreamwake_EventScript_EveningTideCycleBroken
-	gettimeofday
-	goto_if_ne VAR_0x8000, TIME_EVENING, Dreamwake_EventScript_EveningTideWrongTime
+	@ 6 PM to 9:59 PM, same as the night market ("evening" alone is only one hour).
+	callnative Script_GetClockHour
+	goto_if_lt VAR_RESULT, 18, Dreamwake_EventScript_EveningTideWrongTime
+	goto_if_ge VAR_RESULT, 22, Dreamwake_EventScript_EveningTideWrongTime
 	msgbox Dreamwake_Text_EveningTideTip, MSGBOX_DEFAULT
 	release
 	end
@@ -597,14 +599,14 @@ Dreamwake_Text_EveningTideTip:
 	.string "settle down just enough for rare\l"
 	.string "POKéMON to rise near the surface.\p"
 	.string "Old anglers swear it's the finest\n"
-	.string "hour to cast a line out west.$"
+	.string "time to cast a line out west.$"
 
 Dreamwake_Text_EveningTideWrongTime:
 	.string "The currents between PACIFIDLOG and\n"
 	.string "ROUTE 132 run wild most of the day.\p"
-	.string "Come stand on this dock in the\n"
-	.string "evening if you want to see the\l"
-	.string "evening tide calm down.$"
+	.string "Come stand on this dock between\n"
+	.string "6 and 10 in the evening to see\l"
+	.string "the evening tide calm down.$"
 
 Dreamwake_Text_EveningTideCycleBroken:
 	.string "The tide's all out of sorts while\n"
