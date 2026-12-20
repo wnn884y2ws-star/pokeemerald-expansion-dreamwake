@@ -31,6 +31,14 @@ static const enum Item sFrontierExchangeCorner_Vitamins[] =
     ITEM_ZINC,
     ITEM_CARBOS,
     ITEM_HP_UP,
+    ITEM_ADAMANT_MINT,
+    ITEM_JOLLY_MINT,
+    ITEM_MODEST_MINT,
+    ITEM_TIMID_MINT,
+    ITEM_BOLD_MINT,
+    ITEM_IMPISH_MINT,
+    ITEM_CALM_MINT,
+    ITEM_CAREFUL_MINT,
     ITEM_LIST_END
 };
 
@@ -45,6 +53,10 @@ static const enum Item sFrontierExchangeCorner_HoldItems[] =
     ITEM_KINGS_ROCK,
     ITEM_FOCUS_BAND,
     ITEM_SCOPE_LENS,
+    ITEM_DREAM_BALL,
+    ITEM_BOTTLE_CAP,
+    ITEM_GOLD_BOTTLE_CAP,
+    ITEM_ABILITY_PATCH,
     ITEM_LIST_END
 };
 
@@ -81,6 +93,14 @@ static const u8 *const sFrontierExchangeCorner_VitaminsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_ZincDesc,
     BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc,
     BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_AdamantMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_JollyMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_ModestMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_TimidMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_BoldMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_ImpishMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_CalmMintDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_CarefulMintDesc,
     gText_Exit
 };
 
@@ -95,5 +115,9 @@ static const u8 *const sFrontierExchangeCorner_HoldItemsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc,
     BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc,
     BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_DreamBallDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc,
     gText_Exit
 };

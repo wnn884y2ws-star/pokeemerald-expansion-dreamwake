@@ -400,6 +400,7 @@ extern const u8 Debug_EventScript_Dreamwake_ClockMidnight[];
 extern const u8 Debug_EventScript_Dreamwake_DailyReset[];
 extern const u8 Debug_EventScript_Dreamwake_BedTest[];
 extern const u8 Debug_EventScript_Dreamwake_FrontierBrains[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierBPShop[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -714,6 +715,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Sleepers warp"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_SleepersWarp },
     { COMPOUND_STRING("Bed sleep test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_BedTest },
     { COMPOUND_STRING("Frontier Brains"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBrains },
+    { COMPOUND_STRING("Frontier BP shop"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBPShop },
     { NULL }
 };
 
