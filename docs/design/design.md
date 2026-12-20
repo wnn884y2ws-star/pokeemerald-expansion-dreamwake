@@ -477,7 +477,7 @@ Hoenn should feel different at dawn, by day, at dusk and at night, since the who
 | Night shift nurse | Every Pokémon Center | Night | A Nocturse helps the nurse; flavour only, with a line about the Long Sleep ward |
 | Sundial Spire light | Sundial Spire top (postgame) | Noon and midnight | The sundial shines; at noon Circadra’s Day echo, at midnight its Night echo, gives a Sun or Moon Stone once a day |
 | Faction patrols | Towns near each base | Lullaby at night, Dawnwatch in the morning | Reformed members with new lines after the Elite Four; coordinate with the faction rematch thread so no one battles twice |
-| Evening tide | Pacifidlog and Route 132 | Evening | Better fishing odds and a rare evening-only Feebas tile |
+| Evening tide | Pacifidlog and Route 132 | 6–10 PM | Better fishing odds and a rare evening-only Feebas tile |
 
 **Sleep until a time.** Your bed at home (and the Lullaby clinic bed postgame) could offer “Sleep until morning / day / evening / night”. It moves an in-game clock offset rather than the Mac’s clock, so players on mGBA can reach night events without waiting. This fits the sleep theme, but it also makes night events easy to farm.
 
