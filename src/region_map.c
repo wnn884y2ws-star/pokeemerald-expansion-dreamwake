@@ -1942,7 +1942,9 @@ bool32 IsEventIslandMapSecId(mapsec_u8_t mapSecId)
     return FALSE;
 }
 
-void CB2_OpenFlyMap(void)
+EWRAM_DATA bool8 gFlyFromStartMenu = FALSE;
+
+static void OpenFlyMapInternal(void)
 {
     switch (gMain.state)
     {
@@ -2032,6 +2034,20 @@ void CB2_OpenFlyMap(void)
         gMain.state++;
         break;
     }
+}
+
+void CB2_OpenFlyMap(void)
+{
+    if (gMain.state == 0)
+        gFlyFromStartMenu = FALSE;
+    OpenFlyMapInternal();
+}
+
+void CB2_OpenFlyMapFromStartMenu(void)
+{
+    if (gMain.state == 0)
+        gFlyFromStartMenu = TRUE;
+    OpenFlyMapInternal();
 }
 
 static void VBlankCB_FlyMap(void)
@@ -2490,7 +2506,15 @@ static void CB_ExitFlyMap(void)
             }
             else
             {
-                SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
+                if (gFlyFromStartMenu)
+                {
+                    gFlyFromStartMenu = FALSE;
+                    SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+                }
+                else
+                {
+                    SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
+                }
             }
             TRY_FREE_AND_SET_NULL(sFlyMap);
             FreeAllWindowBuffers();

@@ -3,9 +3,12 @@
 #include "field_move.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "item.h"
 #include "party_menu.h"
+#include "pokemon.h"
 #include "strings.h"
 #include "constants/field_move.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 
@@ -21,7 +24,57 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
 
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
+    enum Item hmItem = GetTMHMItemIdFromMoveId(gFieldMoveInfo[fieldMove].moveID);
+    if (hmItem != ITEM_NONE && !CheckBagHasItem(hmItem, 1))
+        return FALSE;
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
+}
+
+static bool32 SpeciesCanLearnFieldMove(enum Species species, enum Move move)
+{
+    const struct LevelUpMove *learnset;
+
+    if (CanLearnTeachableMove(species, move))
+        return TRUE;
+
+    learnset = GetSpeciesLevelUpLearnset(species);
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].move == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+u32 GetFieldMoveMonSlot(enum FieldMove fieldMove)
+{
+    enum Move move = FieldMove_GetMoveId(fieldMove);
+
+    for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE)
+            break;
+        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG)
+         && MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move))
+            return i;
+    }
+
+    if (gFieldMoveInfo[fieldMove].unlockType == BADGE_UNLOCK && IsFieldMoveUnlocked(fieldMove))
+    {
+        for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+        {
+            enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+            if (species == SPECIES_NONE)
+                break;
+            if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG)
+             && SpeciesCanLearnFieldMove(species, move))
+                return i;
+        }
+        return FIELD_MOVE_NO_MON;
+    }
+
+    return PARTY_SIZE;
 }
 
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =

@@ -1045,6 +1045,76 @@ Debug_Text_Dreamwake_ExpAllReady:
 	.string "Battle a wild POKéMON, then toggle\l"
 	.string "it off in your BAG to compare EXP.$"
 
+@ Dreamwake: give all 8 HMs, all 8 badges, key Fly flags, and warp next to a cuttable tree on Route 116.
+Debug_EventScript_Dreamwake_HmUnlockTest::
+	checkitem ITEM_HM01
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM01
+	checkitem ITEM_HM02
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM02
+	checkitem ITEM_HM03
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM03
+	checkitem ITEM_HM04
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM04
+	checkitem ITEM_HM05
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM05
+	checkitem ITEM_HM06
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM06
+	checkitem ITEM_HM07
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM07
+	checkitem ITEM_HM08
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveHM08
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	setflag FLAG_VISITED_RUSTBORO_CITY
+	setflag FLAG_VISITED_DEWFORD_TOWN
+	setflag FLAG_VISITED_MAUVILLE_CITY
+	setflag FLAG_VISITED_LAVARIDGE_TOWN
+	setflag FLAG_VISITED_MOSSDEEP_CITY
+	setflag FLAG_VISITED_SOOTOPOLIS_CITY
+	setflag FLAG_VISITED_EVER_GRANDE_CITY
+	warp MAP_ROUTE116, 24, 10
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveHM01::
+	additem ITEM_HM01
+	return
+
+Debug_EventScript_Dreamwake_GiveHM02::
+	additem ITEM_HM02
+	return
+
+Debug_EventScript_Dreamwake_GiveHM03::
+	additem ITEM_HM03
+	return
+
+Debug_EventScript_Dreamwake_GiveHM04::
+	additem ITEM_HM04
+	return
+
+Debug_EventScript_Dreamwake_GiveHM05::
+	additem ITEM_HM05
+	return
+
+Debug_EventScript_Dreamwake_GiveHM06::
+	additem ITEM_HM06
+	return
+
+Debug_EventScript_Dreamwake_GiveHM07::
+	additem ITEM_HM07
+	return
+
+Debug_EventScript_Dreamwake_GiveHM08::
+	additem ITEM_HM08
+	return
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE

@@ -39,7 +39,10 @@ bool8 FldEff_UseStrength(void)
     u8 taskId = CreateFieldMoveTask();
     gTasks[taskId].data[8] = (u32)StartStrengthFieldEffect >> 16;
     gTasks[taskId].data[9] = (u32)StartStrengthFieldEffect;
-    GetMonNickname(&gParties[B_TRAINER_PLAYER][gFieldEffectArguments[0]], gStringVar1);
+    if (gFieldEffectArguments[0] < PARTY_SIZE)
+        GetMonNickname(&gParties[B_TRAINER_PLAYER][gFieldEffectArguments[0]], gStringVar1);
+    else
+        StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
     return FALSE;
 }
 

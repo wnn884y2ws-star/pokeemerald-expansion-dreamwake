@@ -7,6 +7,7 @@
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
+#include "field_move.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
@@ -25,6 +26,7 @@
 #include "party_menu.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "region_map.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -1529,9 +1531,17 @@ static void Task_UseFly(u8 taskId)
             if (!IsWeatherNotFadingIn())
                 return;
 
-            gFieldEffectArguments[0] = GetCursorSelectionMonId();
-            if ((int)gFieldEffectArguments[0] > PARTY_SIZE - 1)
-                gFieldEffectArguments[0] = 0;
+            if (gFlyFromStartMenu)
+            {
+                gFlyFromStartMenu = FALSE;
+                gFieldEffectArguments[0] = GetFieldMoveMonSlot(FIELD_MOVE_FLY);
+            }
+            else
+            {
+                gFieldEffectArguments[0] = GetCursorSelectionMonId();
+                if ((int)gFieldEffectArguments[0] > PARTY_SIZE - 1)
+                    gFieldEffectArguments[0] = 0;
+            }
 
             FieldEffectStart(FLDEFF_USE_FLY);
             fieldEffectStarted = TRUE;
@@ -2938,7 +2948,13 @@ bool8 FldEff_FieldMoveShowMonInit(void)
 {
     struct Pokemon *pokemon;
     bool32 noDucking = gFieldEffectArguments[0] & SHOW_MON_CRY_NO_DUCKING;
-    pokemon = &gParties[B_TRAINER_PLAYER][(u8)gFieldEffectArguments[0]];
+    u8 monId = (u8)gFieldEffectArguments[0];
+    if (monId >= PARTY_SIZE)
+    {
+        FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+        return FALSE;
+    }
+    pokemon = &gParties[B_TRAINER_PLAYER][monId];
     gFieldEffectArguments[0] = GetMonData(pokemon, MON_DATA_SPECIES);
     gFieldEffectArguments[1] = GetMonData(pokemon, MON_DATA_IS_SHINY);
     gFieldEffectArguments[2] = GetMonData(pokemon, MON_DATA_PERSONALITY);

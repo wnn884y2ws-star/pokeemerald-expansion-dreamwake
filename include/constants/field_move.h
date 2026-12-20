@@ -23,5 +23,8 @@ enum FieldMove
     FIELD_MOVES_COUNT
 };
 
+// Sentinel party slot when a field move is unlocked and used without any
+// party Pokémon knowing or being able to learn the move.
+#define FIELD_MOVE_NO_MON 0xFF
 
 #endif //GUARD_CONSTANTS_FIELD_MOVE_H

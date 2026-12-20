@@ -211,7 +211,7 @@ static enum Item GetRockSmashRandomItem(void)
         if (randomIndex < sRockSmashTables[itemTable].size - 1)
         {
             u32 partySlot = VarGet(VAR_0x8006);
-            if (DoesRockSmashUserHaveIncreasedItemRarity(partySlot))// Check for serene grace and super luck's impact on a weighted table.
+            if (partySlot < PARTY_SIZE && DoesRockSmashUserHaveIncreasedItemRarity(partySlot))// Check for serene grace and super luck's impact on a weighted table.
                 randomIndex++;
         }
     }
