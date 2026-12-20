@@ -507,6 +507,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
+	call LittlerootTown_ProfessorBirchsLab_EventScript_GiveExpAll
 	closemessage
 	applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
 	waitmovement 0
@@ -548,6 +549,13 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	special SetUnlockedPokedexFlags
 	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
 	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveExpAll::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeThisExpAll, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_SHARE
+	setflag FLAG_EXP_ALL_ON
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainExpAll, MSGBOX_DEFAULT
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait::
@@ -753,6 +761,20 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "and records its data in the POKéDEX,\l"
 	.string "why, {RIVAL} looks for me while I'm out\l"
 	.string "doing fieldwork, and shows me.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TakeThisExpAll:
+	.string "PROF. BIRCH: Oh, and take this\n"
+	.string "EXP. ALL with you, too.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ExplainExpAll:
+	.string "PROF. BIRCH: While it's switched on,\n"
+	.string "it shares EXP with your whole team.\p"
+	.string "The POKéMON that battle get full\n"
+	.string "EXP, and the rest get half.\p"
+	.string "If you'd rather train the old way,\n"
+	.string "you can switch it off in your BAG.\p"
+	.string "It starts switched on, so you're\n"
+	.string "all set!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "PROF. BIRCH: Countless POKéMON\n"
