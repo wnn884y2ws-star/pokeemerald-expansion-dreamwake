@@ -200,7 +200,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 20
+#define DEBUG_MAX_MENU_ITEMS 40 // Dreamwake: Scripts… grew past 20 entries
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -728,6 +728,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("HM unlock test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_HmUnlockTest },
     { NULL }
 };
+// Dreamwake: fails the build if Scripts… outgrows the debug menu list buffers.
+STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsMenuFits);
 
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {
@@ -964,7 +966,8 @@ static bool32 IsSubMenuAction(const void *action)
 static u32 Debug_GenerateListBasicMenu(const struct DebugMenuOption *items)
 {
     u32 totalItems = 0;
-    for (u32 i = 0; items[i].text != NULL; i++)
+    // Dreamwake: never write past the list buffers, even if a menu grows too long.
+    for (u32 i = 0; items[i].text != NULL && i < DEBUG_MAX_MENU_ITEMS; i++)
     {
         sDebugMenuListData->listItems[i].id = i;
         StringExpandPlaceholders(gStringVar4, items[i].text);
