@@ -943,6 +943,33 @@ Debug_Text_Dreamwake_LanternPike:
 Debug_Text_Dreamwake_DreamPyramid:
 	.string "Dream Pyramid$"
 
+@ Dreamwake: give EXP. ALL (if missing), turn it on, and add a mixed low-level party
+@ so the battle EXP split can be checked in one wild battle.
+Debug_EventScript_Dreamwake_ExpAllTest::
+	checkitem ITEM_EXP_SHARE
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveExpAll
+	setflag FLAG_EXP_ALL_ON
+	getpartysize
+	call_if_lt VAR_RESULT, 4, Debug_EventScript_Dreamwake_ExpAllTeam
+	msgbox Debug_Text_Dreamwake_ExpAllReady, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveExpAll::
+	giveitem ITEM_EXP_SHARE
+	return
+
+Debug_EventScript_Dreamwake_ExpAllTeam::
+	givemon SPECIES_ZIGZAGOON, 8
+	givemon SPECIES_POOCHYENA, 6
+	givemon SPECIES_TAILLOW, 4
+	return
+
+Debug_Text_Dreamwake_ExpAllReady:
+	.string "EXP. ALL is ON with a mixed team.\n"
+	.string "Battle a wild POKéMON, then toggle\l"
+	.string "it off in your BAG to compare EXP.$"
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE

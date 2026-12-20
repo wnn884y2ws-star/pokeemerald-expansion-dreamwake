@@ -12,9 +12,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_RECEIVED_MIRA_CLEANSE_TAG`, `FLAG_RECEIVED_MIRA_EGG`, `FLAG_SLEEPER_KEEPER_SETTLED`,
   `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
   `FLAG_SLEEPER_LILYCOVE_AWAKE`).
+- `0x40`: `FLAG_EXP_ALL_ON` (Gen 6+ EXP. ALL Key Item toggle).
 - Dream entrance Dream Ball gifts: `0x41`-`0x45` (`FLAG_DREAM_BALLS_WOODS`, `_SUNDIAL`, `_WARD`, `_SAINT`,
-  `_FIELDS`). Reserved: `0x40` for EXP. ALL, `0x48`-`0x4C` for Task 03.
-- **Next free normal flags: `0x3B` onward** (`FLAG_UNUSED_0x03B`, `0x03C`, `0x03D`, ...). Rename the
+  `_FIELDS`). Reserved for Task 03: `0x48`-`0x4C`.
+- **Next free normal flags: `0x3B`-`0x3F`, `0x46`-`0x47`, `0x4D` onward** (`FLAG_UNUSED_0x03B`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -54,4 +55,4 @@ Always double-check with `grep` before using one. Last checked against `master` 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm test,
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Bed sleep test, Frontier Brains, Frontier BP shop, Frontier
-twists. Add one entry per new feature so it can be tested without replaying the game.
+twists, EXP All test. Add one entry per new feature so it can be tested without replaying the game.

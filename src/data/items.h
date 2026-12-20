@@ -9904,13 +9904,13 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_EXP_SHARE] =
     {
-        .name = ITEM_NAME("Exp. Share"),
+        .name = ITEM_NAME("Exp. All"),
         .holdEffect = HOLD_EFFECT_EXP_SHARE,
     #if I_EXP_SHARE_ITEM >= GEN_6
         .description = COMPOUND_STRING(
-            "This device allows\n"
-            "all party members\n"
-            "to share in Exp."),
+            "Shares Exp. with\n"
+            "the whole team.\n"
+            "Toggle on or off."),
         .price = 0,
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
