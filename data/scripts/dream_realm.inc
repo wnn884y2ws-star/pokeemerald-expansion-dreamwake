@@ -250,6 +250,7 @@ DreamRealm_EventScript_DreamBallsWhisperingWoods::
 	msgbox DreamRealm_Text_DreamBallsFirst, MSGBOX_DEFAULT
 	giveitem ITEM_DREAM_BALL, 5
 	msgbox DreamRealm_Text_DreamBallsTip, MSGBOX_DEFAULT
+	msgbox DreamRealm_Text_MemoriesTip, MSGBOX_DEFAULT
 	closemessage
 	return
 
@@ -282,6 +283,11 @@ DreamRealm_Text_DreamBallsFirst:
 DreamRealm_Text_DreamBallsTip:
 	.string "DREAM BALLS work best on POKéMON\n"
 	.string "that are fast asleep.$"
+
+DreamRealm_Text_MemoriesTip:
+	.string "Some of the clocks and pillows\n"
+	.string "drifting here hold memories.\p"
+	.string "Press A beside one to look closer.$"
 
 DreamRealm_Text_DreamBallsAgain:
 	.string "A few DREAM BALLS drift out of\n"
