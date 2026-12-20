@@ -1146,10 +1146,19 @@ Debug_EventScript_Dreamwake_HmUnlockTest::
 	setflag FLAG_VISITED_MOSSDEEP_CITY
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
 	setflag FLAG_VISITED_EVER_GRANDE_CITY
+	@ Smashing a Rusturf Tunnel rock plays Wanda's reunion scene, which needs her boyfriend in the
+	@ tunnel. The story places them at Devon Corp 3F, so do that here if the tunnel isn't open yet.
+	call_if_unset FLAG_RUSTURF_TUNNEL_OPENED, Debug_EventScript_Dreamwake_RusturfReady
 	warp MAP_ROUTE116, 24, 10
 	waitstate
 	release
 	end
+
+Debug_EventScript_Dreamwake_RusturfReady::
+	setflag FLAG_HIDE_ROUTE_116_WANDAS_BOYFRIEND
+	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND
+	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDA
+	return
 
 Debug_EventScript_Dreamwake_GiveHM01::
 	additem ITEM_HM01
