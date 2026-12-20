@@ -72,12 +72,20 @@ DreamRealm_EventScript_EnterFieldsOfRest::
 	waitstate
 	end
 
-@ Postgame: only once Circadra is caught and night and day work again.
+@ Postgame (D1 default): only once Circadra is caught and every other sleeper is settled.
 DreamRealm_EventScript_EnterMatronsDaughter::
 	goto_if_unset FLAG_DEFEATED_RAYQUAZA, DreamRealm_EventScript_RiftTooDeep
+	goto_if_set FLAG_DREAM_MATRON_COMPLETE, DreamRealm_EventScript_EnterMatronsDaughterOpen
+	goto_if_lt VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_BEFORE_WILLA, DreamRealm_EventScript_WillaTooDeep
+DreamRealm_EventScript_EnterMatronsDaughterOpen::
 	call DreamRealm_EventScript_StepIn
 	warp MAP_DREAM_MATRONS_DAUGHTER, 11, 9
 	waitstate
+	end
+
+DreamRealm_EventScript_WillaTooDeep::
+	msgbox DreamRealm_Text_WillaTooDeep, MSGBOX_DEFAULT
+	releaseall
 	end
 
 DreamRealm_EventScript_RiftTooDeep::
@@ -198,6 +206,15 @@ DreamRealm_Text_RiftTooDeep:
 	.string "But this dream is too deep. It pushes\n"
 	.string "you back like a strong current.\p"
 	.string "Maybe once you're a stronger TRAINER.$"
+
+DreamRealm_Text_WillaTooDeep:
+	.string "Through the LUCID LENS, the air\n"
+	.string "ripples…\p"
+	.string "But WILLA's dream is still too deep.\n"
+	.string "The rest of the LONG SLEEP is\l"
+	.string "weighing it down.\p"
+	.string "Maybe once every other sleeper in\n"
+	.string "HOENN has found peace…$"
 
 DreamRealm_Text_RiftObject:
 	.string "The rift you came through hums softly.\n"

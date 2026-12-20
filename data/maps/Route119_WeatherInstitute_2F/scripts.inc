@@ -361,9 +361,14 @@ Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
 	.string "A good night's rest and a bright\n"
 	.string "morning. That's a blessing, really.$"
 
-@ Pokémon Dreamwake: DR. SORREL tracks woken sleepers, points you to the Long Sleep ward and counts your dream echoes.
+@ Pokémon Dreamwake: DR. SORREL tracks woken sleepers, plays the finale when all
+@ sleepers are settled, points you to the Long Sleep ward and counts your dream echoes.
 Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
-	call_if_set FLAG_DEFEATED_RAYQUAZA, Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount
+	goto_if_unset FLAG_DEFEATED_RAYQUAZA, Route119_WeatherInstitute_2F_EventScript_SorrelAfterSleepers
+	goto_if_set FLAG_SLEEPERS_FINALE_DONE, Route119_WeatherInstitute_2F_EventScript_SorrelPostFinale
+	goto_if_ge VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_TOTAL, Route119_WeatherInstitute_2F_EventScript_SorrelFinale
+	call Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount
+Route119_WeatherInstitute_2F_EventScript_SorrelAfterSleepers::
 	goto_if_unset FLAG_RECEIVED_LUCID_LENS, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
 	goto_if_unset FLAG_CAUGHT_WARD_BANDWISP, Route119_WeatherInstitute_2F_EventScript_SorrelWardHint
 	goto_if_set FLAG_RECEIVED_DREAM_ECHO_REWARD, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
@@ -371,6 +376,117 @@ Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
 	goto_if_eq VAR_RESULT, 20, Route119_WeatherInstitute_2F_EventScript_SorrelEchoReward
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox Route119_WeatherInstitute_2F_Text_SorrelEchoCount, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_SorrelFinale::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelFinale, MSGBOX_DEFAULT
+	setflag FLAG_SLEEPERS_FINALE_DONE
+	goto Route119_WeatherInstitute_2F_EventScript_SorrelOfferDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_SorrelPostFinale::
+	goto_if_unset FLAG_RECEIVED_DREAM_FORM_EGG, Route119_WeatherInstitute_2F_EventScript_SorrelOfferDreamEgg
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelAfterFinale, MSGBOX_DEFAULT
+	goto Route119_WeatherInstitute_2F_EventScript_SorrelAfterSleepers
+
+Route119_WeatherInstitute_2F_EventScript_SorrelOfferDreamEgg::
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8004, DREAM_FORM_LINE_SLAKOTH
+	callnative DreamRealm_HasCaughtDreamLine
+	call_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_2F_EventScript_PushSlakoth
+	setvar VAR_0x8004, DREAM_FORM_LINE_WHISMUR
+	callnative DreamRealm_HasCaughtDreamLine
+	call_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_2F_EventScript_PushWhismur
+	setvar VAR_0x8004, DREAM_FORM_LINE_BALTOY
+	callnative DreamRealm_HasCaughtDreamLine
+	call_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_2F_EventScript_PushBaltoy
+	setvar VAR_0x8004, DREAM_FORM_LINE_CHINGLING
+	callnative DreamRealm_HasCaughtDreamLine
+	call_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_2F_EventScript_PushChingling
+	setvar VAR_0x8004, DREAM_FORM_LINE_MUNCHLAX
+	callnative DreamRealm_HasCaughtDreamLine
+	call_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_2F_EventScript_PushMunchlax
+	goto_if_eq VAR_0x8005, 0, Route119_WeatherInstitute_2F_EventScript_NoDreamLinesCaught
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggMaybeLater, DREAM_FORM_LINE_COUNT
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelPickDreamEgg, MSGBOX_DEFAULT
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case DREAM_FORM_LINE_SLAKOTH, Route119_WeatherInstitute_2F_EventScript_GiveSlakothEgg
+	case DREAM_FORM_LINE_WHISMUR, Route119_WeatherInstitute_2F_EventScript_GiveWhismurEgg
+	case DREAM_FORM_LINE_BALTOY, Route119_WeatherInstitute_2F_EventScript_GiveBaltoyEgg
+	case DREAM_FORM_LINE_CHINGLING, Route119_WeatherInstitute_2F_EventScript_GiveChinglingEgg
+	case DREAM_FORM_LINE_MUNCHLAX, Route119_WeatherInstitute_2F_EventScript_GiveMunchlaxEgg
+	goto Route119_WeatherInstitute_2F_EventScript_DeclineDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_PushSlakoth::
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggSlakoth, DREAM_FORM_LINE_SLAKOTH
+	addvar VAR_0x8005, 1
+	return
+
+Route119_WeatherInstitute_2F_EventScript_PushWhismur::
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggWhismur, DREAM_FORM_LINE_WHISMUR
+	addvar VAR_0x8005, 1
+	return
+
+Route119_WeatherInstitute_2F_EventScript_PushBaltoy::
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggBaltoy, DREAM_FORM_LINE_BALTOY
+	addvar VAR_0x8005, 1
+	return
+
+Route119_WeatherInstitute_2F_EventScript_PushChingling::
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggChingling, DREAM_FORM_LINE_CHINGLING
+	addvar VAR_0x8005, 1
+	return
+
+Route119_WeatherInstitute_2F_EventScript_PushMunchlax::
+	dynmultipush Route119_WeatherInstitute_2F_Text_EggMunchlax, DREAM_FORM_LINE_MUNCHLAX
+	addvar VAR_0x8005, 1
+	return
+
+Route119_WeatherInstitute_2F_EventScript_GiveSlakothEgg::
+	setvar VAR_0x8004, SPECIES_SLAKOTH_DREAM
+	goto Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_GiveWhismurEgg::
+	setvar VAR_0x8004, SPECIES_WHISMUR_DREAM
+	goto Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_GiveBaltoyEgg::
+	setvar VAR_0x8004, SPECIES_BALTOY_DREAM
+	goto Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_GiveChinglingEgg::
+	setvar VAR_0x8004, SPECIES_CHINGLING_DREAM
+	goto Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_GiveMunchlaxEgg::
+	setvar VAR_0x8004, SPECIES_MUNCHLAX_DREAM
+	goto Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg
+
+Route119_WeatherInstitute_2F_EventScript_GiveDreamEgg::
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Route119_WeatherInstitute_2F_EventScript_NoRoomForDreamEgg
+	setflag FLAG_RECEIVED_DREAM_FORM_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message Route119_WeatherInstitute_2F_Text_ReceivedDreamEgg
+	waitfanfare
+	giveegg VAR_0x8004
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelEggGiven, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_NoRoomForDreamEgg::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelNoRoomForEgg, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_NoDreamLinesCaught::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelNoDreamLinesCaught, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_2F_EventScript_DeclineDreamEgg::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelDeclineEgg, MSGBOX_DEFAULT
 	release
 	end
 
@@ -390,7 +506,13 @@ Route119_WeatherInstitute_2F_EventScript_SorrelEchoReward::
 
 Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount::
 	buffernumberstring STR_VAR_1, VAR_SLEEPERS_AWAKE
+	buffernumberstring STR_VAR_2, DREAM_SLEEPERS_TOTAL
 	msgbox Route119_WeatherInstitute_2F_Text_SorrelSleeperCount, MSGBOX_DEFAULT
+	call_if_eq VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_BEFORE_WILLA, Route119_WeatherInstitute_2F_EventScript_SorrelHintWilla
+	return
+
+Route119_WeatherInstitute_2F_EventScript_SorrelHintWilla::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelHintWilla, MSGBOX_DEFAULT
 	return
 
 Route119_WeatherInstitute_2F_EventScript_SorrelReturn:
@@ -399,9 +521,92 @@ Route119_WeatherInstitute_2F_EventScript_SorrelReturn:
 Route119_WeatherInstitute_2F_Text_SorrelSleeperCount:
 	.string "DR. SORREL: The LONG SLEEP is\n"
 	.string "lifting, one dreamer at a time.\p"
-	.string "Sleepers awake so far: {STR_VAR_1}.\n"
-	.string "Please keep helping them find the\l"
-	.string "way out of their dreams!$"
+	.string "Sleepers settled so far: {STR_VAR_1}\n"
+	.string "of {STR_VAR_2}. Please keep helping\l"
+	.string "them find peace!$"
+
+Route119_WeatherInstitute_2F_Text_SorrelHintWilla:
+	.string "DR. SORREL: Only WILLA at LETHE's\n"
+	.string "clinic remains!\p"
+	.string "Now that the other sleepers are\n"
+	.string "settled, her dream should finally\l"
+	.string "open to your LUCID LENS tonight.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelFinale:
+	.string "DR. SORREL: {PLAYER}… you did it!\n"
+	.string "Every single sleeper in HOENN has\l"
+	.string "woken up, or found peace at last.\p"
+	.string "Even WILLA is back with her mother\n"
+	.string "after ten long years!\p"
+	.string "Today, we're closing the LONG SLEEP\n"
+	.string "ward downstairs--for good.\p"
+	.string "It's reopening as a normal hospital\n"
+	.string "wing, where people come to heal and\l"
+	.string "go home to their families.\p"
+	.string "Some of the woken patients even\n"
+	.string "stopped by the first floor to\l"
+	.string "celebrate! Go say hello.\p"
+	.string "Before you go, I saved one last\n"
+	.string "thank-you from my research.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelAfterFinale:
+	.string "DR. SORREL: The ward downstairs is\n"
+	.string "now a normal hospital wing.\p"
+	.string "Ten years of research, and all it\n"
+	.string "needed was a TRAINER who knew how\l"
+	.string "to walk people home.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelPickDreamEgg:
+	.string "DR. SORREL: I found a rare DREAM\n"
+	.string "FORM EGG in the wake of the rifts.\p"
+	.string "Which caught line would you like\n"
+	.string "a DREAM FORM EGG from?$"
+
+Route119_WeatherInstitute_2F_Text_EggSlakoth:
+	.string "SLAKOTH (Dream)$"
+
+Route119_WeatherInstitute_2F_Text_EggWhismur:
+	.string "WHISMUR (Dream)$"
+
+Route119_WeatherInstitute_2F_Text_EggBaltoy:
+	.string "BALTOY (Dream)$"
+
+Route119_WeatherInstitute_2F_Text_EggChingling:
+	.string "CHINGLING (Dream)$"
+
+Route119_WeatherInstitute_2F_Text_EggMunchlax:
+	.string "MUNCHLAX (Dream)$"
+
+Route119_WeatherInstitute_2F_Text_EggMaybeLater:
+	.string "Maybe later$"
+
+Route119_WeatherInstitute_2F_Text_ReceivedDreamEgg:
+	.string "{PLAYER} received the DREAM FORM\n"
+	.string "EGG from DR. SORREL!$"
+
+Route119_WeatherInstitute_2F_Text_SorrelEggGiven:
+	.string "DR. SORREL: Take good care of that\n"
+	.string "EGG! It carries a gentle piece of\l"
+	.string "the DREAM REALM into the waking\l"
+	.string "world.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelNoRoomForEgg:
+	.string "DR. SORREL: Oh, your party is full!\n"
+	.string "Make room for one POKéMON and come\l"
+	.string "back for your DREAM FORM EGG.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelNoDreamLinesCaught:
+	.string "DR. SORREL: I'd love to give you a\n"
+	.string "DREAM FORM EGG from a line you've\l"
+	.string "caught: SLAKOTH, WHISMUR, BALTOY,\l"
+	.string "CHINGLING, or MUNCHLAX.\p"
+	.string "Catch any of them and come back--\n"
+	.string "I'll keep the EGG safe for you!$"
+
+Route119_WeatherInstitute_2F_Text_SorrelDeclineEgg:
+	.string "DR. SORREL: Take your time! Come\n"
+	.string "back whenever you're ready to pick\l"
+	.string "your DREAM FORM EGG.$"
 
 Route119_WeatherInstitute_2F_Text_SorrelWardHint:
 	.string "DR. SORREL: That LUCID LENS…\n"

@@ -208,10 +208,12 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenser::
 	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserGold
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserSilver
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserFirstIntroAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserFirstIntroEcho
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserSilver::
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_ProveBondAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_ProveBondEcho
 	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost
@@ -220,10 +222,12 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver::
 	palace_incrementstreak
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_PostSilverAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_PostSilverEcho
 	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceUp
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceDown
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_FrontierPassAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_FrontierPassEcho
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol
 	waitmessage
@@ -234,13 +238,15 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver::
 	applymovement LOCALID_PALACE_BATTLE_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_AwaitNextTimeAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_AwaitNextTimeEcho
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon
 
 BattleFrontier_BattlePalaceBattleRoom_EventScript_IntroSpenserGold::
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserGold
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldIntroAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldIntroEcho
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserGold::
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah, MSGBOX_DEFAULT
@@ -252,10 +258,12 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserGold::
 	palace_incrementstreak
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_PostGoldAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_PostGoldEcho
 	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceUp
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceDown
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldPassAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldPassEcho
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine
 	waitmessage
@@ -266,8 +274,81 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserGold::
 	applymovement LOCALID_PALACE_BATTLE_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldEndAwake
+	call_if_unset FLAG_SLEEPERS_FINALE_DONE, BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldEndEcho
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserFirstIntroAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserFirstIntroEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntroEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_ProveBondAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_ProveBondEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMonsEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_PostSilverAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_PostSilverEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattleEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_FrontierPassAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_FrontierPassEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPassEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_AwaitNextTimeAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_AwaitNextTimeEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTimeEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldIntroAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldIntroEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBackEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_PostGoldAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_PostGoldEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirableEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldPassAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldPassEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPassEcho, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldEndAwake::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_BattlePalaceBattleRoom_EventScript_GoldEndEcho::
+	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgainEcho, MSGBOX_DEFAULT
+	return
 
 BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle::
 	closemessage
@@ -499,18 +580,34 @@ BattleFrontier_BattlePalaceBattleRoom_Text_AnnounceArrivalOfSpenser:
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro:
 	.string "WILLA: Hi, {PLAYER}!\n"
-	.string "I'm so glad you came to see me!\p"
-	.string "While I was asleep for all those\n"
-	.string "years, POKéMON used to visit my\l"
-	.string "dreams and talk with me.\p"
-	.string "That's why I love the DREAM PALACE.\n"
-	.string "Here, we don't boss them around--\l"
-	.string "we trust them to choose.\p"
+	.string "I'm really here this time!\p"
+	.string "I still remember you walking me out\n"
+	.string "of my dream and all the way home.\p"
+	.string "While I was asleep, POKéMON used to\n"
+	.string "visit my dreams and talk with me.\l"
+	.string "That's why I love the DREAM PALACE.\p"
+	.string "Here, we don't boss them around--\n"
+	.string "we trust them to choose.\l"
 	.string "Mom says I'm a real TRAINER now!$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntroEcho:
+	.string "WILLA: Oh… hi, {PLAYER}!\n"
+	.string "Mama says I'm still asleep… but here\l"
+	.string "in the PALACE, I can still play!\p"
+	.string "When I dream, POKéMON come visit me\n"
+	.string "and talk with me.\p"
+	.string "Here, we don't boss them around--\n"
+	.string "we trust them to choose.\p"
+	.string "Even as a dream echo, I won't hold\n"
+	.string "back!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons:
 	.string "Let's see how well your POKéMON\n"
 	.string "trust you, {PLAYER}!$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMonsEcho:
+	.string "Let's play together, {PLAYER}!\n"
+	.string "Show me how your POKéMON trust you!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
 	.string "WILLA: Whoa…\p"
@@ -519,11 +616,24 @@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
 	.string "Um, where did I put the stamp…\n"
 	.string "Oh! Right!$"
 
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattleEcho:
+	.string "WILLA: Whoa…\p"
+	.string "Your POKéMON really care about you!\n"
+	.string "Even in a dream, I could feel it!\p"
+	.string "Um, I have a stamp right here…\n"
+	.string "Hold on…$"
+
 BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass:
 	.string "Hehe, Mom told me to sound serious\n"
 	.string "like a real PALACE MAVEN…\p"
 	.string "May I see your FRONTIER PASS,\n"
 	.string "please?$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPassEcho:
+	.string "Hehe, Mama's voice sounds far away,\n"
+	.string "like a lullaby…\p"
+	.string "May I stamp your FRONTIER PASS\n"
+	.string "before I drift off again?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol:
 	.string "The Spirits Symbol was embossed on\n"
@@ -535,13 +645,28 @@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime:
 	.string "Come back and play with us again\n"
 	.string "soon, okay?$"
 
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTimeEcho:
+	.string "WILLA: That was so much fun…\p"
+	.string "Maybe one day, when all the sleepers\n"
+	.string "wake, we can battle for real!$"
+
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack:
 	.string "WILLA: {PLAYER}! You came back!\n"
 	.string "My POKéMON were hoping you would!\p"
-	.string "Since last time, we've been exploring\n"
-	.string "the waking world together every day.\p"
+	.string "Ever since you walked me home, we've\n"
+	.string "been exploring the waking world\l"
+	.string "together every day.\p"
 	.string "We're not sleepy anymore--we're\n"
 	.string "going to give you our very best!$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBackEcho:
+	.string "WILLA: {PLAYER}! You came back\n"
+	.string "to my dream!\p"
+	.string "Mama says I'm still asleep… but my\n"
+	.string "POKéMON and I have been practicing\l"
+	.string "right here in the PALACE!\p"
+	.string "Even a dream echo can give you its\n"
+	.string "very best!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah:
 	.string "Ready, everyone? Let's go!$"
@@ -554,16 +679,34 @@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable:
 	.string "hearts, {PLAYER}.\p"
 	.string "Hold on--where's the gold stamp?$"
 
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirableEcho:
+	.string "WILLA: Wow, that was incredible!\n"
+	.string "Even our strongest dream team\l"
+	.string "couldn't outguess your POKéMON!\p"
+	.string "You really do understand their\n"
+	.string "hearts, {PLAYER}.\p"
+	.string "Hold on--where's the gold stamp?$"
+
 BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass:
 	.string "Aha, found it in my pocket!\p"
 	.string "Here, show me your FRONTIER PASS!$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPassEcho:
+	.string "Aha, found it right here!\p"
+	.string "Show me your FRONTIER PASS before\n"
+	.string "this dream fades!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine:
 	.string "The Spirits Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain:
-	.string "WILLA: Thank you for waking me up,\n"
+	.string "WILLA: Thank you for walking me home,\n"
 	.string "{PLAYER}--and for this battle.\p"
 	.string "My POKéMON and I will always be\n"
 	.string "waiting right here for you!$"
+
+BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgainEcho:
+	.string "WILLA: I'm getting sleepy again…\p"
+	.string "Come find me in the waking world\n"
+	.string "someday, {PLAYER}. I'll be waiting!$"

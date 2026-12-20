@@ -394,6 +394,7 @@ extern const u8 Debug_EventScript_Dreamwake_SpireDoor[];
 extern const u8 Debug_EventScript_Dreamwake_MatronDream[];
 extern const u8 Debug_EventScript_Dreamwake_WakeSleepers[];
 extern const u8 Debug_EventScript_Dreamwake_SleepersWarp[];
+extern const u8 Debug_EventScript_Dreamwake_SleepersFinale[];
 extern const u8 Debug_EventScript_Dreamwake_ClockMorning[];
 extern const u8 Debug_EventScript_Dreamwake_ClockEvening[];
 extern const u8 Debug_EventScript_Dreamwake_ClockMidnight[];
@@ -715,6 +716,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
     { COMPOUND_STRING("Wake sleepers test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_WakeSleepers },
     { COMPOUND_STRING("Sleepers warp"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_SleepersWarp },
+    { COMPOUND_STRING("Sleepers finale test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_SleepersFinale },
     { COMPOUND_STRING("Bed sleep test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_BedTest },
     { COMPOUND_STRING("Frontier Brains"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBrains },
     { COMPOUND_STRING("Frontier BP shop"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBPShop },
@@ -1909,6 +1911,24 @@ void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
 void Dreamwake_DebugInitClock(struct ScriptContext *ctx)
 {
     InitTimeBasedEvents();
+}
+
+// Dreamwake: registers a sample subset of Dream form lines as caught in the Pokedex
+// so the Sleepers finale test can verify the caught-lines egg filter right away.
+void Debug_Dreamwake_RegisterSampleDreamLines(struct ScriptContext *ctx)
+{
+    static const u16 sSampleDexNums[] = {
+        NATIONAL_DEX_SLAKOTH,
+        NATIONAL_DEX_BALTOY,
+        NATIONAL_DEX_CHINGLING,
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSampleDexNums); i++)
+    {
+        GetSetPokedexFlag(sSampleDexNums[i], FLAG_SET_SEEN);
+        GetSetPokedexFlag(sSampleDexNums[i], FLAG_SET_CAUGHT);
+    }
 }
 
 // Dreamwake: sets up Frontier Brain battle state for the facility in VAR_0x8004

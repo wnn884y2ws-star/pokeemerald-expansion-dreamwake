@@ -5,8 +5,10 @@
 #include "fieldmap.h"
 #include "fpmath.h"
 #include "palette.h"
+#include "pokedex.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/pokedex.h"
 
 // Pokémon Dreamwake: the Dream Realm.
 // The Lucid Lens opens a rift at night when you stand next to one of these spots.
@@ -101,4 +103,34 @@ bool32 DreamRealm_IsWildTile(u32 metatileBehavior)
 void DreamRealm_GetRiftAtPlayer(void)
 {
     gSpecialVar_0x8004 = GetDreamRiftAtPlayer();
+}
+
+// Sets VAR_RESULT to TRUE if the player has caught any stage of the Dream form
+// evolutionary line given in VAR_0x8004 (DREAM_FORM_LINE_*).
+void DreamRealm_HasCaughtDreamLine(void)
+{
+    static const u16 sDreamLineDexNums[DREAM_FORM_LINE_COUNT][3] =
+    {
+        [DREAM_FORM_LINE_SLAKOTH]   = {NATIONAL_DEX_SLAKOTH, NATIONAL_DEX_VIGOROTH, NATIONAL_DEX_SLAKING},
+        [DREAM_FORM_LINE_WHISMUR]   = {NATIONAL_DEX_WHISMUR, NATIONAL_DEX_LOUDRED, NATIONAL_DEX_EXPLOUD},
+        [DREAM_FORM_LINE_BALTOY]    = {NATIONAL_DEX_BALTOY, NATIONAL_DEX_CLAYDOL, NATIONAL_DEX_NONE},
+        [DREAM_FORM_LINE_CHINGLING] = {NATIONAL_DEX_CHINGLING, NATIONAL_DEX_CHIMECHO, NATIONAL_DEX_NONE},
+        [DREAM_FORM_LINE_MUNCHLAX]  = {NATIONAL_DEX_MUNCHLAX, NATIONAL_DEX_SNORLAX, NATIONAL_DEX_NONE},
+    };
+    u32 line = gSpecialVar_0x8004;
+    u32 i;
+
+    gSpecialVar_Result = FALSE;
+    if (line >= DREAM_FORM_LINE_COUNT)
+        return;
+
+    for (i = 0; i < ARRAY_COUNT(sDreamLineDexNums[0]); i++)
+    {
+        u16 dexNum = sDreamLineDexNums[line][i];
+        if (dexNum != NATIONAL_DEX_NONE && GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+        {
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
 }
