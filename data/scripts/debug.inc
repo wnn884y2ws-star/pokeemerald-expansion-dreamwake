@@ -484,6 +484,125 @@ Debug_EventScript_Dreamwake_MatronDream::
 	release
 	end
 
+@ Dreamwake: test any of the 7 Frontier Brains (Silver or Gold), either via an
+@ instant battle or by setting the win streak and warping to the facility lobby.
+Debug_EventScript_Dreamwake_FrontierBrains::
+	lockall
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_SYS_FRONTIER_PASS
+	getpartysize
+	call_if_lt VAR_RESULT, 3, Debug_EventScript_Dreamwake_GiveFrontierTeam
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainTower, Debug_Text_Dreamwake_BrainDome, Debug_Text_Dreamwake_BrainPalace, Debug_Text_Dreamwake_BrainArena, Debug_Text_Dreamwake_BrainFactory, Debug_Text_Dreamwake_BrainPike, Debug_Text_Dreamwake_BrainPyramid
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	copyvar VAR_0x8004, VAR_RESULT
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainSilver, Debug_Text_Dreamwake_BrainGold
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Debug_Dreamwake_SetupFrontierBrain
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainFightNow, Debug_Text_Dreamwake_BrainWarpLobby
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	goto_if_eq VAR_RESULT, 1, Debug_EventScript_Dreamwake_FrontierBrainsWarp
+	special HealPlayerParty
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+	waitstate
+	special HealPlayerParty
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_GiveFrontierTeam::
+	givemon SPECIES_KYUURION, 50
+	givemon SPECIES_BUSHIDOAK, 50
+	givemon SPECIES_DREADNAUT, 50
+	return
+
+Debug_EventScript_Dreamwake_FrontierBrainsWarp::
+	switch VAR_0x8004
+	case FRONTIER_FACILITY_TOWER, Debug_EventScript_Dreamwake_WarpTower
+	case FRONTIER_FACILITY_DOME, Debug_EventScript_Dreamwake_WarpDome
+	case FRONTIER_FACILITY_PALACE, Debug_EventScript_Dreamwake_WarpPalace
+	case FRONTIER_FACILITY_ARENA, Debug_EventScript_Dreamwake_WarpArena
+	case FRONTIER_FACILITY_FACTORY, Debug_EventScript_Dreamwake_WarpFactory
+	case FRONTIER_FACILITY_PIKE, Debug_EventScript_Dreamwake_WarpPike
+	case FRONTIER_FACILITY_PYRAMID, Debug_EventScript_Dreamwake_WarpPyramid
+Debug_EventScript_Dreamwake_FrontierBrainsEnd::
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpTower::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 8
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpDome::
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY, 11, 10
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPalace::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 5, 9
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpArena::
+	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 9
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpFactory::
+	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY, 4, 10
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPike::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 8
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpPyramid::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 7, 13
+	waitstate
+	releaseall
+	end
+
+Debug_Text_Dreamwake_BrainTower:
+	.string "TOWER: WALLY$"
+
+Debug_Text_Dreamwake_BrainDome:
+	.string "DOME: PROF. COZMO$"
+
+Debug_Text_Dreamwake_BrainPalace:
+	.string "PALACE: WILLA$"
+
+Debug_Text_Dreamwake_BrainArena:
+	.string "ARENA: TESSA$"
+
+Debug_Text_Dreamwake_BrainFactory:
+	.string "FACTORY: DR. SORREL$"
+
+Debug_Text_Dreamwake_BrainPike:
+	.string "PIKE: VESPER$"
+
+Debug_Text_Dreamwake_BrainPyramid:
+	.string "PYRAMID: KEEPER$"
+
+Debug_Text_Dreamwake_BrainSilver:
+	.string "SILVER TEAM$"
+
+Debug_Text_Dreamwake_BrainGold:
+	.string "GOLD TEAM$"
+
+Debug_Text_Dreamwake_BrainFightNow:
+	.string "FIGHT NOW$"
+
+Debug_Text_Dreamwake_BrainWarpLobby:
+	.string "WARP TO LOBBY$"
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
