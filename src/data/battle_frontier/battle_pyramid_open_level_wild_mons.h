@@ -1,3 +1,5 @@
+// Pokémon Dreamwake: Dream Pyramid. Dream forms replace a few mons in rounds 5, 9, 16 and 20,
+// each keeping its round's theme (Levitate, Psychic, Ghost, Normal).
 static const struct PyramidWildMon sOpenLevelWildMons_Round1[] =
 {
     {
@@ -215,10 +217,10 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round5[] =
         .moves = {MOVE_NIGHT_SHADE, MOVE_THUNDERBOLT, MOVE_SLUDGE_BOMB, MOVE_NONE}
     },
     {
-        .species = SPECIES_CHIMECHO,
+        .species = SPECIES_CHIMECHO_DREAM,
         .lvl = 10,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_DOUBLE_EDGE, MOVE_TOXIC, MOVE_PSYCHIC, MOVE_PROTECT}
+        .moves = {MOVE_YAWN, MOVE_MOONBLAST, MOVE_EXTRASENSORY, MOVE_HEAL_BELL}
     },
     {
         .species = SPECIES_SOLROCK,
@@ -233,10 +235,10 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round5[] =
         .moves = {MOVE_PSYCHIC, MOVE_SPITE, MOVE_SHADOW_BALL, MOVE_PAIN_SPLIT}
     },
     {
-        .species = SPECIES_CLAYDOL,
+        .species = SPECIES_CLAYDOL_DREAM,
         .lvl = 6,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_EARTHQUAKE, MOVE_ANCIENT_POWER, MOVE_SELF_DESTRUCT, MOVE_PSYCHIC}
+        .moves = {MOVE_SHADOW_BALL, MOVE_EARTH_POWER, MOVE_EXTRASENSORY, MOVE_SELF_DESTRUCT}
     },
     {
         .species = SPECIES_WEEZING,
@@ -429,10 +431,10 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round9[] =
         .moves = {MOVE_EARTHQUAKE, MOVE_TOXIC, MOVE_SLUDGE_BOMB, MOVE_PSYCHIC}
     },
     {
-        .species = SPECIES_EXEGGUTOR,
+        .species = SPECIES_VIGOROTH_DREAM,
         .lvl = 8,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_EGG_BOMB, MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_NONE}
+        .moves = {MOVE_ZEN_HEADBUTT, MOVE_PSYCHIC_FANGS, MOVE_THROAT_CHOP, MOVE_ENCORE}
     },
     {
         .species = SPECIES_SLOWKING,
@@ -441,10 +443,10 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round9[] =
         .moves = {MOVE_SHADOW_BALL, MOVE_SURF, MOVE_ICE_BEAM, MOVE_FLAMETHROWER}
     },
     {
-        .species = SPECIES_XATU,
+        .species = SPECIES_CLAYDOL_DREAM,
         .lvl = 6,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_CONFUSE_RAY, MOVE_SHADOW_BALL, MOVE_PSYCHIC, MOVE_STEEL_WING}
+        .moves = {MOVE_EXTRASENSORY, MOVE_SHADOW_BALL, MOVE_FUTURE_SIGHT, MOVE_COSMIC_POWER}
     },
     {
         .species = SPECIES_ALAKAZAM,
@@ -781,10 +783,10 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round15[] =
 static const struct PyramidWildMon sOpenLevelWildMons_Round16[] =
 {
     {
-        .species = SPECIES_DUSKULL,
+        .species = SPECIES_BALTOY_DREAM,
         .lvl = 10,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_NIGHT_SHADE, MOVE_WILL_O_WISP, MOVE_SHADOW_BALL, MOVE_PROTECT}
+        .moves = {MOVE_HEX, MOVE_PSYBEAM, MOVE_ROCK_TOMB, MOVE_COSMIC_POWER}
     },
     {
         .species = SPECIES_HAUNTER,
@@ -1025,16 +1027,16 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round20[] =
         .moves = {MOVE_HYPER_BEAM, MOVE_FLY, MOVE_MIRROR_MOVE, MOVE_PROTECT}
     },
     {
-        .species = SPECIES_SNORLAX,
+        .species = SPECIES_SNORLAX_DREAM,
         .lvl = 5,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_HYPER_BEAM, MOVE_BODY_SLAM, MOVE_SHADOW_BALL, MOVE_EARTHQUAKE}
+        .moves = {MOVE_BODY_SLAM, MOVE_MOONBLAST, MOVE_YAWN, MOVE_HEAVY_SLAM}
     },
     {
-        .species = SPECIES_SLAKING,
+        .species = SPECIES_SLAKING_DREAM,
         .lvl = 5,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_HYPER_BEAM, MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_ICE_BEAM}
+        .moves = {MOVE_MEGA_KICK, MOVE_PSYCHIC_FANGS, MOVE_SUCKER_PUNCH, MOVE_SLACK_OFF}
     }
 };
 

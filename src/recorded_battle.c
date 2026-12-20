@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "recorded_battle.h"
+#include "dreamwake_frontier.h"
 #include "main.h"
 #include "pokemon.h"
 #include "random.h"
@@ -43,6 +44,7 @@ EWRAM_DATA static u8 sRecordMode = 0;
 EWRAM_DATA static u8 sLvlMode = 0;
 EWRAM_DATA static u8 sFrontierFacility = 0;
 EWRAM_DATA static u8 sFrontierBrainSymbol = 0;
+EWRAM_DATA static bool8 sTwilightNight = FALSE; // Pokémon Dreamwake: see dreamwake_frontier.c
 EWRAM_DATA static MainCallback sCallback2_AfterRecordedBattle = NULL;
 EWRAM_DATA u8 gRecordedBattleMultiplayerId = 0;
 EWRAM_DATA static u8 sFrontierPassFlag = 0;
@@ -100,6 +102,7 @@ void RecordedBattle_SetTrainerInfo(void)
         gRecordedBattleRngSeed = gRngValue;
         sFrontierFacility = VarGet(VAR_FRONTIER_FACILITY);
         sFrontierBrainSymbol = GetFronterBrainSymbol();
+        sTwilightNight = IsTwilightTowerNightBattle();
     }
     else if (sRecordMode == B_RECORD_MODE_PLAYBACK)
     {
@@ -348,6 +351,7 @@ bool32 MoveRecordedBattleToSaveData(void)
     battleSave->lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
     battleSave->frontierFacility = sFrontierFacility;
     battleSave->frontierBrainSymbol = sFrontierBrainSymbol;
+    battleSave->twilightNight = sTwilightNight;
     battleSave->battleScene = gSaveBlock2Ptr->optionsBattleSceneOff;
     battleSave->textSpeed = gSaveBlock2Ptr->optionsTextSpeed;
 
@@ -526,6 +530,7 @@ void SetVariablesForRecordedBattle(struct RecordedBattleSave *src)
     sLvlMode = gSaveBlock2Ptr->frontier.lvlMode;
     sFrontierFacility = src->frontierFacility;
     sFrontierBrainSymbol = src->frontierBrainSymbol;
+    sTwilightNight = src->twilightNight;
     sBattleScene = src->battleScene;
     sTextSpeed = src->textSpeed;
 
@@ -584,6 +589,11 @@ u8 GetRecordedBattleFrontierFacility(void)
 u8 GetRecordedBattleFronterBrainSymbol(void)
 {
     return sFrontierBrainSymbol;
+}
+
+bool32 GetRecordedBattleTwilightNight(void)
+{
+    return sTwilightNight;
 }
 
 void RecordedBattle_SaveParties(void)

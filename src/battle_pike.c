@@ -558,7 +558,9 @@ static void SetupRoomObjectEvents(void)
         setObjGfx1 = FALSE;
         break;
     case PIKE_ROOM_HEAL_FULL:
-        objGfx1 = OBJ_EVENT_GFX_LINK_RECEPTIONIST;
+        // Pokémon Dreamwake: Lantern Pike. A Nocturse heals you instead of the usual attendant.
+        // It has no overworld sprite yet, so the nurse stands in, as in the Lantern Ward dream.
+        objGfx1 = OBJ_EVENT_GFX_NURSE;
         break;
     case PIKE_ROOM_NPC:
         objGfx1 = (u8)(GetNPCRoomGraphicsId());
@@ -579,7 +581,7 @@ static void SetupRoomObjectEvents(void)
         break;
     case PIKE_ROOM_HARD_BATTLE:
         PrepareOneTrainer(TRUE);
-        objGfx2 = OBJ_EVENT_GFX_LINK_RECEPTIONIST;
+        objGfx2 = OBJ_EVENT_GFX_NURSE; // Pokémon Dreamwake: the Nocturse who heals you after the battle
         setObjGfx1 = FALSE;
         setObjGfx2 = TRUE;
         break;

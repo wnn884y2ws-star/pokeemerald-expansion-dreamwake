@@ -391,6 +391,7 @@ extern const u8 Debug_EventScript_Script_7[];
 extern const u8 Debug_EventScript_Script_8[];
 extern const u8 Debug_EventScript_Dreamwake_SpireDoor[];
 extern const u8 Debug_EventScript_Dreamwake_MatronDream[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierTwists[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -697,6 +698,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Clock to noon"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Later dreams test"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { COMPOUND_STRING("Matron's dream"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MatronDream },
+    { COMPOUND_STRING("Frontier twists"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierTwists },
     { NULL }
 };
 
@@ -1880,6 +1882,14 @@ void Debug_Dreamwake_SetClockHour(struct ScriptContext *ctx)
     RtcCalcLocalTime();
     RtcCalcLocalTimeOffset(gLocalTime.days, hour, 0, 0);
     RtcCalcLocalTime();
+}
+
+// Dreamwake: puts both Battle Pyramid win streaks at the start of round 5 (Levitate),
+// so the first floor's wild Pokémon include the Dream forms of Chimecho and Claydol.
+void Debug_Dreamwake_SetPyramidDreamRound(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_OPEN] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)
