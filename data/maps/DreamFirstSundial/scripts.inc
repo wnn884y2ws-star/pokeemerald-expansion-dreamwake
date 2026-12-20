@@ -26,7 +26,43 @@ DreamFirstSundial_EventScript_Keeper::
 	goto DreamRealm_EventScript_WakeAtRift
 
 DreamFirstSundial_EventScript_KeeperAfter::
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, DreamFirstSundial_EventScript_KeeperPostgame
 	msgbox DreamFirstSundial_Text_KeeperAfter, MSGBOX_DEFAULT
+	release
+	end
+
+DreamFirstSundial_EventScript_KeeperPostgame::
+	msgbox DreamFirstSundial_Text_KeeperCycleTurns, MSGBOX_DEFAULT
+	msgbox DreamFirstSundial_Text_KeeperLore, MSGBOX_DEFAULT
+	msgbox DreamFirstSundial_Text_KeeperChooseStone, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, DreamFirstSundial_Text_OptionSunStone, DreamFirstSundial_Text_OptionMoonStone, DreamFirstSundial_Text_OptionLater
+	switch VAR_RESULT
+	case 0, DreamFirstSundial_EventScript_GiveSunStone
+	case 1, DreamFirstSundial_EventScript_GiveMoonStone
+	msgbox DreamFirstSundial_Text_KeeperWait, MSGBOX_DEFAULT
+	release
+	end
+
+DreamFirstSundial_EventScript_GiveSunStone::
+	giveitem ITEM_SUN_STONE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto DreamFirstSundial_EventScript_KeeperFade
+
+DreamFirstSundial_EventScript_GiveMoonStone::
+	giveitem ITEM_MOON_STONE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto DreamFirstSundial_EventScript_KeeperFade
+
+DreamFirstSundial_EventScript_KeeperFade::
+	msgbox DreamFirstSundial_Text_KeeperFarewellFade, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_M_SING
+	removeobject LOCALID_DREAM_SUNDIAL_KEEPER
+	setflag FLAG_SLEEPER_KEEPER_SETTLED
+	fadescreen FADE_FROM_BLACK
+	call DreamRealm_EventScript_SleeperWoke
+	msgbox DreamFirstSundial_Text_KeeperFaded, MSGBOX_DEFAULT
 	release
 	end
 
@@ -68,3 +104,47 @@ DreamFirstSundial_Text_KeeperFarewell:
 DreamFirstSundial_Text_KeeperAfter:
 	.string "SUNDIAL KEEPER: The sun in here never\n"
 	.string "moves. Still, I keep watching it.$"
+
+DreamFirstSundial_Text_KeeperCycleTurns:
+	.string "SUNDIAL KEEPER: …Ah! Look at the\n"
+	.string "shadow on the sand. It moves again!\p"
+	.string "You woke CIRCADRA, and the sky turns\n"
+	.string "from dawn to dusk once more.$"
+
+DreamFirstSundial_Text_KeeperLore:
+	.string "Long ago, our city feared both endless\n"
+	.string "glare and endless night. We built the\l"
+	.string "SUNDIAL SPIRE and sang CIRCADRA to\l"
+	.string "rest between sun and moon.\p"
+	.string "I stayed behind as its keeper, an\n"
+	.string "ancient echo guarding the stopped\l"
+	.string "clock. I have no waking body left.\p"
+	.string "Now my watch is over. The last shard\n"
+	.string "of the first sundial is yours.$"
+
+DreamFirstSundial_Text_KeeperChooseStone:
+	.string "SUNDIAL KEEPER: It shines with both\n"
+	.string "day and night. Which half will you\l"
+	.string "take?$"
+
+DreamFirstSundial_Text_OptionSunStone:
+	.string "SUN STONE$"
+
+DreamFirstSundial_Text_OptionMoonStone:
+	.string "MOON STONE$"
+
+DreamFirstSundial_Text_OptionLater:
+	.string "Not yet$"
+
+DreamFirstSundial_Text_KeeperWait:
+	.string "SUNDIAL KEEPER: Take your time.\n"
+	.string "I have waited centuries already.$"
+
+DreamFirstSundial_Text_KeeperFarewellFade:
+	.string "SUNDIAL KEEPER: Thank you, waking one.\n"
+	.string "Keep the hours turning.\p"
+	.string "At last, I may put down my watch…$"
+
+DreamFirstSundial_Text_KeeperFaded:
+	.string "The SUNDIAL KEEPER smiled and faded\n"
+	.string "into the warm morning sand.$"

@@ -7,8 +7,12 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 - Dreamwake story flags so far: `0x22`-`0x2D` (dreams, Sanctuary clinic, Matron reward, Vault night shift,
   Dozecub woken, shrine Ultra Balls), `0x2E`-`0x2F` (`FLAG_SLEEPER_FERN_AWAKE`,
-  `FLAG_RECEIVED_FERN_DREAM_BALLS`).
-- **Next free normal flags: `0x30` onward** (`FLAG_UNUSED_0x030`, `0x031`, `0x032`, ...). Rename the
+  `FLAG_RECEIVED_FERN_DREAM_BALLS`), `0x30`-`0x3A` (other sleepers: `FLAG_SLEEPER_WREN_AWAKE`,
+  `FLAG_RECEIVED_WREN_MAX_REVIVES`, `FLAG_SLEEPER_MIRA_AWAKE`, `FLAG_SLEEPER_MIRA_RESTING`,
+  `FLAG_RECEIVED_MIRA_CLEANSE_TAG`, `FLAG_RECEIVED_MIRA_EGG`, `FLAG_SLEEPER_KEEPER_SETTLED`,
+  `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
+  `FLAG_SLEEPER_LILYCOVE_AWAKE`).
+- **Next free normal flags: `0x3B` onward** (`FLAG_UNUSED_0x03B`, `0x03C`, `0x03D`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `FLAG_UNUSED_0x93D` to `FLAG_UNUSED_0x94B` are free.
@@ -38,5 +42,5 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm
-test, Clock to noon, Later dreams test, Matron's dream, Wake sleepers test. Add one entry per new feature
-so it can be tested without replaying the game.
+test, Clock to noon, Later dreams test, Matron's dream, Wake sleepers test, Sleepers warp. Add one entry
+per new feature so it can be tested without replaying the game.

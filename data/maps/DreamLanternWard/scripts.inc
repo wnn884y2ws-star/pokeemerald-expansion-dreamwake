@@ -2,9 +2,22 @@
 @ A dream copy of the old ward on the Sleep Research Institute's 2F (rift at 7,6).
 @ Every floor tile has wild Pokémon here (DreamRealm_IsWildTile).
 @ The dreamer is WREN, one of the ten-year Long Sleep patients. The ghost nurse Bandwisp walks the ward.
+@ Postgame: once Circadra is caught, talk to WREN so Bandwisp lights the way and WREN plus two ward
+@ patients follow you to the rift.
+@ FLAG_TEMP_11 hides far WREN once they follow you; FLAG_TEMP_12 hides the group at the rift until then.
 
 DreamLanternWard_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, DreamLanternWard_OnTransition
 	.byte 0
+
+DreamLanternWard_OnTransition:
+	setflag FLAG_TEMP_12
+	call_if_set FLAG_SLEEPER_WREN_AWAKE, DreamLanternWard_EventScript_HideWren
+	end
+
+DreamLanternWard_EventScript_HideWren::
+	setflag FLAG_TEMP_11
+	return
 
 DreamLanternWard_EventScript_Noel::
 	trainerbattle_single TRAINER_DREAMER_NOEL, DreamLanternWard_Text_NoelIntro, DreamLanternWard_Text_NoelDefeat
@@ -42,9 +55,65 @@ DreamLanternWard_EventScript_Wren::
 	goto DreamRealm_EventScript_WakeAtRift
 
 DreamLanternWard_EventScript_WrenAfter::
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, DreamLanternWard_EventScript_WrenStartWakeWalk
 	msgbox DreamLanternWard_Text_WrenAfter, MSGBOX_DEFAULT
 	release
 	end
+
+DreamLanternWard_EventScript_WrenStartWakeWalk::
+	msgbox DreamLanternWard_Text_WrenMorningCame, MSGBOX_DEFAULT
+	msgbox DreamLanternWard_Text_WrenFollow, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_11
+	removeobject LOCALID_DREAM_WARD_WREN
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_DREAM_WARD_WREN_AT_RIFT
+	addobject LOCALID_DREAM_WARD_PATIENT1_AT_RIFT
+	addobject LOCALID_DREAM_WARD_PATIENT2_AT_RIFT
+	addobject LOCALID_DREAM_WARD_BANDWISP_GUIDE
+	fadescreen FADE_FROM_BLACK
+	msgbox DreamLanternWard_Text_WrenGoneToRift, MSGBOX_DEFAULT
+	release
+	end
+
+DreamLanternWard_EventScript_WrenFollowing::
+	lock
+	faceplayer
+	msgbox DreamLanternWard_Text_WrenAtRift, MSGBOX_DEFAULT
+	release
+	end
+
+DreamLanternWard_EventScript_PatientFollowing::
+	lock
+	faceplayer
+	msgbox DreamLanternWard_Text_PatientAtRift, MSGBOX_DEFAULT
+	release
+	end
+
+DreamLanternWard_EventScript_BandwispGuide::
+	lock
+	faceplayer
+	playmoncry SPECIES_BANDWISP, CRY_MODE_NORMAL
+	msgbox DreamLanternWard_Text_BandwispGuide, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+@ The rift: with WREN and the two patients beside it, waking up takes all three with you.
+DreamLanternWard_EventScript_Rift::
+	goto_if_unset FLAG_TEMP_11, DreamRealm_EventScript_RiftObject
+	goto_if_set FLAG_SLEEPER_WREN_AWAKE, DreamRealm_EventScript_RiftObject
+	lock
+	msgbox DreamLanternWard_Text_WakeTogether, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
+	msgbox DreamLanternWard_Text_WrenThanksBandwisp, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SLEEPER_WREN_AWAKE
+	call DreamRealm_EventScript_SleeperWoke
+	msgbox DreamWhisperingWoods_Text_DreamFades, MSGBOX_DEFAULT
+	closemessage
+	goto DreamRealm_EventScript_WakeAtRift
 
 DreamLanternWard_Text_NoelIntro:
 	.string "I study sleep for a living. Imagine my\n"
@@ -84,3 +153,39 @@ DreamLanternWard_Text_WrenFarewell:
 DreamLanternWard_Text_WrenAfter:
 	.string "WREN: The nurse came by again. She\n"
 	.string "asked about you.$"
+
+DreamLanternWard_Text_WrenMorningCame:
+	.string "WREN: Look! The fog in the ward is\n"
+	.string "lifting… Morning really came back!\p"
+	.string "The ghost nurse lit her blue lantern\n"
+	.string "and gathered the other two patients.$"
+
+DreamLanternWard_Text_WrenFollow:
+	.string "WREN: We'll follow right behind you\n"
+	.string "in a line. Lead us back to the rift!$"
+
+DreamLanternWard_Text_WrenGoneToRift:
+	.string "BANDWISP's blue lantern lit a path.\n"
+	.string "WREN and two patients are waiting\l"
+	.string "by the rift.$"
+
+DreamLanternWard_Text_WrenAtRift:
+	.string "WREN: Is that the way back to the\n"
+	.string "INSTITUTE? We're all right behind you!$"
+
+DreamLanternWard_Text_PatientAtRift:
+	.string "I can almost hear DR. SORREL's voice\n"
+	.string "on the other side. Take us home!$"
+
+DreamLanternWard_Text_BandwispGuide:
+	.string "The ghost nurse holds her blue\n"
+	.string "lantern high, lighting the exit.$"
+
+DreamLanternWard_Text_WakeTogether:
+	.string "WREN and the two ward patients wait\n"
+	.string "in a line behind you.\p"
+	.string "Step through the rift together?$"
+
+DreamLanternWard_Text_WrenThanksBandwisp:
+	.string "WREN: Goodbye, Nurse! Thank you for\n"
+	.string "watching over us all those years!$"

@@ -2,9 +2,22 @@
 @ A dream of Mt. Pyre's summit, where the departed and the families who visit them meet (rift at 23,9).
 @ Opens once the Dream Pearl and Dawn Ember are stolen (VAR_MT_PYRE_STATE >= 1).
 @ The dreamer is MIRA, who fell asleep at her husband's grave ten years ago.
+@ Postgame (D2 default): once Circadra is caught, you may wake MIRA and guide her to the rift,
+@ or let her keep dreaming peacefully with her husband (FLAG_SLEEPER_MIRA_RESTING). Both count as settled.
+@ FLAG_TEMP_11 hides far MIRA once she follows you; FLAG_TEMP_12 hides MIRA by the rift until then.
 
 DreamFieldsOfRest_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, DreamFieldsOfRest_OnTransition
 	.byte 0
+
+DreamFieldsOfRest_OnTransition:
+	setflag FLAG_TEMP_12
+	call_if_set FLAG_SLEEPER_MIRA_AWAKE, DreamFieldsOfRest_EventScript_HideMira
+	end
+
+DreamFieldsOfRest_EventScript_HideMira::
+	setflag FLAG_TEMP_11
+	return
 
 DreamFieldsOfRest_EventScript_Vesna::
 	trainerbattle_single TRAINER_DREAMER_VESNA, DreamFieldsOfRest_Text_VesnaIntro, DreamFieldsOfRest_Text_VesnaDefeat
@@ -28,9 +41,61 @@ DreamFieldsOfRest_EventScript_Mira::
 	goto DreamRealm_EventScript_WakeAtRift
 
 DreamFieldsOfRest_EventScript_MiraAfter::
+	goto_if_set FLAG_SLEEPER_MIRA_RESTING, DreamFieldsOfRest_EventScript_MiraResting
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, DreamFieldsOfRest_EventScript_MiraChoice
 	msgbox DreamFieldsOfRest_Text_MiraAfter, MSGBOX_DEFAULT
 	release
 	end
+
+DreamFieldsOfRest_EventScript_MiraResting::
+	msgbox DreamFieldsOfRest_Text_MiraResting, MSGBOX_DEFAULT
+	release
+	end
+
+DreamFieldsOfRest_EventScript_MiraChoice::
+	msgbox DreamFieldsOfRest_Text_MiraMorningCame, MSGBOX_DEFAULT
+	msgbox DreamFieldsOfRest_Text_WakeMiraPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DreamFieldsOfRest_EventScript_MiraLetRest
+	msgbox DreamFieldsOfRest_Text_MiraFollow, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_11
+	removeobject LOCALID_DREAM_FIELDS_MIRA
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_DREAM_FIELDS_MIRA_AT_RIFT
+	fadescreen FADE_FROM_BLACK
+	msgbox DreamFieldsOfRest_Text_MiraGoneToRift, MSGBOX_DEFAULT
+	release
+	end
+
+DreamFieldsOfRest_EventScript_MiraLetRest::
+	msgbox DreamFieldsOfRest_Text_MiraStaysPeacefully, MSGBOX_DEFAULT
+	setflag FLAG_SLEEPER_MIRA_RESTING
+	call DreamRealm_EventScript_SleeperWoke
+	release
+	end
+
+DreamFieldsOfRest_EventScript_MiraFollowing::
+	lock
+	faceplayer
+	msgbox DreamFieldsOfRest_Text_MiraAtRift, MSGBOX_DEFAULT
+	release
+	end
+
+@ The rift: with MIRA beside it, waking up takes her with you.
+DreamFieldsOfRest_EventScript_Rift::
+	goto_if_unset FLAG_TEMP_11, DreamRealm_EventScript_RiftObject
+	goto_if_set FLAG_SLEEPER_MIRA_AWAKE, DreamRealm_EventScript_RiftObject
+	lock
+	msgbox DreamFieldsOfRest_Text_WakeTogether, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
+	msgbox DreamFieldsOfRest_Text_MiraFarewellHusband, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SLEEPER_MIRA_AWAKE
+	call DreamRealm_EventScript_SleeperWoke
+	msgbox DreamWhisperingWoods_Text_DreamFades, MSGBOX_DEFAULT
+	closemessage
+	goto DreamRealm_EventScript_WakeAtRift
 
 DreamFieldsOfRest_Text_VesnaIntro:
 	.string "Fufufu… The departed are all around\n"
@@ -65,3 +130,47 @@ DreamFieldsOfRest_Text_MiraFarewell:
 DreamFieldsOfRest_Text_MiraAfter:
 	.string "MIRA: He says I'm allowed to go home\n"
 	.string "now. I just need the morning.$"
+
+DreamFieldsOfRest_Text_MiraMorningCame:
+	.string "MIRA: Oh… The mist is thinning.\n"
+	.string "Morning really has come back.\p"
+	.string "I promised I'd walk down the mountain\n"
+	.string "to see my grandchildren…\p"
+	.string "Still, my husband is right here beside\n"
+	.string "me. It's so peaceful in this dream.$"
+
+DreamFieldsOfRest_Text_WakeMiraPrompt:
+	.string "Wake MIRA and guide her home?$"
+
+DreamFieldsOfRest_Text_MiraFollow:
+	.string "MIRA: You're right. He'll still be\n"
+	.string "waiting in my heart, and my family\l"
+	.string "needs me down below.\p"
+	.string "Lead the way, dear. I'll follow you\n"
+	.string "to the rift.$"
+
+DreamFieldsOfRest_Text_MiraGoneToRift:
+	.string "MIRA walked slowly ahead. She must be\n"
+	.string "waiting by the rift you came through.$"
+
+DreamFieldsOfRest_Text_MiraStaysPeacefully:
+	.string "MIRA: You'll let me stay with him?\n"
+	.string "Oh, bless your kind heart…\p"
+	.string "Tell DR. SORREL not to worry about\n"
+	.string "this old woman. I am at peace.$"
+
+DreamFieldsOfRest_Text_MiraResting:
+	.string "MIRA smiles softly, resting beside\n"
+	.string "a quiet memory of her husband.$"
+
+DreamFieldsOfRest_Text_MiraAtRift:
+	.string "MIRA: The air on the other side feels\n"
+	.string "like a clear mountain morning.$"
+
+DreamFieldsOfRest_Text_WakeTogether:
+	.string "MIRA takes your arm.\n"
+	.string "Step through the rift together?$"
+
+DreamFieldsOfRest_Text_MiraFarewellHusband:
+	.string "MIRA: Goodbye for now, my love.\n"
+	.string "I'll bring fresh flowers in the sun.$"
