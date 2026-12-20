@@ -6,9 +6,13 @@ Common_EventScript_PkmnCenterNurse::
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard
 .endif
-	msgbox gText_WouldYouLikeToRestYourPkmn, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
-	goto_if_eq VAR_RESULT, NO, EventScript_PkmnCenterNurse_Goodbye
+	message gText_WouldYouLikeToRestYourPkmn
+	waitmessage
+	@ Dreamwake: Heal / Rest until… / No thanks instead of YES/NO.
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, gText_Dreamwake_NurseHeal, gText_Dreamwake_NurseRest, gText_Dreamwake_NurseNoThanks
+	goto_if_eq VAR_RESULT, 0, EventScript_PkmnCenterNurse_HealPkmn
+	goto_if_eq VAR_RESULT, 1, Common_EventScript_DreamwakeCenterRest
+	goto EventScript_PkmnCenterNurse_Goodbye
 	end
 
 EventScript_PkmnCenterNurse_Goodbye::
@@ -115,8 +119,11 @@ EventScript_PkmnCenterNurse_GoldCard::
 	return
 
 EventScript_PkmnCenterNurse_AskForUsual::
-	msgbox gText_YouWantTheUsual, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_GoldCardHealPkmn
+	message gText_YouWantTheUsual
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, gText_Dreamwake_NurseHeal, gText_Dreamwake_NurseRest, gText_Dreamwake_NurseNoThanks
+	goto_if_eq VAR_RESULT, 0, EventScript_PkmnCenterNurse_GoldCardHealPkmn
+	goto_if_eq VAR_RESULT, 1, Common_EventScript_DreamwakeCenterRest
 	message gText_WeHopeToSeeYouAgain2
 	return
 

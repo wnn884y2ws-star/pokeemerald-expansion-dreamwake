@@ -12,7 +12,7 @@ The owner answers them by editing the **Answer** line. Until then, build the **D
 | D5 | Day/night events: all game, or postgame only? | All game, paused while the cycle is broken. The Sundial Spire light is postgame only. | _open_ |
 | D6 | Add classic night Pokémon (Hoothoot, Murkrow, Misdreavus, Houndour) to Hoenn? | Yes, a few, at low rates. | _open_ |
 | D7 | Which daily events to cut or add? | Build all 8 in the plan. | _open_ |
-| D8 | "Sleep until a time" bed option: yes or no, and where? | Yes, home bed only (plus the Sanctuary clinic bed postgame). | Yes, the default: home bed plus the clinic bed postgame (owner, 2026-12-19). |
+| D8 | "Sleep until a time" bed option: yes or no, and where? | Yes, home bed only (plus the Sanctuary clinic bed postgame). | Yes, the default: home bed plus the clinic bed postgame (owner, 2026-12-19). Pokémon Center nurses added too: "Rest until…" (owner, 2026-12-20: fun over friction, farming time events is fine). |
 | D9 | Re-themed Battle Frontier, or a brand-new facility? | Re-themed Battle Frontier. | _open_ |
 | D10 | Frontier Brains: are the picks right? Faction members could clash with the faction rematches. | Wally, Prof. Cozmo, Willa, Dr. Sorrel, the Sundial Keeper as planned; new characters for the Arena and Pike instead of Bram/Hush and Morpha. | _open_ |
 | D11 | Should the Battle Tents (Slateport, Verdanturf, Fallarbor) get the new Pokémon too? | Yes. | _open_ |
