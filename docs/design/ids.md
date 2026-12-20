@@ -42,9 +42,14 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 - Used up to `0x117C` (Circadra Day/Night). **Next free: `0x117D`.**
 
+## Recorded battles (`include/recorded_battle.h`)
+
+- `RecordedBattleSave.twilightNight` took the struct's last spare bit (`padding:1`). No spare bits are left
+  in that bitfield.
+
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm test,
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
-Matron's dream, Wake sleepers test, Sleepers warp, Bed sleep test, Frontier Brains, Frontier BP shop. Add one
-entry per new feature so it can be tested without replaying the game.
+Matron's dream, Wake sleepers test, Sleepers warp, Bed sleep test, Frontier Brains, Frontier BP shop, Frontier
+twists. Add one entry per new feature so it can be tested without replaying the game.

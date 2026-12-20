@@ -1,6 +1,7 @@
 #include "global.h"
 #include "dream_realm.h"
 #include "dreamwake_cycle.h"
+#include "dreamwake_frontier.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2843,10 +2844,31 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;
         }
-        else if (IsInDreamRealm() && gFieldTimers.terrain != B_TERRAIN_PSYCHIC)
+        else if (HasDreamHaze() && gFieldTimers.terrain != B_TERRAIN_PSYCHIC)
         {
             // Pokémon Dreamwake: Dream Haze. Every battle in a dream starts in Psychic Terrain
             // (instead of the Misty Terrain the dream fog would give, which would block sleep).
+            // So does every battle in the Dream Palace.
+            gFieldTimers.terrain = B_TERRAIN_PSYCHIC;
+            gFieldTimers.terrainTimer = 0;
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_PSYCHIC;
+            BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
+            effect = TRUE;
+        }
+        else if (GetFrontierBattleTwist() == FRONTIER_TWIST_TWILIGHT_DAY
+              && gFieldTimers.terrain != B_TERRAIN_ELECTRIC)
+        {
+            // Pokémon Dreamwake: Twilight Tower. Day battles start in Electric Terrain.
+            gFieldTimers.terrain = B_TERRAIN_ELECTRIC;
+            gFieldTimers.terrainTimer = 0;
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_ELECTRIC;
+            BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
+            effect = TRUE;
+        }
+        else if (GetFrontierBattleTwist() == FRONTIER_TWIST_TWILIGHT_NIGHT
+              && gFieldTimers.terrain != B_TERRAIN_PSYCHIC)
+        {
+            // Pokémon Dreamwake: Twilight Tower. Night battles start in Psychic Terrain.
             gFieldTimers.terrain = B_TERRAIN_PSYCHIC;
             gFieldTimers.terrainTimer = 0;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_PSYCHIC;
@@ -10884,9 +10906,9 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     {
         effect = TRUE;
     }
-    // Pokémon Dreamwake: Dream Haze. In the Dream Realm, sleep moves never miss
-    // (a target that is flying, digging and so on can still dodge them).
-    else if (IsInDreamRealm()
+    // Pokémon Dreamwake: Dream Haze. In the Dream Realm and the Dream Palace, sleep moves
+    // never miss (a target that is flying, digging and so on can still dodge them).
+    else if (HasDreamHaze()
           && IsSleepMove(cv->move)
           && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
     {
@@ -11753,8 +11775,11 @@ u32 GetWeatherFromOverworldWeather(u32 owWeather)
 
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather)
 {
-    if (IsInDreamRealm())
-        return B_TERRAIN_PSYCHIC; // Pokémon Dreamwake: Dream Haze
+    // Pokémon Dreamwake: Dream Haze and the Twilight Tower. Only the battle AI calls this.
+    if (HasDreamHaze() || GetFrontierBattleTwist() == FRONTIER_TWIST_TWILIGHT_NIGHT)
+        return B_TERRAIN_PSYCHIC;
+    if (GetFrontierBattleTwist() == FRONTIER_TWIST_TWILIGHT_DAY)
+        return B_TERRAIN_ELECTRIC;
     switch (owWeather)
     {
     case WEATHER_NONE:                  return B_TERRAIN_NONE;

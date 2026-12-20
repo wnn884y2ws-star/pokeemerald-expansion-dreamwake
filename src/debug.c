@@ -401,6 +401,7 @@ extern const u8 Debug_EventScript_Dreamwake_DailyReset[];
 extern const u8 Debug_EventScript_Dreamwake_BedTest[];
 extern const u8 Debug_EventScript_Dreamwake_FrontierBrains[];
 extern const u8 Debug_EventScript_Dreamwake_FrontierBPShop[];
+extern const u8 Debug_EventScript_Dreamwake_FrontierTwists[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -716,6 +717,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Bed sleep test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_BedTest },
     { COMPOUND_STRING("Frontier Brains"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBrains },
     { COMPOUND_STRING("Frontier BP shop"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierBPShop },
+    { COMPOUND_STRING("Frontier twists"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FrontierTwists },
     { NULL }
 };
 
@@ -1962,6 +1964,14 @@ void Debug_Dreamwake_SetupFrontierBrain(struct ScriptContext *ctx)
         gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = targetStreak - 7;
         break;
     }
+}
+
+// Dreamwake: puts both Battle Pyramid win streaks at the start of round 5 (Levitate),
+// so the first floor's wild Pokémon include the Dream forms of Chimecho and Claydol.
+void Debug_Dreamwake_SetPyramidDreamRound(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_50] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
+    gSaveBlock2Ptr->frontier.pyramidWinStreaks[FRONTIER_LVL_OPEN] = 4 * FRONTIER_STAGES_PER_CHALLENGE;
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)

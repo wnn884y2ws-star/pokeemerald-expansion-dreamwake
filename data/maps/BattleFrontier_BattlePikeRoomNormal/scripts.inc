@@ -73,6 +73,8 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_WonHardBattle::
 	waitmovement 0
 	lock
 	faceplayer
+	playmoncry SPECIES_NOCTURSE, CRY_MODE_NORMAL
+	waitmoncry
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth, MSGBOX_DEFAULT
 	playfanfare MUS_HEAL
 	waitfanfare
@@ -213,6 +215,9 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_EnterFullHealRoom::
 	delay 16
 	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_ApproachPlayer
 	waitmovement 0
+	@ Pokémon Dreamwake: Lantern Pike. A NOCTURSE heals you instead of the usual attendant.
+	playmoncry SPECIES_NOCTURSE, CRY_MODE_NORMAL
+	waitmoncry
 	message BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth
 	waitmessage
 	playfanfare MUS_HEAL
@@ -634,14 +639,15 @@ BattleFrontier_BattlePikeRoomNormal_Movement_CameraPanDown:
 	step_end
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth:
-	.string "Welcome…\n"
-	.string "You must be commended for your luck…\p"
-	.string "Your POKéMON shall be restored\n"
-	.string "to full health…$"
+	.string "A NOCTURSE drifts in, swinging a\n"
+	.string "lantern with a pale light…\p"
+	.string "It hums a soft tune and tucks your\n"
+	.string "POKéMON in, one by one…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "Your POKéMON wake up rested and\n"
+	.string "ready. NOCTURSE rings its bell and\l"
+	.string "floats back into the dark…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreOneMon:
 	.string "Ah, you're a lucky one.\n"
@@ -743,13 +749,15 @@ BattleFrontier_BattlePikeRoomNormal_Text_BattleSomewhatToughTrainer:
 	.string "a somewhat-tough TRAINER…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth:
-	.string "How wonderful…\p"
-	.string "To honor your victory, your POKéMON\n"
-	.string "shall be restored to full health…$"
+	.string "A NOCTURSE floats down from the\n"
+	.string "ceiling, its lantern glowing…\p"
+	.string "It checks on your tired POKéMON\n"
+	.string "like a nurse on her night rounds…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "Your POKéMON are fully rested.\n"
+	.string "NOCTURSE rings its bell and fades\l"
+	.string "into the dark…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
 	.string "I am VESPER…\n"

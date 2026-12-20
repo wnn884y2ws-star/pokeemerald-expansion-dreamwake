@@ -886,10 +886,12 @@ BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules:
 BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules:
 	.string "The mazes in the PYRAMID rearrange\n"
 	.string "themselves every time you enter it.\p"
-	.string "The mazes are poorly lit.\n"
-	.string "You must advance with caution.\p"
-	.string "The light grows brighter whenever you\n"
-	.string "defeat a wild POKéMON or a TRAINER.$"
+	.string "The mazes are dark. Only your\n"
+	.string "LUCID LENS lights the way.\p"
+	.string "The LENS glows brighter whenever you\n"
+	.string "defeat a wild POKéMON or a TRAINER.\p"
+	.string "Some say POKéMON from the Dream\n"
+	.string "Realm have wandered inside…$"
 
 BattleFrontier_BattlePyramidLobby_Text_ExplainBagRules:
 	.string "The BATTLE BAG serves as your BAG\n"

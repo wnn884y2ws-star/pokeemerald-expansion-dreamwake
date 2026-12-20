@@ -16,7 +16,7 @@ can pick one up. Claude plans the tasks, reviews each PR, and updates this board
 | 07 | [Dreamwake Frontier: rename + new Pokémon sets](postgame-07-frontier-pools.md) | Ready | D9, D11 | Gemini |
 | 08 | [Dreamwake Frontier: BP shop](postgame-08-frontier-shop.md) | Ready | — | Gemini |
 | 09 | [Dreamwake Frontier: new Brains](postgame-09-frontier-brains.md) | Blocked on 07 | D10 | Gemini |
-| 10 | [Dreamwake Frontier: facility twists](postgame-10-frontier-twists.md) | Blocked on 09 | D12 | Claude (C code) |
+| 10 | [Dreamwake Frontier: facility twists](postgame-10-frontier-twists.md) | In review (PR #TBD) | D12 | Claude (C code) |
 
 Tasks 01, 04, 05, 07 and 08 touch different files and can run at the same time, each in its own worktree.
 

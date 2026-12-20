@@ -29,7 +29,20 @@ BattleFrontier_BattlePyramidFloor_EventScript_UpdateLightLoop::
 BattleFrontier_BattlePyramidFloor_EventScript_ShowMapName::
 	special ShowMapNamePopup
 	setvar VAR_TEMP_F, 0
+	@ Pokémon Dreamwake: Dream Pyramid. On the first floor, the LUCID LENS lights the dark.
+	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Floor number
+	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePyramidFloor_EventScript_ShowMapNameEnd
+	lockall
+	msgbox BattleFrontier_BattlePyramidFloor_Text_LucidLensLights, MSGBOX_DEFAULT
+	releaseall
+BattleFrontier_BattlePyramidFloor_EventScript_ShowMapNameEnd::
 	end
+
+BattleFrontier_BattlePyramidFloor_Text_LucidLensLights:
+	.string "You hold up the LUCID LENS.\n"
+	.string "Its violet glass lights the dark…\p"
+	.string "Each battle you win here makes the\n"
+	.string "LENS glow a little brighter.$"
 
 BattleFrontier_BattlePyramidFloor_EventScript_PlayPyramidMusic::
 	playbgm MUS_B_PYRAMID, FALSE

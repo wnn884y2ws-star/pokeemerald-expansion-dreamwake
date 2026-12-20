@@ -884,6 +884,65 @@ Debug_EventScript_Dreamwake_FrontierBPShop::
 	release
 	end
 
+@ Dreamwake: test the Dreamwake Frontier twists. Marks the game cleared, gives the Lens and a
+@ Lv65 team, then warps to the chosen facility's lobby. For the Pyramid it also sets the
+@ win streak to round 5 (Levitate), where CHIMECHO and CLAYDOL appear in their Dream forms.
+Debug_EventScript_Dreamwake_FrontierTwists::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	getpartysize
+	call_if_lt VAR_RESULT, 3, Debug_EventScript_Dreamwake_FrontierTeam
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_TwilightTower, Debug_Text_Dreamwake_DreamPalace, Debug_Text_Dreamwake_LanternPike, Debug_Text_Dreamwake_DreamPyramid
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_GoTower
+	case 1, Debug_EventScript_Dreamwake_GoPalace
+	case 2, Debug_EventScript_Dreamwake_GoPike
+	case 3, Debug_EventScript_Dreamwake_GoPyramid
+	release
+	end
+
+Debug_EventScript_Dreamwake_FrontierTeam::
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	return
+
+Debug_EventScript_Dreamwake_GoTower::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPalace::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 5, 7
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPike::
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GoPyramid::
+	callnative Debug_Dreamwake_SetPyramidDreamRound
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 7, 13
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_TwilightTower:
+	.string "Twilight Tower$"
+Debug_Text_Dreamwake_DreamPalace:
+	.string "Dream Palace$"
+Debug_Text_Dreamwake_LanternPike:
+	.string "Lantern Pike$"
+Debug_Text_Dreamwake_DreamPyramid:
+	.string "Dream Pyramid$"
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE

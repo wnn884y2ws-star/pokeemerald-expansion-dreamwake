@@ -24,7 +24,7 @@ struct RecordedBattleSave
     u16 battleScene:1;
     u16 textSpeed:3;
     u16 playersGender:4; // 1 bit per player; please don't hate me
-    u16 padding:1;
+    u16 twilightNight:1; // Pokémon Dreamwake: a Twilight Tower night battle (was padding)
     u64 AI_scripts[MAX_BATTLERS_COUNT];
     u8 recordMixFriendName[PLAYER_NAME_LENGTH + 1];
     u8 recordMixFriendClass;
@@ -74,6 +74,7 @@ void SetVariablesForRecordedBattle(struct RecordedBattleSave *);
 void PlayRecordedBattle(void (*CB2_After)(void));
 u8 GetRecordedBattleFrontierFacility(void);
 u8 GetRecordedBattleFronterBrainSymbol(void);
+bool32 GetRecordedBattleTwilightNight(void);
 void RecordedBattle_SaveParties(void);
 u8 GetBattlerLinkPlayerGender(enum BattlerId battler);
 void RecordedBattle_ClearFrontierPassFlag(void);
