@@ -23,13 +23,11 @@ AquaHideout_1F_EventScript_Lethe::
 	goto_if_set FLAG_DREAM_MATRON_COMPLETE, AquaHideout_1F_EventScript_LetheThanks
 	goto_if_set FLAG_DEFEATED_RAYQUAZA, AquaHideout_1F_EventScript_LetheAsksForHelp
 	msgbox AquaHideout_1F_Text_LetheClinic, MSGBOX_DEFAULT
-	release
-	end
+	goto AquaHideout_1F_EventScript_LetheRematch
 
 AquaHideout_1F_EventScript_LetheAsksForHelp::
 	msgbox AquaHideout_1F_Text_LetheMorningCame, MSGBOX_DEFAULT
-	release
-	end
+	goto AquaHideout_1F_EventScript_LetheRematch
 
 AquaHideout_1F_EventScript_LetheThanks::
 	goto_if_set FLAG_RECEIVED_MATRON_REWARD, AquaHideout_1F_EventScript_LetheAfter
@@ -43,8 +41,7 @@ AquaHideout_1F_EventScript_LetheThanks::
 
 AquaHideout_1F_EventScript_LetheAfter::
 	msgbox AquaHideout_1F_Text_LetheAfter, MSGBOX_DEFAULT
-	release
-	end
+	goto AquaHideout_1F_EventScript_LetheRematch
 
 AquaHideout_1F_EventScript_Willa::
 	lock
@@ -58,6 +55,158 @@ AquaHideout_1F_EventScript_WillaAwake::
 	msgbox AquaHideout_1F_Text_WillaAwake, MSGBOX_DEFAULT
 	release
 	end
+
+@ Dreamwake: postgame faction rematches. Lethe, Morpha and Hush each battle
+@ once per day (daily flags reset at midnight on the clock).
+AquaHideout_1F_EventScript_LetheRematch::
+	goto_if_set FLAG_DAILY_LETHE_REMATCH, AquaHideout_1F_EventScript_LetheRested
+	msgbox AquaHideout_1F_Text_LetheRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_LetheDecline
+	msgbox AquaHideout_1F_Text_LetheRematchStart, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_LETHE_REMATCH
+	trainerbattle_no_intro TRAINER_LETHE_REMATCH, AquaHideout_1F_Text_LetheRematchDefeat
+	setflag FLAG_DAILY_LETHE_REMATCH
+	msgbox AquaHideout_1F_Text_LetheRematchPost, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_LetheRested::
+	msgbox AquaHideout_1F_Text_LetheRested, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_LetheDecline::
+	msgbox AquaHideout_1F_Text_LetheDecline, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_Morpha::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_MORPHA_REMATCH, AquaHideout_1F_EventScript_MorphaRested
+	msgbox AquaHideout_1F_Text_MorphaGreeting, MSGBOX_DEFAULT
+	msgbox AquaHideout_1F_Text_MorphaRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_MorphaDecline
+	cleartrainerflag TRAINER_MORPHA_REMATCH
+	trainerbattle_no_intro TRAINER_MORPHA_REMATCH, AquaHideout_1F_Text_MorphaRematchDefeat
+	setflag FLAG_DAILY_MORPHA_REMATCH
+	msgbox AquaHideout_1F_Text_MorphaRematchPost, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_MorphaRested::
+	msgbox AquaHideout_1F_Text_MorphaRested, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_MorphaDecline::
+	msgbox AquaHideout_1F_Text_MorphaDecline, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_Hush::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_HUSH_REMATCH, AquaHideout_1F_EventScript_HushRested
+	msgbox AquaHideout_1F_Text_HushRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_HushDecline
+	cleartrainerflag TRAINER_HUSH_REMATCH
+	trainerbattle_no_intro TRAINER_HUSH_REMATCH, AquaHideout_1F_Text_HushRematchDefeat
+	setflag FLAG_DAILY_HUSH_REMATCH
+	msgbox AquaHideout_1F_Text_HushRematchPost, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_HushRested::
+	msgbox AquaHideout_1F_Text_HushRested, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_HushDecline::
+	msgbox AquaHideout_1F_Text_HushDecline, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_Text_LetheRematchAsk:
+	.string "LETHE: The patients sleep better\n"
+	.string "when the SANCTUARY is lively.\p"
+	.string "Would you battle me, {PLAYER}?\n"
+	.string "Gently, now. Or not gently at all.$"
+
+AquaHideout_1F_Text_LetheRematchStart:
+	.string "LETHE: Then let me sing you\n"
+	.string "something new.$"
+
+AquaHideout_1F_Text_LetheRematchDefeat:
+	.string "Wide awake, as always.\n"
+	.string "I can't say I mind any more.$"
+
+AquaHideout_1F_Text_LetheRematchPost:
+	.string "LETHE: I fought to keep everyone\n"
+	.string "asleep. Now I battle to stay sharp\l"
+	.string "for the ones who are waking up.\p"
+	.string "Come back tomorrow. I'll be ready.$"
+
+AquaHideout_1F_Text_LetheRested:
+	.string "LETHE: My team is resting now.\n"
+	.string "Rest is how they get stronger.\p"
+	.string "Visit again tomorrow, {PLAYER}.$"
+
+AquaHideout_1F_Text_LetheDecline:
+	.string "LETHE: Of course. There's no rush.\n"
+	.string "There never was.$"
+
+AquaHideout_1F_Text_MorphaGreeting:
+	.string "MORPHA: I stayed on as a nurse.\n"
+	.string "A real one this time.\p"
+	.string "I still train every evening, though.\n"
+	.string "Old habits.$"
+
+AquaHideout_1F_Text_MorphaRematchAsk:
+	.string "Want to see how much I've learned\n"
+	.string "since I stopped doubting myself?$"
+
+AquaHideout_1F_Text_MorphaRematchDefeat:
+	.string "No doubts about it.\n"
+	.string "You're still the best.$"
+
+AquaHideout_1F_Text_MorphaRematchPost:
+	.string "MORPHA: You always did wake people\n"
+	.string "up. Me included.\p"
+	.string "Let's do this again tomorrow.$"
+
+AquaHideout_1F_Text_MorphaRested:
+	.string "MORPHA: My POKéMON are napping.\n"
+	.string "Doctor's orders. Mine, actually.\p"
+	.string "Come back tomorrow!$"
+
+AquaHideout_1F_Text_MorphaDecline:
+	.string "MORPHA: Okay. I'll be on my rounds\n"
+	.string "if you change your mind.$"
+
+AquaHideout_1F_Text_HushRematchAsk:
+	.string "HUSH: …\p"
+	.string "HUSH points at you, then at his\n"
+	.string "POKé BALLS, and raises an eyebrow.\p"
+	.string "He wants to battle.\n"
+	.string "Will you accept?$"
+
+AquaHideout_1F_Text_HushRematchDefeat:
+	.string "…Good.$"
+
+AquaHideout_1F_Text_HushRematchPost:
+	.string "HUSH: …Saw DOZECUB awake.\n"
+	.string "Best day of my life.\p"
+	.string "…Again. Tomorrow.$"
+
+AquaHideout_1F_Text_HushRested:
+	.string "HUSH holds a finger to his lips.\n"
+	.string "His SNORLAX is snoring beside him.\p"
+	.string "Better come back tomorrow.$"
+
+AquaHideout_1F_Text_HushDecline:
+	.string "HUSH: …\n"
+	.string "He nods slowly.$"
 
 AquaHideout_1F_Text_LetheClinic:
 	.string "LETHE: Welcome to the SANCTUARY.\n"

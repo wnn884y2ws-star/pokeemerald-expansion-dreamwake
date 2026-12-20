@@ -637,8 +637,8 @@
 #define TRAINER_ALAN                        630
 #define TRAINER_CLARK                       631
 #define TRAINER_ERIC                        632
-#define TRAINER_LUCAS_2                     633
-#define TRAINER_MIKE_1                      634
+#define TRAINER_BRAM_REMATCH                633 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_LUCAS_2)
+#define TRAINER_LUX_REMATCH                 634 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_MIKE_1)
 #define TRAINER_MIKE_2                      635
 #define TRAINER_TRENT_2                     636
 #define TRAINER_TRENT_3                     637
@@ -855,10 +855,10 @@
 #define TRAINER_MARIELA                     848
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
-#define TRAINER_RED                         851
-#define TRAINER_LEAF                        852
-#define TRAINER_BRENDAN_PLACEHOLDER         853
-#define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_LETHE_REMATCH               851 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_RED)
+#define TRAINER_MORPHA_REMATCH              852 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_LEAF)
+#define TRAINER_HUSH_REMATCH                853 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_BRENDAN_PLACEHOLDER)
+#define TRAINER_DAWSON_REMATCH              854 // Dreamwake: postgame faction rematch (reuses unused slot TRAINER_MAY_PLACEHOLDER)
 // Dreamwake: rescue bosses whose ace is the starter the faction stole.
 // The base trainers (GRUNT_MUSEUM_2 = Morpha, SHELLY_WEATHER_INSTITUTE = Lux)
 // carry Faexen / Torquotter; these carry Bokkenbark instead.

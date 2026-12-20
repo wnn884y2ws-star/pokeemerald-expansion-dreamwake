@@ -11739,41 +11739,157 @@ Baltoy
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_LUCAS_2 ===
-Name: LUCAS
-Class: Hiker
-Pic: Hiker
+=== TRAINER_BRAM_REMATCH ===
+Name: BRAM
+Class: Magma Admin
+Pic: Magma Admin
 Gender: Male
-Music: Hiker
+Music: Magma
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer / Ace Pokemon
 
-Wailmer
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Splash
-- Water Gun
+Torkoal @ Heat Rock
+Level: 70
+Ability: Drought
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Lava Plume
+- Stealth Rock
+- Rapid Spin
+- Yawn
 
-=== TRAINER_MIKE_1 ===
-Name: MIKE
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
+Magneton @ Eviolite
+Level: 70
+Ability: Sturdy
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Brawlrus @ Leftovers
+Level: 70
+Ability: Iron Fist
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Jet Punch
+- Drain Punch
+- Ice Punch
+- Bulk Up
+
+Lumivolt @ Life Orb
+Level: 70
+Ability: Levitate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Tail Glow
+- Thunderbolt
+- Bug Buzz
+- Air Slash
+
+Reveillark @ Sitrus Berry
+Level: 71
+Ability: Scrappy
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Brave Bird
+- Double-Edge
+- Wake-Up Slap
+- Roost
+
+Camerupt @ Charcoal
+Level: 72
+Ability: Solid Rock
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Eruption
+- Earth Power
+- Flamethrower
+- Yawn
+
+=== TRAINER_LUX_REMATCH ===
+Name: LUX
+Class: Magma Admin
+Pic: Dawnwatch Analyst
+Gender: Female
+Music: Magma
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer / Ace Pokemon
 
-Pelipper
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Gust
-- Growl
+Klinklang @ Leftovers
+Level: 70
+Ability: Clear Body
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Shift Gear
+- Gear Grind
+- Wild Charge
+- Screech
 
-Poochyena
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
-- Scary Face
+SPECIES_ROTOM_WASH @ Sitrus Berry
+Level: 70
+Ability: Levitate
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Magcargo @ White Herb
+Level: 70
+Ability: Flame Body
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Shell Smash
+- Fire Blast
+- Earth Power
+- Ancient Power
+
+Sundialith @ Leftovers
+Level: 70
+Ability: Sand Stream
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Trick Room
+- Power Gem
+- Psychic
+- Future Sight
+
+Blackoon @ Focus Sash
+Level: 71
+Ability: Volt Absorb
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Nasty Plot
+- Thunderbolt
+- Dark Pulse
+- Volt Switch
+
+SPECIES_PORYGON_Z @ Choice Specs
+Level: 72
+Ability: Adaptability
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
 
 === TRAINER_MIKE_2 ===
 Name: MIKE
@@ -17550,53 +17666,309 @@ Wobbuffet
 Level: 41
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_RED ===
-Name: RED
-Class: Rival
-Pic: Red
-Gender: Male
-Music: Male
-Double Battle: No
-
-Charmander
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_LEAF ===
-Name: LEAF
-Class: Rival
-Pic: Leaf
+=== TRAINER_LETHE_REMATCH ===
+Name: LETHE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
 Gender: Female
-Music: Male
+Music: Aqua
+Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
+AI: Smart Trainer / Ace Pokemon
 
-Bulbasaur
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Musharna @ Leftovers
+Level: 74
+Ability: Synchronize
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Psyshock
+- Moonblast
+- Calm Mind
+- Moonlight
 
-=== TRAINER_BRENDAN_PLACEHOLDER ===
-Name: BRENDAN
-Class: RS Protag
-Pic: RS Brendan
-Gender: Male
-Music: Male
-Double Battle: No
+Hypno @ Sitrus Berry
+Level: 73
+Ability: Insomnia
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+- Psychic
+- Focus Blast
+- Hypnosis
+- Nasty Plot
 
-Groudon
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lanturn @ Leftovers
+Level: 73
+Ability: Volt Absorb
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Scald
+- Thunderbolt
+- Ice Beam
+- Heal Bell
 
-=== TRAINER_MAY_PLACEHOLDER ===
-Name: MAY
-Class: RS Protag
-Pic: RS May
+Wailord @ Choice Scarf
+Level: 73
+Ability: Pressure
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Water Spout
+- Hydro Pump
+- Ice Beam
+- Heavy Slam
+
+Sylveon @ Leftovers
+Level: 74
+Ability: Pixilate
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+- Hyper Voice
+- Shadow Ball
+- Wish
+- Protect
+
+Gardevoir @ Life Orb
+Level: 76
+Ability: Trace
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Moonblast
+- Psychic
+- Mystical Fire
+- Calm Mind
+
+=== TRAINER_MORPHA_REMATCH ===
+Name: MORPHA
+Class: Aqua Admin
+Pic: Aqua Admin F
 Gender: Female
-Music: Male
+Music: Aqua
+Items: Full Restore / Full Restore
 Double Battle: No
+AI: Smart Trainer / Ace Pokemon
 
-Kyogre
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Azumarill @ Choice Band
+Level: 70
+Ability: Huge Power
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Aqua Jet
+- Play Rough
+- Knock Off
+- Superpower
+
+Mismagius @ Focus Sash
+Level: 70
+Ability: Levitate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Nasty Plot
+
+Hibermouse @ Leftovers
+Level: 70
+Ability: Thick Fat
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+- Ice Beam
+- Moonblast
+- Calm Mind
+- Chilly Reception
+
+Somnimoth @ Sitrus Berry
+Level: 70
+Ability: Tinted Lens
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Quiver Dance
+- Bug Buzz
+- Psychic
+- Hurricane
+
+Nocturse @ Leftovers
+Level: 71
+Ability: Regenerator
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Hyper Voice
+- Shadow Ball
+- Wish
+- Heal Bell
+
+Dreamveil @ Life Orb
+Level: 72
+Ability: Cursed Body
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Moonblast
+- Shadow Ball
+- Calm Mind
+- Hypnosis
+
+=== TRAINER_HUSH_REMATCH ===
+Name: HUSH
+Class: Aqua Admin
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Sharpedo @ Focus Sash
+Level: 70
+Ability: Speed Boost
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Slowbro @ Leftovers
+Level: 70
+Ability: Regenerator
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Scald
+- Psychic
+- Slack Off
+- Yawn
+
+Onsenbara @ Leftovers
+Level: 70
+Ability: Regenerator
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+- Scald
+- Flamethrower
+- Slack Off
+- Yawn
+
+Prismalith @ Sitrus Berry
+Level: 70
+Ability: Magic Bounce
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Play Rough
+- Stone Edge
+- Stealth Rock
+- Rock Polish
+
+Hypno @ Lum Berry
+Level: 71
+Ability: Insomnia
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Hypnosis
+- Dream Eater
+- Psychic
+- Focus Blast
+
+Snorlax @ Leftovers
+Level: 72
+Ability: Thick Fat
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 SpD
+- Body Slam
+- Rest
+- Sleep Talk
+- Earthquake
+
+=== TRAINER_DAWSON_REMATCH ===
+Name: DAWSON
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Male
+Music: Magma
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Magnezone @ Choice Specs
+Level: 74
+Ability: Analytic
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Electivire @ Expert Belt
+Level: 73
+Ability: Motor Drive
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+Magmortar @ Expert Belt
+Level: 73
+Ability: Flame Body
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Psychic
+
+Heliolisk @ Focus Sash
+Level: 73
+Ability: Dry Skin
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Thunderbolt
+- Hyper Voice
+- Grass Knot
+- Volt Switch
+
+SPECIES_ROTOM_HEAT @ Sitrus Berry
+Level: 74
+Ability: Levitate
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+- Overheat
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Arcanine @ Life Orb
+Level: 76
+Ability: Intimidate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Close Combat
 
 === TRAINER_MORPHA_MUSEUM_BOKKENBARK ===
 Name: MORPHA

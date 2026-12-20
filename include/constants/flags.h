@@ -62,7 +62,7 @@
 #define FLAG_HIDE_SANCTUARY_CLINIC   0x28 // Dreamwake: Lethe and her daughter at the Lullaby Sanctuary clinic (shown after the game is cleared)
 #define FLAG_DREAM_MATRON_COMPLETE   0x29 // Dreamwake: you led Lethe's daughter out of The Matron's Daughter dream
 #define FLAG_RECEIVED_MATRON_REWARD  0x2A // Dreamwake: Lethe gave you the Shiny Charm
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
+#define FLAG_HIDE_VAULT_NIGHT_SHIFT  0x2B // Dreamwake: Dawson, Bram and Lux at the Dawnwatch Vault (shown after the game is cleared)
 #define FLAG_DOZECUB_WOKEN       0x2C // Dreamwake: Dozecub on Route 120 has been woken at least once
 #define FLAG_RECEIVED_SHRINE_ULTRA_BALLS 0x2D // Dreamwake: the Route 120 acolyte gave you 5 Ultra Balls for Dozecub
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
@@ -1574,12 +1574,12 @@
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
-#define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
-#define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
-#define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
-#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
-#define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
+#define FLAG_DAILY_LETHE_REMATCH                    (DAILY_FLAGS_START + 0x3)  // Dreamwake: beat Lethe in a postgame rematch today
+#define FLAG_DAILY_MORPHA_REMATCH                   (DAILY_FLAGS_START + 0x4)  // Dreamwake: beat Morpha in a postgame rematch today
+#define FLAG_DAILY_HUSH_REMATCH                     (DAILY_FLAGS_START + 0x5)  // Dreamwake: beat Hush in a postgame rematch today
+#define FLAG_DAILY_DAWSON_REMATCH                   (DAILY_FLAGS_START + 0x6)  // Dreamwake: beat Dawson in a postgame rematch today
+#define FLAG_DAILY_BRAM_REMATCH                     (DAILY_FLAGS_START + 0x7)  // Dreamwake: beat Bram in a postgame rematch today
+#define FLAG_DAILY_LUX_REMATCH                      (DAILY_FLAGS_START + 0x8)  // Dreamwake: beat Lux in a postgame rematch today
 #define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)
 #define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xB)
