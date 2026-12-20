@@ -97,6 +97,26 @@ DreamWhisperingWoods_EventScript_Rift::
 	closemessage
 	goto DreamRealm_EventScript_WakeAtRift
 
+DreamWhisperingWoods_EventScript_Memory1::
+	msgbox DreamWhisperingWoods_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamWhisperingWoods_EventScript_Memory2::
+	msgbox DreamWhisperingWoods_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamWhisperingWoods_Text_Memory1:
+	.string "A woven basket lies half-buried in\n"
+	.string "soft moss and fallen berries.\p"
+	.string "Whoever dropped it meant to come\n"
+	.string "back before the sun went down.$"
+
+DreamWhisperingWoods_Text_Memory2:
+	.string "The dial's shadow never leaves dusk.\n"
+	.string "Not a single leaf stirs overhead.\p"
+	.string "Ten years of twilight, waiting for\n"
+	.string "a girl who only wanted to go home.$"
+
 DreamWhisperingWoods_Text_ChimechoChimes:
 	.string "A CHIMECHO is fast asleep, swaying\n"
 	.string "on a branch that isn't there.\p"

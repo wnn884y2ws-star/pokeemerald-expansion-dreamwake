@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
@@ -131,7 +132,9 @@ TEST("Catching your chosen legendary hides its stand-in sprite from the Sootopol
 TEST("The Spire trainers fit in trainer flag space")
 {
     EXPECT_LT(TRAINER_BRAM_SPIRE, MAX_TRAINERS_COUNT);
-    EXPECT_LE(TRAINERS_COUNT, MAX_TRAINERS_COUNT);
+    EXPECT_EQ(GetTrainerFlagId(TRAINER_BRAM_SPIRE), TRAINER_FLAGS_START + TRAINER_BRAM_SPIRE);
+    EXPECT_EQ(GetTrainerFlagId(MAX_TRAINERS_COUNT), FLAG_EXT_TRAINER_FLAGS_START);
+    EXPECT_LE(GetTrainerFlagId(TRAINERS_COUNT - 1), FLAG_EXT_TRAINER_0x8EE);
 }
 
 TEST("The Spire's faction leaders stay hidden until the door scene adds them")

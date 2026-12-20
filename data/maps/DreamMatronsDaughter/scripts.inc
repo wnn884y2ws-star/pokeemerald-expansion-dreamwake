@@ -22,6 +22,28 @@ DreamMatronsDaughter_EventScript_Callum::
 	msgbox DreamMatronsDaughter_Text_CallumPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+DreamMatronsDaughter_EventScript_Selene::
+	trainerbattle_single TRAINER_DREAMER_SELENE, DreamMatronsDaughter_Text_SeleneIntro, DreamMatronsDaughter_Text_SeleneDefeat
+	msgbox DreamMatronsDaughter_Text_SelenePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamMatronsDaughter_EventScript_Gareth::
+	trainerbattle_single TRAINER_DREAMER_GARETH, DreamMatronsDaughter_Text_GarethIntro, DreamMatronsDaughter_Text_GarethDefeat
+	msgbox DreamMatronsDaughter_Text_GarethPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamMatronsDaughter_EventScript_Memory1::
+	msgbox DreamMatronsDaughter_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamMatronsDaughter_EventScript_Memory2::
+	msgbox DreamMatronsDaughter_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamMatronsDaughter_EventScript_Memory3::
+	msgbox DreamMatronsDaughter_Text_Memory3, MSGBOX_SIGN
+	end
+
 DreamMatronsDaughter_EventScript_Willa::
 	lock
 	faceplayer
@@ -71,6 +93,57 @@ DreamMatronsDaughter_Text_CallumPostBattle:
 	.string "The little girl at the far end has\n"
 	.string "been here the longest. She keeps\l"
 	.string "humming the MATRON's lullaby.$"
+
+DreamMatronsDaughter_Text_SeleneIntro:
+	.string "We promised the MATRON we would\n"
+	.string "keep WILLA company in the quiet.\p"
+	.string "If you've come to wake her, prove\n"
+	.string "the dawn is worth the climb!$"
+
+DreamMatronsDaughter_Text_SeleneDefeat:
+	.string "Your team shines like noon light…\n"
+	.string "Even this hush feels ready to end.$"
+
+DreamMatronsDaughter_Text_SelenePostBattle:
+	.string "LETHE built the whole LULLABY so\n"
+	.string "her daughter wouldn't dream alone.$"
+
+DreamMatronsDaughter_Text_GarethIntro:
+	.string "The waking world can be loud and\n"
+	.string "cold. Here, WILLA never hurts.\p"
+	.string "I won't let you shatter her peace!$"
+
+DreamMatronsDaughter_Text_GarethDefeat:
+	.string "Wait… she wasn't hiding from the\n"
+	.string "morning. She was waiting for it.$"
+
+DreamMatronsDaughter_Text_GarethPostBattle:
+	.string "Listen to the water echoing past\n"
+	.string "the stone. It sounds like home.$"
+
+DreamMatronsDaughter_Text_Memory1:
+	.string "The clock face trembles with every\n"
+	.string "soft note drifting from afar.\p"
+	.string "Every night, LETHE sits beside the\n"
+	.string "clinic bed and sings for WILLA.\p"
+	.string "The song crossed into the dream,\n"
+	.string "but never showed her the doorway.$"
+
+DreamMatronsDaughter_Text_Memory2:
+	.string "A child's small pillow rests here,\n"
+	.string "folded neatly with violet ribbon.\p"
+	.string "At first, WILLA liked the quiet\n"
+	.string "when her fever finally faded.\p"
+	.string "Then weeks stretched into years,\n"
+	.string "and she forgot her mom's face.$"
+
+DreamMatronsDaughter_Text_Memory3:
+	.string "A streak of golden light lingers\n"
+	.string "along this pillow's frayed edge.\p"
+	.string "When CIRCADRA turned the sky again,\n"
+	.string "WILLA felt morning warm her hands.\p"
+	.string "She waited by the far wall, hoping\n"
+	.string "someone would lead her to Mom.$"
 
 DreamMatronsDaughter_Text_WillaFound:
 	.string "…Mom? No. You're someone else.\p"

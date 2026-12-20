@@ -10,6 +10,28 @@ DreamSaintsDream_EventScript_Oren::
 	msgbox DreamSaintsDream_Text_OrenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+DreamSaintsDream_EventScript_Alden::
+	trainerbattle_single TRAINER_DREAMER_ALDEN, DreamSaintsDream_Text_AldenIntro, DreamSaintsDream_Text_AldenDefeat
+	msgbox DreamSaintsDream_Text_AldenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamSaintsDream_EventScript_Irene::
+	trainerbattle_single TRAINER_DREAMER_IRENE, DreamSaintsDream_Text_IreneIntro, DreamSaintsDream_Text_IreneDefeat
+	msgbox DreamSaintsDream_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamSaintsDream_EventScript_Memory1::
+	msgbox DreamSaintsDream_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamSaintsDream_EventScript_Memory2::
+	msgbox DreamSaintsDream_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamSaintsDream_EventScript_Memory3::
+	msgbox DreamSaintsDream_Text_Memory3, MSGBOX_SIGN
+	end
+
 DreamSaintsDream_EventScript_Saint::
 	lock
 	faceplayer
@@ -43,6 +65,58 @@ DreamSaintsDream_Text_OrenPostBattle:
 	.string "The big sleepy ones around here only\n"
 	.string "show up in this dream. They're like\l"
 	.string "the Saint's dreams of its friends.$"
+
+DreamSaintsDream_Text_AldenIntro:
+	.string "I rested by the mossy shrine and\n"
+	.string "the Saint lent me its quiet dream.\p"
+	.string "Let's see if you can walk through\n"
+	.string "its sleep without rushing.$"
+
+DreamSaintsDream_Text_AldenDefeat:
+	.string "Hah… even a big yawn couldn't slow\n"
+	.string "your team down.$"
+
+DreamSaintsDream_Text_AldenPostBattle:
+	.string "The moss feels warmer here, like\n"
+	.string "the Saint is guarding our naps.$"
+
+DreamSaintsDream_Text_IreneIntro:
+	.string "My pocket watch stopped the moment\n"
+	.string "I knelt beside the pond.\p"
+	.string "Maybe time belongs to the Saint\n"
+	.string "when the sky forgets how to turn.$"
+
+DreamSaintsDream_Text_IreneDefeat:
+	.string "My watch ticked once! Just once,\n"
+	.string "right when you won.$"
+
+DreamSaintsDream_Text_IrenePostBattle:
+	.string "Even asleep, DOZECUB keeps the\n"
+	.string "hours steady for Route 120.$"
+
+DreamSaintsDream_Text_Memory1:
+	.string "The pillow is damp with cool dew\n"
+	.string "and smells of rain-washed moss.\p"
+	.string "Long before the Long Sleep, wild\n"
+	.string "POKéMON curled beside the Saint.\p"
+	.string "Its slow breathing turned the road\n"
+	.string "into a haven from bad dreams.$"
+
+DreamSaintsDream_Text_Memory2:
+	.string "A tiny sundial spins inside the\n"
+	.string "clock face, bathed in green mist.\p"
+	.string "In its own dream, DOZECUB curls\n"
+	.string "around a dial to hold back night.\p"
+	.string "That is why people call it holy,\n"
+	.string "and why waking it meant so much.$"
+
+DreamSaintsDream_Text_Memory3:
+	.string "Fluffy cloud-prints dent the pillow\n"
+	.string "like a giant slept here awhile.\p"
+	.string "Tired minds drift into the Saint's\n"
+	.string "dream just to borrow a short rest.\p"
+	.string "Yet the Saint dreams of mornings\n"
+	.string "where every sleeper stretches free.$"
 
 DreamSaintsDream_Text_SaintSpeaks:
 	.string "The little moss bear yawns, and you\n"

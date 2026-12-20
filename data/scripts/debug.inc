@@ -386,6 +386,8 @@ Debug_EventScript_Script_6::
 	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
 	@ Reset the dream so it can be played again.
 	clearflag FLAG_DREAM_WOODS_COMPLETE
+	clearflag FLAG_DREAM_BALLS_WOODS
+	clearflag FLAG_ITEM_DREAM_WOODS_CHESTO_BERRY
 	cleartrainerflag TRAINER_DREAMER_LYLE
 	cleartrainerflag TRAINER_DREAMER_JAMES
 	clearflag FLAG_HIDDEN_ITEM_DREAM_WOODS_DREAM_BALL
@@ -556,10 +558,26 @@ Debug_EventScript_Script_8::
 	clearflag FLAG_DREAM_SAINT_COMPLETE
 	clearflag FLAG_DREAM_FIELDS_COMPLETE
 	clearflag FLAG_DREAM_WARD_BANDWISP
+	clearflag FLAG_DREAM_BALLS_SUNDIAL
+	clearflag FLAG_DREAM_BALLS_WARD
+	clearflag FLAG_DREAM_BALLS_SAINT
+	clearflag FLAG_DREAM_BALLS_FIELDS
+	clearflag FLAG_ITEM_DREAM_SUNDIAL_STARDUST
+	clearflag FLAG_ITEM_DREAM_WARD_REVIVE
+	clearflag FLAG_ITEM_DREAM_SAINT_BIG_ROOT
+	clearflag FLAG_ITEM_DREAM_FIELDS_PURE_INCENSE
 	cleartrainerflag TRAINER_DREAMER_DUSTIN
+	cleartrainerflag TRAINER_DREAMER_SOLEN
+	cleartrainerflag TRAINER_DREAMER_AMARA
 	cleartrainerflag TRAINER_DREAMER_NOEL
+	cleartrainerflag TRAINER_DREAMER_MARA
+	cleartrainerflag TRAINER_DREAMER_THEO
 	cleartrainerflag TRAINER_DREAMER_OREN
+	cleartrainerflag TRAINER_DREAMER_ALDEN
+	cleartrainerflag TRAINER_DREAMER_IRENE
 	cleartrainerflag TRAINER_DREAMER_VESNA
+	cleartrainerflag TRAINER_DREAMER_LINDA
+	cleartrainerflag TRAINER_DREAMER_ELIAS
 	clearflag FLAG_HIDDEN_ITEM_DREAM_SUNDIAL_STAR_PIECE
 	clearflag FLAG_HIDDEN_ITEM_DREAM_WARD_DREAM_BALL
 	clearflag FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM
@@ -595,7 +613,10 @@ Debug_EventScript_Dreamwake_MatronDream::
 	giveitem ITEM_ULTRA_BALL, 10
 	clearflag FLAG_DREAM_MATRON_COMPLETE
 	clearflag FLAG_RECEIVED_MATRON_REWARD
+	clearflag FLAG_ITEM_DREAM_MATRON_DREAM_BALLS
 	cleartrainerflag TRAINER_DREAMER_CALLUM
+	cleartrainerflag TRAINER_DREAMER_SELENE
+	cleartrainerflag TRAINER_DREAMER_GARETH
 	clearflag FLAG_HIDDEN_ITEM_DREAM_MATRON_PP_MAX
 	callnative Debug_Dreamwake_SetClockHour
 	.byte 22
@@ -704,6 +725,8 @@ Debug_EventScript_Dreamwake_SleepersFinale::
 	clearflag FLAG_SLEEPERS_FINALE_DONE
 	clearflag FLAG_RECEIVED_DREAM_FORM_EGG
 	cleartrainerflag TRAINER_DREAMER_CALLUM
+	cleartrainerflag TRAINER_DREAMER_SELENE
+	cleartrainerflag TRAINER_DREAMER_GARETH
 	callnative Debug_Dreamwake_RegisterSampleDreamLines
 	callnative Debug_Dreamwake_SetClockHour
 	.byte 22

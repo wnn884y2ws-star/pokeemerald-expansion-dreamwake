@@ -24,6 +24,28 @@ DreamLanternWard_EventScript_Noel::
 	msgbox DreamLanternWard_Text_NoelPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+DreamLanternWard_EventScript_Mara::
+	trainerbattle_single TRAINER_DREAMER_MARA, DreamLanternWard_Text_MaraIntro, DreamLanternWard_Text_MaraDefeat
+	msgbox DreamLanternWard_Text_MaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamLanternWard_EventScript_Theo::
+	trainerbattle_single TRAINER_DREAMER_THEO, DreamLanternWard_Text_TheoIntro, DreamLanternWard_Text_TheoDefeat
+	msgbox DreamLanternWard_Text_TheoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamLanternWard_EventScript_Memory1::
+	msgbox DreamLanternWard_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamLanternWard_EventScript_Memory2::
+	msgbox DreamLanternWard_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamLanternWard_EventScript_Memory3::
+	msgbox DreamLanternWard_Text_Memory3, MSGBOX_SIGN
+	end
+
 @ The ghost nurse doing her rounds. A one-time battle at Lv30.
 DreamLanternWard_EventScript_Bandwisp::
 	lock
@@ -126,6 +148,57 @@ DreamLanternWard_Text_NoelDefeat:
 DreamLanternWard_Text_NoelPostBattle:
 	.string "The pillows keep floating off the\n"
 	.string "beds. Nobody in here minds.$"
+
+DreamLanternWard_Text_MaraIntro:
+	.string "Shh… Lights-out was years ago.\n"
+	.string "The lantern nurse says stay put.\p"
+	.string "If you're still awake, show me you\n"
+	.string "aren't just a bad dream!$"
+
+DreamLanternWard_Text_MaraDefeat:
+	.string "You're warm… like morning sunlight\n"
+	.string "through the ward curtains.$"
+
+DreamLanternWard_Text_MaraPostBattle:
+	.string "Whenever I cry in the dark, a soft\n"
+	.string "blue bell rings beside my pillow.$"
+
+DreamLanternWard_Text_TheoIntro:
+	.string "I came here to log the Long Sleep\n"
+	.string "charts, then nodded off on shift.\p"
+	.string "Now my dreams won't clock out!$"
+
+DreamLanternWard_Text_TheoDefeat:
+	.string "Note to self: losing wakes the\n"
+	.string "mind faster than coffee.$"
+
+DreamLanternWard_Text_TheoPostBattle:
+	.string "Every midnight, the ghost nurse\n"
+	.string "checks our beds in exact order.$"
+
+DreamLanternWard_Text_Memory1:
+	.string "The ward clock is frozen at eleven.\n"
+	.string "Its tick sounds like a slow breath.\p"
+	.string "The night the Long Sleep began,\n"
+	.string "every patient drifted off at once.\p"
+	.string "Even the doctors forgot which side\n"
+	.string "of the glass was real.$"
+
+DreamLanternWard_Text_Memory2:
+	.string "A cool pillow glows faintly with\n"
+	.string "pale blue lantern light.\p"
+	.string "Patients remember a quiet nurse\n"
+	.string "gliding from bed to bed at night.\p"
+	.string "One chime of her little bell sends\n"
+	.string "every nightmare running away.$"
+
+DreamLanternWard_Text_Memory3:
+	.string "A clipboard lies beside the clock,\n"
+	.string "every sleeper's name ticked neatly.\p"
+	.string "She kept her rounds for ten long\n"
+	.string "years, refusing to leave them.\p"
+	.string "At the bottom, one note remains:\n"
+	.string "“Wait for dawn. Guide them out.”$"
 
 DreamLanternWard_Text_NurseRounds:
 	.string "A nurse with a lantern-pale face is\n"

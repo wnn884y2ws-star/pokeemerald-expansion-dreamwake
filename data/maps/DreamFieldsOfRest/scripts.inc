@@ -24,6 +24,28 @@ DreamFieldsOfRest_EventScript_Vesna::
 	msgbox DreamFieldsOfRest_Text_VesnaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+DreamFieldsOfRest_EventScript_Linda::
+	trainerbattle_single TRAINER_DREAMER_LINDA, DreamFieldsOfRest_Text_LindaIntro, DreamFieldsOfRest_Text_LindaDefeat
+	msgbox DreamFieldsOfRest_Text_LindaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamFieldsOfRest_EventScript_Elias::
+	trainerbattle_single TRAINER_DREAMER_ELIAS, DreamFieldsOfRest_Text_EliasIntro, DreamFieldsOfRest_Text_EliasDefeat
+	msgbox DreamFieldsOfRest_Text_EliasPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DreamFieldsOfRest_EventScript_Memory1::
+	msgbox DreamFieldsOfRest_Text_Memory1, MSGBOX_SIGN
+	end
+
+DreamFieldsOfRest_EventScript_Memory2::
+	msgbox DreamFieldsOfRest_Text_Memory2, MSGBOX_SIGN
+	end
+
+DreamFieldsOfRest_EventScript_Memory3::
+	msgbox DreamFieldsOfRest_Text_Memory3, MSGBOX_SIGN
+	end
+
 DreamFieldsOfRest_EventScript_Mira::
 	lock
 	faceplayer
@@ -116,6 +138,57 @@ DreamFieldsOfRest_Text_VesnaPostBattle:
 	.string "The old woman by the top keeps waiting\n"
 	.string "for someone. She's been here longer\l"
 	.string "than any of the ghosts.$"
+
+DreamFieldsOfRest_Text_LindaIntro:
+	.string "I climbed up at dusk to speak with\n"
+	.string "my grandmother one more time.\p"
+	.string "The chimes kept us together here.$"
+
+DreamFieldsOfRest_Text_LindaDefeat:
+	.string "I still remember her laugh… even\n"
+	.string "when the mist drifts away.$"
+
+DreamFieldsOfRest_Text_LindaPostBattle:
+	.string "Not every dreamer here is trapped.\n"
+	.string "Some of us just missed goodbye.$"
+
+DreamFieldsOfRest_Text_EliasIntro:
+	.string "My wife still waits on the terrace\n"
+	.string "when evening settles on the peak.\p"
+	.string "Do you blame folks who listen to\n"
+	.string "the LULLABY's sweet promise?$"
+
+DreamFieldsOfRest_Text_EliasDefeat:
+	.string "You fight with a living heart.\n"
+	.string "Perhaps the waking need us too.$"
+
+DreamFieldsOfRest_Text_EliasPostBattle:
+	.string "We can carry them in memory once\n"
+	.string "the morning sun returns.$"
+
+DreamFieldsOfRest_Text_Memory1:
+	.string "Pressed white flowers sit tucked\n"
+	.string "beneath this drifting pillow.\p"
+	.string "Every evening, families still climb\n"
+	.string "MT. PYRE to visit the departed.\p"
+	.string "When the Long Sleep fell, some\n"
+	.string "met their loved ones in the fog.$"
+
+DreamFieldsOfRest_Text_Memory2:
+	.string "A glass chime sways inside the\n"
+	.string "clock, ringing without any wind.\p"
+	.string "The sound helps wandering dreamers\n"
+	.string "find the stones they came to tend.\p"
+	.string "It rings softly for both the lost\n"
+	.string "and the ones still missing them.$"
+
+DreamFieldsOfRest_Text_Memory3:
+	.string "A faded lullaby sheet clings to\n"
+	.string "the pillow's stitched corner.\p"
+	.string "Here, grief turns quiet, and lost\n"
+	.string "voices feel only a step away.\p"
+	.string "That gentle ache is why so many\n"
+	.string "are tempted to stay asleep.$"
 
 DreamFieldsOfRest_Text_MiraHello:
 	.string "Oh, a visitor. How kind.\p"

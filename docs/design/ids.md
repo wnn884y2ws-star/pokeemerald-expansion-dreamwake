@@ -13,11 +13,16 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_SLEEPER_WALLY_SETTLED`, `FLAG_SLEEPER_FALLARBOR_AWAKE`, `FLAG_SLEEPER_PACIFIDLOG_AWAKE`,
   `FLAG_SLEEPER_LILYCOVE_AWAKE`), `0x3B`-`0x3C` (`FLAG_SLEEPERS_FINALE_DONE`,
   `FLAG_RECEIVED_DREAM_FORM_EGG`).
+- `0x3D`-`0x3F`: dream item balls (`FLAG_ITEM_DREAM_WOODS_CHESTO_BERRY`,
+  `FLAG_ITEM_DREAM_SUNDIAL_STARDUST`, `FLAG_ITEM_DREAM_WARD_REVIVE`).
 - `0x40`: `FLAG_EXP_ALL_ON` (Gen 6+ EXP. ALL Key Item toggle).
 - Dream entrance Dream Ball gifts: `0x41`-`0x45` (`FLAG_DREAM_BALLS_WOODS`, `_SUNDIAL`, `_WARD`, `_SAINT`,
   `_FIELDS`).
+- `0x46`-`0x47`: dream item balls (`FLAG_ITEM_DREAM_SAINT_BIG_ROOT`,
+  `FLAG_ITEM_DREAM_FIELDS_PURE_INCENSE`).
 - `0x48`-`0x4C`: Dreamwake story flags (`FLAG_DREAMWAKE_NO_CATCHING` through `FLAG_SAW_CIRCADRA_SPLIT`).
-- **Next free normal flags: `0x3D`-`0x3F`, `0x46`-`0x47`, `0x4D` onward** (`FLAG_UNUSED_0x03D`, ...). Rename the
+- `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
+- **Next free normal flags: `0x4E` onward** (`FLAG_UNUSED_0x04E`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -37,10 +42,19 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 ## Trainers
 
-- **Every trainer slot is used** (last new one: 863 CALLUM). A new battle must reuse a never-referenced
-  vanilla slot. Still free: Cindy_2 117, Amy&Liv_3 485, Gina&Mia_2 486 (only three left).
-  Already reused: 568, 173, 581, 462 (dreamers); RED, LEAF, BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER,
-  LUCAS_2, MIKE_1 (faction rematches). Grep `data/maps` and `src` before taking one, and list it here.
+- Vanilla trainer flag slots `0`–`863` are all used (`MAX_TRAINERS_COUNT_EMERALD` stays `864` so
+  `SYSTEM_FLAGS` never shifts). Three vanilla slots are still free: Cindy_2 `117`, Amy&Liv_3 `485`,
+  Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462` (dreamers); RED, LEAF,
+  BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
+- Extended trainer slots `864`–`873` (`TRAINERS_COUNT_EMERALD` = `874`) map to unused system flags
+  `FLAG_EXT_TRAINER_FLAGS_START`–`FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) via `GetTrainerFlagId()`
+  in `src/battle_setup.c`:
+  - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
+  - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
+  - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
+  - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
+  - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
+  Unused system flags `0x8EF`–`0x917` remain free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
 ## Object event palette tags (`include/constants/event_objects.h`)

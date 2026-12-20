@@ -1,6 +1,7 @@
 #include "global.h"
 #include "main.h"
 #include "bike.h"
+#include "dream_realm.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -1773,6 +1774,13 @@ static void HideShowWarpArrow(struct ObjectEvent *objectEvent)
     s16 y;
     enum Direction direction;
     u8 metatileBehavior = objectEvent->currentMetatileBehavior;
+
+    // Dream maps have no warps; never draw exit arrows inside them.
+    if (IsInDreamRealm())
+    {
+        SetSpriteInvisible(objectEvent->warpArrowSpriteId);
+        return;
+    }
 
     for (x = 0, direction = DIR_SOUTH; x < 4; x++, direction++)
     {
