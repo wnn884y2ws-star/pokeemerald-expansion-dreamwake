@@ -46,7 +46,7 @@ BattleFrontier_PokemonCenter_1F_Text_NeverSeenPokemon:
 	.string "like that.$"
 
 BattleFrontier_PokemonCenter_1F_Text_NextStopBattleArena:
-	.string "Okay! Next stop, the BATTLE ARENA!\n"
+	.string "Okay! Next stop, the WAKING ARENA!\n"
 	.string "I'd better get the right POKéMON from\l"
 	.string "the PC Storage System.$"
 
