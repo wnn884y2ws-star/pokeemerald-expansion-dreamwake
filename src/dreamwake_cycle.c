@@ -3,6 +3,8 @@
 #include "event_data.h"
 #include "fpmath.h"
 #include "palette.h"
+#include "rtc.h"
+#include "script.h"
 #include "constants/vars.h"
 #include "constants/map_groups.h"
 
@@ -44,3 +46,20 @@ bool32 IsOnSundialSpire(void)
 
 const struct BlendSettings gEndlessDaylightBlend = {.coeff = 6,  .blendColor = TINT_ENDLESS_DAYLIGHT, .isTint = TRUE};
 const struct BlendSettings gEndlessTwilightBlend = {.coeff = 11, .blendColor = TINT_ENDLESS_TWILIGHT, .isTint = TRUE};
+
+void Script_GetBrokenCycle(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = GetBrokenCycle();
+}
+
+void Script_GetClockHour(struct ScriptContext *ctx)
+{
+    RtcCalcLocalTime();
+    gSpecialVar_Result = gLocalTime.hours;
+}
+
+void Script_GetClockDayParity(struct ScriptContext *ctx)
+{
+    RtcCalcLocalTime();
+    gSpecialVar_Result = gLocalTime.days & 1;
+}

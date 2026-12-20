@@ -10,7 +10,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - **Next free normal flags: `0x2E` onward** (`FLAG_UNUSED_0x02E`, `0x02F`, `0x030`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
-- **Daily flags** (reset each real day): `FLAG_UNUSED_0x93D` to `FLAG_UNUSED_0x94B` are free.
+- **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
+  (`FLAG_DAILY_DAWN_CHORUS_GIFT`, `FLAG_DAILY_DOZECUB_SHRINE_BERRY`,
+  `FLAG_DAILY_SPACE_CENTER_STARGAZING`, `FLAG_DAILY_SUNDIAL_SPIRE_LIGHT`).
+  `FLAG_UNUSED_0x941` to `FLAG_UNUSED_0x94B` (and up to `0x95F`) are free.
   Use these for once-a-day events.
 - Key existing flags: `FLAG_SYS_GAME_CLEAR` (Elite Four beaten), `FLAG_DEFEATED_RAYQUAZA` (**Circadra
   caught** postgame), `FLAG_DEFEATED_KYOGRE` / `FLAG_DEFEATED_GROUDON` (Somnyx / Vigilion caught).
@@ -36,5 +39,5 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm
-test, Clock to noon, Later dreams test, Matron's dream. Add one entry per new feature so it can be tested
-without replaying the game.
+test, Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later
+dreams test, Matron's dream. Add one entry per new feature so it can be tested without replaying the game.
