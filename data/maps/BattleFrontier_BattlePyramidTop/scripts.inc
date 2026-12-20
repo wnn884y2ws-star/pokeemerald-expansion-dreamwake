@@ -110,6 +110,17 @@ BattleFrontier_BattlePyramidTop_EventScript_BattleBrandon::
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, BattleFrontier_BattlePyramidTop_Movement_CameraPanUp
 	waitmovement 0
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_SilverIntroSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledExplorations, MSGBOX_DEFAULT
+	closemessage
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledIntro, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonSilver
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_SilverIntroSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure, MSGBOX_DEFAULT
 	closemessage
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
@@ -123,7 +134,13 @@ BattleFrontier_BattlePyramidTop_EventScript_BrandonHeardSilverSpeech::
 	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
 	waitmovement 0
 BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonSilver::
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_SilverPreBattleSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledBringCourage, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_SilverDoBattle
+
+BattleFrontier_BattlePyramidTop_EventScript_SilverPreBattleSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle, MSGBOX_DEFAULT
+BattleFrontier_BattlePyramidTop_EventScript_SilverDoBattle::
 	call BattleFrontier_BattlePyramidTop_EventScript_DoBrandonBattle
 	playbgm MUS_B_PYRAMID_TOP, FALSE
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePyramidTop_EventScript_DefeatedBrandonSilver
@@ -132,6 +149,17 @@ BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonSilver::
 BattleFrontier_BattlePyramidTop_EventScript_DefeatedBrandonSilver::
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_SilverDefeatSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledFrontierPass, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_SYMBOL
+	message BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol
+	waitmessage
+	waitfanfare
+	frontier_givesymbol
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledLookForward, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon
+
+BattleFrontier_BattlePyramidTop_EventScript_SilverDefeatSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol
@@ -147,6 +175,17 @@ BattleFrontier_BattlePyramidTop_EventScript_BrandonIntroGold::
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, BattleFrontier_BattlePyramidTop_Movement_CameraPanUp
 	waitmovement 0
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_GoldIntroSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledReturned, MSGBOX_DEFAULT
+	closemessage
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledGoldChallenge, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonGold
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_GoldIntroSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned, MSGBOX_DEFAULT
 	closemessage
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
@@ -160,7 +199,13 @@ BattleFrontier_BattlePyramidTop_EventScript_BrandonHeardGoldSpeech::
 	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
 	waitmovement 0
 BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonGold::
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_GoldPreBattleSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledEverythingYouHave, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_GoldDoBattle
+
+BattleFrontier_BattlePyramidTop_EventScript_GoldPreBattleSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_EverythingYouHave, MSGBOX_DEFAULT
+BattleFrontier_BattlePyramidTop_EventScript_GoldDoBattle::
 	call BattleFrontier_BattlePyramidTop_EventScript_DoBrandonBattle
 	playbgm MUS_B_PYRAMID_TOP, FALSE
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePyramidTop_EventScript_DefeatedBrandonGold
@@ -169,6 +214,17 @@ BattleFrontier_BattlePyramidTop_EventScript_BattleBrandonGold::
 BattleFrontier_BattlePyramidTop_EventScript_DefeatedBrandonGold::
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon
+	goto_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidTop_EventScript_GoldDefeatSettled
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledRemarkable, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_SYMBOL
+	message BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine
+	waitmessage
+	waitfanfare
+	frontier_givesymbol
+	msgbox BattleFrontier_BattlePyramidTop_Text_UnsettledFarewell, MSGBOX_DEFAULT
+	goto BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon
+
+BattleFrontier_BattlePyramidTop_EventScript_GoldDefeatSettled::
 	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine
@@ -237,28 +293,59 @@ BattleFrontier_BattlePyramidTop_Text_ChiefBeatYouHere:
 	.string "When you are ready, young explorer,\n"
 	.string "take one more step of courage!$"
 
-BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure:
+BattleFrontier_BattlePyramidTop_Text_UnsettledExplorations:
 	.string "Waking child…\p"
 	.string "You climbed through shadow and dream\n"
-	.string "with only your own light to guide you.\p"
+	.string "with only your own light to guide.\p"
 	.string "Your own wits.\p"
 	.string "Your own courage.\p"
 	.string "Your own POKéMON.\p"
-	.string "Ages ago, I watched the First Sundial\n"
-	.string "keep day and night in balance…$"
+	.string "My body still dreams beneath the\n"
+	.string "desert. What you face is only my\l"
+	.string "shadow.$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledIntro:
+	.string "I am the echo of the SUNDIAL KEEPER,\n"
+	.string "held here by this pyramid's stone.\p"
+	.string "Seek the First Sundial beneath the\n"
+	.string "desert sands, if you wish to meet\l"
+	.string "me as I truly am.\p"
+	.string "Until then, show this shadow what\n"
+	.string "resolve you carry!$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledBringCourage:
+	.string "Come, waking child!\n"
+	.string "Test your light against my shadow!$"
+
+BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure:
+	.string "Waking child…\p"
+	.string "You climbed through shadow and dream\n"
+	.string "with only your own light to guide.\p"
+	.string "Your own wits.\p"
+	.string "Your own courage.\p"
+	.string "Your own POKéMON.\p"
+	.string "We said farewell at the First\n"
+	.string "Sundial… yet this stone remembers\l"
+	.string "me.$"
 
 BattleFrontier_BattlePyramidTop_Text_ImPyramidKingBrandon:
-	.string "I am the SUNDIAL KEEPER.\p"
-	.string "Though my age has long passed, my\n"
-	.string "spirit watches over this DREAM PYRAMID.\p"
-	.string "You restored the turning of the sky,\n"
-	.string "and now you stand upon this summit.\p"
+	.string "I am the echo of the SUNDIAL KEEPER.\p"
+	.string "The other half of the last GNOMON\n"
+	.string "SHARD anchors me to this capstone.\p"
+	.string "So I keep one last watch over waking\n"
+	.string "TRAINERS who climb this summit.\p"
 	.string "Let us see if your resolve endures\n"
 	.string "when tested in battle!$"
 
 BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle:
 	.string "Come, waking child!\n"
 	.string "Bring your courage to this summit!$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledFrontierPass:
+	.string "SUNDIAL KEEPER: Well done indeed.\p"
+	.string "Even a shadow can feel how bright\n"
+	.string "your light burns.\p"
+	.string "Present your FRONTIER PASS.$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease:
 	.string "SUNDIAL KEEPER: Well done indeed.\p"
@@ -270,28 +357,59 @@ BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol:
 	.string "The Brave Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
+BattleFrontier_BattlePyramidTop_Text_UnsettledLookForward:
+	.string "If you ever find the First Sundial\n"
+	.string "beneath the desert, look for me\l"
+	.string "there.\p"
+	.string "My echo shall wait upon this peak.$"
+
 BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting:
 	.string "Waking child…\n"
-	.string "I shall await your return to the peak.$"
+	.string "This stone remembers me, and so\l"
+	.string "I keep watch until you return.$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledReturned:
+	.string "SUNDIAL KEEPER: …You have climbed\n"
+	.string "to face my shadow once more.\p"
+	.string "My body still dreams beneath the\n"
+	.string "desert, waiting by the First\l"
+	.string "Sundial.\p"
+	.string "Seek me there when the hours turn\n"
+	.string "again…$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledGoldChallenge:
+	.string "Until then, this echo will meet you\n"
+	.string "with all it remembers of the dawn!$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledEverythingYouHave:
+	.string "Show this shadow everything you\n"
+	.string "have!$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned:
 	.string "SUNDIAL KEEPER: …You have climbed\n"
 	.string "the DREAM PYRAMID once more.\p"
-	.string "Not out of duty, nor out of fear,\n"
-	.string "but for the sheer joy of the climb.\p"
-	.string "That is the spirit that first kept\n"
-	.string "the sundial turning.\p"
+	.string "We parted at the First Sundial, yet\n"
+	.string "this stone remembers me still.\p"
+	.string "So I keep one last watch for waking\n"
+	.string "TRAINERS like you.\p"
 	.string "The shadow lengthens…\n"
 	.string "The hour strikes…$"
 
 BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter:
 	.string "Now, then!\p"
 	.string "I shall meet you with the full weight\n"
-	.string "of the ancient sundial!$"
+	.string "of this echo and the old sundial!$"
 
 BattleFrontier_BattlePyramidTop_Text_EverythingYouHave:
 	.string "Bring everything you have!\n"
 	.string "Let dawn and dusk bear witness!$"
+
+BattleFrontier_BattlePyramidTop_Text_UnsettledRemarkable:
+	.string "SUNDIAL KEEPER: Magnificent…\p"
+	.string "My shadow has nothing left to teach\n"
+	.string "you.\p"
+	.string "Present your FRONTIER PASS.\n"
+	.string "You have earned its golden mark.$"
 
 BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis:
 	.string "SUNDIAL KEEPER: Magnificent…\p"
@@ -304,11 +422,16 @@ BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine:
 	.string "The Brave Symbol took on\n"
 	.string "a golden shine!$"
 
+BattleFrontier_BattlePyramidTop_Text_UnsettledFarewell:
+	.string "Seek the First Sundial beneath the\n"
+	.string "desert, where my body still dreams.\p"
+	.string "May your light carry you there.$"
+
 BattleFrontier_BattlePyramidTop_Text_FarewellForNow:
-	.string "The turning of the world is in\n"
-	.string "good hands, waking child.\p"
+	.string "This stone remembers me, and I am\n"
+	.string "glad it remembered you too.\p"
 	.string "May your days be bright and your\n"
-	.string "nights peaceful. Farewell for now.$"
+	.string "nights peaceful. One last watch…$"
 
 BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady:
 	.string "Now, when you are ready, take courage\n"

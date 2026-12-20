@@ -173,7 +173,12 @@ BattleFrontier_BattlePyramidLobby_EventScript_EnterChallenge::
 
 BattleFrontier_BattlePyramidLobby_EventScript_ExplainChallenge::
 	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid, MSGBOX_DEFAULT
+	call_if_set FLAG_SLEEPER_KEEPER_SETTLED, BattleFrontier_BattlePyramidLobby_EventScript_ExplainCapstone
 	goto BattleFrontier_BattlePyramidLobby_EventScript_AskTakeChallenge
+
+BattleFrontier_BattlePyramidLobby_EventScript_ExplainCapstone::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainCapstone, MSGBOX_DEFAULT
+	return
 
 BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMons::
 	switch VAR_RESULT
@@ -557,6 +562,12 @@ BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid:
 	.string "and save the game.\p"
 	.string "If you don't save before interrupting,\n"
 	.string "you will be disqualified.$"
+
+BattleFrontier_BattlePyramidLobby_Text_ExplainCapstone:
+	.string "DR. SORREL's team also set half of\n"
+	.string "a GNOMON SHARD into our capstone.\p"
+	.string "That lucid anchor lets your LUCID\n"
+	.string "LENS cut through the dark floors.$"
 
 BattleFrontier_BattlePyramidLobby_Text_WhichLevelMode:
 	.string "The PYRAMID offers two courses,\n"

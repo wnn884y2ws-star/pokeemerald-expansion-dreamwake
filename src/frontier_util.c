@@ -258,18 +258,18 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .isFemale = FALSE,
         .lostTexts = {
             COMPOUND_STRING(
-                "Well fought, waking child.\n"
-                "The light within you holds true."), //Silver
+                "Well fought. This stone remembers\n"
+                "me, and now it remembers your light."), //Silver
             COMPOUND_STRING(
-                "Splendid! Neither shadow nor\n"
-                "slumber can unseat your will.")     //Gold
+                "Splendid! My last watch is glad\n"
+                "to have seen your resolve hold.")     //Gold
         },
         .wonTexts = {
             COMPOUND_STRING(
-                "Darkness tests every step.\n"
+                "This stone keeps my watch for now.\n"
                 "Return when your resolve is firm."), //Silver
             COMPOUND_STRING(
-                "Do not despair of the night.\n"
+                "Even an echo guards the night well.\n"
                 "Dawn always meets those who climb.") //Gold
         },
         .battledBit = {1 << 12, 1 << 13},
@@ -277,6 +277,27 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .goldSymbolFlag = FLAG_SYS_PYRAMID_GOLD,
         .silverSymbolFlag = FLAG_SYS_PYRAMID_SILVER,
     },
+};
+
+// Dreamwake: Pyramid Brain battle lines before FLAG_SLEEPER_KEEPER_SETTLED.
+static const u8 *const sPyramidKeeperUnsettledLostTexts[2] =
+{
+    COMPOUND_STRING(
+        "Even a shadow bows to your light.\n"
+        "Seek the First Sundial's desert."), //Silver
+    COMPOUND_STRING(
+        "You outshine this desert shadow.\n"
+        "Find me at the First Sundial.")     //Gold
+};
+
+static const u8 *const sPyramidKeeperUnsettledWonTexts[2] =
+{
+    COMPOUND_STRING(
+        "My body dreams beneath the desert.\n"
+        "Seek the First Sundial, then return."), //Silver
+    COMPOUND_STRING(
+        "You fell to only my shadow.\n"
+        "Seek the First Sundial and climb.")     //Gold
 };
 
 // EV order: {HP, Atk, Def, Speed, SpAtk, SpDef}
@@ -2746,6 +2767,14 @@ static void CopyFrontierBrainText(bool8 playerWonText)
     {
         facility = VarGet(VAR_FRONTIER_FACILITY);
         symbol = GetFronterBrainSymbol();
+    }
+
+    if (facility == FRONTIER_FACILITY_PYRAMID && !FlagGet(FLAG_SLEEPER_KEEPER_SETTLED))
+    {
+        StringCopy(gStringVar4, playerWonText
+            ? sPyramidKeeperUnsettledLostTexts[symbol]
+            : sPyramidKeeperUnsettledWonTexts[symbol]);
+        return;
     }
 
     switch (playerWonText)
