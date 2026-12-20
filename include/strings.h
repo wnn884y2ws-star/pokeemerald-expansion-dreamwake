@@ -516,6 +516,14 @@ extern const u8 BattleFrontier_ExchangeServiceCorner_Text_IronDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ZincDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_AdamantMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_JollyMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ModestMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_TimidMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_BoldMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ImpishMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_CalmMintDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_CarefulMintDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_WhiteHerbDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_QuickClawDesc[];
@@ -525,6 +533,10 @@ extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ChoiceBandDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_DreamBallDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc[];
 
 // Battle Frontier Move Tutors
 extern const u8 BattleFrontier_Lounge7_Text_SoftboiledDesc[];

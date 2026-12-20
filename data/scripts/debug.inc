@@ -484,6 +484,15 @@ Debug_EventScript_Dreamwake_MatronDream::
 	release
 	end
 
+@ Dreamwake: give a pile of Battle Points and warp to the Frontier exchange corner.
+Debug_EventScript_Dreamwake_FrontierBPShop::
+	setvar VAR_0x8004, 1000
+	special GiveFrontierBattlePoints
+	warp MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER, 7, 8
+	waitstate
+	release
+	end
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
