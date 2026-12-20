@@ -24,8 +24,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Trainers
 
 - **Every trainer slot is used** (last new one: 863 CALLUM). A new battle must reuse a never-referenced
-  vanilla slot. Candidates: Cindy_2 117, Amy&Liv_3 485, Gina&Mia_2 486, Lucas_2 633, Mike_1 634.
-  Already reused: 568, 173, 581, 462. Grep `data/maps` and `src` before taking one, and list it here.
+  vanilla slot. Still free: Cindy_2 117, Amy&Liv_3 485, Gina&Mia_2 486 (only three left).
+  Already reused: 568, 173, 581, 462 (dreamers); RED, LEAF, BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER,
+  LUCAS_2, MIKE_1 (faction rematches). Grep `data/maps` and `src` before taking one, and list it here.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
 ## Object event palette tags (`include/constants/event_objects.h`)
