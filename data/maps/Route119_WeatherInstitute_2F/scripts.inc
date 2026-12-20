@@ -369,6 +369,7 @@ Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
 	goto_if_ge VAR_SLEEPERS_AWAKE, DREAM_SLEEPERS_TOTAL, Route119_WeatherInstitute_2F_EventScript_SorrelFinale
 	call Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount
 Route119_WeatherInstitute_2F_EventScript_SorrelAfterSleepers::
+	call_if_set FLAG_SLEEPER_KEEPER_SETTLED, Route119_WeatherInstitute_2F_EventScript_SorrelCapstone
 	goto_if_unset FLAG_RECEIVED_LUCID_LENS, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
 	goto_if_unset FLAG_CAUGHT_WARD_BANDWISP, Route119_WeatherInstitute_2F_EventScript_SorrelWardHint
 	goto_if_set FLAG_RECEIVED_DREAM_ECHO_REWARD, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
@@ -515,6 +516,10 @@ Route119_WeatherInstitute_2F_EventScript_SorrelHintWilla::
 	msgbox Route119_WeatherInstitute_2F_Text_SorrelHintWilla, MSGBOX_DEFAULT
 	return
 
+Route119_WeatherInstitute_2F_EventScript_SorrelCapstone::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelCapstone, MSGBOX_DEFAULT
+	return
+
 Route119_WeatherInstitute_2F_EventScript_SorrelReturn:
 	return
 
@@ -607,6 +612,17 @@ Route119_WeatherInstitute_2F_Text_SorrelDeclineEgg:
 	.string "DR. SORREL: Take your time! Come\n"
 	.string "back whenever you're ready to pick\l"
 	.string "your DREAM FORM EGG.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelCapstone:
+	.string "DR. SORREL: When the KEEPER gave you\n"
+	.string "that stone, the last GNOMON SHARD\l"
+	.string "split right in two.\p"
+	.string "My team set the other half into the\n"
+	.string "DREAM PYRAMID's capstone as a lucid\l"
+	.string "anchor.\p"
+	.string "That's why your LUCID LENS lights\n"
+	.string "its dark floors… and why the KEEPER\l"
+	.string "echoes at the peak.$"
 
 Route119_WeatherInstitute_2F_Text_SorrelWardHint:
 	.string "DR. SORREL: That LUCID LENS…\n"

@@ -826,6 +826,8 @@ Debug_EventScript_Dreamwake_FrontierBrains::
 	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainSilver, Debug_Text_Dreamwake_BrainGold
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
 	copyvar VAR_0x8005, VAR_RESULT
+	goto_if_eq VAR_0x8004, FRONTIER_FACILITY_PYRAMID, Debug_EventScript_Dreamwake_PickKeeperState
+Debug_EventScript_Dreamwake_FrontierBrainsSetup::
 	callnative Debug_Dreamwake_SetupFrontierBrain
 	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_BrainFightNow, Debug_Text_Dreamwake_BrainWarpLobby
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
@@ -836,6 +838,17 @@ Debug_EventScript_Dreamwake_FrontierBrains::
 	special HealPlayerParty
 	releaseall
 	end
+
+Debug_EventScript_Dreamwake_PickKeeperState::
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_KeeperUnsettled, Debug_Text_Dreamwake_KeeperSettled
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_Dreamwake_FrontierBrainsEnd
+	goto_if_eq VAR_RESULT, 1, Debug_EventScript_Dreamwake_KeeperSetSettled
+	clearflag FLAG_SLEEPER_KEEPER_SETTLED
+	goto Debug_EventScript_Dreamwake_FrontierBrainsSetup
+
+Debug_EventScript_Dreamwake_KeeperSetSettled::
+	setflag FLAG_SLEEPER_KEEPER_SETTLED
+	goto Debug_EventScript_Dreamwake_FrontierBrainsSetup
 
 Debug_EventScript_Dreamwake_GiveFrontierTeam::
 	givemon SPECIES_KYUURION, 50
@@ -918,6 +931,12 @@ Debug_Text_Dreamwake_BrainPike:
 
 Debug_Text_Dreamwake_BrainPyramid:
 	.string "PYRAMID: KEEPER$"
+
+Debug_Text_Dreamwake_KeeperUnsettled:
+	.string "KEEPER: UNSETTLED$"
+
+Debug_Text_Dreamwake_KeeperSettled:
+	.string "KEEPER: SETTLED$"
 
 Debug_Text_Dreamwake_BrainSilver:
 	.string "SILVER TEAM$"
