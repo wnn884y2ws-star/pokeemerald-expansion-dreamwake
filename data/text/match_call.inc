@@ -2284,7 +2284,7 @@ MatchCall_Text_Drake::
 	.string "DRAKE: That voice… {PLAYER}, is it?\n"
 	.string "You sound well…\p"
 	.string "I understand that there is now\n"
-	.string "a facility called the BATTLE\l"
+	.string "a facility called the DREAMWAKE\l"
 	.string "FRONTIER that tests the skills of\l"
 	.string "TRAINERS.\p"
 	.string "However, if you wish to have real\n"

@@ -262,7 +262,7 @@ void PickRandomFacilityMons(struct FacilityMonGenerator *generator, u16 trainerI
         }
         else
         {
-            if (generator->lvlMode == FRONTIER_MAX_LEVEL_50 && monId > FRONTIER_MONS_HIGH_TIER)
+            if (generator->lvlMode == FRONTIER_MAX_LEVEL_50 && IS_FRONTIER_MON_HIGH_TIER(monId))
                 isMonValid = FALSE;
         }
         if (isMonValid)

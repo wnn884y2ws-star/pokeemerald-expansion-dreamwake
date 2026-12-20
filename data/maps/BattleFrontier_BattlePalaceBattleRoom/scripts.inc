@@ -494,81 +494,76 @@ BattleFrontier_BattlePalaceBattleRoom_Text_ReadyForPalaceMaven:
 	.string "Are you ready?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_AnnounceArrivalOfSpenser:
-	.string "Let great fanfare announce the arrival\n"
-	.string "of the PALACE MAVEN, SPENSER!$"
+	.string "Let gentle chimes announce the arrival\n"
+	.string "of the PALACE MAVEN, WILLA!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro:
-	.string "SPENSER: My physical being is with\n"
-	.string "POKéMON always!\p"
-	.string "My heart beats as one with\n"
-	.string "POKéMON always!\p"
-	.string "Young one of a TRAINER!\n"
-	.string "Do you believe in your POKéMON?\p"
-	.string "Can you believe them through\n"
-	.string "and through?\p"
-	.string "If your bonds of trust are frail,\n"
-	.string "you will never beat my brethren!$"
+	.string "WILLA: Hi, {PLAYER}!\n"
+	.string "I'm so glad you came to see me!\p"
+	.string "While I was asleep for all those\n"
+	.string "years, POKéMON used to visit my\l"
+	.string "dreams and talk with me.\p"
+	.string "That's why I love the DREAM PALACE.\n"
+	.string "Here, we don't boss them around--\l"
+	.string "we trust them to choose.\p"
+	.string "Mom says I'm a real TRAINER now!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons:
-	.string "The bond you share with your POKéMON!\n"
-	.string "Prove it to me here!$"
+	.string "Let's see how well your POKéMON\n"
+	.string "trust you, {PLAYER}!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
-	.string "SPENSER: Gwahahah!\p"
-	.string "Hah, you never fell for my bluster!\n"
-	.string "Sorry for trying that stunt!\p"
-	.string "Here!\n"
-	.string "Bring me the thing!$"
+	.string "WILLA: Whoa…\p"
+	.string "Your POKéMON really care about you!\n"
+	.string "I could feel it from over here!\p"
+	.string "Um, where did I put the stamp…\n"
+	.string "Oh! Right!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass:
-	.string "My, my, if only you could maintain that\n"
-	.string "facade of distinguished authority…\p"
-	.string "Here!\n"
-	.string "Let's see your FRONTIER PASS!$"
+	.string "Hehe, Mom told me to sound serious\n"
+	.string "like a real PALACE MAVEN…\p"
+	.string "May I see your FRONTIER PASS,\n"
+	.string "please?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol:
 	.string "The Spirits Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime:
-	.string "SPENSER: Your POKéMON's eyes are \n"
-	.string "truly clear and unclouded.\p"
-	.string "I will eagerly await the next\n"
-	.string "opportunity to see you.$"
+	.string "WILLA: Your POKéMON look so happy\n"
+	.string "battling beside you.\p"
+	.string "Come back and play with us again\n"
+	.string "soon, okay?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack:
-	.string "SPENSER: Gwahahah!\n"
-	.string "You've battled your way up again?\p"
-	.string "You must have developed a truly\n"
-	.string "formidable bond with your POKéMON.\p"
-	.string "So be it!\p"
-	.string "This time, I won't bluster or hold back.\n"
-	.string "This time, there's no fooling around.\p"
-	.string "Ready now?\n"
-	.string "Prepare to lose!$"
+	.string "WILLA: {PLAYER}! You came back!\n"
+	.string "My POKéMON were hoping you would!\p"
+	.string "Since last time, we've been exploring\n"
+	.string "the waking world together every day.\p"
+	.string "We're not sleepy anymore--we're\n"
+	.string "going to give you our very best!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah:
-	.string "… … …Kaaah!$"
+	.string "Ready, everyone? Let's go!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable:
-	.string "SPENSER: Well, that was some display!\n"
-	.string "Even fully unleashed, my brethren\l"
-	.string "could not overpower you.\p"
-	.string "Your team spirit is truly admirable!\p"
-	.string "Here!\n"
-	.string "Bring me that thing, will you?$"
+	.string "WILLA: Wow, that was incredible!\n"
+	.string "Even with our strongest team,\l"
+	.string "your POKéMON stayed one step ahead!\p"
+	.string "You really do understand their\n"
+	.string "hearts, {PLAYER}.\p"
+	.string "Hold on--where's the gold stamp?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass:
-	.string "My, my, if only you could maintain\n"
-	.string "a certain level of decorum…\p"
-	.string "Gaaah, here!\n"
-	.string "Hurry with that FRONTIER PASS, you!$"
+	.string "Aha, found it in my pocket!\p"
+	.string "Here, show me your FRONTIER PASS!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine:
 	.string "The Spirits Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain:
-	.string "SPENSER: Gwahahah!\p"
-	.string "Come see me time and again!\n"
-	.string "My brethren and I will be waiting!$"
+	.string "WILLA: Thank you for waking me up,\n"
+	.string "{PLAYER}--and for this battle.\p"
+	.string "My POKéMON and I will always be\n"
+	.string "waiting right here for you!$"

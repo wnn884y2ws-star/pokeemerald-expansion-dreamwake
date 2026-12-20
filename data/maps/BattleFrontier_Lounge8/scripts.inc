@@ -32,10 +32,10 @@ BattleFrontier_Lounge8_Text_KnowAboutFrontierBrains:
 	.string "BRAINS?\p"
 	.string "That's what SCOTT calls the seven\n"
 	.string "special TRAINERS that run the seven\l"
-	.string "facilities in the BATTLE FRONTIER.$"
+	.string "facilities in the DREAMWAKE FRONTIER.$"
 
 BattleFrontier_Lounge8_Text_ToldMeIHaveTalentForBattling:
-	.string "At the BATTLE TOWER, an older girl\n"
+	.string "At the TWILIGHT TOWER, an older girl\n"
 	.string "told me that I have a lot of talent\l"
 	.string "for battling!\p"
 	.string "I like POKéMON CONTESTS more!\p"
