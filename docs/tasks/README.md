@@ -12,7 +12,7 @@ can pick one up. Claude plans the tasks, reviews each PR, and updates this board
 | 03 | [Wake the sleepers: Sorrel's finale](postgame-03-sleepers-finale.md) | Blocked on 02 | D1, D3 | Gemini |
 | 04 | [Time-of-day wild Pokémon](postgame-04-time-wild-tables.md) | Ready | D6 | Gemini |
 | 05 | [Daily day and night events](postgame-05-daily-events.md) | Ready | D5, D7 | Gemini |
-| 06 | [Sleep until a time (bed)](postgame-06-sleep-until.md) | Waiting on D8 | D8 | Claude (C code) |
+| 06 | [Sleep until a time (bed)](postgame-06-sleep-until.md) | In review | D8 (answered) | Claude (C code) |
 | 07 | [Dreamwake Frontier: rename + new Pokémon sets](postgame-07-frontier-pools.md) | Ready | D9, D11 | Gemini |
 | 08 | [Dreamwake Frontier: BP shop](postgame-08-frontier-shop.md) | Ready | — | Gemini |
 | 09 | [Dreamwake Frontier: new Brains](postgame-09-frontier-brains.md) | Blocked on 07 | D10 | Gemini |

@@ -36,5 +36,5 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm
-test, Clock to noon, Later dreams test, Matron's dream. Add one entry per new feature so it can be tested
+test, Clock to noon, Later dreams test, Matron's dream, Bed sleep test. Add one entry per new feature so it can be tested
 without replaying the game.

@@ -484,6 +484,26 @@ Debug_EventScript_Dreamwake_MatronDream::
 	release
 	end
 
+@ Dreamwake: test the bed (task 06). Makes sure the clock has been set, then warps
+@ beside the bed in your room at home. Face the bed and press A. To test the clinic bed,
+@ use "Matron's dream" and talk to the nurse on the left.
+Debug_EventScript_Dreamwake_BedTest::
+	goto_if_set FLAG_SYS_CLOCK_SET, Debug_EventScript_Dreamwake_BedWarp
+	callnative Dreamwake_DebugInitClock
+Debug_EventScript_Dreamwake_BedWarp::
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, Debug_EventScript_Dreamwake_BedWarpMay
+	warp MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 3, 5
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_BedWarpMay::
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 5, 5
+	waitstate
+	release
+	end
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
