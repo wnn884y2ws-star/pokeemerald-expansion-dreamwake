@@ -300,9 +300,9 @@ BattleFrontier_BattlePyramidTop_Text_UnsettledExplorations:
 	.string "Your own wits.\p"
 	.string "Your own courage.\p"
 	.string "Your own POKéMON.\p"
-	.string "My body still dreams beneath the\n"
-	.string "desert. What you face is only my\l"
-	.string "shadow.$"
+	.string "My true self keeps watch beneath\n"
+	.string "the desert. What you face is only\l"
+	.string "my shadow.$"
 
 BattleFrontier_BattlePyramidTop_Text_UnsettledIntro:
 	.string "I am the echo of the SUNDIAL KEEPER,\n"
@@ -371,8 +371,8 @@ BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting:
 BattleFrontier_BattlePyramidTop_Text_UnsettledReturned:
 	.string "SUNDIAL KEEPER: …You have climbed\n"
 	.string "to face my shadow once more.\p"
-	.string "My body still dreams beneath the\n"
-	.string "desert, waiting by the First\l"
+	.string "My true self still keeps watch\n"
+	.string "beneath the desert, by the First\l"
 	.string "Sundial.\p"
 	.string "Seek me there when the hours turn\n"
 	.string "again…$"
@@ -424,7 +424,7 @@ BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine:
 
 BattleFrontier_BattlePyramidTop_Text_UnsettledFarewell:
 	.string "Seek the First Sundial beneath the\n"
-	.string "desert, where my body still dreams.\p"
+	.string "desert, where my true self waits.\p"
 	.string "May your light carry you there.$"
 
 BattleFrontier_BattlePyramidTop_Text_FarewellForNow:
