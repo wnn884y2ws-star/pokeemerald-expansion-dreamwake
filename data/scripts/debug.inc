@@ -486,7 +486,7 @@ Debug_EventScript_Dreamwake_MatronDream::
 
 @ Dreamwake: test waking the sleepers after Circadra is caught.
 @ Sets postgame + all dreams complete, gives the Lens and a Lv65 team, resets
-@ sleeper flags and counter, sets 10 PM and warps next to the Petalburg Woods rift.
+@ all sleeper flags and counter, sets 10 PM and opens the sleeper warp menu.
 Debug_EventScript_Dreamwake_WakeSleepers::
 	setflag FLAG_SYS_GAME_CLEAR
 	setflag FLAG_DEFEATED_RAYQUAZA
@@ -507,6 +507,11 @@ Debug_EventScript_Dreamwake_WakeSleepers::
 	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
 	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
 	setflag FLAG_RECEIVED_MIRACLE_SEED
+	setvar VAR_WEATHER_INSTITUTE_STATE, 1
+	setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+	call_if_lt VAR_MT_PYRE_STATE, 1, Debug_EventScript_Dreamwake_StealOrbs
 	setflag FLAG_DREAM_WOODS_COMPLETE
 	setflag FLAG_DREAM_SUNDIAL_COMPLETE
 	setflag FLAG_DREAM_WARD_COMPLETE
@@ -515,13 +520,101 @@ Debug_EventScript_Dreamwake_WakeSleepers::
 	setflag FLAG_DREAM_MATRON_COMPLETE
 	clearflag FLAG_SLEEPER_FERN_AWAKE
 	clearflag FLAG_RECEIVED_FERN_DREAM_BALLS
+	clearflag FLAG_SLEEPER_WREN_AWAKE
+	clearflag FLAG_RECEIVED_WREN_MAX_REVIVES
+	clearflag FLAG_SLEEPER_MIRA_AWAKE
+	clearflag FLAG_SLEEPER_MIRA_RESTING
+	clearflag FLAG_RECEIVED_MIRA_CLEANSE_TAG
+	clearflag FLAG_RECEIVED_MIRA_EGG
+	clearflag FLAG_SLEEPER_KEEPER_SETTLED
+	clearflag FLAG_SLEEPER_WALLY_SETTLED
+	clearflag FLAG_SLEEPER_FALLARBOR_AWAKE
+	clearflag FLAG_SLEEPER_PACIFIDLOG_AWAKE
+	clearflag FLAG_SLEEPER_LILYCOVE_AWAKE
 	setvar VAR_SLEEPERS_AWAKE, 0
 	callnative Debug_Dreamwake_SetClockHour
 	.byte 22
+	goto Debug_EventScript_Dreamwake_SleepersWarp
+
+@ Dreamwake: warp to any sleeper location without resetting flags or counter.
+Debug_EventScript_Dreamwake_SleepersWarp::
+	lock
+	msgbox Debug_Text_Dreamwake_PickSleeper, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_SleeperFern, Debug_Text_SleeperWren, Debug_Text_SleeperMira, Debug_Text_SleeperKeeper, Debug_Text_SleeperWally, Debug_Text_SleeperFallarbor, Debug_Text_SleeperPacifidlog, Debug_Text_SleeperLilycove
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_WarpFern
+	case 1, Debug_EventScript_Dreamwake_GoWard
+	case 2, Debug_EventScript_Dreamwake_WarpMira
+	case 3, Debug_EventScript_Dreamwake_GoSundial
+	case 4, Debug_EventScript_Dreamwake_WarpWally
+	case 5, Debug_EventScript_Dreamwake_WarpFallarbor
+	case 6, Debug_EventScript_Dreamwake_WarpPacifidlog
+	case 7, Debug_EventScript_Dreamwake_WarpLilycove
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpFern::
 	warp MAP_PETALBURG_WOODS, 34, 10
 	waitstate
 	release
 	end
+
+Debug_EventScript_Dreamwake_WarpMira::
+	warp MAP_MT_PYRE_SUMMIT, 25, 9
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpWally::
+	warp MAP_PETALBURG_CITY_WALLYS_HOUSE, 4, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpFallarbor::
+	warp MAP_FALLARBOR_TOWN_MOVE_RELEARNERS_HOUSE, 4, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpPacifidlog::
+	warp MAP_PACIFIDLOG_TOWN_HOUSE1, 5, 7
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_WarpLilycove::
+	warp MAP_LILYCOVE_CITY_HOUSE4, 4, 7
+	waitstate
+	release
+	end
+
+Debug_Text_Dreamwake_PickSleeper:
+	.string "Warp to which sleeper?$"
+
+Debug_Text_SleeperFern:
+	.string "Fern (Woods)$"
+
+Debug_Text_SleeperWren:
+	.string "Wren (Ward)$"
+
+Debug_Text_SleeperMira:
+	.string "Mira (Pyre)$"
+
+Debug_Text_SleeperKeeper:
+	.string "Keeper (Desert)$"
+
+Debug_Text_SleeperWally:
+	.string "Wally (House)$"
+
+Debug_Text_SleeperFallarbor:
+	.string "Fallarbor$"
+
+Debug_Text_SleeperPacifidlog:
+	.string "Pacifidlog$"
+
+Debug_Text_SleeperLilycove:
+	.string "Lilycove$"
 
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1

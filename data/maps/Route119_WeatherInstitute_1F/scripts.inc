@@ -4,7 +4,12 @@ Route119_WeatherInstitute_1F_MapScripts::
 
 Route119_WeatherInstitute_1F_OnTransition:
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
+	call_if_unset FLAG_SLEEPER_WREN_AWAKE, Route119_WeatherInstitute_1F_EventScript_HideAwakePatients
 	end
+
+Route119_WeatherInstitute_1F_EventScript_HideAwakePatients::
+	setflag FLAG_TEMP_13
+	return
 
 Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_LITTLE_BOY, 0, 5
@@ -141,6 +146,7 @@ Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 @ Each bed shows a dream echo; after all three, Bandwisp drifts out and can be caught.
 Route119_WeatherInstitute_1F_EventScript_WardBed2::
 	lockall
+	goto_if_set FLAG_SLEEPER_WREN_AWAKE, Route119_WeatherInstitute_1F_EventScript_BedPatientAwake
 	setvar VAR_0x8005, 2
 	call Route119_WeatherInstitute_1F_EventScript_TryWardEcho
 	msgbox Route119_WeatherInstitute_1F_Text_PatientSleeping, MSGBOX_DEFAULT
@@ -149,10 +155,41 @@ Route119_WeatherInstitute_1F_EventScript_WardBed2::
 
 Route119_WeatherInstitute_1F_EventScript_WardBed3::
 	lockall
+	goto_if_set FLAG_SLEEPER_WREN_AWAKE, Route119_WeatherInstitute_1F_EventScript_BedPatientAwake
 	setvar VAR_0x8005, 3
 	call Route119_WeatherInstitute_1F_EventScript_TryWardEcho
 	msgbox Route119_WeatherInstitute_1F_Text_PatientSleeping, MSGBOX_DEFAULT
 	releaseall
+	end
+
+Route119_WeatherInstitute_1F_EventScript_BedPatientAwake::
+	msgbox Route119_WeatherInstitute_1F_Text_BedMadeUp, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route119_WeatherInstitute_1F_EventScript_Wren::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_WREN_MAX_REVIVES, Route119_WeatherInstitute_1F_EventScript_WrenAfter
+	msgbox Route119_WeatherInstitute_1F_Text_WrenAwake, MSGBOX_DEFAULT
+	giveitem ITEM_MAX_REVIVE, 3
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_WREN_MAX_REVIVES
+	msgbox Route119_WeatherInstitute_1F_Text_WrenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_WrenAfter::
+	msgbox Route119_WeatherInstitute_1F_Text_WrenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_Patient1::
+	msgbox Route119_WeatherInstitute_1F_Text_Patient1Awake, MSGBOX_NPC
+	end
+
+Route119_WeatherInstitute_1F_EventScript_Patient2::
+	msgbox Route119_WeatherInstitute_1F_Text_Patient2Awake, MSGBOX_NPC
 	end
 
 @ Returns if the ward quest isn't active; otherwise shows the echo for bed VAR_0x8005 and ends the script.
@@ -258,4 +295,35 @@ Route119_WeatherInstitute_1F_Text_PatientsSleepEasier:
 	.string "The patients' breathing slows.\n"
 	.string "They seem to be sleeping a little\l"
 	.string "easier tonight.$"
+
+Route119_WeatherInstitute_1F_Text_BedMadeUp:
+	.string "The bed is neatly made. Its patient\n"
+	.string "is wide awake and stretching!$"
+
+Route119_WeatherInstitute_1F_Text_WrenAwake:
+	.string "WREN: You really got us out! All\n"
+	.string "three of us woke up at once!\p"
+	.string "DR. SORREL cried when she saw us\n"
+	.string "sitting up. We've been asleep for\l"
+	.string "so long…\p"
+	.string "The staff kept these ready for when\n"
+	.string "we woke up. You need them more than\l"
+	.string "I do!$"
+
+Route119_WeatherInstitute_1F_Text_WrenAfter:
+	.string "WREN: I'm still getting my sea legs\n"
+	.string "back, so I'm staying by the ward\l"
+	.string "a little longer.\p"
+	.string "I hope that lantern nurse is resting\n"
+	.string "easy now, too.$"
+
+Route119_WeatherInstitute_1F_Text_Patient1Awake:
+	.string "Ten years in a foggy hallway, and\n"
+	.string "then a blue lantern led us home.\p"
+	.string "Thank you for coming to get us!$"
+
+Route119_WeatherInstitute_1F_Text_Patient2Awake:
+	.string "The sunlight through these windows\n"
+	.string "feels wonderful. I can't wait to\l"
+	.string "see my family again!$"
 

@@ -1,7 +1,16 @@
 PetalburgCity_WallysHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_WallysHouse_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PetalburgCity_WallysHouse_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PetalburgCity_WallysHouse_OnWarp
 	.byte 0
+
+PetalburgCity_WallysHouse_OnTransition:
+	call_if_unset FLAG_DEFEATED_RAYQUAZA, PetalburgCity_WallysHouse_EventScript_HideWally
+	end
+
+PetalburgCity_WallysHouse_EventScript_HideWally::
+	setflag FLAG_TEMP_11
+	return
 
 PetalburgCity_WallysHouse_OnWarp:
 	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther
@@ -30,6 +39,7 @@ PetalburgCity_WallysHouse_EventScript_GiveHMSurf::
 PetalburgCity_WallysHouse_EventScript_WallysDad::
 	lock
 	faceplayer
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, PetalburgCity_WallysHouse_EventScript_DadWallyCured
 	goto_if_set FLAG_DEFEATED_WALLY_VICTORY_ROAD, PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad
 	goto_if_set FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf
 	goto_if_set FLAG_THANKED_FOR_PLAYING_WITH_WALLY, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
@@ -56,6 +66,7 @@ PetalburgCity_WallysHouse_EventScript_PlayedWithWally::
 PetalburgCity_WallysHouse_EventScript_WallysMom::
 	lock
 	faceplayer
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, PetalburgCity_WallysHouse_EventScript_MomWallyCured
 	goto_if_set FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf
 	msgbox PetalburgCity_WallysHouse_Text_WallyWasReallyHappy, MSGBOX_DEFAULT
 	release
@@ -160,4 +171,96 @@ PetalburgCity_WallysHouse_Text_WakingBellHelpSomeoneElse:
 	.string "the bell rings and wakes it right up.\p"
 	.string "I hope it helps someone else\n"
 	.string "the way it helped WALLY.$"
+
+@ Pokémon Dreamwake: postgame cured WALLY at home in Petalburg.
+@ Reuses his strongest existing rematch (TRAINER_WALLY_VR_5) so no new trainer slot is needed.
+PetalburgCity_WallysHouse_EventScript_DadWallyCured::
+	msgbox PetalburgCity_WallysHouse_Text_DadWallyCured, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_WallysHouse_EventScript_MomWallyCured::
+	msgbox PetalburgCity_WallysHouse_Text_MomWallyCured, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_WallysHouse_EventScript_Wally::
+	lock
+	faceplayer
+	goto_if_set FLAG_SLEEPER_WALLY_SETTLED, PetalburgCity_WallysHouse_EventScript_WallyRematch
+	msgbox PetalburgCity_WallysHouse_Text_WallyCuredIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_WallysHouse_EventScript_WallyWait
+	msgbox PetalburgCity_WallysHouse_Text_WallyBattleStart, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLY_VR_5, PetalburgCity_WallysHouse_Text_WallyDefeat
+	setflag FLAG_SLEEPER_WALLY_SETTLED
+	call DreamRealm_EventScript_SleeperWoke
+	msgbox PetalburgCity_WallysHouse_Text_WallyAfterFirstBattle, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_WallysHouse_EventScript_WallyRematch::
+	msgbox PetalburgCity_WallysHouse_Text_WallyRematchPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_WallysHouse_EventScript_WallyWait
+	msgbox PetalburgCity_WallysHouse_Text_WallyBattleStart, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLY_VR_5, PetalburgCity_WallysHouse_Text_WallyDefeat
+	msgbox PetalburgCity_WallysHouse_Text_WallyAfterRematch, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_WallysHouse_EventScript_WallyWait::
+	msgbox PetalburgCity_WallysHouse_Text_WallyWait, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_WallysHouse_Text_DadWallyCured:
+	.string "Our WALLY is finally home, and he's\n"
+	.string "slept right through every morning\l"
+	.string "since the sky cleared!\p"
+	.string "The LONG SLEEP is gone for good.\n"
+	.string "We can't thank you enough, {PLAYER}{KUN}!$"
+
+PetalburgCity_WallysHouse_Text_MomWallyCured:
+	.string "WALLY wakes up before I do now!\n"
+	.string "He's been eager to show you how\l"
+	.string "strong he and his team have grown.$"
+
+PetalburgCity_WallysHouse_Text_WallyCuredIntro:
+	.string "WALLY: {PLAYER}! I'm so glad you\n"
+	.string "came by!\p"
+	.string "Ever since the day and night cycle\n"
+	.string "came back, that heavy sleepiness is\l"
+	.string "completely gone. I'm really cured!\p"
+	.string "I don't even need the WAKING BELL\n"
+	.string "anymore. To celebrate, will you\l"
+	.string "battle me at full strength?$"
+
+PetalburgCity_WallysHouse_Text_WallyRematchPrompt:
+	.string "WALLY: Hi, {PLAYER}! My team and I\n"
+	.string "are feeling great today.\p"
+	.string "Want to have another battle?$"
+
+PetalburgCity_WallysHouse_Text_WallyBattleStart:
+	.string "WALLY: Alright! I'm not holding\n"
+	.string "anything back this time!$"
+
+PetalburgCity_WallysHouse_Text_WallyDefeat:
+	.string "Whoa… You're still even stronger\n"
+	.string "than I imagined, {PLAYER}!$"
+
+PetalburgCity_WallysHouse_Text_WallyAfterFirstBattle:
+	.string "WALLY: Whew! That was amazing!\n"
+	.string "I used to get worn out halfway\l"
+	.string "through a match, and now I feel\l"
+	.string "like I could battle all day.\p"
+	.string "Come back anytime you want a rematch,\n"
+	.string "{PLAYER}!$"
+
+PetalburgCity_WallysHouse_Text_WallyAfterRematch:
+	.string "WALLY: Thanks for the battle, {PLAYER}!\n"
+	.string "I'll keep training so I can beat you\l"
+	.string "next time!$"
+
+PetalburgCity_WallysHouse_Text_WallyWait:
+	.string "WALLY: Sure thing! I'll be right\n"
+	.string "here whenever you're ready.$"
 
