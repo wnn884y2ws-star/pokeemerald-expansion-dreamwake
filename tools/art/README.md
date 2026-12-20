@@ -34,5 +34,5 @@ than running it as-is.
 
 - Look at the result before wiring it in (open the PNGs, or make a 4x preview).
 - New overworld people need their **own palette tag** in `include/constants/event_objects.h`; Emerald's NPC
-  palettes are shared. Tags used so far run up to `0x117C`, so the next free one is `0x117D`.
+  palettes are shared. Tags used so far run up to `0x1182`, so the next free one is `0x1183`.
 - Build with `make -j$(sysctl -n hw.ncpu)` and check it in mGBA.

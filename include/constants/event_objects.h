@@ -428,6 +428,13 @@ enum
     // Pokémon Dreamwake: postgame Circadra waits in its Day or Night form
     OBJ_EVENT_GFX_CIRCADRA_DAY,
     OBJ_EVENT_GFX_CIRCADRA_NIGHT,
+    // Pokémon Dreamwake: Frontier Brains, awake Willa and the Nocturse who helps at night
+    OBJ_EVENT_GFX_COZMO,
+    OBJ_EVENT_GFX_TESSA,
+    OBJ_EVENT_GFX_VESPER,
+    OBJ_EVENT_GFX_SUNDIAL_KEEPER,
+    OBJ_EVENT_GFX_WILLA_AWAKE,
+    OBJ_EVENT_GFX_NOCTURSE,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -647,6 +654,13 @@ enum
 #define OBJ_EVENT_PAL_TAG_CIRCADRA_EQUINOX        0x117A
 #define OBJ_EVENT_PAL_TAG_CIRCADRA_DAY            0x117B
 #define OBJ_EVENT_PAL_TAG_CIRCADRA_NIGHT          0x117C
+// Pokémon Dreamwake: Frontier Brains, awake Willa and Nocturse
+#define OBJ_EVENT_PAL_TAG_COZMO                     0x117D
+#define OBJ_EVENT_PAL_TAG_TESSA                     0x117E
+#define OBJ_EVENT_PAL_TAG_VESPER                    0x117F
+#define OBJ_EVENT_PAL_TAG_SUNDIAL_KEEPER            0x1180
+#define OBJ_EVENT_PAL_TAG_WILLA_AWAKE               0x1181
+#define OBJ_EVENT_PAL_TAG_NOCTURSE                  0x1182
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos

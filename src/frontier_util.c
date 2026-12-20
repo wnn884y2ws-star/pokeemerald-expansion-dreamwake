@@ -124,7 +124,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_DOME] =
     {
         .trainerId = TRAINER_TUCKER,
-        .objEventGfx = OBJ_EVENT_GFX_TUCKER,
+        .objEventGfx = OBJ_EVENT_GFX_COZMO,
         .isFemale = FALSE,
         .lostTexts = {
             COMPOUND_STRING(
@@ -150,7 +150,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_PALACE] =
     {
         .trainerId = TRAINER_SPENSER,
-        .objEventGfx = OBJ_EVENT_GFX_LETHE_DAUGHTER,
+        .objEventGfx = OBJ_EVENT_GFX_WILLA_AWAKE,
         .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
@@ -176,7 +176,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_ARENA] =
     {
         .trainerId = TRAINER_GRETA,
-        .objEventGfx = OBJ_EVENT_GFX_GRETA,
+        .objEventGfx = OBJ_EVENT_GFX_TESSA,
         .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
@@ -228,7 +228,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_PIKE] =
     {
         .trainerId = TRAINER_LUCY,
-        .objEventGfx = OBJ_EVENT_GFX_LUCY,
+        .objEventGfx = OBJ_EVENT_GFX_VESPER,
         .isFemale = TRUE,
         .lostTexts = {
             COMPOUND_STRING(
@@ -254,7 +254,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     [FRONTIER_FACILITY_PYRAMID] =
     {
         .trainerId = TRAINER_BRANDON,
-        .objEventGfx = OBJ_EVENT_GFX_BRANDON,
+        .objEventGfx = OBJ_EVENT_GFX_SUNDIAL_KEEPER,
         .isFemale = FALSE,
         .lostTexts = {
             COMPOUND_STRING(

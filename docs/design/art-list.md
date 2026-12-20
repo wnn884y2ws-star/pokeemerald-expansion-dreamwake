@@ -55,12 +55,12 @@ This is everything still drawn with a stand-in, checked against the game’s cod
 | Yes | Dawn Chime bag icon | Soothe Bell icon | Medium |
 | Yes, ready for the dream it appears in | Lethe’s daughter overworld | Not in the game yet | Low |
 | Art in, being added to the game | Dream Realm tiles (floating stairs, clock faces, pillows, rift) | Plain recoloured maps | Low |
-| No | Prof. Cozmo (Sundial Dome Brain: battle picture + overworld) | Dome Ace Tucker | Medium |
-| No | Willa (Dream Palace Brain: battle picture only) | Palace Maven Spenser | Medium |
-| No | Tessa (Waking Arena Brain: battle picture + overworld) | Arena Tycoon Greta | Medium |
-| No | Dr. Sorrel (Research Factory Brain: battle picture only) | Factory Head Noland | Medium |
-| No | Vesper (Lantern Pike Brain: battle picture + overworld) | Pike Queen Lucy | Medium |
-| No | The Sundial Keeper (Dream Pyramid Brain: battle picture + overworld) | Pyramid King Brandon | Medium |
+| Yes | Prof. Cozmo (Sundial Dome Brain: battle picture + overworld) | Dome Ace Tucker | Medium |
+| Yes | Willa (Dream Palace Brain: battle picture only) | Palace Maven Spenser | Medium |
+| Yes | Tessa (Waking Arena Brain: battle picture + overworld) | Arena Tycoon Greta | Medium |
+| Yes | Dr. Sorrel (Research Factory Brain: battle picture only) | Factory Head Noland | Medium |
+| Yes | Vesper (Lantern Pike Brain: battle picture + overworld) | Pike Queen Lucy | Medium |
+| Yes | The Sundial Keeper (Dream Pyramid Brain: battle picture + overworld) | Pyramid King Brandon | Medium |
 
 Two things on the old list don’t need Gemini: footprints are tiny 16×16 one-colour stamps I can draw myself, and cries are sound, not art. Shiny colours for the new Pokémon are an automatic hue shift right now; tell me any shiny colours you want and I’ll set them by hand.
 
