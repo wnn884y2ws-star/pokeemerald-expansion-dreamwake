@@ -74,6 +74,11 @@ SkyPillar_Top_EventScript_Rayquaza::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SkyPillar_Top_EventScript_RanFromRayquaza
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SkyPillar_Top_EventScript_RanFromRayquaza
 	setflag FLAG_DEFEATED_RAYQUAZA
+	delay 20
+	pokenavcall SkyPillar_Top_Text_SorrelCall
+	waitmessage
+	delay 30
+	closemessage
 	releaseall
 	end
 
@@ -296,4 +301,17 @@ SkyPillar_Top_Text_CircadraNightForm:
 	.string "its Night Form, blue and drowsy.\p"
 	.string "Once the sun rises, it should wake\n"
 	.string "in its Day Form instead.$"
+
+SkyPillar_Top_Text_SorrelCall:
+	.string "DR. SORREL: {PLAYER}! Can you hear\n"
+	.string "me? It's DR. SORREL!\p"
+	.string "The LONG SLEEP is finally lifting!\n"
+	.string "The sky is moving again!\p"
+	.string "But after ten years, the dreamers\n"
+	.string "can't find their own way out.\p"
+	.string "If you visit them at night with the\n"
+	.string "LUCID LENS, you can walk them home.\p"
+	.string "Come see me at the SLEEP RESEARCH\n"
+	.string "INSTITUTE when you can. I'll keep\l"
+	.string "count as they wake!$"
 

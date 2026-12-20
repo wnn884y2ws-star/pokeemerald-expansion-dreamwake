@@ -361,8 +361,9 @@ Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
 	.string "A good night's rest and a bright\n"
 	.string "morning. That's a blessing, really.$"
 
-@ Pokémon Dreamwake: DR. SORREL points you to the Long Sleep ward and counts your dream echoes.
+@ Pokémon Dreamwake: DR. SORREL tracks woken sleepers, points you to the Long Sleep ward and counts your dream echoes.
 Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake::
+	call_if_set FLAG_DEFEATED_RAYQUAZA, Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount
 	goto_if_unset FLAG_RECEIVED_LUCID_LENS, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
 	goto_if_unset FLAG_CAUGHT_WARD_BANDWISP, Route119_WeatherInstitute_2F_EventScript_SorrelWardHint
 	goto_if_set FLAG_RECEIVED_DREAM_ECHO_REWARD, Route119_WeatherInstitute_2F_EventScript_SorrelReturn
@@ -387,8 +388,20 @@ Route119_WeatherInstitute_2F_EventScript_SorrelEchoReward::
 	release
 	end
 
+Route119_WeatherInstitute_2F_EventScript_SorrelSleeperCount::
+	buffernumberstring STR_VAR_1, VAR_SLEEPERS_AWAKE
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelSleeperCount, MSGBOX_DEFAULT
+	return
+
 Route119_WeatherInstitute_2F_EventScript_SorrelReturn:
 	return
+
+Route119_WeatherInstitute_2F_Text_SorrelSleeperCount:
+	.string "DR. SORREL: The LONG SLEEP is\n"
+	.string "lifting, one dreamer at a time.\p"
+	.string "Sleepers awake so far: {STR_VAR_1}.\n"
+	.string "Please keep helping them find the\l"
+	.string "way out of their dreams!$"
 
 Route119_WeatherInstitute_2F_Text_SorrelWardHint:
 	.string "DR. SORREL: That LUCID LENS…\n"

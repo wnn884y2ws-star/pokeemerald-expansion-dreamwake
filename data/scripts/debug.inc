@@ -484,6 +484,45 @@ Debug_EventScript_Dreamwake_MatronDream::
 	release
 	end
 
+@ Dreamwake: test waking the sleepers after Circadra is caught.
+@ Sets postgame + all dreams complete, gives the Lens and a Lv65 team, resets
+@ sleeper flags and counter, sets 10 PM and warps next to the Petalburg Woods rift.
+Debug_EventScript_Dreamwake_WakeSleepers::
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_DEFEATED_RAYQUAZA
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	givemon SPECIES_FAEXEN, 65
+	givemon SPECIES_BOKKENBARK, 65
+	givemon SPECIES_TORQUOTTER, 65
+	giveitem ITEM_ULTRA_BALL, 10
+	setvar VAR_PETALBURG_WOODS_STATE, 1
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
+	setflag FLAG_RECEIVED_MIRACLE_SEED
+	setflag FLAG_DREAM_WOODS_COMPLETE
+	setflag FLAG_DREAM_SUNDIAL_COMPLETE
+	setflag FLAG_DREAM_WARD_COMPLETE
+	setflag FLAG_DREAM_SAINT_COMPLETE
+	setflag FLAG_DREAM_FIELDS_COMPLETE
+	setflag FLAG_DREAM_MATRON_COMPLETE
+	clearflag FLAG_SLEEPER_FERN_AWAKE
+	clearflag FLAG_RECEIVED_FERN_DREAM_BALLS
+	setvar VAR_SLEEPERS_AWAKE, 0
+	callnative Debug_Dreamwake_SetClockHour
+	.byte 22
+	warp MAP_PETALBURG_WOODS, 34, 10
+	waitstate
+	release
+	end
+
 Debug_EventScript_Dreamwake_StealOrbs::
 	setvar VAR_MT_PYRE_STATE, 1
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE

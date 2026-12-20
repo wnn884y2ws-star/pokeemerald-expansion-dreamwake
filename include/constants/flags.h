@@ -65,8 +65,8 @@
 #define FLAG_HIDE_VAULT_NIGHT_SHIFT  0x2B // Dreamwake: Dawson, Bram and Lux at the Dawnwatch Vault (shown after the game is cleared)
 #define FLAG_DOZECUB_WOKEN       0x2C // Dreamwake: Dozecub on Route 120 has been woken at least once
 #define FLAG_RECEIVED_SHRINE_ULTRA_BALLS 0x2D // Dreamwake: the Route 120 acolyte gave you 5 Ultra Balls for Dozecub
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
+#define FLAG_SLEEPER_FERN_AWAKE         0x2E // Dreamwake: Fern walked out of the Whispering Woods dream
+#define FLAG_RECEIVED_FERN_DREAM_BALLS  0x2F // Dreamwake: Fern gave you 5 Dream Balls in Petalburg Woods
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag

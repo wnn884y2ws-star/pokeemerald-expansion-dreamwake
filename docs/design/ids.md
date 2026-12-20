@@ -6,8 +6,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Flags (`include/constants/flags.h`)
 
 - Dreamwake story flags so far: `0x22`-`0x2D` (dreams, Sanctuary clinic, Matron reward, Vault night shift,
-  Dozecub woken, shrine Ultra Balls).
-- **Next free normal flags: `0x2E` onward** (`FLAG_UNUSED_0x02E`, `0x02F`, `0x030`, ...). Rename the
+  Dozecub woken, shrine Ultra Balls), `0x2E`-`0x2F` (`FLAG_SLEEPER_FERN_AWAKE`,
+  `FLAG_RECEIVED_FERN_DREAM_BALLS`).
+- **Next free normal flags: `0x30` onward** (`FLAG_UNUSED_0x030`, `0x031`, `0x032`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `FLAG_UNUSED_0x93D` to `FLAG_UNUSED_0x94B` are free.
@@ -17,9 +18,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 ## Vars (`include/constants/vars.h`)
 
-- `VAR_DREAM_RIFT` `0x404E` is taken. Vanilla "Unused Var" slots (e.g. `VAR_DEWFORD_TOWN_STATE` 0x4052,
-  `VAR_VERDANTURF_TOWN_STATE` 0x4055, `VAR_PACIFIDLOG_TOWN_STATE` 0x4056) can be renamed for new counters;
-  grep that they are really unused first.
+- `VAR_DREAM_RIFT` `0x404E` is taken.
+- `VAR_SLEEPERS_AWAKE` `0x4052` is taken (renamed from unused `VAR_DEWFORD_TOWN_STATE`).
+- Vanilla "Unused Var" slots (e.g. `VAR_VERDANTURF_TOWN_STATE` 0x4055, `VAR_PACIFIDLOG_TOWN_STATE` 0x4056)
+  can be renamed for new counters; grep that they are really unused first.
 
 ## Trainers
 
@@ -36,5 +38,5 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Debug menu (Debug > Utilities > Scripts, `src/debug.c` + `data/scripts/debug.inc`)
 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm
-test, Clock to noon, Later dreams test, Matron's dream. Add one entry per new feature so it can be tested
-without replaying the game.
+test, Clock to noon, Later dreams test, Matron's dream, Wake sleepers test. Add one entry per new feature
+so it can be tested without replaying the game.

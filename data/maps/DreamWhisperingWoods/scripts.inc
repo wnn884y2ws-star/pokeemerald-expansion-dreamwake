@@ -1,9 +1,21 @@
 @ Pokémon Dreamwake: Whispering Woods, the first dream of the Dream Realm.
 @ A dream copy of Petalburg Woods, opened with the Lucid Lens at night (rift at 34,9).
 @ The dreamer is FERN, who fell asleep picking berries ten years ago (Long Sleep patient).
+@ Postgame: once Circadra is caught, talk to FERN to lead her back to the rift and wake her.
+@ FLAG_TEMP_11 hides the far FERN once she follows you; FLAG_TEMP_12 hides the FERN by the rift until then.
 
 DreamWhisperingWoods_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, DreamWhisperingWoods_OnTransition
 	.byte 0
+
+DreamWhisperingWoods_OnTransition:
+	setflag FLAG_TEMP_12
+	call_if_set FLAG_SLEEPER_FERN_AWAKE, DreamWhisperingWoods_EventScript_HideFern
+	end
+
+DreamWhisperingWoods_EventScript_HideFern::
+	setflag FLAG_TEMP_11
+	return
 
 @ The sleeping Chimecho heals your team and can wake you up.
 DreamWhisperingWoods_EventScript_Chimecho::
@@ -44,9 +56,46 @@ DreamWhisperingWoods_EventScript_Fern::
 	goto DreamRealm_EventScript_WakeAtRift
 
 DreamWhisperingWoods_EventScript_FernAfter::
+	goto_if_set FLAG_DEFEATED_RAYQUAZA, DreamWhisperingWoods_EventScript_FernStartWakeWalk
 	msgbox DreamWhisperingWoods_Text_FernWaiting, MSGBOX_DEFAULT
 	release
 	end
+
+DreamWhisperingWoods_EventScript_FernStartWakeWalk::
+	msgbox DreamWhisperingWoods_Text_FernMorningCame, MSGBOX_DEFAULT
+	msgbox DreamWhisperingWoods_Text_FernFollow, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_11
+	removeobject LOCALID_DREAM_WOODS_FERN
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_DREAM_WOODS_FERN_AT_RIFT
+	fadescreen FADE_FROM_BLACK
+	msgbox DreamWhisperingWoods_Text_FernGoneToRift, MSGBOX_DEFAULT
+	release
+	end
+
+DreamWhisperingWoods_EventScript_FernFollowing::
+	lock
+	faceplayer
+	msgbox DreamWhisperingWoods_Text_FernAtRift, MSGBOX_DEFAULT
+	release
+	end
+
+@ The rift: with FERN beside it, waking up takes her with you.
+DreamWhisperingWoods_EventScript_Rift::
+	goto_if_unset FLAG_TEMP_11, DreamRealm_EventScript_RiftObject
+	goto_if_set FLAG_SLEEPER_FERN_AWAKE, DreamRealm_EventScript_RiftObject
+	lock
+	msgbox DreamWhisperingWoods_Text_WakeTogether, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
+	msgbox DreamWhisperingWoods_Text_FernHearsSister, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SLEEPER_FERN_AWAKE
+	call DreamRealm_EventScript_SleeperWoke
+	msgbox DreamWhisperingWoods_Text_DreamFades, MSGBOX_DEFAULT
+	closemessage
+	goto DreamRealm_EventScript_WakeAtRift
 
 DreamWhisperingWoods_Text_ChimechoChimes:
 	.string "A CHIMECHO is fast asleep, swaying\n"
@@ -114,3 +163,29 @@ DreamWhisperingWoods_Text_FernWaiting:
 	.string "FERN: I'm still waiting for the\n"
 	.string "morning.\p"
 	.string "Did you tell my sister I'm okay?$"
+
+DreamWhisperingWoods_Text_FernMorningCame:
+	.string "FERN: Wait… Is the sky getting\n"
+	.string "brighter? Morning really came back!\p"
+	.string "I still can't find the way out past\n"
+	.string "that sleepy CHIMECHO, though.$"
+
+DreamWhisperingWoods_Text_FernFollow:
+	.string "You know the way? I'll follow right\n"
+	.string "behind you. Take me to my sister!$"
+
+DreamWhisperingWoods_Text_FernGoneToRift:
+	.string "FERN ran ahead. She must be waiting\n"
+	.string "by the rift you came in through.$"
+
+DreamWhisperingWoods_Text_FernAtRift:
+	.string "FERN: Is that the way home? I can\n"
+	.string "almost smell the berries!$"
+
+DreamWhisperingWoods_Text_WakeTogether:
+	.string "FERN takes your hand.\n"
+	.string "Step through the rift together?$"
+
+DreamWhisperingWoods_Text_FernHearsSister:
+	.string "FERN: I can hear her! My sister's\n"
+	.string "calling my name!$"
