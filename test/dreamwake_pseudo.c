@@ -50,10 +50,10 @@ TEST("Dreamwake pseudo legendary line has its designed types, stats and evolutio
     }
 }
 
-// Titan's Slumber (Behemoss's signature ability): while asleep it takes half
-// damage and heals 1/8 of its max HP each turn; when it wakes up it gets +1 Attack.
+// Titan's Slumber (Behemoss's signature ability): while asleep it takes 30%
+// less damage; when it wakes up it gets +1 Attack.
 
-SINGLE_BATTLE_TEST("Titan's Slumber halves the damage Behemoss takes while it's asleep", s16 damage)
+SINGLE_BATTLE_TEST("Titan's Slumber cuts the damage Behemoss takes by 30% while it's asleep", s16 damage)
 {
     u32 status;
     PARAMETRIZE { status = STATUS1_NONE; }
@@ -67,11 +67,11 @@ SINGLE_BATTLE_TEST("Titan's Slumber halves the damage Behemoss takes while it's 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(0.5), results[1].damage);
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(0.7), results[1].damage);
     }
 }
 
-SINGLE_BATTLE_TEST("Titan's Slumber heals Behemoss by 1/8 of its max HP each turn while it sleeps")
+SINGLE_BATTLE_TEST("Titan's Slumber does not passively heal Behemoss while it sleeps")
 {
     GIVEN {
         PLAYER(SPECIES_BEHEMOSS) { Ability(ABILITY_TITANS_SLUMBER); Status1(STATUS1_SLEEP_TURN(3)); HP(1); MaxHP(160); }
@@ -79,20 +79,9 @@ SINGLE_BATTLE_TEST("Titan's Slumber heals Behemoss by 1/8 of its max HP each tur
     } WHEN {
         TURN {}
     } SCENE {
-        ABILITY_POPUP(player, ABILITY_TITANS_SLUMBER);
-        HP_BAR(player, damage: -(160 / 8));
-    }
-}
-
-SINGLE_BATTLE_TEST("Titan's Slumber doesn't heal Behemoss while it's awake")
-{
-    GIVEN {
-        PLAYER(SPECIES_BEHEMOSS) { Ability(ABILITY_TITANS_SLUMBER); HP(1); MaxHP(160); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN {}
-    } SCENE {
         NOT ABILITY_POPUP(player, ABILITY_TITANS_SLUMBER);
+    } THEN {
+        EXPECT_EQ(player->hp, 1);
     }
 }
 

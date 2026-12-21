@@ -356,6 +356,11 @@ enum __attribute__((packed)) Ability
 
     // Pokémon Dreamwake pseudo-legendary ability
     ABILITY_TITANS_SLUMBER,
+
+    // Pokémon Dreamwake starter abilities
+    ABILITY_WISP_VEIL,
+    ABILITY_FIRST_STANCE,
+    ABILITY_IRONCLAD,
     ABILITIES_COUNT_DREAMWAKE,
 
     ABILITIES_COUNT = ABILITIES_COUNT_DREAMWAKE,

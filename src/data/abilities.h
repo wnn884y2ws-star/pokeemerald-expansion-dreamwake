@@ -2575,8 +2575,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_DAWNBREAK] =
     {
         .name = _("Dawnbreak"),
-        .description = COMPOUND_STRING("Makes the field electrified."),
-        .aiRating = 8,
+        .description = COMPOUND_STRING("Electric Terrain; +Atk in it."),
+        .aiRating = 9,
     },
 
     [ABILITY_CYCLE_LOCK] =
@@ -2614,8 +2614,32 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TITANS_SLUMBER] =
     {
         .name = _("Titan's Slumber"),
-        .description = COMPOUND_STRING("Asleep: tanky, heals. Wakes +Atk."),
-        .aiRating = 7,
+        .description = COMPOUND_STRING("Asleep: tanky. Wakes with +Atk."),
+        .aiRating = 6,
         .breakable = TRUE,
+    },
+
+    // Pokémon Dreamwake starter abilities
+
+    [ABILITY_WISP_VEIL] =
+    {
+        .name = _("Wisp Veil"),
+        .description = COMPOUND_STRING("First hit taken deals 33% less."),
+        .aiRating = 6,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_FIRST_STANCE] =
+    {
+        .name = _("First Stance"),
+        .description = COMPOUND_STRING("Boosts moves on first turn out."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_IRONCLAD] =
+    {
+        .name = _("Ironclad"),
+        .description = COMPOUND_STRING("Raises Defense below half HP."),
+        .aiRating = 5,
     },
 };

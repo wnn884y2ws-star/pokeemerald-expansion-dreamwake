@@ -22733,9 +22733,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Reveille"),
         .description = COMPOUND_STRING(
-            "A sunrise charge. Doubles on\n"
-            "a sleeping foe and wakes it."),
-        .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
+            "A sunrise charge that wakes\n"
+            "the foe and may burn it."),
+        .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_ELECTRIC,
         .accuracy = 100,
@@ -22751,6 +22751,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .sketchBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_REMOVE_STATUS,
+        },{
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 30,
         }),
         .battleAnimScript = gBattleAnimMove_VoltTackle,
     },
@@ -22860,7 +22863,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Rolls over in its sleep. Can\n"
             "be used asleep. Drains HP."),
         .effect = EFFECT_LANDSLIDE_SLUMBER,
-        .power = 100,
+        .power = 85,
         .type = TYPE_GROUND,
         .accuracy = 100,
         .pp = 10,

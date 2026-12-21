@@ -18,7 +18,11 @@ Each starter is pure Fairy, Fighting or Steel at stage 1 and picks up its second
 | Twiggit → Bokkenbark → Bushidoak (sapling samurai) | Fighting → Fighting/Grass | Lv 16, Lv 36 | Physical attacker | 80/120/90/60/70/110, 530 | **Iai Slash**: Grass physical, 75 power, +1 priority on the first turn out, high crit |
 | Rivetter → Torquotter → Dreadnaut (otter) | Steel → Steel/Water | Lv 16, Lv 36 | Bulky tank | 95/100/120/85/90/40, 530 | **Rivet Cannon**: Steel physical, 90 power, hits twice if the user is below half HP |
 
-Abilities: Blaze, Overgrow and Torrent as normal, so the Gen 3 boost mechanics stay. Suggested hidden abilities if you use them: Kyuurion gets Magic Guard (mythic illusion), Bushidoak gets Sharpness (blade moves), Dreadnaut gets Heavy Metal.
+**Abilities:** Each starter line has its own custom primary ability so its stage-1 typing isn’t spoiled, plus a distinct hidden ability for the rescued starters:
+
+- **Embrit line:** **Wisp Veil** (the first attack that hits the user after switching in deals 33% less damage) / Hidden: **Magic Guard** (mythic illusion).
+- **Twiggit line:** **First Stance** (boosts the user’s attacks by 30% on its first turn after switching in) / Hidden: **Sharpness** (blade moves).
+- **Rivetter line:** **Ironclad** (raises Defense by 1 stage when an attack drops the user below half HP, like Berserk for Defense, supporting Rivet Cannon’s <50% HP double-hit threshold) / Hidden: **Analytic** (boosts attacks by 30% when moving last).
 
 Weak points to know: Bushidoak takes 4x from Flying, Kyuurion is weak to Water, Ground, Rock and Poison, and Dreadnaut is weak only to Fighting, Electric and Ground.
 
@@ -41,7 +45,7 @@ You get all three starters in every playthrough. The two you don’t pick are st
 | Samurai (Twiggit) | Fox (Embrit) | Otter (Rivetter) |
 | Otter (Rivetter) | Fox (Embrit) | Samurai (Twiggit) |
 
-**Reward for rescuing them.** Each rescued starter comes with its hidden ability (Magic Guard, Sharpness or Heavy Metal), so it plays differently from the one you picked. It’s at the level curve, so you can add it to your team right away.
+**Reward for rescuing them.** Each rescued starter comes with its hidden ability (Magic Guard, Sharpness or Analytic), so it plays differently from the one you picked. It’s at the level curve, so you can add it to your team right away.
 
 ## Pseudo legendary: the sleeping mountain
 
@@ -55,9 +59,9 @@ A moss-covered bear that sleeps so long the land grows over it, until it wakes a
 
 **Behemoss stats:** 150 HP / 125 Atk / 110 Def / 55 SpA / 100 SpD / 60 Spe, total 600 (the standard pseudo total).
 
-**Abilities:** Thick Fat on the line, with Earth Eater (heals from Ground moves) as a hidden ability if you want one.
+**Abilities:** Thick Fat on Dozecub and Lumbruin; **Titan’s Slumber** on Behemoss (while asleep, takes 30% less damage from attacks; when it wakes up, raises Attack by 1 stage — no passive sleep heal). Hidden ability on the line: **Earth Eater** (heals from Ground moves).
 
-**Signature move, Landslide Slumber:** Ground physical, 100 power. If the user is asleep it can still use it, and it heals the user by half the damage dealt. That makes the Rest plus Sleep Talk playstyle from Snorlax its identity.
+**Signature move, Landslide Slumber:** Ground physical, 85 power. If the user is asleep it can still use it, and it heals the user by half the damage dealt. That makes the Rest plus Sleep Talk playstyle from Snorlax its identity.
 
 **Typing:** immune to Ghost and Electric; weak to Water, Grass, Ice and Fighting.
 
@@ -73,8 +77,8 @@ Two rival legendaries fight over sleep itself, and a new third legendary settles
 | Origin | Began as a hospice order caring for victims of a sleeping sickness | Began as the region’s power company, with round-the-clock shift culture | Sealed at the top of the Sundial Spire, an old observatory tower |
 | Legendary | **Somnyx**, Water/Fairy: a dream whale that swims through a sea of clouds, with stars in its skin | **Vigilion**, Electric/Fire: a lion with sunrise eyes and a mane like a solar flare | **Circadra**, Dragon/Normal: a serpent coiled into a ring, one half sunlit and one half moonlit |
 | Stats (HP/Atk/Def/SpA/SpD/Spe, total) | 110/80/100/140/120/120, 670 | 95/140/90/120/85/140, 670 | 105/150/90/150/90/95, 680 |
-| Field ability | **Dream Fog**: on entry, makes every opponent drowsy (they fall asleep next turn), and sleeping Pokémon heal 1/16 HP each turn | **Dawnbreak**: sets Electric Terrain on entry, so grounded Pokémon can’t fall asleep | **Cycle Lock**: cancels Dream Fog and every terrain while it’s on the field |
-| Signature move | **Lullaby Tide**: Water special, 95 power, 20% chance to put the target to sleep | **Reveille**: Electric physical, 100 power, wakes every sleeping Pokémon and does double damage to a sleeping target | **Twilight Coil**: Dragon physical, 120 power, clears all terrains and field effects |
+| Field ability | **Dream Fog**: on entry, makes every opponent drowsy (they fall asleep next turn), and sleeping Pokémon heal 1/16 HP each turn | **Dawnbreak**: sets Electric Terrain on entry (so grounded Pokémon can’t fall asleep) and boosts Vigilion’s Attack by 30% while Electric Terrain is active | **Cycle Lock**: cancels Dream Fog and every terrain while it’s on the field |
+| Signature move | **Lullaby Tide**: Water special, 95 power, 20% chance to put the target to sleep | **Reveille**: Electric physical, 100 power, wakes every sleeping Pokémon and has a 30% chance to burn the target | **Twilight Coil**: Dragon physical, 120 power, clears all terrains and field effects |
 | Grunt teams | Spoink, Jigglypuff, Ralts, Shuppet, Chimecho, Lotad | Electrike, Magnemite, Numel, Slugma, Plusle, Minun | none |
 | Replaces | Team Aqua and Kyogre | Team Magma and Groudon | Rayquaza |
 
