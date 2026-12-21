@@ -3734,16 +3734,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
-            case ABILITY_TITANS_SLUMBER: // Pokémon Dreamwake: heals 1/8 while asleep
-                if (gBattleMons[battler].status1 & STATUS1_SLEEP
-                 && !IsBattlerAtMaxHp(battler)
-                 && !gBattleMons[battler].volatiles.healBlockTimer)
-                {
-                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
-                    BattleScriptCall(BattleScript_AbilityHpHeal);
-                    effect++;
-                }
-                break;
             case ABILITY_HYDRATION:
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_RAIN)
                  && gBattleMons[battler].status1 & STATUS1_ANY)
@@ -3915,6 +3905,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_IRONCLAD: // Pokémon Dreamwake: +1 Defense when an attack drops HP below half
+            if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && HadMoreThanHalfHpNowDoesnt(battler)
+             && CompareStat(battler, STAT_DEF, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_DEF, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
         case ABILITY_ANGER_SHELL:
             if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && HadMoreThanHalfHpNowDoesnt(battler))
@@ -3996,6 +3997,14 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 SetStatChange(battler, STAT_DEF, 1);
                 BattleScriptCall(BattleScript_AbilityStatChange);
                 effect++;
+            }
+            break;
+        case ABILITY_WISP_VEIL: // Pokémon Dreamwake: veil breaks after taking the first direct hit
+            if (gBattlerAttacker != battler
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && !gBattleMons[battler].volatiles.wispVeilBroken)
+            {
+                gBattleMons[battler].volatiles.wispVeilBroken = TRUE;
             }
             break;
         case ABILITY_WEAK_ARMOR:
@@ -6907,6 +6916,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         }
         break;
+    case ABILITY_FIRST_STANCE: // Pokémon Dreamwake: +30% power on the user's first turn out
+        if (IsBattlersFirstTurn(battlerAtk))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
     case ABILITY_TOUGH_CLAWS:
         if (IsMoveMakingContact(battlerAtk, battlerDef, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
@@ -7336,6 +7349,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case ABILITY_HADRON_ENGINE:
         if (ctx->terrain == B_TERRAIN_ELECTRIC && IsBattleMoveSpecial(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3333));
+        break;
+    case ABILITY_DAWNBREAK: // Pokémon Dreamwake: +30% Attack in Electric Terrain
+        if (ctx->terrain == B_TERRAIN_ELECTRIC && IsBattleMovePhysical(move))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         break;
     case ABILITY_FIRE_MANE:
         if (moveType == TYPE_FIRE)
@@ -7858,10 +7875,18 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
             recordAbility = TRUE;
         }
         break;
-    case ABILITY_TITANS_SLUMBER: // Pokémon Dreamwake: halves damage while asleep
+    case ABILITY_TITANS_SLUMBER: // Pokémon Dreamwake: cuts damage by 30% while asleep
         if (gBattleMons[ctx->battlerDef].status1 & STATUS1_SLEEP)
         {
-            modifier = UQ_4_12(0.5);
+            modifier = UQ_4_12(0.7);
+            recordAbility = TRUE;
+        }
+        break;
+    case ABILITY_WISP_VEIL: // Pokémon Dreamwake: first direct hit after switching in deals 33% less damage
+        if (!gBattleMons[ctx->battlerDef].volatiles.wispVeilBroken
+         && !gBattleMons[ctx->battlerDef].volatiles.substitute)
+        {
+            modifier = UQ_4_12(0.67);
             recordAbility = TRUE;
         }
         break;

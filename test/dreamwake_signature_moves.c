@@ -34,7 +34,7 @@ TEST("Dreamwake signature moves have their designed type, category and power")
 
     EXPECT_EQ(GetMoveType(MOVE_LANDSLIDE_SLUMBER), TYPE_GROUND);
     EXPECT_EQ(GetMoveCategory(MOVE_LANDSLIDE_SLUMBER), DAMAGE_CATEGORY_PHYSICAL);
-    EXPECT_EQ(GetMovePower(MOVE_LANDSLIDE_SLUMBER), 100);
+    EXPECT_EQ(GetMovePower(MOVE_LANDSLIDE_SLUMBER), 85);
 }
 
 TEST("Dreamwake final evolutions learn their signature move on evolving")

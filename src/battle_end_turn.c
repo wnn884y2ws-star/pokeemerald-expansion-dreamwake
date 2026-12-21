@@ -432,7 +432,6 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_SHED_SKIN:
         case ABILITY_DREAM_FOG:
         case ABILITY_SWEET_DREAMS:
-        case ABILITY_TITANS_SLUMBER:
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
             break;

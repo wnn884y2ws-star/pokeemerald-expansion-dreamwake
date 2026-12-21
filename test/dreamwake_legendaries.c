@@ -114,6 +114,42 @@ SINGLE_BATTLE_TEST("Dawnbreak sets Electric Terrain when Vigilion enters")
     }
 }
 
+SINGLE_BATTLE_TEST("Dawnbreak boosts physical Attack by 30% in Electric Terrain", s16 damage)
+{
+    enum Species opponentSpecies;
+    PARAMETRIZE { opponentSpecies = SPECIES_CIRCADRA; } // Cycle Lock suppresses Electric Terrain
+    PARAMETRIZE { opponentSpecies = SPECIES_WOBBUFFET; }
+    GIVEN {
+        PLAYER(SPECIES_VIGILION) { Ability(ABILITY_DAWNBREAK); }
+        OPPONENT(opponentSpecies) { Defense(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Dawnbreak does not boost special attacks in Electric Terrain", s16 damage)
+{
+    enum Species opponentSpecies;
+    PARAMETRIZE { opponentSpecies = SPECIES_CIRCADRA; }
+    PARAMETRIZE { opponentSpecies = SPECIES_WOBBUFFET; }
+    GIVEN {
+        PLAYER(SPECIES_VIGILION) { Ability(ABILITY_DAWNBREAK); }
+        OPPONENT(opponentSpecies) { SpDefense(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SWIFT); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SWIFT, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
 SINGLE_BATTLE_TEST("Cycle Lock clears the terrain when Circadra switches in")
 {
     GIVEN {
@@ -197,7 +233,7 @@ SINGLE_BATTLE_TEST("Lullaby Tide has a 20% chance to put the target to sleep")
     }
 }
 
-SINGLE_BATTLE_TEST("Reveille does double damage to a sleeping target and wakes it up", s16 damage)
+SINGLE_BATTLE_TEST("Reveille wakes a sleeping target without doubling damage", s16 damage)
 {
     u32 status1;
     PARAMETRIZE { status1 = STATUS1_NONE; }
@@ -213,7 +249,26 @@ SINGLE_BATTLE_TEST("Reveille does double damage to a sleeping target and wakes i
     } THEN {
         EXPECT_EQ(opponent->status1 & STATUS1_SLEEP, 0);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Reveille has a 30% chance to burn the target")
+{
+    PASSES_RANDOMLY(30, 100, RNG_SECONDARY_EFFECT_2);
+    GIVEN {
+        ASSUME(MoveHasAdditionalEffect(MOVE_REVEILLE, MOVE_EFFECT_BURN));
+        ASSUME(GetMoveType(MOVE_REVEILLE) == TYPE_ELECTRIC);
+        ASSUME(GetMovePower(MOVE_REVEILLE) == 100);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_REVEILLE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVEILLE, player);
+        HP_BAR(opponent);
+        ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
+        STATUS_ICON(opponent, burn: TRUE);
     }
 }
 
