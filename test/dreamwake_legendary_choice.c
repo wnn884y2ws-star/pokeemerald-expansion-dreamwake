@@ -134,7 +134,8 @@ TEST("The Spire trainers fit in trainer flag space")
     EXPECT_LT(TRAINER_BRAM_SPIRE, MAX_TRAINERS_COUNT);
     EXPECT_EQ(GetTrainerFlagId(TRAINER_BRAM_SPIRE), TRAINER_FLAGS_START + TRAINER_BRAM_SPIRE);
     EXPECT_EQ(GetTrainerFlagId(MAX_TRAINERS_COUNT), FLAG_EXT_TRAINER_FLAGS_START);
-    EXPECT_LE(GetTrainerFlagId(TRAINERS_COUNT - 1), FLAG_EXT_TRAINER_0x8EE);
+    EXPECT_EQ(GetTrainerFlagId(TRAINER_DREAMER_GARETH), FLAG_EXT_TRAINER_0x8EE);
+    EXPECT_LE(GetTrainerFlagId(TRAINERS_COUNT - 1), EXT_TRAINER_BITSET_FLAGS_END);
 }
 
 TEST("The Spire's faction leaders stay hidden until the door scene adds them")
