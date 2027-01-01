@@ -382,7 +382,7 @@ AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 	.string "lineworker? You're so loud.\p"
 	.string "I hear the DAWNWATCH are building\n"
 	.string "some kind of machine on MT.\l"
-	.string "CHIMNEY.\p"
+	.string "GNOMON.\p"
 	.string "What could they want with it?$"
 
 AquaHideout_1F_Text_BossIsInSlateportCity:

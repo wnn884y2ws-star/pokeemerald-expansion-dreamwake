@@ -207,7 +207,7 @@ MagmaHideout_1F_Text_Grunt1PostBattle:
 
 MagmaHideout_1F_Text_Grunt2Intro:
 	.string "The DIRECTOR told us to dig into\n"
-	.string "MT. CHIMNEY, so we dug and dug,\l"
+	.string "MT. GNOMON, so we dug and dug,\l"
 	.string "around the clock.\p"
 	.string "And down here, we found something\n"
 	.string "that blew our minds!\p"

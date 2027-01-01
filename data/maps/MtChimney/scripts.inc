@@ -545,8 +545,8 @@ MtChimney_Text_MeteoriteWillActivateVolcano:
 	.string "The power contained in the\n"
 	.string "METEORITE…\p"
 	.string "Fed through the DAYBREAK ENGINE,\n"
-	.string "it will draw the heat of MT.\l"
-	.string "CHIMNEY up into a second sun…\p"
+	.string "it will draw up the heat under MT.\l"
+	.string "GNOMON and raise a second sun…\p"
 	.string "A light that never sets. No one will\n"
 	.string "ever have to sleep again… Fufufu…$"
 
@@ -716,7 +716,7 @@ MtChimney_Text_Bushaa:
 	.string "Bushaa!$"
 
 MtChimney_Text_LavaCookiesJust200:
-	.string "LAVA COOKIES are MT. CHIMNEY's local\n"
+	.string "LAVA COOKIES are MT. GNOMON's local\n"
 	.string "specialty.\p"
 	.string "Try one. It's just ¥200.$"
 
@@ -733,8 +733,9 @@ MtChimney_Text_OhFineThen:
 MtChimney_Text_MeteoriteFittedOnMachine:
 	.string "A METEORITE is fitted on the\n"
 	.string "DAYBREAK ENGINE…\p"
-	.string "The machine seems to be storing\n"
-	.string "energy in the METEORITE.$"
+	.string "Thick conduits run down into the rock,\n"
+	.string "drinking MT. GNOMON's geothermal heat\l"
+	.string "into the METEORITE.$"
 
 MtChimney_Text_RemoveTheMeteorite:
 	.string "A METEORITE is fitted on the\n"
@@ -751,11 +752,15 @@ MtChimney_Text_PlayerLeftMeteorite:
 	.string "it was.$"
 
 MtChimney_Text_MachineMakesNoResponse:
-	.string "This mysterious machine…\n"
-	.string "It makes no response whatsoever.$"
+	.string "The DAYBREAK ENGINE stands silent.\p"
+	.string "Its geothermal conduits still tick\n"
+	.string "with heat from deep under MT. GNOMON.\p"
+	.string "Its plate reads: “FEEDS THE SOLAR\n"
+	.string "REACTOR TERRACE, DAWNWATCH VAULT.”$"
 
 MtChimney_Text_RouteSign:
-	.string "{DOWN_ARROW} JAGGED PATH\n"
+	.string "MT. GNOMON, NORTH-EAST FLANK\p"
+	.string "{DOWN_ARROW} JAGGED PASS\n"
 	.string "EMBERSPRING TOWN AHEAD$"
 
 MtChimney_Text_ShelbyIntro:
@@ -798,20 +803,20 @@ MtChimney_Text_MelissaDefeat:
 	.string "Ooh, that was a scorching-hot match!$"
 
 MtChimney_Text_MelissaPostBattle:
-	.string "The heat of MT. CHIMNEY warms\n"
+	.string "The heat of MT. GNOMON warms\n"
 	.string "me up, baby!$"
 
 MtChimney_Text_SheilaIntro:
-	.string "I've finally made it to MT. CHIMNEY.\n"
+	.string "I've finally made it to MT. GNOMON.\n"
 	.string "I want to make my POKéMON battle!$"
 
 MtChimney_Text_SheilaDefeat:
 	.string "The way you battle…\n"
-	.string "It's like a MT. CHIMNEY eruption!$"
+	.string "It's like a MT. GNOMON eruption!$"
 
 MtChimney_Text_SheilaPostBattle:
 	.string "Like I said, I've finally made it to\n"
-	.string "MT. CHIMNEY. It would be a shame if\l"
+	.string "MT. GNOMON. It would be a shame if\l"
 	.string "I only do a little sightseeing…\p"
 	.string "I want to get in some battles and buy\n"
 	.string "COOKIES as souvenirs.$"

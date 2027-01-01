@@ -107,27 +107,27 @@ FortreeCity_Text_SomethingBlockingGym:
 
 FortreeCity_Text_ThisTimeIllBeatWinona:
 	.string "I've got my pride-and-joy POKéMON\n"
-	.string "with me. This time, I'll beat WINONA.$"
+	.string "with me. This time, I'll beat SYLVAN.$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
-	.string "The ground absorbs rainwater, and\n"
-	.string "trees grow by drinking that water…\p"
-	.string "Our CANOPY REST exists because\n"
-	.string "there's both water and soil.$"
+	.string "Under our roots lies a mossy shrine\n"
+	.string "where a DOZECUB once slept.\p"
+	.string "Moss from there makes our best herbal\n"
+	.string "tea. One cup, and you rest deeply\l"
+	.string "without slipping too far.$"
 
 FortreeCity_Text_EveryoneHealthyAndLively:
-	.string "The CITY consists of homes built on\n"
-	.string "trees.\p"
-	.string "Perhaps because of that lifestyle,\n"
-	.string "everyone is healthy and lively.\p"
-	.string "Why, even myself--I feel as if I've\n"
-	.string "grown thirty years younger.$"
+	.string "We build our homes in the branches so\n"
+	.string "the shrine floor stays undisturbed.\p"
+	.string "At dawn every bird up here sings.\n"
+	.string "We walk the bridges to hear the dawn\l"
+	.string "chorus. It's the best medicine.$"
 
 FortreeCity_Text_BugPokemonComeThroughWindow:
 	.string "Living on top of trees is okay.\p"
 	.string "But sometimes BUG POKéMON come in\n"
-	.string "through windows.\l"
-	.string "It can be really startling.$"
+	.string "through the windows and help\l"
+	.string "themselves to my drying herbs.$"
 
 FortreeCity_Text_PokemonThatEvolveWhenTraded:
 	.string "There are POKéMON that evolve when\n"
@@ -148,12 +148,11 @@ FortreeCity_Text_UsedDevonScopePokemonFled:
 
 FortreeCity_Text_CitySign:
 	.string "CANOPY REST\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
+	.string "“Herbalists of the treetops. Tread\l"
+	.string "softly over the shrine below.”$"
 
 FortreeCity_Text_GymSign:
 	.string "CANOPY REST POKéMON GYM\n"
-	.string "LEADER: WINONA\p"
-	.string "“The bird user taking flight into\n"
-	.string "the world.”$"
+	.string "LEADER: SYLVAN\p"
+	.string "“Rooted deep, reaching for the dawn.”$"
 
