@@ -195,7 +195,7 @@ MagmaHideout_4F_Text_Grunt11PostBattle:
 
 MagmaHideout_4F_Text_Grunt12Intro:
 	.string "Hahaha! Soon! Very soon! The last\n"
-	.string "night HOENN will ever have!$"
+	.string "night NOCTARA will ever have!$"
 
 MagmaHideout_4F_Text_Grunt12Defeat:
 	.string "Grrr…\n"

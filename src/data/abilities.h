@@ -2591,7 +2591,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FIRST_RESPONDER] =
     {
         .name = _("First Responder"),
-        .description = COMPOUND_STRING("Wakes allies; ally peril ups Atk."),
+        .description = COMPOUND_STRING("Cures ally or own status on entry."),
         .aiRating = 4,
     },
 

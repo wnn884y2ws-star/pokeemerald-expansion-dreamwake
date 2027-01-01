@@ -227,7 +227,7 @@ CaveOfOrigin_B1F_Text_ConfirmSomnyx:
 	.string "SOMNYX, the POKéMON of dreams.\n"
 	.string "The LULLABY's legend.\p"
 	.string "If you stand with SOMNYX, VIGILION\n"
-	.string "will break free and HOENN will burn\l"
+	.string "will break free and NOCTARA will burn\l"
 	.string "in endless daylight.\p"
 	.string "Will you stand with SOMNYX?$"
 
@@ -235,7 +235,7 @@ CaveOfOrigin_B1F_Text_ConfirmVigilion:
 	.string "VIGILION, the POKéMON of waking.\n"
 	.string "The DAWNWATCH's legend.\p"
 	.string "If you stand with VIGILION, SOMNYX\n"
-	.string "will break free and HOENN will sink\l"
+	.string "will break free and NOCTARA will sink\l"
 	.string "into endless twilight.\p"
 	.string "Will you stand with VIGILION?$"
 
@@ -263,14 +263,14 @@ CaveOfOrigin_B1F_Text_VigilionBreaksFree:
 	.string "…But listen. That roar…\p"
 	.string "VIGILION has broken free! It's\n"
 	.string "carrying endless daylight across\l"
-	.string "HOENN!$"
+	.string "NOCTARA!$"
 
 CaveOfOrigin_B1F_Text_SomnyxBreaksFree:
 	.string "WALLACE: You did it! VIGILION has\n"
 	.string "chosen you, {PLAYER}{KUN}.\p"
 	.string "…But listen. That song…\p"
 	.string "SOMNYX has broken free! It's pulling\n"
-	.string "HOENN into endless twilight!$"
+	.string "NOCTARA into endless twilight!$"
 
 CaveOfOrigin_B1F_Text_CircadraLegend:
 	.string "WALLACE: There is only one POKéMON\n"
@@ -311,9 +311,10 @@ CaveOfOrigin_B1F_Text_CantYouRememberSomehow:
 	.string "Can't you remember somehow?$"
 
 CaveOfOrigin_B1F_Text_WellHeadToSkyPillar:
-	.string "WALLACE: The SKY PILLAR?\p"
+	.string "WALLACE: The SUNDIAL SPIRE?\p"
 	.string "That's it!\n"
-	.string "It must be the SKY PILLAR!\p"
+	.string "It must be the SUNDIAL SPIRE!\p"
 	.string "{PLAYER}{KUN}, there's not a moment to lose!\n"
-	.string "We'll head to the SKY PILLAR right away!$"
+	.string "We'll head to the SUNDIAL SPIRE right\l"
+	.string "away!$"
 

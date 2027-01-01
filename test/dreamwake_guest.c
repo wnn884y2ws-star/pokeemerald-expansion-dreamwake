@@ -56,11 +56,19 @@ TEST("Turtflare learns Lifeline Flare on evolving and Blazecross learns Protect"
     EXPECT_EQ(gSpeciesInfo[SPECIES_BLAZECROSS].levelUpLearnset[0].move, MOVE_PROTECT);
 }
 
-DOUBLE_BATTLE_TEST("First Responder wakes its sleeping partner when it switches in")
+DOUBLE_BATTLE_TEST("First Responder cures its partner's status condition when it switches in")
 {
+    u32 status;
+    PARAMETRIZE { status = STATUS1_SLEEP_TURN(3); }
+    PARAMETRIZE { status = STATUS1_BURN; }
+    PARAMETRIZE { status = STATUS1_POISON; }
+    PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; }
+    PARAMETRIZE { status = STATUS1_FREEZE; }
+
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
         PLAYER(SPECIES_AIDLING) { Ability(ABILITY_FIRST_RESPONDER); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -68,9 +76,94 @@ DOUBLE_BATTLE_TEST("First Responder wakes its sleeping partner when it switches 
         TURN { SWITCH(playerLeft, 2); }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_FIRST_RESPONDER);
-        MESSAGE("First aid woke Wobbuffet up!");
+        MESSAGE("First aid cured Wobbuffet's status!");
     } THEN {
-        EXPECT_EQ(playerRight->status1 & STATUS1_SLEEP, 0);
+        EXPECT_EQ(playerRight->status1, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("First Responder cures its own status condition when it switches in during singles")
+{
+    u32 status;
+    PARAMETRIZE { status = STATUS1_SLEEP_TURN(3); }
+    PARAMETRIZE { status = STATUS1_BURN; }
+    PARAMETRIZE { status = STATUS1_POISON; }
+    PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; }
+    PARAMETRIZE { status = STATUS1_FREEZE; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_AIDLING) { Ability(ABILITY_FIRST_RESPONDER); Status1(status); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { SWITCH(player, 1); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_FIRST_RESPONDER);
+        MESSAGE("First aid cured Aidling's status!");
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("First Responder cures itself on switch-in in doubles when its partner is healthy")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_AIDLING) { Ability(ABILITY_FIRST_RESPONDER); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { SWITCH(playerLeft, 2); }
+    } SCENE {
+        ABILITY_POPUP(playerLeft, ABILITY_FIRST_RESPONDER);
+        MESSAGE("First aid cured Aidling's status!");
+    } THEN {
+        EXPECT_EQ(playerLeft->status1, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("First Responder prioritizes its partner's status over its own on switch-in")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_PARALYSIS); }
+        PLAYER(SPECIES_AIDLING) { Ability(ABILITY_FIRST_RESPONDER); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { SWITCH(playerLeft, 2); }
+    } SCENE {
+        ABILITY_POPUP(playerLeft, ABILITY_FIRST_RESPONDER);
+        MESSAGE("First aid cured Wobbuffet's status!");
+    } THEN {
+        EXPECT_EQ(playerRight->status1, 0);
+        EXPECT_NE(playerLeft->status1 & STATUS1_BURN, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("First Responder cures itself on switch-in when its partner has fainted")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_AIDLING) { Ability(ABILITY_FIRST_RESPONDER); Status1(STATUS1_PARALYSIS); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN {
+            MOVE(opponentLeft, MOVE_TACKLE, target: playerLeft);
+            MOVE(opponentRight, MOVE_TACKLE, target: playerRight);
+            SEND_OUT(playerLeft, 2);
+        }
+    } SCENE {
+        HP_BAR(playerLeft, hp: 0);
+        HP_BAR(playerRight, hp: 0);
+        ABILITY_POPUP(playerLeft, ABILITY_FIRST_RESPONDER);
+        MESSAGE("First aid cured Aidling's status!");
+    } THEN {
+        EXPECT_EQ(playerLeft->status1, 0);
     }
 }
 
@@ -127,10 +220,14 @@ DOUBLE_BATTLE_TEST("First Responder doesn't react to neutral hits on its partner
     }
 }
 
-SINGLE_BATTLE_TEST("Lifeline Flare cures the user's burn and restores 1/4 of its max HP in singles")
+SINGLE_BATTLE_TEST("Lifeline Flare cures the user's burn and restores 1/4 of its max HP when below half HP in singles")
 {
+    u32 hp;
+    PARAMETRIZE { hp = 100; }
+    PARAMETRIZE { hp = 199; }
+
     GIVEN {
-        PLAYER(SPECIES_TURTFLARE) { Status1(STATUS1_BURN); HP(100); MaxHP(400); }
+        PLAYER(SPECIES_TURTFLARE) { Ability(ABILITY_FLASH_FIRE); Status1(STATUS1_BURN); HP(hp); MaxHP(400); } // First Responder would cure burn on entry
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_LIFELINE_FLARE); }
@@ -144,10 +241,35 @@ SINGLE_BATTLE_TEST("Lifeline Flare cures the user's burn and restores 1/4 of its
     }
 }
 
-DOUBLE_BATTLE_TEST("Lifeline Flare wakes and mends the user's partner in doubles")
+SINGLE_BATTLE_TEST("Lifeline Flare does not heal or cure status when the user is at or above half HP")
+{
+    u32 hp;
+    PARAMETRIZE { hp = 200; }
+    PARAMETRIZE { hp = 300; }
+
+    GIVEN {
+        PLAYER(SPECIES_TURTFLARE) { Ability(ABILITY_FLASH_FIRE); Status1(STATUS1_BURN); HP(hp); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_LIFELINE_FLARE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_LIFELINE_FLARE, player);
+        HP_BAR(opponent);
+        NONE_OF {
+            MESSAGE("The warm flare tended to its team's ailments!");
+            MESSAGE("Turtflare's wounds were mended!");
+        }
+    } THEN {
+        EXPECT_NE(player->status1 & STATUS1_BURN, 0);
+        // Burn deals 1/16 max HP (25) at end of turn, and no healing occurred.
+        EXPECT_EQ(player->hp, hp - 25);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Lifeline Flare wakes and mends the user's partner when below half HP in doubles")
 {
     GIVEN {
-        PLAYER(SPECIES_TURTFLARE) { Ability(ABILITY_FLASH_FIRE); } // First Responder would wake the partner on entry
+        PLAYER(SPECIES_TURTFLARE) { Ability(ABILITY_FLASH_FIRE); } // First Responder would cure the partner on entry
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); HP(100); MaxHP(400); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -159,6 +281,28 @@ DOUBLE_BATTLE_TEST("Lifeline Flare wakes and mends the user's partner in doubles
         HP_BAR(playerRight, damage: -100);
     } THEN {
         EXPECT_EQ(playerRight->status1 & STATUS1_SLEEP, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Lifeline Flare does not heal or cure a partner at or above half HP in doubles")
+{
+    GIVEN {
+        PLAYER(SPECIES_TURTFLARE) { Ability(ABILITY_FLASH_FIRE); }
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); HP(200); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_LIFELINE_FLARE, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_LIFELINE_FLARE, playerLeft);
+        HP_BAR(opponentLeft);
+        NONE_OF {
+            MESSAGE("The warm flare tended to its team's ailments!");
+            HP_BAR(playerRight);
+        }
+    } THEN {
+        EXPECT_NE(playerRight->status1 & STATUS1_SLEEP, 0);
+        EXPECT_EQ(playerRight->hp, 200);
     }
 }
 
@@ -189,7 +333,7 @@ TEST("Mewzette line has its designed types, ability and evolution")
 
     enum Species species = j == 0 ? SPECIES_MEWZETTE : SPECIES_BLANKOPAWS;
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
-    EXPECT_EQ(info->types[0], TYPE_NORMAL);
+    EXPECT_EQ(info->types[0], TYPE_ICE);
     EXPECT_EQ(info->types[1], TYPE_FAIRY);
     EXPECT_EQ(info->abilities[0], ABILITY_SWEET_DREAMS);
     EXPECT_EQ(info->abilities[1], ABILITY_NONE);
@@ -368,5 +512,67 @@ AI_DOUBLE_BATTLE_TEST("AI uses Blanket Snuggle to cure its partner's status")
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); Status1(STATUS1_BURN); }
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_BLANKET_SNUGGLE, target: opponentRight); }
+    }
+}
+
+TEST("Mewzette learns Freeze Ray at level 15 and Blankopaws learns Ice Shatter on evolving")
+{
+    u32 i;
+    bool32 mewzetteFreezeRay = FALSE, blankopawsFreezeRay = FALSE, blankopawsIceShatter = FALSE;
+    for (i = 0; gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+        if (gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move == MOVE_FREEZE_RAY)
+            mewzetteFreezeRay = gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].level == 15;
+    for (i = 0; gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move == MOVE_FREEZE_RAY)
+            blankopawsFreezeRay = TRUE;
+        if (gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move == MOVE_ICE_SHATTER
+         && gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].level == 0)
+            blankopawsIceShatter = TRUE;
+    }
+    EXPECT(mewzetteFreezeRay);
+    EXPECT(blankopawsFreezeRay);
+    EXPECT(blankopawsIceShatter);
+}
+
+SINGLE_BATTLE_TEST("Freeze Ray has +1 priority and freezes the target")
+{
+    GIVEN {
+        ASSUME(GetMovePriority(MOVE_FREEZE_RAY) == 1);
+        ASSUME(GetMoveAccuracy(MOVE_FREEZE_RAY) == 60);
+        PLAYER(SPECIES_MEWZETTE) { Speed(10); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(300); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FREEZE_RAY); MOVE(opponent, MOVE_CELEBRATE, WITH_RNG(RNG_FROZEN, FALSE)); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FREEZE_RAY, player);
+        STATUS_ICON(opponent, freeze: TRUE);
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_FREEZE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ice Shatter doubles power against a frozen target and thaws it", s16 damage)
+{
+    u32 status1;
+    PARAMETRIZE { status1 = STATUS1_NONE; }
+    PARAMETRIZE { status1 = STATUS1_FREEZE; }
+
+    GIVEN {
+        ASSUME(GetMovePower(MOVE_ICE_SHATTER) == 70);
+        PLAYER(SPECIES_BLANKOPAWS);
+        OPPONENT(SPECIES_WOBBUFFET) { Status1(status1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ICE_SHATTER); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SHATTER, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+        if (status1 == STATUS1_FREEZE)
+            STATUS_ICON(opponent, freeze: FALSE);
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
     }
 }

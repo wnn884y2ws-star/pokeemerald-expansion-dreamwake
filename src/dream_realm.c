@@ -6,6 +6,7 @@
 #include "fpmath.h"
 #include "palette.h"
 #include "pokedex.h"
+#include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/pokedex.h"
@@ -38,15 +39,28 @@ static const struct DreamRift sDreamRifts[DREAM_RIFT_COUNT] =
     [DREAM_RIFT_LETHE_CLINIC]    = {MAP_AQUA_HIDEOUT_1F, 10, 9},
 };
 
-// Every map that belongs to the Dream Realm.
-static const u16 sDreamMaps[] =
+// Every map that belongs to the Dream Realm, indexed by DREAM_RIFT_*.
+static const u16 sDreamMaps[DREAM_RIFT_COUNT] =
 {
-    MAP_DREAM_WHISPERING_WOODS,
-    MAP_DREAM_FIRST_SUNDIAL,
-    MAP_DREAM_LANTERN_WARD,
-    MAP_DREAM_SAINTS_DREAM,
-    MAP_DREAM_FIELDS_OF_REST,
-    MAP_DREAM_MATRONS_DAUGHTER,
+    [DREAM_RIFT_NONE]            = MAP_UNDEFINED,
+    [DREAM_RIFT_PETALBURG_WOODS] = MAP_DREAM_WHISPERING_WOODS,
+    [DREAM_RIFT_DESERT_RUINS]    = MAP_DREAM_FIRST_SUNDIAL,
+    [DREAM_RIFT_SLEEP_INSTITUTE] = MAP_DREAM_LANTERN_WARD,
+    [DREAM_RIFT_DOZECUB_SHRINE]  = MAP_DREAM_SAINTS_DREAM,
+    [DREAM_RIFT_MT_PYRE_SUMMIT]  = MAP_DREAM_FIELDS_OF_REST,
+    [DREAM_RIFT_LETHE_CLINIC]    = MAP_DREAM_MATRONS_DAUGHTER,
+};
+
+// Completion flag for each Dream, indexed by DREAM_RIFT_*.
+static const u16 sDreamCompleteFlags[DREAM_RIFT_COUNT] =
+{
+    [DREAM_RIFT_NONE]            = 0,
+    [DREAM_RIFT_PETALBURG_WOODS] = FLAG_DREAM_WOODS_COMPLETE,
+    [DREAM_RIFT_DESERT_RUINS]    = FLAG_DREAM_SUNDIAL_COMPLETE,
+    [DREAM_RIFT_SLEEP_INSTITUTE] = FLAG_DREAM_WARD_COMPLETE,
+    [DREAM_RIFT_DOZECUB_SHRINE]  = FLAG_DREAM_SAINT_COMPLETE,
+    [DREAM_RIFT_MT_PYRE_SUMMIT]  = FLAG_DREAM_FIELDS_COMPLETE,
+    [DREAM_RIFT_LETHE_CLINIC]    = FLAG_DREAM_MATRON_COMPLETE,
 };
 
 // Dream maps are always tinted violet, whatever the clock says.
@@ -58,17 +72,42 @@ static u16 GetCurrentMap(void)
     return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 }
 
-bool32 IsInDreamRealm(void)
+static u32 GetCurrentDreamRift(void)
 {
     u32 i;
     u16 map = GetCurrentMap();
 
-    for (i = 0; i < ARRAY_COUNT(sDreamMaps); i++)
+    for (i = DREAM_RIFT_NONE + 1; i < DREAM_RIFT_COUNT; i++)
     {
         if (sDreamMaps[i] == map)
-            return TRUE;
+            return i;
     }
-    return FALSE;
+    return DREAM_RIFT_NONE;
+}
+
+static bool32 IsDreamCleared(u32 rift)
+{
+    return rift > DREAM_RIFT_NONE
+        && rift < DREAM_RIFT_COUNT
+        && FlagGet(sDreamCompleteFlags[rift]);
+}
+
+static u32 CountClearedDreams(void)
+{
+    u32 i;
+    u32 count = 0;
+
+    for (i = DREAM_RIFT_NONE + 1; i < DREAM_RIFT_COUNT; i++)
+    {
+        if (IsDreamCleared(i))
+            count++;
+    }
+    return count;
+}
+
+bool32 IsInDreamRealm(void)
+{
+    return GetCurrentDreamRift() != DREAM_RIFT_NONE;
 }
 
 u32 GetDreamRiftAtPlayer(void)
@@ -103,6 +142,25 @@ bool32 DreamRealm_IsWildTile(u32 metatileBehavior)
 void DreamRealm_GetRiftAtPlayer(void)
 {
     gSpecialVar_0x8004 = GetDreamRiftAtPlayer();
+}
+
+// Dream Network Fast-Travel: TRUE if the rift in VAR_0x8004 is cleared and at least
+// 2 dreams have been cleared in total.
+void DreamRealm_CanFastTravelFromRift(void)
+{
+    gSpecialVar_Result = IsDreamCleared(gSpecialVar_0x8004) && CountClearedDreams() >= 2;
+}
+
+// Dream Network Fast-Travel from inside a Dream: sets VAR_0x8004 to the current dream's
+// rift ID and VAR_RESULT to TRUE if this dream is cleared and at least 2 dreams are cleared.
+void DreamRealm_CanFastTravelInDream(void)
+{
+    u32 rift = GetCurrentDreamRift();
+
+    if (rift == DREAM_RIFT_NONE)
+        rift = VarGet(VAR_DREAM_RIFT);
+    gSpecialVar_0x8004 = rift;
+    gSpecialVar_Result = IsDreamCleared(rift) && CountClearedDreams() >= 2;
 }
 
 // Sets VAR_RESULT to TRUE if the player has caught any stage of the Dream form

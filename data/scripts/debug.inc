@@ -1160,6 +1160,20 @@ Debug_EventScript_Dreamwake_RusturfReady::
 	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDA
 	return
 
+@ Dreamwake: unlock Portable PC, fill the Items pocket, and gift a Rare Candy to verify overflow to PC Storage.
+Debug_EventScript_Dreamwake_PortablePCTest::
+	lock
+	setflag FLAG_SYS_POKEMON_GET
+	callnative Debug_FillItemsPocket
+	giveitem ITEM_RARE_CANDY, 1
+	msgbox Debug_Text_Dreamwake_PortablePCTestDone, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_PortablePCTestDone:
+	.string "Open START > PC to check POKéMON\n"
+	.string "Storage and Item Storage!$"
+
 Debug_EventScript_Dreamwake_GiveHM01::
 	additem ITEM_HM01
 	return
@@ -1198,6 +1212,28 @@ Debug_EventScript_Dreamwake_StealOrbs::
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
 	return
+
+@ Dreamwake: test Dream Network fast-travel. Gives the Lucid Lens, clears 3 dreams
+@ (Whispering Woods, First Sundial, Fields of Rest), sets Badges 1-6 + Mt. Pyre state,
+@ and warps to The First Sundial rift on Route 111.
+Debug_EventScript_Dreamwake_DreamNetworkTest::
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	call_if_lt VAR_MT_PYRE_STATE, 1, Debug_EventScript_Dreamwake_StealOrbs
+	setflag FLAG_DREAM_WOODS_COMPLETE
+	setflag FLAG_DREAM_SUNDIAL_COMPLETE
+	setflag FLAG_DREAM_FIELDS_COMPLETE
+	warp MAP_ROUTE111, 27, 89
+	waitstate
+	release
+	end
 
 Debug_EventScript_Dreamwake_GoSundial::
 	warp MAP_ROUTE111, 27, 89

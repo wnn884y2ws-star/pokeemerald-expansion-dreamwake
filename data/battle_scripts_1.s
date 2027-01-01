@@ -4565,16 +4565,16 @@ BattleScript_HealReplacementZMove::
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	return
 
-BattleScript_FirstResponderWakesAlly::
+BattleScript_FirstResponderCuresStatus::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	curestatus BS_SCRIPTING
 	updatestatusicon BS_SCRIPTING
-	printstring STRINGID_FIRSTRESPONDERWAKES
+	printstring STRINGID_FIRSTRESPONDERCURES
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_FirstResponderCalmsAlly::
+BattleScript_FirstResponderCalms::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_FIRSTRESPONDERCALMS

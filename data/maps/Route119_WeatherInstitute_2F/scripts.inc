@@ -230,7 +230,7 @@ Route119_WeatherInstitute_2F_Text_Grunt2PostBattle:
 
 Route119_WeatherInstitute_2F_Text_Grunt3Intro:
 	.string "We're the DAWNWATCH! We keep the\n"
-	.string "lights on in HOENN, day and night!$"
+	.string "lights on in NOCTARA, day and night!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Defeat:
 	.string "You switched me off!$"
@@ -296,7 +296,7 @@ Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
 	.string "the head of research here. You\l"
 	.string "saved ten years of work.\p"
 	.string "Ten years ago, the LONG SLEEP\n"
-	.string "swept across HOENN. Hundreds of\l"
+	.string "swept across NOCTARA. Hundreds of\l"
 	.string "people fell asleep and never woke.\p"
 	.string "A small hospice order cared for the\n"
 	.string "sleepers. They became the LULLABY,\l"
@@ -339,7 +339,7 @@ Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
 
 Route119_WeatherInstitute_2F_Text_GroudonWeather:
 	.string "I chart how people sleep all over\n"
-	.string "the HOENN region.\p"
+	.string "the NOCTARA region.\p"
 	.string "Right now, nobody in {STR_VAR_1}\n"
 	.string "can sleep. The nights there are hot\l"
 	.string "and strangely bright.\p"
@@ -348,7 +348,7 @@ Route119_WeatherInstitute_2F_Text_GroudonWeather:
 
 Route119_WeatherInstitute_2F_Text_KyogreWeather:
 	.string "I chart how people sleep all over\n"
-	.string "the HOENN region.\p"
+	.string "the NOCTARA region.\p"
 	.string "Right now, everyone in {STR_VAR_1}\n"
 	.string "keeps dozing off in the rain, all\l"
 	.string "dreaming the same dream.\p"
@@ -357,7 +357,7 @@ Route119_WeatherInstitute_2F_Text_KyogreWeather:
 
 Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
 	.string "Strange sleep is no longer being\n"
-	.string "reported anywhere in HOENN.\p"
+	.string "reported anywhere in NOCTARA.\p"
 	.string "A good night's rest and a bright\n"
 	.string "morning. That's a blessing, really.$"
 
@@ -539,7 +539,7 @@ Route119_WeatherInstitute_2F_Text_SorrelHintWilla:
 
 Route119_WeatherInstitute_2F_Text_SorrelFinale:
 	.string "DR. SORREL: {PLAYER}… you did it!\n"
-	.string "Every single sleeper in HOENN has\l"
+	.string "Every single sleeper in NOCTARA has\l"
 	.string "woken up, or found peace at last.\p"
 	.string "Even WILLA is back with her mother\n"
 	.string "after ten long years!\p"
@@ -639,7 +639,7 @@ Route119_WeatherInstitute_2F_Text_SorrelEchoCount:
 	.string "DR. SORREL: Dream echoes are left\n"
 	.string "wherever a sleeper's dream once\l"
 	.string "wandered. There are 20 across\l"
-	.string "HOENN.\p"
+	.string "NOCTARA.\p"
 	.string "You've found {STR_VAR_1} so far.\n"
 	.string "Please bring me every one!$"
 

@@ -776,7 +776,7 @@ static const struct MenuAction MultichoiceList_WheresRayquaza[] =
 {
     {COMPOUND_STRING("CAVE OF ORIGIN")},
     {COMPOUND_STRING("MT. PYRE")},
-    {COMPOUND_STRING("SKY PILLAR")},
+    {COMPOUND_STRING("SUNDIAL SPIRE")},
     {COMPOUND_STRING("Don't remember")},
 };
 
@@ -1122,6 +1122,13 @@ static const struct MenuAction sMultichoiceList_HOF_Eggs_Victories_Quit[] = {
     {gText_ShopQuit}
 };
 
+static const struct MenuAction sMultichoiceList_PortablePC[] =
+{
+    { COMPOUND_STRING("POKéMON STORAGE") },
+    { COMPOUND_STRING("ITEM STORAGE") },
+    { COMPOUND_STRING("TURN OFF") },
+};
+
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
@@ -1294,6 +1301,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_PORTABLE_PC]                                = MULTICHOICE(sMultichoiceList_PortablePC),
 };
 
 const u8 *const gStdStrings[] =

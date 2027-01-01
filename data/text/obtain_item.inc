@@ -15,6 +15,10 @@ gText_TooBadBagIsFull::
 	.string "Too bad!\n"
 	.string "The BAG is full…$"
 
+gText_BagFullSentToPC::
+	.string "The BAG is full!\n"
+	.string "Sent {STR_VAR_2} to PC Storage.$"
+
 gText_PlayerPutItemInBag::
 	.string "{PLAYER} put away the {STR_VAR_2}\n"
 	.string "in the BAG.$"

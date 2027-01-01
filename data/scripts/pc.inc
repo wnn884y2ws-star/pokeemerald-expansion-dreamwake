@@ -71,3 +71,40 @@ EventScript_AccessPokemonBoxLink::
 	special ShowPokemonStorageSystemPC
 	goto EventScript_TurnOffPC
 	end
+
+EventScript_PortablePC::
+	lockall
+	playse SE_PC_ON
+	msgbox Text_BootUpPortablePC, MSGBOX_DEFAULT
+	goto EventScript_PortablePCMainMenu
+	end
+
+EventScript_PortablePCMainMenu::
+	message gText_WhichPCShouldBeAccessed
+	waitmessage
+	multichoice 0, 0, MULTI_PORTABLE_PC, FALSE
+	switch VAR_RESULT
+	case 0, EventScript_PortablePC_PokemonStorage
+	case 1, EventScript_PortablePC_ItemStorage
+	case 2, EventScript_PortablePC_TurnOff
+	case MULTI_B_PRESSED, EventScript_PortablePC_TurnOff
+	end
+
+EventScript_PortablePC_PokemonStorage::
+	playse SE_PC_LOGIN
+	msgbox gText_StorageSystemOpened, MSGBOX_DEFAULT
+	special ShowPokemonStorageSystemPC
+	goto EventScript_PortablePCMainMenu
+	end
+
+EventScript_PortablePC_ItemStorage::
+	playse SE_PC_LOGIN
+	special PortableItemStoragePC
+	goto EventScript_PortablePCMainMenu
+	end
+
+EventScript_PortablePC_TurnOff::
+	playse SE_PC_OFF
+	closemessage
+	releaseall
+	end

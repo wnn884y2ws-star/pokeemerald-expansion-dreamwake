@@ -35035,6 +35035,44 @@ gBattleAnimMove_GMaxGoldRush::
 	goto gBattleAnimMove_PayDay
 	end
 
+gBattleAnimMove_FreezeRay::
+	monbg ANIM_TARGET
+	splitbgprio ANIM_TARGET
+	fadetobg BG_ICE
+	waitbgfadein
+	setalpha 12, 8
+	setarg 7, 0
+	blend_color_cyclebytag tag=ANIM_TAG_YELLOW_BALL, delay=0, num_blends=6, initial_blend_y=10, target_blend_y=15, color=RGB(18, 29, 31)
+	blend_color_cyclebytag tag=ANIM_TAG_RAINBOW_RINGS, delay=0, num_blends=6, initial_blend_y=8, target_blend_y=15, color=RGB(16, 28, 31)
+	createsoundtask SoundTask_LoopSEAdjustPanning, SE_M_BUBBLE_BEAM2, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 4, 4, 0, 10
+	createsprite gConfuseRayBallBounceSpriteTemplate, ANIM_TARGET, 2, 28, 0, 288
+	call FreezeRayBeamRings
+	call FreezeRayBeamRings
+	setarg 7, -1
+	call FreezeRayBeamRings
+	call FreezeRayBeamRings
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_TARGET, delay=1, initial_blend_y=0, target_blend_y=10, color=RGB(14, 28, 31)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 20, 1
+	playsewithpan SE_M_BLIZZARD2, SOUND_PAN_TARGET
+	call IceCrystalEffectShort
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_TARGET, delay=4, initial_blend_y=10, target_blend_y=0, color=RGB(14, 28, 31)
+	waitforvisualfinish
+	blendoff
+	clearmonbg ANIM_TARGET
+	restorebg
+	waitbgfadein
+	end
+FreezeRayBeamRings:
+	createsprite gAuroraBeamRingSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 16
+	createsprite gIceBeamOuterCrystalSpriteTemplate, ANIM_ATTACKER, 2, 20, 10, 0, 10, 18
+	delay 2
+	createsprite gAuroraBeamRingSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 16
+	createsprite gIceBeamOuterCrystalSpriteTemplate, ANIM_ATTACKER, 2, 20, -10, 0, -10, 18
+	delay 2
+	return
+
 @@@ DYNAMAX AND MAX RAIDS
 gBattleAnimGeneral_DynamaxGrowth:: @ PORTED FROM CFRU
 	createvisualtask SoundTask_PlayDynamaxCry, 0
