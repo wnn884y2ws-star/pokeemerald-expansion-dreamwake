@@ -700,7 +700,7 @@
 #define FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM (FLAG_HIDDEN_ITEMS_START + 0x91) // Dreamwake: dream item (0x285)
 #define FLAG_HIDDEN_ITEM_DREAM_FIELDS_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x92) // Dreamwake: dream item (0x286)
 #define FLAG_HIDDEN_ITEM_DREAM_MATRON_PP_MAX     (FLAG_HIDDEN_ITEMS_START + 0x93) // Dreamwake: dream item (0x287)
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
+#define FLAG_CLASSIC_E4_GAUNTLET_CLEARED         0x288 // Dreamwake: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby (0x1EA is FLAG_MYSTERY_GIFT_6)
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag

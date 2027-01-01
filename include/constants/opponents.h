@@ -887,6 +887,16 @@
 #define TRAINER_DREAMER_ELIAS               871
 #define TRAINER_DREAMER_SELENE              872
 #define TRAINER_DREAMER_GARETH              873
+// 874..897 (24 slots) reserved for sibling branch's Dream Gym Gauntlets.
+// Dreamwake: Classic Elite Four Dream Gauntlet echoes (898..905).
+#define TRAINER_DREAM_E4_LORELEI            898
+#define TRAINER_DREAM_E4_AGATHA             899
+#define TRAINER_DREAM_E4_KAREN              900
+#define TRAINER_DREAM_E4_LANCE              901
+#define TRAINER_DREAM_E4_BRUNO              902
+#define TRAINER_DREAM_E4_WILL               903
+#define TRAINER_DREAM_E4_PHOEBE             904
+#define TRAINER_DREAM_E4_DRAKE              905
 
 // NOTE: MAX_TRAINERS_COUNT_EMERALD stays 864 so TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860)
 //       do not shift. Extended trainers in [MAX_TRAINERS_COUNT_EMERALD, MAX_EXT_TRAINERS_COUNT_EMERALD)
@@ -895,7 +905,7 @@
 //         - 874..1001 (128 slots): EXT_TRAINER_BITSET_FLAGS_START (0x4800..0x487F -> SaveBlock1.extTrainerFlags[16])
 //       Bump TRAINERS_COUNT_EMERALD as new trainer entries are added to gTrainers (up to 1002).
 
-#define TRAINERS_COUNT_EMERALD         874
+#define TRAINERS_COUNT_EMERALD         906
 #define MAX_TRAINERS_COUNT_EMERALD     864
 #define MAX_EXT_TRAINERS_COUNT_EMERALD 1002
 

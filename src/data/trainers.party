@@ -18470,3 +18470,403 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Snorlax-Dream
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+=== TRAINER_DREAM_E4_LORELEI ===
+Name: LORELEI
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Dewgong
+Level: 47
+Ability: Thick Fat
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Icy Wind
+- Protect
+
+Cloyster
+Level: 47
+Ability: Skill Link
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Spear
+- Rock Blast
+- Ice Shard
+- Protect
+
+Slowbro
+Level: 48
+Ability: Regenerator
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Ice Beam
+- Protect
+
+Lapras @ Sitrus Berry
+Level: 49
+Ability: Water Absorb
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Freeze Dry
+- Hydro Pump
+- Thunderbolt
+- Protect
+
+=== TRAINER_DREAM_E4_AGATHA ===
+Name: AGATHA
+Class: Elite Four
+Pic: Hex Maniac
+Gender: Female
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Crobat
+Level: 47
+Ability: Inner Focus
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- Tailwind
+- Protect
+
+Arbok
+Level: 47
+Ability: Intimidate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Glare
+- Sucker Punch
+- Protect
+
+Mismagius
+Level: 48
+Ability: Levitate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Protect
+
+Gengar @ Sitrus Berry
+Level: 49
+Ability: Cursed Body
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+=== TRAINER_DREAM_E4_KAREN ===
+Name: KAREN
+Class: Elite Four
+Pic: Cooltrainer F
+Gender: Female
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Umbreon
+Level: 48
+Ability: Synchronize
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Snarl
+- Helping Hand
+- Moonlight
+
+Honchkrow
+Level: 48
+Ability: Super Luck
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Sucker Punch
+- Tailwind
+- Protect
+
+Weavile
+Level: 49
+Ability: Pressure
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Triple Axel
+- Knock Off
+- Protect
+
+Houndoom @ Sitrus Berry
+Level: 50
+Ability: Flash Fire
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+=== TRAINER_DREAM_E4_LANCE ===
+Name: LANCE
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Gyarados
+Level: 49
+Ability: Intimidate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Aerodactyl
+Level: 49
+Ability: Unnerve
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Kingdra
+Level: 50
+Ability: Sniper
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Draco Meteor
+- Ice Beam
+- Protect
+
+Dragonite @ Sitrus Berry
+Level: 51
+Ability: Multiscale
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Extreme Speed
+- Fire Punch
+- Protect
+
+=== TRAINER_DREAM_E4_BRUNO ===
+Name: BRUNO
+Class: Elite Four
+Pic: Black Belt
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Steelix
+Level: 47
+Ability: Sturdy
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+- Protect
+
+Hitmontop
+Level: 47
+Ability: Intimidate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Close Combat
+- Wide Guard
+- Protect
+
+Hitmonlee
+Level: 48
+Ability: Reckless
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Knock Off
+- Rock Slide
+- Protect
+
+Machamp @ Sitrus Berry
+Level: 49
+Ability: No Guard
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Stone Edge
+- Bullet Punch
+- Protect
+
+=== TRAINER_DREAM_E4_WILL ===
+Name: WILL
+Class: Elite Four
+Pic: Psychic M
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Slowbro
+Level: 48
+Ability: Oblivious
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Scald
+- Trick Room
+- Protect
+
+Exeggutor
+Level: 48
+Ability: Chlorophyll
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Psychic
+- Sleep Powder
+- Protect
+
+Jynx
+Level: 49
+Ability: Dry Skin
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Psychic
+- Fake Out
+- Protect
+
+Xatu @ Sitrus Berry
+Level: 50
+Ability: Magic Bounce
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Psychic
+- Tailwind
+- Protect
+
+=== TRAINER_DREAM_E4_PHOEBE ===
+Name: PHOEBE
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Sableye
+Level: 48
+Ability: Prankster
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Quash
+- Will O Wisp
+- Foul Play
+
+Banette
+Level: 48
+Ability: Insomnia
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Sucker Punch
+- Knock Off
+- Protect
+
+Chandelure
+Level: 49
+Ability: Flash Fire
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Dusknoir @ Sitrus Berry
+Level: 50
+Ability: Pressure
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Punch
+- Earthquake
+- Will O Wisp
+- Protect
+
+=== TRAINER_DREAM_E4_DRAKE ===
+Name: DRAKE
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Altaria
+Level: 49
+Ability: Natural Cure
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dazzling Gleam
+- Dragon Pulse
+- Tailwind
+- Protect
+
+Flygon
+Level: 49
+Ability: Levitate
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Dragon Claw
+- Rock Slide
+- Protect
+
+Kingdra
+Level: 50
+Ability: Swift Swim
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Dragon Pulse
+- Ice Beam
+- Protect
+
+Salamence @ Sitrus Berry
+Level: 51
+Ability: Intimidate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Heat Wave
+- Air Slash
+- Protect

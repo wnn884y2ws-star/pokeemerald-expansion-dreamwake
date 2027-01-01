@@ -32,7 +32,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
 - **Next free normal flags: `0x1E2` onward** (`FLAG_UNUSED_0x1E2`-`0x1E3`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
-- Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
+- Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); `0x288` is
+  `FLAG_CLASSIC_E4_GAUNTLET_CLEARED` (Ever Grande League lobby Classic E4 Dream Gauntlet gate;
+  `0x1EA` was `FLAG_MYSTERY_GIFT_6` so `0x288` was claimed instead). Next free: `0x289`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
   (`FLAG_DAILY_DAWN_CHORUS_GIFT`, `FLAG_DAILY_DOZECUB_SHRINE_BERRY`,
   `FLAG_DAILY_SPACE_CENTER_STARGAZING`, `FLAG_DAILY_SUNDIAL_SPIRE_LIGHT`).
@@ -69,7 +71,12 @@ Always double-check with `grep` before using one. Last checked against `master` 
     `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
     `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
     `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
-    entries are added to `gTrainers` (currently `874`, max `1002`).
+    entries are added to `gTrainers` (max `1002`).
+    - `874`–`897` (24 slots): Reserved for Dream Gym Gauntlets (sibling branch).
+    - `898`–`905` (8 slots): Classic E4 Dream Gauntlet echoes (`TRAINER_DREAM_E4_LORELEI`,
+      `TRAINER_DREAM_E4_AGATHA`, `TRAINER_DREAM_E4_KAREN`, `TRAINER_DREAM_E4_LANCE`,
+      `TRAINER_DREAM_E4_BRUNO`, `TRAINER_DREAM_E4_WILL`, `TRAINER_DREAM_E4_PHOEBE`,
+      `TRAINER_DREAM_E4_DRAKE`).
   - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
