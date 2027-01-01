@@ -77,5 +77,5 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test, Difficulty & Nuzlocke. Add one entry per new
+Dream network test, Difficulty & Nuzlocke, Doubles engine test. Add one entry per new
 feature so it can be tested without replaying the game.

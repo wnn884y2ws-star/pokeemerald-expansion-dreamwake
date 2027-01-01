@@ -50,9 +50,9 @@ void TryApplyDreamwakeTrainerDoubles(void)
 }
 
 // Extra AI flags for bosses in Double Battles. AI_FLAG_DOUBLE_BATTLE itself is added by GetAiFlags.
-u64 GetDreamwakeBossDoublesAiFlags(u16 trainerId)
+u64 GetDreamwakeBossDoublesAiFlags(enum TrainerClassID trainerClass)
 {
-    switch (GetTrainerClassFromId(trainerId))
+    switch (trainerClass)
     {
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_ELITE_FOUR:
@@ -78,5 +78,5 @@ bool32 IsDreamwakeWildDoubleAllowed(void)
 // Rolls for a Wild Double Battle on a standard grass, cave or water encounter.
 bool32 TryDoDreamwakeWildDouble(void)
 {
-    return IsDreamwakeWildDoubleAllowed() && RandomPercentage(RNG_NONE, DREAMWAKE_WILD_DOUBLE_CHANCE);
+    return IsDreamwakeWildDoubleAllowed() && (Random() % 100) < DREAMWAKE_WILD_DOUBLE_CHANCE;
 }

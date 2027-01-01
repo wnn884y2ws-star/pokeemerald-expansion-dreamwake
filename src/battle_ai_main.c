@@ -290,7 +290,7 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
 
             // Dreamwake: bosses play Double Battles smartly.
             if (IsDoubleBattle() && GetBattlerSide(battler) == B_SIDE_OPPONENT)
-                flags |= GetDreamwakeBossDoublesAiFlags(trainerId);
+                flags |= GetDreamwakeBossDoublesAiFlags(GetTrainerClassFromId(trainerId));
         }
     }
 

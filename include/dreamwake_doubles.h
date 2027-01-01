@@ -7,7 +7,7 @@
 
 bool32 IsDreamwakeDoublesRuleActive(void);
 void TryApplyDreamwakeTrainerDoubles(void);
-u64 GetDreamwakeBossDoublesAiFlags(u16 trainerId);
+u64 GetDreamwakeBossDoublesAiFlags(enum TrainerClassID trainerClass);
 bool32 IsDreamwakeWildDoubleAllowed(void);
 bool32 TryDoDreamwakeWildDouble(void);
 
