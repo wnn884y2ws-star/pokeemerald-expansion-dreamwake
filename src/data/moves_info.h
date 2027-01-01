@@ -22887,8 +22887,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Lifeline Flare"),
         .description = COMPOUND_STRING(
-            "A healing flame. Cures its\n"
-            "side's status, mends an ally."),
+            "A healing flame. Below half\n"
+            "HP, heals and cures status."),
         .effect = EFFECT_LIFELINE_FLARE,
         .power = 80,
         .type = TYPE_FIRE,

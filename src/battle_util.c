@@ -1994,11 +1994,20 @@ bool32 TryDreamFogDrowsy(enum BattlerId battler)
 
 // Pokémon Dreamwake: Lifeline Flare cures the user and its partner of sleep,
 // drowsiness, burn and poison, then restores 1/4 of max HP to the partner
-// (or to the user when there is no partner). Returns the script to run, or NULL.
+// (or to the user when there is no partner), gated on the target being below
+// half HP. Returns the script to run, or NULL.
+static bool32 IsBelowHalfHp(enum BattlerId battler)
+{
+    return gBattleMons[battler].hp * 2 < gBattleMons[battler].maxHP;
+}
+
 static bool32 LifelineFlareCure(enum BattlerId battler)
 {
     bool32 cured = FALSE;
     u32 status = gBattleMons[battler].status1;
+
+    if (!IsBelowHalfHp(battler))
+        return FALSE;
 
     if (status & (STATUS1_SLEEP | STATUS1_BURN | STATUS1_PSN_ANY))
     {
@@ -2031,7 +2040,7 @@ const u8 *TryLifelineFlare(enum BattlerId battlerAtk)
     if (hasPartner && LifelineFlareCure(partner))
         cured = TRUE;
 
-    if (!IsBattlerAtMaxHp(healTarget) && !gBattleMons[healTarget].volatiles.healBlockTimer)
+    if (IsBelowHalfHp(healTarget) && !IsBattlerAtMaxHp(healTarget) && !gBattleMons[healTarget].volatiles.healBlockTimer)
     {
         s32 amount = GetNonDynamaxMaxHP(healTarget) / 4;
         SetHealAmount(healTarget, amount > 0 ? amount : 1);
@@ -3421,25 +3430,41 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_FIRST_RESPONDER:
         {
-            // Pokémon Dreamwake: wakes the partner from sleep and drowsiness on entry.
-            enum BattlerId partner = GetPartnerBattler(battler);
-            if (shouldAbilityTrigger
-             && IsDoubleBattle()
-             && IsBattlerAlive(partner)
-             && ((gBattleMons[partner].status1 & STATUS1_SLEEP) || gBattleMons[partner].volatiles.yawn))
+            // Pokémon Dreamwake: cures a major status condition or drowsiness on entry.
+            // In doubles, cures the partner if afflicted; otherwise cures self.
+            if (shouldAbilityTrigger)
             {
-                gBattleMons[partner].volatiles.yawn = 0;
-                gBattleScripting.battler = partner;
-                if (gBattleMons[partner].status1 & STATUS1_SLEEP)
+                enum BattlerId target = MAX_BATTLERS_COUNT;
+                enum BattlerId partner = GetPartnerBattler(battler);
+
+                if (IsDoubleBattle()
+                 && IsBattlerAlive(partner)
+                 && ((gBattleMons[partner].status1 & STATUS1_ANY) || gBattleMons[partner].volatiles.yawn))
                 {
-                    gBattleMons[partner].volatiles.nightmare = FALSE;
-                    BattleScriptCall(BattleScript_FirstResponderWakesAlly);
+                    target = partner;
                 }
-                else
+                else if (IsBattlerAlive(battler)
+                 && ((gBattleMons[battler].status1 & STATUS1_ANY) || gBattleMons[battler].volatiles.yawn))
                 {
-                    BattleScriptCall(BattleScript_FirstResponderCalmsAlly);
+                    target = battler;
                 }
-                effect++;
+
+                if (target < MAX_BATTLERS_COUNT)
+                {
+                    gBattleMons[target].volatiles.yawn = 0;
+                    gBattleScripting.battler = target;
+                    if (gBattleMons[target].status1 & STATUS1_ANY)
+                    {
+                        if (gBattleMons[target].status1 & STATUS1_SLEEP)
+                            gBattleMons[target].volatiles.nightmare = FALSE;
+                        BattleScriptCall(BattleScript_FirstResponderCuresStatus);
+                    }
+                    else
+                    {
+                        BattleScriptCall(BattleScript_FirstResponderCalms);
+                    }
+                    effect++;
+                }
             }
             break;
         }
