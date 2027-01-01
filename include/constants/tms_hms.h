@@ -58,7 +58,15 @@
     F(RUDE_AWAKENING) \
     F(MIDNIGHT_TOLL) \
     F(SOLAR_SURGE) \
-    F(WAKE_UP_CALL)
+    F(WAKE_UP_CALL) \
+    F(SILK_SNARE) \
+    F(ECLIPSE_FEINT) \
+    F(ARC_WELD) \
+    F(THERMAL_TREMOR) \
+    F(LUCID_RIBBON) \
+    F(BRIAR_TONIC) \
+    F(ASTRAL_LANTERN) \
+    F(EQUINOX_ROAR)
 
 #define FOREACH_HM(F) \
     F(CUT) \

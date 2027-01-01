@@ -5,7 +5,8 @@
 // If you would like to ensure save compatibility, update the values below with those for your hack. You can find these through the debug menu.
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 // Dreamwake v2: expanded National Dex (NUM_DEX_FLAG_BYTES) grew SaveBlock1 from 15576 to 15588.
-#define T_SAVEBLOCK1_SIZE 15588
+// Dreamwake: 16 extra TM slots appended at the end (15588 -> 15652). Nothing before them moved.
+#define T_SAVEBLOCK1_SIZE 15652
 #define T_SAVEBLOCK2_SIZE 3884
 #define T_SAVEBLOCK3_SIZE 4
 #define T_POKEMONSTORAGE_SIZE 34144

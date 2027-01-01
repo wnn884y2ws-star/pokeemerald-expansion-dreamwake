@@ -35528,6 +35528,259 @@ DreamwakeIceShards:
 	createsprite gIceBallImpactShardSpriteTemplate, ANIM_TARGET, 2, 0, 0
 	return
 
+@ Pokemon Dreamwake Gym Leader signature moves (TM58-TM65)
+
+@ Pale silver and lavender threads sweep both foes, then bind them in webbing.
+gBattleAnimMove_SilkSnare::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_STRING, 0, 9, 9, RGB(24, 20, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WEB_THREAD, 0, 9, 9, RGB(24, 20, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPARKLE_2, 0, 10, 10, RGB(23, 22, 31)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=9, color=RGB(6, 5, 10)
+	waitforvisualfinish
+	loopsewithpan SE_M_STRING_SHOT, SOUND_PAN_ATTACKER, 9, 5
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, -16, -8, 1, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, 18, 10, 1, 0, 32, 60, 1
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	call DreamwakeSilkThreads
+	waitforvisualfinish
+	playsewithpan SE_M_STRING_SHOT2, SOUND_PAN_TARGET
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=10
+	delay 4
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=-2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 12, 1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_DEF_PARTNER, 2, 0, 12, 1
+	delay 4
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=22
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=9, target_blend_y=0, color=RGB(6, 5, 10)
+	waitforvisualfinish
+	end
+DreamwakeSilkThreads:
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=512, amplitude=20, targets_both=TRUE
+	delay 2
+	return
+
+@ A blink of eclipse, a crescent cut, and the sound of a guard shattering.
+gBattleAnimMove_EclipseFeint::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SLASH, 0, 10, 10, RGB(17, 8, 24)
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_BATTLERS), delay=0, initial_blend_y=0, target_blend_y=14, color=RGB(1, 0, 4)
+	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
+	waitforvisualfinish
+	delay 10
+	simple_palette_blend selector=F_PAL_BATTLERS, delay=0, initial_blend_y=14, target_blend_y=0, color=RGB(1, 0, 4)
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 8
+	delay 6
+	createsprite gNightSlashLeftSpriteTemplate, ANIM_TARGET, 2, 1, -8, -4
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	delay 8
+	createsprite gNightSlashRightSpriteTemplate, ANIM_TARGET, 2, 1, 8, 4
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 10, 1
+	delay 6
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 0, -8, -12
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 3, 8, 12
+	playsewithpan SE_M_BRICK_BREAK, SOUND_PAN_TARGET
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=14, target_blend_y=0, color=RGB(1, 0, 4)
+	waitforvisualfinish
+	end
+
+@ Sparks, a clang and a white-gold weld, then silver plating on the user's side.
+gBattleAnimMove_ArcWeld::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 8
+	delay 6
+	call ElectricityEffect
+	playsewithpan SE_M_HARDEN, SOUND_PAN_TARGET
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1
+	delay 12
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_TARGET), delay=0, initial_blend_y=0, target_blend_y=16, color=RGB(31, 30, 18)
+	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_TARGET
+	waitforvisualfinish
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_TARGET), delay=1, initial_blend_y=16, target_blend_y=0, color=RGB(31, 30, 18)
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	delay 1
+	setalpha 0, 16
+	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
+	createsprite gBarrierWallSpriteTemplate, ANIM_ATTACKER, 3, 40, 0, ANIM_TAG_GRAY_LIGHT_WALL
+	waitforvisualfinish
+	blend_color_cycle selector=F_PAL_ATK_SIDE, delay=0, num_blends=1, initial_blend_y=0, target_blend_y=9, color=RGB(26, 28, 31)
+	waitforvisualfinish
+	blendoff
+	end
+
+@ The ground rumbles and scalding geysers burst up under both foes.
+gBattleAnimMove_ThermalTremor::
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=7, color=RGB(22, 8, 0)
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 6, 60
+	loopsewithpan SE_M_EARTHQUAKE, SOUND_PAN_TARGET, 12, 3
+	delay 24
+	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET
+	call CreateDragonRageFirePlumes
+	call DreamwakeThermalSteam
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 3, 20, 1
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_DEF_PARTNER, 0, 3, 20, 1
+	jumpifdoublebattle DreamwakeThermalPartner
+DreamwakeThermalEnd:
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=7, target_blend_y=0, color=RGB(22, 8, 0)
+	waitforvisualfinish
+	end
+DreamwakeThermalPartner:
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_TARGET
+	create_dragon_rage_fire_plume_sprite ANIM_DEF_PARTNER, 66, relative_to=1, x=5, y=0
+	delay 1
+	create_dragon_rage_fire_plume_sprite ANIM_DEF_PARTNER, 66, relative_to=1, x=-15, y=10
+	delay 1
+	create_dragon_rage_fire_plume_sprite ANIM_DEF_PARTNER, 2, relative_to=1, x=20, y=20
+	delay 1
+	create_dragon_rage_fire_plume_sprite ANIM_DEF_PARTNER, 66, relative_to=1, x=0, y=8
+	goto DreamwakeThermalEnd
+DreamwakeThermalSteam:
+	createsprite gSteamEruptionBreathTemplate, ANIM_TARGET, 2, 0, 5, 0, 5, 20
+	delay 2
+	createsprite gSteamEruptionBreathTemplate, ANIM_TARGET, 2, 0, 5, 0, 5, 20
+	delay 2
+	createsprite gSteamEruptionBreathTemplate, ANIM_TARGET, 2, 0, 5, 0, 5, 20
+	return
+
+@ Pink shrine ribbons coil around the foe and finish on a soft chime.
+gBattleAnimMove_LucidRibbon::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WEB_THREAD, 0, 12, 12, RGB(31, 14, 24)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_PURPLE_RING, 0, 10, 10, RGB(28, 18, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPARKLE_2, 0, 9, 9, RGB(31, 20, 27)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=8, color=RGB(31, 18, 26)
+	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=384, amplitude=32, targets_both=FALSE
+	delay 3
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=384, amplitude=-32, targets_both=FALSE
+	delay 3
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=448, amplitude=24, targets_both=FALSE
+	delay 3
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=448, amplitude=-24, targets_both=FALSE
+	delay 16
+	createsprite gSpriteTemplate_BitterMaliceRing, ANIM_TARGET, 2, 0, 28, 384, 44, 7, 36, ANIM_TARGET
+	delay 8
+	createsprite gSpriteTemplate_BitterMaliceRing, ANIM_TARGET, 2, 0, 28, 384, 44, -7, 36, ANIM_TARGET
+	waitforvisualfinish
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_TARGET
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 16, -18, -10, 0, 0, 32, 60, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 12, 1
+	delay 8
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 16, 16, 6, 0, 0, 32, 60, 1
+	blend_color_cycle selector=F_PAL_TARGET, delay=1, num_blends=1, initial_blend_y=0, target_blend_y=10, color=RGB(31, 22, 28)
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=8, target_blend_y=0, color=RGB(31, 18, 26)
+	waitforvisualfinish
+	end
+
+@ Emerald vines lash the foe, then green motes of tonic drift back.
+gBattleAnimMove_BriarTonic::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ORBS, 0, 11, 11, RGB(6, 31, 10)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_BLUE_STAR, 0, 11, 11, RGB(8, 31, 8)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=6, color=RGB(2, 18, 6)
+	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
+	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, -16, 0
+	delay 10
+	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
+	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, 16, 0
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 12, 1
+	waitforvisualfinish
+	call AbsorbEffect
+	waitforvisualfinish
+	delay 8
+	call HealingEffect
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=6, target_blend_y=0, color=RGB(2, 18, 6)
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
+@ Twilight falls, spirit lanterns drift over both foes and their barriers burst.
+gBattleAnimMove_AstralLantern::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WISP_ORB, 0, 13, 13, RGB(6, 22, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WISP_FIRE, 0, 13, 13, RGB(9, 8, 31)
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=13, color=RGB(2, 2, 10)
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	waitforvisualfinish
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 1
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 2
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 3
+	waitforvisualfinish
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 0
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 84
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 168
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 3, 0, 24, 1
+	jumpifdoublebattle DreamwakeLanternPartner
+DreamwakeLanternBurst:
+	delay 24
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 0, -8, -12
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 1, 8, -12
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 2, -8, 12
+	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 3, 8, 12
+	playsewithpan SE_M_BRICK_BREAK, SOUND_PAN_TARGET
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=13, target_blend_y=0, color=RGB(2, 2, 10)
+	waitforvisualfinish
+	end
+DreamwakeLanternPartner:
+	createsprite gWillOWispFireSpriteTemplate, ANIM_DEF_PARTNER, 2, 42
+	createsprite gWillOWispFireSpriteTemplate, ANIM_DEF_PARTNER, 2, 126
+	createsprite gWillOWispFireSpriteTemplate, ANIM_DEF_PARTNER, 2, 210
+	goto DreamwakeLanternBurst
+
+@ A roar throws a gold shockwave, then an indigo one, and the sky is wiped clean.
+gBattleAnimMove_EquinoxRoar::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 13, 13, RGB(31, 26, 4)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=10, color=RGB(5, 3, 14)
+	waitforvisualfinish
+	createvisualtask SoundTask_PlayDoubleCry, 2, ANIM_ATTACKER, DOUBLE_CRY_ROAR
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 10, ANIM_ATTACKER, 1
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	call RoarEffect
+	waitforvisualfinish
+	createvisualtask SoundTask_WaitForCry, 5
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 13, 13, RGB(9, 6, 28)
+	playsewithpan SE_M_HYPER_BEAM2, SOUND_PAN_ATTACKER
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 12
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 7, 24
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 6, 0, 18, 1
+	waitforvisualfinish
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_BATTLERS), delay=0, initial_blend_y=0, target_blend_y=16, color=RGB(31, 29, 22)
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_MIDDLE
+	waitforvisualfinish
+	delay 8
+	simple_palette_blend selector=F_PAL_BATTLERS, delay=2, initial_blend_y=16, target_blend_y=0, color=RGB(31, 29, 22)
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=16, target_blend_y=0, color=RGB(31, 29, 22)
+	waitforvisualfinish
+	end
+
 @@@ DYNAMAX AND MAX RAIDS
 gBattleAnimGeneral_DynamaxGrowth:: @ PORTED FROM CFRU
 	createvisualtask SoundTask_PlayDynamaxCry, 0

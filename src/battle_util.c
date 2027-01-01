@@ -8726,6 +8726,10 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
         mod = UQ_4_12(2.0);
     }
 
+    // Pokémon Dreamwake: Fairy types only resist Equinox Roar instead of ignoring it.
+    if (ctx->move == MOVE_EQUINOX_ROAR && ctx->moveType == TYPE_DRAGON && defType == TYPE_FAIRY)
+        mod = UQ_4_12(0.5);
+
     if (ctx->moveType == TYPE_GROUND)
     {
         bool32 isNotGrounded = defType == TYPE_FLYING

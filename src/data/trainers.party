@@ -5010,14 +5010,14 @@ Level: 14
 Ability: Swift Swim
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Bubble Beam
-- Struggle Bug
+- Silk Snare
 - Quick Attack
 - Protect
 
 Somnimoth @ Oran Berry
 Level: 15
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Struggle Bug
+- Silk Snare
 - Psybeam
 - Hypnosis
 - Protect
@@ -5047,7 +5047,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Fake Out
 - Night Shade
 - Confuse Ray
-- Feint Attack
+- Eclipse Feint
 
 Snitchet
 Level: 18
@@ -5061,7 +5061,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Murkrow @ Sitrus Berry
 Level: 19
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Assurance
+- Eclipse Feint
 - Wing Attack
 - Tailwind
 - Feather Dance
@@ -5098,7 +5098,7 @@ Torquotter
 Level: 23
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Water Pulse
-- Metal Claw
+- Arc Weld
 - Aqua Jet
 - Protect
 
@@ -5106,7 +5106,7 @@ Skarmory @ Sitrus Berry
 Level: 24
 Ability: Sturdy
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Steel Wing
+- Arc Weld
 - Aerial Ace
 - Tailwind
 - Roost
@@ -5143,7 +5143,7 @@ Snowsy
 Level: 27
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Icy Wind
-- Mud Shot
+- Thermal Tremor
 - Powder Snow
 - Protect
 
@@ -5159,7 +5159,7 @@ Camerupt @ Sitrus Berry
 Level: 29
 Ability: Solid Rock
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -5178,7 +5178,7 @@ Mewzette
 Level: 28
 IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
 - Freeze Ray
-- Dazzling Gleam
+- Lucid Ribbon
 - Helping Hand
 - Protect
 
@@ -5211,7 +5211,7 @@ Gardevoir @ Sitrus Berry
 Level: 31
 Ability: Trace
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dazzling Gleam
+- Lucid Ribbon
 - Psychic
 - Calm Mind
 - Protect
@@ -5238,7 +5238,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Bokkenbark
 Level: 31
 IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
-- Leaf Blade
+- Briar Tonic
 - Brick Break
 - Quick Guard
 - Protect
@@ -5263,7 +5263,7 @@ Sceptile @ Sceptilite
 Level: 33
 Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Dragon Pulse
 - Focus Blast
 - Protect
@@ -5306,7 +5306,7 @@ Chandelure
 Level: 41
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
-- Shadow Ball
+- Astral Lantern
 - Energy Ball
 - Protect
 
@@ -5317,7 +5317,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Sucker Punch
 - Will-O-Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_JUAN_1 ===
 Name: AURELIUS
@@ -5359,7 +5359,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Goodra
 Level: 45
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
+- Equinox Roar
 - Thunderbolt
 - Ice Beam
 - Protect
@@ -5369,7 +5369,7 @@ Level: 46
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
-- Dragon Claw
+- Equinox Roar
 - Dual Wingbeat
 - Protect
 
@@ -14655,7 +14655,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Somnimoth @ Leftovers
 Level: 39
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bug Buzz
+- Silk Snare
 - Psychic
 - Sleep Powder
 - Protect
@@ -14676,7 +14676,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Bug Bite
 - Swords Dance
-- Protect
+- Silk Snare
 
 === TRAINER_ROXANNE_3 ===
 Name: SILKA
@@ -14709,7 +14709,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Somnimoth @ Leftovers
 Level: 44
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bug Buzz
+- Silk Snare
 - Psychic
 - Sleep Powder
 - Protect
@@ -14739,7 +14739,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Bug Bite
 - Swords Dance
-- Protect
+- Silk Snare
 
 === TRAINER_ROXANNE_4 ===
 Name: SILKA
@@ -14772,7 +14772,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Somnimoth @ Leftovers
 Level: 49
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bug Buzz
+- Silk Snare
 - Psychic
 - Sleep Powder
 - Protect
@@ -14802,7 +14802,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Bug Bite
 - Swords Dance
-- Protect
+- Silk Snare
 
 === TRAINER_ROXANNE_5 ===
 Name: SILKA
@@ -14835,7 +14835,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Somnimoth @ Leftovers
 Level: 54
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bug Buzz
+- Silk Snare
 - Psychic
 - Sleep Powder
 - Protect
@@ -14865,7 +14865,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Bug Bite
 - Swords Dance
-- Protect
+- Silk Snare
 
 === TRAINER_BRAWLY_2 ===
 Name: UMBRA
@@ -14891,7 +14891,7 @@ Level: 39
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
-- Sucker Punch
+- Eclipse Feint
 - Tailwind
 - Protect
 
@@ -14917,7 +14917,7 @@ Absol @ Absolite
 Level: 42
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
+- Eclipse Feint
 - Play Rough
 - Sucker Punch
 - Protect
@@ -14946,7 +14946,7 @@ Level: 43
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
-- Sucker Punch
+- Eclipse Feint
 - Tailwind
 - Protect
 
@@ -14981,7 +14981,7 @@ Absol @ Absolite
 Level: 47
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
+- Eclipse Feint
 - Play Rough
 - Sucker Punch
 - Protect
@@ -15010,7 +15010,7 @@ Level: 47
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
-- Sucker Punch
+- Eclipse Feint
 - Tailwind
 - Protect
 
@@ -15045,7 +15045,7 @@ Absol @ Absolite
 Level: 52
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
+- Eclipse Feint
 - Play Rough
 - Sucker Punch
 - Protect
@@ -15074,7 +15074,7 @@ Level: 53
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
-- Sucker Punch
+- Eclipse Feint
 - Tailwind
 - Protect
 
@@ -15109,7 +15109,7 @@ Absol @ Absolite
 Level: 57
 Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
+- Eclipse Feint
 - Play Rough
 - Sucker Punch
 - Protect
@@ -15155,7 +15155,7 @@ Excadrill @ Life Orb
 Level: 43
 Ability: Mold Breaker
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Head
+- Arc Weld
 - High Horsepower
 - Rock Slide
 - Protect
@@ -15166,7 +15166,7 @@ Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Zen Headbutt
-- Bullet Punch
+- Arc Weld
 - Protect
 
 === TRAINER_WATTSON_3 ===
@@ -15210,7 +15210,7 @@ Excadrill @ Life Orb
 Level: 47
 Ability: Mold Breaker
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Head
+- Arc Weld
 - High Horsepower
 - Rock Slide
 - Protect
@@ -15230,7 +15230,7 @@ Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Zen Headbutt
-- Bullet Punch
+- Arc Weld
 - Protect
 
 === TRAINER_WATTSON_4 ===
@@ -15274,7 +15274,7 @@ Excadrill @ Life Orb
 Level: 52
 Ability: Mold Breaker
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Head
+- Arc Weld
 - High Horsepower
 - Rock Slide
 - Protect
@@ -15294,7 +15294,7 @@ Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Zen Headbutt
-- Bullet Punch
+- Arc Weld
 - Protect
 
 === TRAINER_WATTSON_5 ===
@@ -15338,7 +15338,7 @@ Excadrill @ Life Orb
 Level: 57
 Ability: Mold Breaker
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Head
+- Arc Weld
 - High Horsepower
 - Rock Slide
 - Protect
@@ -15358,7 +15358,7 @@ Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Zen Headbutt
-- Bullet Punch
+- Arc Weld
 - Protect
 
 === TRAINER_FLANNERY_2 ===
@@ -15384,7 +15384,7 @@ Claydol @ Light Clay
 Level: 42
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Psychic
 - Reflect
 - Light Screen
@@ -15411,7 +15411,7 @@ Camerupt @ Cameruptite
 Level: 45
 Ability: Solid Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -15439,7 +15439,7 @@ Claydol @ Light Clay
 Level: 46
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Psychic
 - Reflect
 - Light Screen
@@ -15475,7 +15475,7 @@ Camerupt @ Cameruptite
 Level: 50
 Ability: Solid Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -15503,7 +15503,7 @@ Claydol @ Light Clay
 Level: 51
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Psychic
 - Reflect
 - Light Screen
@@ -15539,7 +15539,7 @@ Camerupt @ Cameruptite
 Level: 55
 Ability: Solid Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -15567,7 +15567,7 @@ Claydol @ Light Clay
 Level: 56
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Psychic
 - Reflect
 - Light Screen
@@ -15603,7 +15603,7 @@ Camerupt @ Cameruptite
 Level: 60
 Ability: Solid Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -15909,7 +15909,7 @@ Level: 47
 Ability: Rain Dish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fake Out
-- Giga Drain
+- Briar Tonic
 - Scald
 - Ice Beam
 
@@ -15935,7 +15935,7 @@ Sceptile @ Sceptilite
 Level: 50
 Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Dragon Pulse
 - Focus Blast
 - Protect
@@ -15989,7 +15989,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Bokkenbark @ Lum Berry
 Level: 53
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Close Combat
 - Quick Guard
 - Protect
@@ -15998,7 +15998,7 @@ Sceptile @ Sceptilite
 Level: 55
 Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Dragon Pulse
 - Focus Blast
 - Protect
@@ -16052,7 +16052,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Bokkenbark @ Lum Berry
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Close Combat
 - Quick Guard
 - Protect
@@ -16061,7 +16061,7 @@ Sceptile @ Sceptilite
 Level: 60
 Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Dragon Pulse
 - Focus Blast
 - Protect
@@ -16115,7 +16115,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Bokkenbark @ Lum Berry
 Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Close Combat
 - Quick Guard
 - Protect
@@ -16124,7 +16124,7 @@ Sceptile @ Sceptilite
 Level: 65
 Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
+- Briar Tonic
 - Dragon Pulse
 - Focus Blast
 - Protect
@@ -16168,7 +16168,7 @@ Level: 53
 Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
-- Shadow Ball
+- Astral Lantern
 - Energy Ball
 - Protect
 
@@ -16179,7 +16179,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Sucker Punch
 - Will O Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_TATE_AND_LIZA_3 ===
 Name: VESPERA
@@ -16220,7 +16220,7 @@ Level: 58
 Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
-- Shadow Ball
+- Astral Lantern
 - Energy Ball
 - Protect
 
@@ -16240,7 +16240,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Sucker Punch
 - Will O Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_TATE_AND_LIZA_4 ===
 Name: VESPERA
@@ -16281,7 +16281,7 @@ Level: 63
 Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
-- Shadow Ball
+- Astral Lantern
 - Energy Ball
 - Protect
 
@@ -16301,7 +16301,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Sucker Punch
 - Will O Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_TATE_AND_LIZA_5 ===
 Name: VESPERA
@@ -16342,7 +16342,7 @@ Level: 68
 Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
-- Shadow Ball
+- Astral Lantern
 - Energy Ball
 - Protect
 
@@ -16362,7 +16362,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Sucker Punch
 - Will O Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_JUAN_2 ===
 Name: AURELIUS
@@ -16405,7 +16405,7 @@ Goodra @ Assault Vest
 Level: 54
 Ability: Sap Sipper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
+- Equinox Roar
 - Thunderbolt
 - Ice Beam
 - Sludge Bomb
@@ -16415,7 +16415,7 @@ Level: 56
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
-- Dragon Claw
+- Equinox Roar
 - Tailwind
 - Protect
 
@@ -16460,7 +16460,7 @@ Goodra @ Assault Vest
 Level: 59
 Ability: Sap Sipper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
+- Equinox Roar
 - Thunderbolt
 - Ice Beam
 - Sludge Bomb
@@ -16479,7 +16479,7 @@ Level: 61
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
-- Dragon Claw
+- Equinox Roar
 - Tailwind
 - Protect
 
@@ -16524,7 +16524,7 @@ Goodra @ Assault Vest
 Level: 64
 Ability: Sap Sipper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
+- Equinox Roar
 - Thunderbolt
 - Ice Beam
 - Sludge Bomb
@@ -16543,7 +16543,7 @@ Level: 66
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
-- Dragon Claw
+- Equinox Roar
 - Tailwind
 - Protect
 
@@ -16588,7 +16588,7 @@ Goodra @ Assault Vest
 Level: 69
 Ability: Sap Sipper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
+- Equinox Roar
 - Thunderbolt
 - Ice Beam
 - Sludge Bomb
@@ -16607,7 +16607,7 @@ Level: 71
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
-- Dragon Claw
+- Equinox Roar
 - Tailwind
 - Protect
 
@@ -20365,7 +20365,7 @@ Somnimoth @ Sitrus Berry
 Level: 94
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bug Buzz
+- Silk Snare
 - Moonblast
 - Drowsy Mist
 - Protect
@@ -20388,7 +20388,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Bug Bite
 - Swords Dance
-- Protect
+- Silk Snare
 
 === TRAINER_REMATCH_NOCTARA_DARK ===
 Name: UMBRA
@@ -20416,7 +20416,7 @@ Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Kowtow Cleave
 - Sucker Punch
-- Iron Head
+- Eclipse Feint
 - Protect
 
 Umbradon @ Life Orb
@@ -20433,7 +20433,7 @@ Level: 97
 Ability: Super Luck
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
+- Eclipse Feint
 - Play Rough
 - Sucker Punch
 - Protect
@@ -20451,7 +20451,7 @@ Nocturse @ Sitrus Berry
 Level: 95
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
+- Astral Lantern
 - Moonblast
 - Nightmare Tether
 - Protect
@@ -20484,7 +20484,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Poltergeist
 - Sucker Punch
 - Will O Wisp
-- Protect
+- Astral Lantern
 
 === TRAINER_REMATCH_NOCTARA_DRAGON ===
 Name: AURELIUS
@@ -20519,7 +20519,7 @@ Eudaimos @ Sitrus Berry
 Level: 99
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Draco Meteor
+- Equinox Roar
 - Moonblast
 - Flamethrower
 - Protect
@@ -20530,7 +20530,7 @@ Ability: Intimidate
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Voice
-- Draco Meteor
+- Equinox Roar
 - Tailwind
 - Protect
 
@@ -20550,7 +20550,7 @@ Careful Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Tailwind
 - Brave Bird
-- Iron Head
+- Arc Weld
 - Roost
 
 Gholdengo @ Life Orb
@@ -20580,7 +20580,7 @@ Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Psychic Fangs
-- Bullet Punch
+- Arc Weld
 - Protect
 
 === TRAINER_REMATCH_NOCTARA_GROUND ===
@@ -20598,7 +20598,7 @@ Ability: Sand Stream
 Impish Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - High Horsepower
-- Rock Slide
+- Thermal Tremor
 - Yawn
 - Protect
 
@@ -20627,7 +20627,7 @@ Level: 95
 Ability: Solid Rock
 Quiet Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
+- Thermal Tremor
 - Heat Wave
 - Rock Slide
 - Protect
@@ -20647,7 +20647,7 @@ Ability: Serene Grace
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Follow Me
-- Dazzling Gleam
+- Lucid Ribbon
 - Air Slash
 - Protect
 
@@ -20679,7 +20679,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Voice
 - Psychic
 - Mystical Fire
-- Protect
+- Lucid Ribbon
 
 === TRAINER_REMATCH_NOCTARA_GRASS ===
 Name: SYLVAN
@@ -20717,7 +20717,7 @@ Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fake Out
 - Grassy Glide
-- Wood Hammer
+- Briar Tonic
 - Knock Off
 
 Sceptile @ Sceptilite
@@ -20728,7 +20728,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 - Dragon Pulse
 - Focus Blast
-- Protect
+- Briar Tonic
 
 === TRAINER_SANCTUARY_WATCH_1 ===
 Name: ACOLYTE

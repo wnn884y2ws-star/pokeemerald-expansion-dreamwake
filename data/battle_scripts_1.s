@@ -548,6 +548,64 @@ BattleScript_WakeUpCallBoost::
 	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
 	return
 
+@ Pokémon Dreamwake Gym Leader signature moves
+BattleScript_EclipseFeintBreak::
+	printfromtable gBrokeProtectionStringIds
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_ATTACKER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_ArcWeldShield::
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_LucidRibbonWake::
+	printstring STRINGID_DREAMWAKELUCIDRIBBON
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_EFFECT_BATTLER
+	return
+
+BattleScript_LucidRibbonWakeAndHeal::
+	printstring STRINGID_DREAMWAKELUCIDRIBBON
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_EFFECT_BATTLER
+	healthbarupdate BS_EFFECT_BATTLER
+	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE
+	printstring STRINGID_DREAMWAKEALLYHEALED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ BS_SCRIPTING is the ally
+BattleScript_BriarTonicShare::
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_IGNORE
+	printfromtable gAbsorbDrainStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_BriarTonicAllyOnly::
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+	copybyte gEffectBattler, sBATTLER
+	printstring STRINGID_DREAMWAKEALLYHEALED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_EquinoxRoarClear::
+	jumpifhalfword CMP_NO_COMMON_BITS, gBattleWeather, B_WEATHER_ANY, BattleScript_EquinoxRoarTerrain
+	jumpifhalfword CMP_COMMON_BITS, gBattleWeather, B_WEATHER_PRIMAL_ANY, BattleScript_EquinoxRoarTerrain
+	removeweather
+	printfromtable gWeatherEndsStringIds
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_ActivateWeatherAbilities
+BattleScript_EquinoxRoarTerrain:
+	jumpifterrain CMP_EQUAL, B_TERRAIN_NONE, BattleScript_EquinoxRoarRet
+	removeterrain
+	playanimation BS_ATTACKER, B_ANIM_RESTORE_BG
+	printfromtable gTerrainStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_ActivateTeraformZeroEffects
+BattleScript_EquinoxRoarRet:
+	return
+
 BattleScript_DreamSwap::
 	call BattleScript_MoveEffectPsychoShift
 	callnative BS_TryDreamSwapHeal
