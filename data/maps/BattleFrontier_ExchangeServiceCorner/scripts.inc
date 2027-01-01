@@ -319,7 +319,15 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
 	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_BottleCap
 	case 11, BattleFrontier_ExchangeServiceCorner_EventScript_GoldBottleCap
 	case 12, BattleFrontier_ExchangeServiceCorner_EventScript_AbilityPatch
-	case 13, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 13, BattleFrontier_ExchangeServiceCorner_EventScript_LifeOrb
+	case 14, BattleFrontier_ExchangeServiceCorner_EventScript_FocusSash
+	case 15, BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceSpecs
+	case 16, BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceScarf
+	case 17, BattleFrontier_ExchangeServiceCorner_EventScript_AssaultVest
+	case 18, BattleFrontier_ExchangeServiceCorner_EventScript_Eviolite
+	case 19, BattleFrontier_ExchangeServiceCorner_EventScript_RockyHelmet
+	case 20, BattleFrontier_ExchangeServiceCorner_EventScript_WeaknessPolicy
+	case 21, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -380,6 +388,38 @@ BattleFrontier_ExchangeServiceCorner_EventScript_GoldBottleCap::
 
 BattleFrontier_ExchangeServiceCorner_EventScript_AbilityPatch::
 	setitemandprice ITEM_ABILITY_PATCH, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_LifeOrb::
+	setitemandprice ITEM_LIFE_ORB, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_FocusSash::
+	setitemandprice ITEM_FOCUS_SASH, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceSpecs::
+	setitemandprice ITEM_CHOICE_SPECS, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceScarf::
+	setitemandprice ITEM_CHOICE_SCARF, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_AssaultVest::
+	setitemandprice ITEM_ASSAULT_VEST, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Eviolite::
+	setitemandprice ITEM_EVIOLITE, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_RockyHelmet::
+	setitemandprice ITEM_ROCKY_HELMET, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_WeaknessPolicy::
+	setitemandprice ITEM_WEAKNESS_POLICY, 48
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
 
 BattleFrontier_ExchangeServiceCorner_EventScript_Man::
@@ -621,6 +661,38 @@ BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc::
 BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc::
 	.string "A golden bottle cap used to max\n"
 	.string "out all stats in Hyper Training.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_LifeOrbDesc::
+	.string "Powers up moves, but the holder\n"
+	.string "loses a little HP.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_FocusSashDesc::
+	.string "At full HP, the holder endures\n"
+	.string "a knockout hit once.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_ChoiceSpecsDesc::
+	.string "Boosts SP. ATK, but allows only\n"
+	.string "one move.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_ChoiceScarfDesc::
+	.string "Boosts SPEED, but allows only\n"
+	.string "one move.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_AssaultVestDesc::
+	.string "Raises SP. DEF, but prevents\n"
+	.string "status moves.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_EvioliteDesc::
+	.string "Raises the defenses of a POKéMON\n"
+	.string "that can still evolve.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_RockyHelmetDesc::
+	.string "Hurts any foe that makes contact\n"
+	.string "with the holder.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_WeaknessPolicyDesc::
+	.string "Sharply boosts offense after a\n"
+	.string "super-effective hit.$"
 
 BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc::
 	.string "Changes a POKéMON's regular\n"

@@ -449,8 +449,12 @@ MauvilleCity_EventScript_ReceivedThunderbolt::
 @ Dreamwake: Sub-Station Zero reward. State 3 = reward claimed. Shared with the Gym.
 MauvilleCity_EventScript_SubStationReward::
 	msgbox MauvilleCity_Text_SubStationReward, MSGBOX_DEFAULT
+	@ Skip the TM on a retry if only the ESPRESSO SHOT didn't fit last time.
+	checkitem ITEM_TM_CAFFEINATE
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_EventScript_SubStationShot
 	giveitem ITEM_TM_CAFFEINATE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+MauvilleCity_EventScript_SubStationShot::
 	giveitem ITEM_ESPRESSO_SHOT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setvar VAR_NEW_MAUVILLE_STATE, 3

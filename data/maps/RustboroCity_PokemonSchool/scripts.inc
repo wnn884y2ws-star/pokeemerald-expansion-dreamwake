@@ -349,3 +349,33 @@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
 	.string "It's hard to tell what you're like as\n"
 	.string "a TRAINER from a LEAGUE BADGE.$"
 
+@ Pokémon Dreamwake: anti-sleep Doubles kit.
+RustboroCity_PokemonSchool_EventScript_Tactician::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SCHOOL_ANTI_SLEEP_KIT, RustboroCity_PokemonSchool_EventScript_TacticianAfter
+	msgbox RustboroCity_PokemonSchool_Text_TacticianIntro, MSGBOX_DEFAULT
+	checkitem ITEM_TM_WAKE_UP_CALL
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_PokemonSchool_EventScript_TacticianHeldItem
+	giveitem ITEM_TM_WAKE_UP_CALL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+RustboroCity_PokemonSchool_EventScript_TacticianHeldItem::
+	giveitem ITEM_ALARM_CHARM
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SCHOOL_ANTI_SLEEP_KIT
+RustboroCity_PokemonSchool_EventScript_TacticianAfter::
+	msgbox RustboroCity_PokemonSchool_Text_TacticianAfter, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_PokemonSchool_Text_TacticianIntro:
+	.string "I teach DOUBLE BATTLE tactics here.\p"
+	.string "Sleep is the scariest trick in NOCTARA.\n"
+	.string "But a good partner can beat it!\p"
+	.string "Take this anti-sleep kit.$"
+
+RustboroCity_PokemonSchool_Text_TacticianAfter:
+	.string "WAKE-UP CALL rouses your partner\n"
+	.string "and fires it up.\p"
+	.string "An ALARM CHARM wakes its holder\n"
+	.string "a turn early.$"

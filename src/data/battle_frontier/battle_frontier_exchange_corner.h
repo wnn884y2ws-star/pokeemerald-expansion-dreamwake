@@ -57,6 +57,14 @@ static const enum Item sFrontierExchangeCorner_HoldItems[] =
     ITEM_BOTTLE_CAP,
     ITEM_GOLD_BOTTLE_CAP,
     ITEM_ABILITY_PATCH,
+    ITEM_LIFE_ORB,
+    ITEM_FOCUS_SASH,
+    ITEM_CHOICE_SPECS,
+    ITEM_CHOICE_SCARF,
+    ITEM_ASSAULT_VEST,
+    ITEM_EVIOLITE,
+    ITEM_ROCKY_HELMET,
+    ITEM_WEAKNESS_POLICY,
     ITEM_LIST_END
 };
 
@@ -119,5 +127,13 @@ static const u8 *const sFrontierExchangeCorner_HoldItemsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc,
     BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc,
     BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_LifeOrbDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_FocusSashDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_ChoiceSpecsDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_ChoiceScarfDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_AssaultVestDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_EvioliteDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_RockyHelmetDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_WeaknessPolicyDesc,
     gText_Exit
 };

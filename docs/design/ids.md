@@ -36,7 +36,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x290`: `FLAG_CLASSIC_E4_GAUNTLET_CLEARED` (Ever Grande League lobby Classic E4 Dream Gauntlet gate).
 - `0x291`: `FLAG_VISITED_AWAKENED_NORMAN` (homecoming reunion done, NORMAN's Lucky Egg received).
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
-- **Next free normal flags: `0x292` onward** (`FLAG_UNUSED_0x292`, ...). Rename the
+- `0x292`-`0x297`: v2 held item and TM gifts (`FLAG_RECEIVED_SCHOOL_ANTI_SLEEP_KIT`,
+  `FLAG_RECEIVED_GROTTO_BLANKET_KIT`, `FLAG_RECEIVED_TM_RUDE_AWAKENING`,
+  `FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT`, `FLAG_RECEIVED_TM_REM_CYCLE`, `FLAG_RECEIVED_TM_MIDNIGHT_TOLL`).
+- **Next free normal flags: `0x298` onward** (`FLAG_UNUSED_0x298`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`).
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events

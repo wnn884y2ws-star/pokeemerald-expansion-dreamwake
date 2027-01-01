@@ -710,12 +710,12 @@
 #define FLAG_DREAM_GAUNTLET_GYM8_CLEARED 0x28F // Dreamwake v2: Badge 8 Dream Gym Gauntlet cleared
 #define FLAG_CLASSIC_E4_GAUNTLET_CLEARED 0x290 // Dreamwake v2: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby
 #define FLAG_VISITED_AWAKENED_NORMAN         0x291 // Dreamwake: homecoming reunion done and NORMAN's LUCKY EGG received
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
+#define FLAG_RECEIVED_SCHOOL_ANTI_SLEEP_KIT      0x292 // Dreamwake v2: Loomspire school gave ALARM CHARM and TM57
+#define FLAG_RECEIVED_GROTTO_BLANKET_KIT         0x293 // Dreamwake v2: Umbra Grotto gave WEIGHTED BLANKET and TM53
+#define FLAG_RECEIVED_TM_RUDE_AWAKENING          0x294 // Dreamwake v2: Jagged Pass gave TM54
+#define FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT      0x295 // Dreamwake v2: Sleep Research Institute gave POCKET SUNDIAL and TM56
+#define FLAG_RECEIVED_TM_REM_CYCLE               0x296 // Dreamwake v2: Dusk Memorial gave TM52
+#define FLAG_RECEIVED_TM_MIDNIGHT_TOLL           0x297 // Dreamwake v2: Observatory gave TM55
 #define FLAG_UNUSED_0x298  0x298 // Unused Flag
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag
 #define FLAG_UNUSED_0x29A  0x29A // Unused Flag

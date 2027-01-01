@@ -280,3 +280,27 @@ JaggedPass_Text_GeoEngineer:
 	.string "open-air SOLAR REACTOR TERRACE at the\l"
 	.string "very top. VIGILION sleeps there, so\l"
 	.string "they say. Not for long.$"
+
+@ Pokémon Dreamwake: TM54 gift.
+JaggedPass_EventScript_DawnRunner::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_TM_RUDE_AWAKENING, JaggedPass_EventScript_DawnRunnerAfter
+	msgbox JaggedPass_Text_DawnRunnerIntro, MSGBOX_DEFAULT
+	giveitem ITEM_TM_RUDE_AWAKENING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_RUDE_AWAKENING
+JaggedPass_EventScript_DawnRunnerAfter::
+	msgbox JaggedPass_Text_DawnRunnerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+JaggedPass_Text_DawnRunnerIntro:
+	.string "I run this pass every morning.\n"
+	.string "Nodding off up here is a bad idea!\p"
+	.string "Here, this'll keep you sharp.$"
+
+JaggedPass_Text_DawnRunnerAfter:
+	.string "RUDE AWAKENING strikes first.\p"
+	.string "It really hurts a sleeping foe,\n"
+	.string "but it wakes them up, too.$"

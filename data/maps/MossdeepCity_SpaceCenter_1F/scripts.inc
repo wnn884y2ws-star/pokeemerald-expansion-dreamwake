@@ -433,3 +433,36 @@ MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice:
 	.string "take them no matter what.\p"
 	.string "“No more nights!\n"
 	.string "The DAWNWATCH”$"
+
+@ Pokémon Dreamwake: TM55 gift. Waits until the Dawnwatch has left.
+MossdeepCity_SpaceCenter_1F_EventScript_Astronomer::
+	lock
+	faceplayer
+	goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_AstronomerBusy
+	goto_if_set FLAG_RECEIVED_TM_MIDNIGHT_TOLL, MossdeepCity_SpaceCenter_1F_EventScript_AstronomerAfter
+	msgbox MossdeepCity_SpaceCenter_1F_Text_AstronomerIntro, MSGBOX_DEFAULT
+	giveitem ITEM_TM_MIDNIGHT_TOLL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_MIDNIGHT_TOLL
+MossdeepCity_SpaceCenter_1F_EventScript_AstronomerAfter::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_AstronomerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_AstronomerBusy::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_AstronomerBusy, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_Text_AstronomerBusy:
+	.string "I can't think about the stars with\n"
+	.string "the DAWNWATCH stomping around!$"
+
+MossdeepCity_SpaceCenter_1F_Text_AstronomerIntro:
+	.string "I chart the sky while NOCTARA sleeps.\p"
+	.string "At midnight you can almost hear the\n"
+	.string "stars toll. This TM is for you.$"
+
+MossdeepCity_SpaceCenter_1F_Text_AstronomerAfter:
+	.string "MIDNIGHT TOLL hits both foes.\n"
+	.string "At night it may lower their SP. DEF.$"
