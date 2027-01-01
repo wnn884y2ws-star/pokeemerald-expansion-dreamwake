@@ -46,19 +46,17 @@ NewMauville_Entrance_EventScript_DontOpenDoor::
 	releaseall
 	end
 
-@ Dreamwake: without Badge 5 there is no Surfing off the ROUTE 110 landing, so always ride back.
+@ Dreamwake: a player who can't SURF off the ROUTE 110 landing would be stranded, so ride back.
 NewMauville_Entrance_EventScript_Exit::
-	lockall
-	goto_if_set FLAG_BADGE05_GET, NewMauville_Entrance_EventScript_AskLift
-	msgbox NewMauville_Entrance_Text_RideLiftBack, MSGBOX_DEFAULT
-	goto NewMauville_Entrance_EventScript_RideLift
+	goto_if_unset FLAG_BADGE05_GET, NewMauville_Entrance_EventScript_ForceLift
+	checkfieldmove FIELD_MOVE_SURF
+	goto_if_eq VAR_RESULT, PARTY_SIZE, NewMauville_Entrance_EventScript_ForceLift
 	end
 
-NewMauville_Entrance_EventScript_AskLift::
-	msgbox NewMauville_Entrance_Text_AskLiftBack, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, NewMauville_Entrance_EventScript_RideLift
-	setvar VAR_TEMP_1, 1
-	releaseall
+NewMauville_Entrance_EventScript_ForceLift::
+	lockall
+	msgbox NewMauville_Entrance_Text_RideLiftBack, MSGBOX_DEFAULT
+	goto NewMauville_Entrance_EventScript_RideLift
 	end
 
 NewMauville_Entrance_EventScript_RideLift::
@@ -73,11 +71,17 @@ NewMauville_Entrance_EventScript_Lineman::
 	faceplayer
 	goto_if_ge VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Entrance_EventScript_LinemanDone
 	msgbox NewMauville_Entrance_Text_LinemanSurge, MSGBOX_DEFAULT
-	release
+	goto NewMauville_Entrance_EventScript_LinemanOfferLift
 	end
 
 NewMauville_Entrance_EventScript_LinemanDone::
 	msgbox NewMauville_Entrance_Text_LinemanSteady, MSGBOX_DEFAULT
+	goto NewMauville_Entrance_EventScript_LinemanOfferLift
+	end
+
+NewMauville_Entrance_EventScript_LinemanOfferLift::
+	msgbox NewMauville_Entrance_Text_AskLiftBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, NewMauville_Entrance_EventScript_RideLift
 	release
 	end
 
