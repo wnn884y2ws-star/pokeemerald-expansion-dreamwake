@@ -462,6 +462,87 @@ const u16 gTilesetPalettes_Cave[][16] =
     INCGFX_U16("data/tilesets/secondary/cave/palettes/15.pal", ".gbapal"),
 };
 
+// Pokémon Dreamwake: Mount Gnomon Ascent. The cave tileset recoloured per climbing stage.
+const u16 gTilesetPalettes_CaveTwilight[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/twilight/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_CaveNight[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/night/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_CavePredawn[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/predawn/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_CaveDawn[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_PokemonSchool[] = INCGFX_U32("data/tilesets/secondary/pokemon_school/tiles.png", ".4bpp.fastSmol", "-num_tiles 278 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PokemonSchool[][16] =

@@ -154,6 +154,14 @@
       "elevation": 3,
       "item": "ITEM_MAX_REPEL",
       "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VictoryRoad_B2F_EventScript_UpperRidgeMarker"
     }
   ]
 }

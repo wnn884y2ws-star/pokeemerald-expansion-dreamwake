@@ -3,9 +3,24 @@ VictoryRoad_1F_MapScripts::
 	.byte 0
 
 VictoryRoad_1F_OnTransition:
+	call VictoryRoad_1F_EventScript_SetStageLayout
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 1, VictoryRoad_1F_EventScript_SetEntranceWallyPos1
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 2, VictoryRoad_1F_EventScript_SetEntranceWallyPos2
 	end
+
+@ Dreamwake: 1F holds both the base of Mount Gnomon and the High Summit. They
+@ don't connect, so pick the palette by which warp the player arrived on:
+@ (21, 32) from the saddle and (39, 5) from the summit get the dawn layout.
+VictoryRoad_1F_EventScript_SetStageLayout::
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	goto_if_eq VAR_TEMP_0, 21, VictoryRoad_1F_EventScript_SetSummitLayout
+	goto_if_eq VAR_TEMP_0, 39, VictoryRoad_1F_EventScript_SetSummitLayout
+	setmaplayoutindex LAYOUT_VICTORY_ROAD_1F
+	return
+
+VictoryRoad_1F_EventScript_SetSummitLayout::
+	setmaplayoutindex LAYOUT_VICTORY_ROAD_1F_SUMMIT
+	return
 
 VictoryRoad_1F_EventScript_SetEntranceWallyPos1::
 	setobjectxyperm LOCALID_VICTORY_ROAD_ENTRANCE_WALLY, 2, 24
@@ -156,8 +171,8 @@ VictoryRoad_1F_Text_WallyPostBattle:
 	.string "And challenge the POKéMON LEAGUE!$"
 
 VictoryRoad_1F_Text_EdgarIntro:
-	.string "I've made it this far a couple times,\n"
-	.string "but the last stretch is so long…$"
+	.string "I've made it this high a couple times,\n"
+	.string "but the last switchbacks are brutal…$"
 
 VictoryRoad_1F_Text_EdgarDefeat:
 	.string "My dream ends here again…$"
@@ -181,8 +196,8 @@ VictoryRoad_1F_Text_AlbertPostBattle:
 	.string "to become the CHAMPION…$"
 
 VictoryRoad_1F_Text_HopeIntro:
-	.string "This seemingly infinite and harsh road\n"
-	.string "lives up to its name of VICTORY.$"
+	.string "This climb seems to go up forever.\n"
+	.string "Don't look down. Look at me!$"
 
 VictoryRoad_1F_Text_HopeDefeat:
 	.string "Your battle style is fantastic…$"
@@ -192,7 +207,7 @@ VictoryRoad_1F_Text_HopePostBattle:
 	.string "becoming the CHAMPION.$"
 
 VictoryRoad_1F_Text_QuincyIntro:
-	.string "What is the VICTORY ROAD?\n"
+	.string "What lies at the top of MOUNT GNOMON?\n"
 	.string "I'll tell you if you win!$"
 
 VictoryRoad_1F_Text_QuincyDefeat:
@@ -200,11 +215,11 @@ VictoryRoad_1F_Text_QuincyDefeat:
 	.string "Well done!$"
 
 VictoryRoad_1F_Text_QuincyPostBattle:
-	.string "Getting through here safely--that's\n"
+	.string "Reaching the summit safely--that's\n"
 	.string "the final test for any TRAINER aiming\l"
 	.string "to become the POKéMON CHAMPION.\p"
-	.string "That's why it's called the VICTORY\n"
-	.string "ROAD.$"
+	.string "That's why the old climbers call this\n"
+	.string "the last hour before dawn.$"
 
 VictoryRoad_1F_Text_KatelynnIntro:
 	.string "I have nothing to say to anyone\n"
@@ -216,3 +231,30 @@ VictoryRoad_1F_Text_KatelynnDefeat:
 VictoryRoad_1F_Text_KatelynnPostBattle:
 	.string "Humph, go right on ahead.\n"
 	.string "See if I care.$"
+
+VictoryRoad_1F_EventScript_BaseMarker::
+	msgbox VictoryRoad_1F_Text_BaseMarker, MSGBOX_SIGN
+	end
+
+VictoryRoad_1F_Text_BaseMarker:
+	.string "MOUNT GNOMON ASCENT - THE BASE\p"
+	.string "“Hour of Dusk. The climb begins in\n"
+	.string "shadow. The summit keeps the sun.”$"
+
+VictoryRoad_1F_EventScript_SummitMarker::
+	msgbox VictoryRoad_1F_Text_SummitMarker, MSGBOX_SIGN
+	end
+
+VictoryRoad_1F_Text_SummitMarker:
+	.string "MOUNT GNOMON ASCENT - HIGH SUMMIT\p"
+	.string "“Hour of Dawn. You have climbed out\n"
+	.string "of the long night.”$"
+
+VictoryRoad_1F_EventScript_SummitGateMarker::
+	msgbox VictoryRoad_1F_Text_SummitGateMarker, MSGBOX_SIGN
+	end
+
+VictoryRoad_1F_Text_SummitGateMarker:
+	.string "MOUNT GNOMON SUMMIT - AHEAD\p"
+	.string "“Here the gnomon meets the sky.\n"
+	.string "All NOCTARA lies below.”$"
