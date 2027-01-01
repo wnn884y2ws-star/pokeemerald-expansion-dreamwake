@@ -24,7 +24,11 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
 - `0x4E`-`0x4F`: Dreamwake difficulty toggles (`FLAG_LEVEL_CAP_ON`, `FLAG_BOSS_ITEM_LIMIT_ON`).
 - `0x68`: Dreamwake Nuzlocke Mode (`FLAG_NUZLOCKE_MODE`).
-- **Next free normal flags: `0xE9` onward** (`FLAG_UNUSED_0x0E9`, `FLAG_UNUSED_0x1AA`, ...). Rename the
+- `0xE9`: `FLAG_RECEIVED_MEGA_RING` (Mega Ring + first Mega Stone, Wally's house after Badge 5).
+- `0x1AA`-`0x1AB`, `0x1DE`-`0x1DF`: Mega Stone item balls (`FLAG_ITEM_ROUTE_111_GARCHOMPITE`,
+  `FLAG_ITEM_ROUTE_119_LUCARIONITE`, `FLAG_ITEM_ROUTE_121_BANETTITE`, `FLAG_ITEM_ROUTE_123_HOUNDOOMINITE`).
+- `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
+- **Next free normal flags: `0x1E0` onward** (`FLAG_UNUSED_0x1E0`-`0x1E3`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -76,5 +80,5 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test, Difficulty & Nuzlocke. Add one entry per new
+Dream network test, Difficulty & Nuzlocke, Mega Evolution test. Add one entry per new
 feature so it can be tested without replaying the game.
