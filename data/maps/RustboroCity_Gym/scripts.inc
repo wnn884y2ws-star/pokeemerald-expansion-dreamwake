@@ -225,7 +225,7 @@ RustboroCity_Gym_Text_RoxanneIntro:
 	.string "Under the Long Sleep, I study silk\n"
 	.string "and lantern-lit BUG-type POKéMON.\p"
 	.string "In NOCTARA, true GYM BATTLES are\n"
-	.string "fought in DOUBLES—two minds weaving\l"
+	.string "fought in DOUBLES--two minds weaving\l"
 	.string "one pattern.\p"
 	.string "Show me the bond between your pair!$"
 

@@ -1,5 +1,5 @@
 @ ============================================================================
-@ Pokémon Dreamwake v2 — Badge-Numbered Dream Gym Gauntlets (24 Classic Leaders)
+@ Pokémon Dreamwake v2 -- Badge-Numbered Dream Gym Gauntlets (24 Classic Leaders)
 @ ============================================================================
 
 DreamGymGauntlet_EventScript_NeedTwoMons::
@@ -244,7 +244,7 @@ DreamGymGauntlet_Text_BrockIntro:
 	.string "doesn't crumble, even in a dream!$"
 
 DreamGymGauntlet_Text_BrockDefeat:
-	.string "I took you for granted—well fought!$"
+	.string "I took you for granted--well fought!$"
 
 DreamGymGauntlet_Text_FalknerIntro:
 	.string "ECHO OF FALKNER: Let's see how your\n"
@@ -258,7 +258,7 @@ DreamGymGauntlet_Text_RoxanneIntro:
 	.string "and strategy behind your DOUBLE team!$"
 
 DreamGymGauntlet_Text_RoxanneDefeat:
-	.string "Excellent teamwork—you are ready!$"
+	.string "Excellent teamwork--you are ready!$"
 
 DreamGymGauntlet_Text_MistyIntro:
 	.string "ECHO OF MISTY: My all-out WATER-type\n"
@@ -337,11 +337,11 @@ DreamGymGauntlet_Text_ChuckIntro:
 	.string "crushing weight of our training!$"
 
 DreamGymGauntlet_Text_ChuckDefeat:
-	.string "Wha—?! I'm beat! You've got real grit!$"
+	.string "Wha--?! I'm beat! You've got real grit!$"
 
 DreamGymGauntlet_Text_NormanIntro:
 	.string "ECHO OF NORMAN: Show me how far you've\n"
-	.string "grown—give this echo everything!$"
+	.string "grown--give this echo everything!$"
 
 DreamGymGauntlet_Text_NormanDefeat:
 	.string "Proud of you, challenger. Keep going!$"
@@ -379,7 +379,7 @@ DreamGymGauntlet_Text_PryceIntro:
 	.string "every TRAINER's resolve. Begin!$"
 
 DreamGymGauntlet_Text_PryceDefeat:
-	.string "Warmth and skill—you melted the frost.$"
+	.string "Warmth and skill--you melted the frost.$"
 
 DreamGymGauntlet_Text_TateAndLizaIntro:
 	.string "ECHO OF TATE & LIZA: Two minds as one!\n"

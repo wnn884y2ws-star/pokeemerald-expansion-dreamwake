@@ -272,7 +272,7 @@ MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "FERRO, the LEADER of MAUVILLE\n"
 	.string "GYM, uses STEEL-type POKéMON.\p"
 	.string "His clockwork grid team is built like\n"
-	.string "a fortress—bring FIRE-, FIGHTING-, or\l"
+	.string "a fortress--bring FIRE-, FIGHTING-, or\l"
 	.string "GROUND-type moves to crack his armor!\p"
 	.string "And watch those switch-controlled\n"
 	.string "doors all over his GYM! Go for it!$"
@@ -344,14 +344,14 @@ MauvilleCity_Gym_Text_AngeloPostBattle:
 
 MauvilleCity_Gym_Text_WattsonIntro:
 	.string "Every gear in MAUVILLE turns on\n"
-	.string "precision—and so do my STEEL POKéMON.\p"
+	.string "precision--and so do my STEEL POKéMON.\p"
 	.string "I am FERRO, chief grid engineer and\n"
 	.string "LEADER of MAUVILLE GYM.\p"
 	.string "You navigated my circuit gates.\n"
 	.string "Now let's test your mettle in DOUBLES!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
-	.string "Clank—! You broke straight through\n"
+	.string "Clank--! You broke straight through\n"
 	.string "our interlocking defenses!\p"
 	.string "Fine engineering, challenger.\n"
 	.string "Take this BADGE!$"

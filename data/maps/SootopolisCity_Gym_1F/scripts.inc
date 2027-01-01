@@ -192,7 +192,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "an ancient Sundial guardian of\l"
 	.string "DRAGON-type POKéMON!\p"
 	.string "ICE-, FAIRY-, and DRAGON-type moves\n"
-	.string "are your best bet—watch out for his\l"
+	.string "are your best bet--watch out for his\l"
 	.string "MEGA SALAMENCE in DOUBLES! Go for it!$"
 
 SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
@@ -209,7 +209,7 @@ SootopolisCity_Gym_1F_Text_JuanIntro:
 	.string "stood watch over NOCTARA's final trial.\p"
 	.string "With TAILWIND, tempest, and MEGA\n"
 	.string "SALAMENCE, we hold nothing back.\p"
-	.string "Come—prove you are worthy of the\n"
+	.string "Come--prove you are worthy of the\n"
 	.string "NOCTARA POKéMON LEAGUE!$"
 
 SootopolisCity_Gym_1F_Text_JuanDefeat:
