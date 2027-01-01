@@ -322,7 +322,7 @@ SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard:
 	.string "coast, and people are falling asleep?\p"
 	.string "Good… That is what we wanted. That\n"
 	.string "is why we woke SOMNYX, so all of\l"
-	.string "HOENN could rest.\p"
+	.string "NOCTARA could rest.\p"
 	.string "What?!\p"
 	.string "They're falling asleep where they\n"
 	.string "stand? On the docks… in the\l"
@@ -346,7 +346,7 @@ SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought:
 	.string "What happens if this twilight never\n"
 	.string "lifts? Who will run the hospitals?\l"
 	.string "Who will wake the sleepers?\p"
-	.string "Half of HOENN is already asleep on\n"
+	.string "Half of NOCTARA is already asleep on\n"
 	.string "its feet…$"
 
 SeafloorCavern_Room9_Text_ArchieDontGetAllHighAndMighty:
