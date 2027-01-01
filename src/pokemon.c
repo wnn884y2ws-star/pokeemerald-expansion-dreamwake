@@ -486,6 +486,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/level_up_learnsets/dreamwake_dream_forms.h" // Pokémon Dreamwake Dream forms
 #include "data/pokemon/level_up_learnsets/dreamwake_guest.h" // Pokémon Dreamwake guest designs
 #include "data/pokemon/level_up_learnsets/dreamwake_fossils.h" // Pokémon Dreamwake v2 Noctara fossils
+#include "data/pokemon/level_up_learnsets/dreamwake_v2_sleep.h" // Pokémon Dreamwake v2 Sleep-Aligned Fakemon
 #include "data/pokemon/teachable_learnsets.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
