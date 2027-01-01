@@ -22880,7 +22880,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_ABSORB,
             .argument.absorbPercentage = 50,
         }),
-        .battleAnimScript = gBattleAnimMove_HeadlongRush,
+        .battleAnimScript = gBattleAnimMove_LandslideSlumber,
     },
 
     [MOVE_GENESIS_CHORUS] =
@@ -22905,7 +22905,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_DazzlingGleam,
+        .battleAnimScript = gBattleAnimMove_GenesisChorus,
     },
 
     [MOVE_LIFELINE_FLARE] =
@@ -22926,7 +22926,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .mirrorMoveBanned = TRUE,
         .copycatBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_Flamethrower,
+        .battleAnimScript = gBattleAnimMove_LifelineFlare,
     },
 
     [MOVE_CALMING_QUILLS] =
@@ -23050,7 +23050,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_IcicleCrash,
+        .battleAnimScript = gBattleAnimMove_IceShatter,
     },
 
     [MOVE_CAFFEINATE] =
