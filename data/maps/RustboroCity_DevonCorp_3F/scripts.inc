@@ -198,7 +198,7 @@ RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay::
 
 RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
 	.string "I'm MR. STONE, the PRESIDENT of\n"
-	.string "the DEVON CORPORATION.\p"
+	.string "the MERIDIAN CORPORATION.\p"
 	.string "I'd just got word about you!\p"
 	.string "You saved our staff not just once,\n"
 	.string "but twice!\p"
@@ -269,22 +269,23 @@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "TRAINERS in the POKéMON LEAGUE?$"
 
 RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere:
-	.string "This is the DEVON CORPORATION's\n"
-	.string "third floor.\p"
-	.string "Our PRESIDENT's OFFICE is on\n"
-	.string "this floor.\p"
-	.string "Anyway, I can't tell you how much I'm\n"
-	.string "grateful for what you've done.\p"
-	.string "Um… By the way, that parcel\n"
-	.string "you got back for us…\p"
+	.string "This is the DREAM-TECH & LUCID LENS\n"
+	.string "WING, on MERIDIAN's third floor.\p"
+	.string "Our PRESIDENT's OFFICE is up here,\n"
+	.string "too. We study the LONG SLEEP\l"
+	.string "quietly.\p"
+	.string "Anyway, I can't tell you how much\n"
+	.string "I'm grateful for what you've done.\p"
+	.string "Um… By the way, that parcel you got\n"
+	.string "back for us…\p"
 	.string "Could I get you to deliver that to\n"
 	.string "the SHIPYARD in EQUINOX?\p"
 	.string "It would be awful if those robbers\n"
 	.string "tried to take it again.\p"
-	.string "Uh… Hehehe, so, uh, could I count\n"
-	.string "on you to do that for me?\p"
-	.string "Oh, that's right.\n"
-	.string "Could you wait here a second?$"
+	.string "Uh… Hehehe, so, uh, could I count on\n"
+	.string "you to do that for me?\p"
+	.string "Oh, that's right. Could you wait\n"
+	.string "here a second?$"
 
 RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe:
 	.string "Our PRESIDENT would like to have\n"
@@ -299,9 +300,9 @@ RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard:
 	.string "you should go see CAPT. STERN.$"
 
 RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular:
-	.string "DEVON's new products, the REPEAT BALL\n"
-	.string "and TIMER BALL, have become hugely\l"
-	.string "popular among TRAINERS.$"
+	.string "MERIDIAN's new products, the REPEAT\n"
+	.string "BALL and TIMER BALL, have become\l"
+	.string "hugely popular among TRAINERS.$"
 
 RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
@@ -319,8 +320,9 @@ RustboroCity_DevonCorp_3F_EventScript_GiveLucidLensEnd:
 
 RustboroCity_DevonCorp_3F_Text_MrStoneLucidLens:
 	.string "MR. STONE: One more thing.\p"
-	.string "The device you brought back was built\n"
-	.string "by the same team as this lens.\p"
+	.string "The device you brought back was\n"
+	.string "built by the same DREAM-TECH team as\l"
+	.string "this lens.\p"
 	.string "We made it to study the Long Sleep.\n"
 	.string "I'd like you to have it.$"
 

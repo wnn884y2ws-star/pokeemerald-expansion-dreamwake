@@ -307,6 +307,7 @@ PetalburgWoods_EventScript_FernAfter::
 	end
 
 PetalburgWoods_EventScript_Sign1::
+	msgbox PetalburgWoods_Text_SlumbergladeSign, MSGBOX_SIGN
 	msgbox PetalburgWoods_Text_TrainerTipsExperience, MSGBOX_SIGN
 	end
 
@@ -371,12 +372,12 @@ PetalburgWoods_Text_HaveYouSeenShroomish:
 
 PetalburgWoods_Text_IWasGoingToAmbushYou:
 	.string "I was going to ambush you, but you\n"
-	.string "had to dawdle in STILLBROOK WOODS\l"
+	.string "had to dawdle in SLUMBERGLADE\l"
 	.string "forever, didn't you?\p"
 	.string "I got sick of waiting, so here I am!$"
 
 PetalburgWoods_Text_HandOverThosePapers:
-	.string "Shh… DEVON RESEARCHER, you look\n"
+	.string "Shh… MERIDIAN RESEARCHER, you look\n"
 	.string "so tired.\p"
 	.string "Come with me to the LULLABY\n"
 	.string "SANCTUM. You can rest there… and\l"
@@ -407,12 +408,19 @@ PetalburgWoods_Text_YouveGotSomeNerve:
 	.string "Rest well, little one.$"
 
 PetalburgWoods_Text_ThatWasAwfullyClose:
-	.string "Whew…\n"
-	.string "That was awfully close!\p"
+	.string "Whew… That was awfully close!\p"
 	.string "Thanks to you, he didn't rob me of\n"
 	.string "these important papers.\p"
-	.string "I know, I'll give you a GREAT BALL as\n"
-	.string "my thanks!$"
+	.string "Did you feel the air shimmer out\n"
+	.string "here? That's a DREAM RIFT, a door\l"
+	.string "into dreams.\p"
+	.string "SLUMBERGLADE is full of sleeping BUG\n"
+	.string "POKéMON, so its rift hums all night.\p"
+	.string "You can't see inside without a lens.\n"
+	.string "My colleagues at MERIDIAN are\l"
+	.string "building one.\p"
+	.string "I know, I'll give you a GREAT BALL\n"
+	.string "as my thanks!$"
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
 	.string "Did that LULLABY acolyte say they\n"
@@ -518,7 +526,8 @@ PetalburgWoods_Text_TrainerTipsPP:
 	.string "taken to a POKéMON CENTER.$"
 
 PetalburgWoods_Text_GirlTellsAboutFern:
-	.string "That lens… It's from DEVON, isn't it?\p"
+	.string "That lens… It's from MERIDIAN, isn't\n"
+	.string "it?\p"
 	.string "My little sister FERN fell asleep\n"
 	.string "right over there, picking berries.\p"
 	.string "That was ten years ago. She's still\n"
@@ -560,3 +569,10 @@ PetalburgWoods_Text_FernAfter:
 	.string "FERN: My sister and I are going to\n"
 	.string "plant a LUM BERRY bush right here.\p"
 	.string "No more ten-year naps for me!$"
+
+PetalburgWoods_Text_SlumbergladeSign:
+	.string "SLUMBERGLADE\p"
+	.string "Where the canopy keeps twilight and\n"
+	.string "BUG POKéMON dream.\p"
+	.string "If the air shimmers, do not nap\n"
+	.string "there.$"

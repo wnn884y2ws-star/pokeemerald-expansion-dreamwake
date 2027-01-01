@@ -2708,4 +2708,20 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("No Sleep/Confuse; Terrain boost."),
         .aiRating = 7,
     },
+
+    // Pokémon Dreamwake: Dozecub's and Lumbruin's abilities
+
+    [ABILITY_HEAVY_EYELIDS] =
+    {
+        .name = _("Heavy Eyelids"),
+        .description = COMPOUND_STRING("Grows drowsy upon entering\nbattle, falling asleep soon."),
+        .aiRating = -2,
+    },
+
+    [ABILITY_GROGGY] =
+    {
+        .name = _("Groggy"),
+        .description = COMPOUND_STRING("Halves Atk/Spd on turn 1;\nsleep moves can't miss it."),
+        .aiRating = -1,
+    },
 };

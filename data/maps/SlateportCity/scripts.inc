@@ -993,9 +993,8 @@ SlateportCity_Text_BushedHikingFromMauville:
 	.string "my BIKE here.$"
 
 SlateportCity_Text_EveryoneCallsHimCaptStern:
-	.string "STERN, the fellow who built the\n"
-	.string "MUSEUM, also happens to be the leader\l"
-	.string "of an undersea exploration team.\p"
+	.string "STERN, who built the ONEIRIC MUSEUM,\n"
+	.string "is also building a DREAM SUBMARINE.\p"
 	.string "So, everyone calls him CAPT. STERN.$"
 
 SlateportCity_Text_WhatsLongLineOverThere:
@@ -1003,10 +1002,10 @@ SlateportCity_Text_WhatsLongLineOverThere:
 	.string "That long line…$"
 
 SlateportCity_Text_VisitedMuseumOften:
-	.string "When I was a child, I visited\n"
-	.string "the MUSEUM often.\p"
-	.string "I used to dream about the mysteries of\n"
-	.string "the sea after seeing the exhibits.$"
+	.string "When I was a child, I visited the\n"
+	.string "ONEIRIC MUSEUM often.\p"
+	.string "I used to dream about the DREAM SEA\n"
+	.string "after seeing the exhibits.$"
 
 SlateportCity_Text_QuitPushing:
 	.string "Hey, there! Quit pushing!\n"
@@ -1221,9 +1220,10 @@ SlateportCity_Text_PokemonFanClubSign:
 	.string "“Calling all fans of POKéMON!”$"
 
 SlateportCity_Text_OceanicMuseumSign:
-	.string "“The endless sea sustains\n"
-	.string "all life.”\p"
-	.string "OCEANIC MUSEUM$"
+	.string "“Every night the DREAM SEA rises to\n"
+	.string "meet us.”\p"
+	.string "ONEIRIC MUSEUM\p"
+	.string "The museum of the dream cycle.$"
 
 SlateportCity_Text_CitySign:
 	.string "EQUINOX HARBOR\p"
@@ -1231,8 +1231,9 @@ SlateportCity_Text_CitySign:
 	.string "cross paths.”$"
 
 SlateportCity_Text_MarketSign:
-	.string "EQUINOX MARKET\n"
-	.string "“Unique items found nowhere else!”$"
+	.string "EQUINOX NIGHT MARKET\p"
+	.string "“Open when the lanterns are lit.\n"
+	.string "Unique items found nowhere else!”$"
 
 SlateportCity_Text_HarborFerryUnderConstruction:
 	.string "EQUINOX HARBOR\p"

@@ -289,12 +289,12 @@ PlayersHouse_1F_Text_IsntItNiceInHere:
 
 PlayersHouse_1F_Text_MoversPokemonGoSetClock:
 	.string "The mover's POKéMON do all the work\n"
-	.string "of moving us in and cleaning up after.\l"
-	.string "This is so convenient!\p"
-	.string "{PLAYER}, your room is upstairs.\n"
-	.string "Go check it out, dear!\p"
-	.string "DAD bought you a new clock to mark\n"
-	.string "our move here.\l"
+	.string "of moving us in and cleaning up\l"
+	.string "after. This is so convenient!\p"
+	.string "{PLAYER}, your room is upstairs. Go\n"
+	.string "check it out, dear!\p"
+	.string "DAD picked out a new clock for you\n"
+	.string "before he fell asleep.\p"
 	.string "Don't forget to set it!$"
 
 PlayersHouse_1F_Text_ArentYouInterestedInRoom:
@@ -315,17 +315,20 @@ PlayersHouse_1F_Text_MaybeDadWillBeOn:
 	.string "on the news!$"
 
 PlayersHouse_1F_Text_ItsOverWeMissedHim:
-	.string "MOM: Oh, dear… Those two groups\n"
-	.string "used to help so many people.\p"
-	.string "Your DAD would know more as a\n"
-	.string "GYM LEADER. I hope it's nothing.$"
+	.string "MOM: Oh, dear… Those two groups used\n"
+	.string "to help so many people.\p"
+	.string "Your DAD always said they meant\n"
+	.string "well. I hope it's nothing.$"
 
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
-	.string "Oh, yes.\n"
-	.string "One of DAD's friends lives in town.\p"
-	.string "PROF. BIRCH is his name.\p"
-	.string "He lives right next door, so you should\n"
-	.string "go over and introduce yourself.$"
+	.string "Oh, yes. One of DAD's old friends\n"
+	.string "lives in town.\p"
+	.string "PROF. BIRCH is his name. His\n"
+	.string "research station is looking for a\l"
+	.string "cure for the LONG SLEEP.\p"
+	.string "He lives right next door, so you\n"
+	.string "should go over and introduce\l"
+	.string "yourself.$"
 
 PlayersHouse_1F_Text_SeeYouHoney:
 	.string "MOM: See you, honey!$"
@@ -343,8 +346,11 @@ PlayersHouse_1F_Text_TakeCareHoney:
 	.string "MOM: Take care, honey!$"
 
 PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom:
-	.string "MOM: Oh? Did DAD give you that BADGE?\p"
-	.string "Then here's something from your MOM!$"
+	.string "MOM: Oh? Is that the BADGE from\n"
+	.string "STILLBROOK GYM?\p"
+	.string "Your DAD used to lead that GYM… He'd\n"
+	.string "be so proud.\p"
+	.string "Here's something from your MOM!$"
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard:
 	.string "Don't push yourself too hard, dear.\n"
@@ -353,7 +359,8 @@ PlayersHouse_1F_Text_DontPushYourselfTooHard:
 
 PlayersHouse_1F_Text_IsThatAPokenav:
 	.string "MOM: What is that, honey? A POKéNAV?\n"
-	.string "Someone from DEVON gave it to you?\p"
+	.string "Someone from MERIDIAN gave it to\l"
+	.string "you?\p"
 	.string "Well, honey, how about registering\n"
 	.string "your mom?\p"
 	.string "… … …$"
@@ -404,13 +411,15 @@ PlayersHouse_1F_Text_RunningShoesManual:
 PlayersHouse_1F_Text_TicketFromBrineyCameForYou:
 	.string "DAD: Hm?\p"
 	.string "Hey, it's {PLAYER}!\p"
-	.string "It's been a while since I saw you,\n"
-	.string "but you look…stronger, somehow.\p"
-	.string "That's the impression I get.\n"
-	.string "But your old man hasn't given up yet!\p"
+	.string "When night and day came back, I\n"
+	.string "finally woke up.\p"
+	.string "You look… stronger, somehow. I slept\n"
+	.string "through so much of it.\p"
+	.string "But your old man isn't giving up\n"
+	.string "yet!\p"
 	.string "Oh, yes, I have something for you.\n"
-	.string "This came to you from someone named\l"
-	.string "MR. BRINEY.$"
+	.string "This came from someone named MR.\l"
+	.string "BRINEY.$"
 
 PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "DAD: Hm, a TICKET for a ferry?\p"
@@ -418,15 +427,18 @@ PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "EQUINOX and MOONWELL.$"
 
 PlayersHouse_1F_Text_BetterGetBackToGym:
-	.string "I'd better get back to STILLBROOK GYM.\p"
-	.string "MOM, thanks for looking after the house\n"
-	.string "while I'm away.$"
+	.string "I'd better stop by STILLBROOK GYM.\n"
+	.string "SERAPHINA has been minding it for\l"
+	.string "me.\p"
+	.string "MOM, thanks for looking after the\n"
+	.string "house while I'm away.$"
 
 PlayersHouse_1F_Text_DadShouldStayLonger:
 	.string "MOM: That DAD of yours…\p"
-	.string "He comes home for the first time in a\n"
-	.string "while, but all he talks about is POKéMON.\p"
-	.string "He should relax and stay a little longer.$"
+	.string "He's only just woken up, but all he\n"
+	.string "talks about is POKéMON.\p"
+	.string "He should relax and stay a little\n"
+	.string "longer.$"
 
 PlayersHouse_1F_Text_IsThatABreakingStory:
 	.string "MOM: Is that a breaking news story?$"

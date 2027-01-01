@@ -381,10 +381,11 @@ Route116_Text_GoonHightailedItOutOfTunnel:
 
 Route116_Text_ThankYouTokenOfAppreciation:
 	.string "Oh! It's you!\p"
-	.string "You're that person who not only helped\n"
-	.string "me in STILLBROOK WOODS, but also got\l"
-	.string "back my stolen package and then even\l"
-	.string "graciously delivered it to EQUINOX!\p"
+	.string "You're that person who not only\n"
+	.string "helped me in SLUMBERGLADE, but also\l"
+	.string "got back my stolen package and then\l"
+	.string "even graciously delivered it to\l"
+	.string "EQUINOX!\p"
 	.string "CAPT. STERN informed us that the\n"
 	.string "package arrived, too!\p"
 	.string "I thank you very, very much!\p"

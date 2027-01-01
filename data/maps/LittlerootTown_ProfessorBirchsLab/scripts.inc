@@ -692,12 +692,14 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "PROF. BIRCH: So, {PLAYER}{KUN}.\p"
-	.string "I've heard so much about you from\n"
-	.string "your father.\p"
+	.string "Your father told me all about you,\n"
+	.string "before he fell asleep.\p"
+	.string "My station will keep working until\n"
+	.string "we can wake him.\p"
 	.string "I've heard that you don't have your\n"
 	.string "own POKéMON yet.\p"
-	.string "But the way you battled earlier,\n"
-	.string "you pulled it off with aplomb!\p"
+	.string "But the way you battled earlier, you\n"
+	.string "pulled it off with aplomb!\p"
 	.string "I guess you have your father's blood\n"
 	.string "in your veins after all!\p"
 	.string "Oh, yes. As thanks for rescuing me,\n"
@@ -760,7 +762,13 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "Whenever my kid catches a rare POKéMON\n"
 	.string "and records its data in the POKéDEX,\l"
 	.string "why, {RIVAL} looks for me while I'm out\l"
-	.string "doing fieldwork, and shows me.$"
+	.string "doing fieldwork, and shows me.\p"
+	.string "One more thing, {PLAYER}{KUN}.\p"
+	.string "If your travels ever take you near a\n"
+	.string "desert, watch for carved sandstone\l"
+	.string "GNOMON SHARDS.\p"
+	.string "They're pieces of an old sundial. If\n"
+	.string "you find one, don't walk past it!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_TakeThisExpAll:
 	.string "PROF. BIRCH: Oh, and take this\n"

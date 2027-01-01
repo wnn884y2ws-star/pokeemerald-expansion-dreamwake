@@ -1102,8 +1102,9 @@ MatchCall_PersonalizedText39::
 	.string "I just put on some suntan oil.\p"
 	.string "So my POKéNAV went whoopsy\n"
 	.string "out of my hand into the water!\p"
-	.string "But, boy, DEVON's POKéNAV is built\n"
-	.string "tough. It survived that dunking!\p"
+	.string "But, boy, MERIDIAN's POKéNAV is\n"
+	.string "built tough. It survived that\l"
+	.string "dunking!\p"
 	.string "Anyways, I'm busy sunbathing,\n"
 	.string "so let's chat another time.$"
 
@@ -2023,14 +2024,11 @@ MatchCall_Text_Mom1::
 	.string "my everyday chores.$"
 
 MatchCall_Text_Mom2::
-	.string "MOM: Hi, {PLAYER}!\n"
-	.string "Your father keeps himself locked\l"
-	.string "away in the STILLBROOK GYM.\p"
-	.string "He comes home every so often.\n"
-	.string "But he goes back to the GYM when\l"
-	.string "he's eaten everything he can.\p"
-	.string "I'm guessing that losing to you\n"
-	.string "was a big blow to his pride!$"
+	.string "MOM: Hi, {PLAYER}!\p"
+	.string "I told your father about your BADGE\n"
+	.string "from STILLBROOK.\p"
+	.string "His fingers twitched! The doctors\n"
+	.string "say it's the best sign in weeks.$"
 
 MatchCall_Text_Mom3::
 	.string "MOM: {PLAYER}…\n"
@@ -2781,8 +2779,8 @@ MatchCall_Text_Steven1::
 	.string "already?\p"
 	.string "You should visit the BIKE SHOP\n"
 	.string "and get a MACH BIKE.\p"
-	.string "Then, try exploring the GRANITE\n"
-	.string "CAVE thoroughly.\p"
+	.string "Then, try exploring the UMBRA GROTTO\n"
+	.string "thoroughly.\p"
 	.string "You may make a new discovery\n"
 	.string "there.$"
 
@@ -2890,7 +2888,7 @@ MatchCall_Text_MrStone3::
 
 MatchCall_Text_MrStone4::
 	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
-	.string "Did you know that DEVON was\n"
+	.string "Did you know that MERIDIAN was\n"
 	.string "digging the QUIETPASS TUNNEL?\p"
 	.string "But we shut down the operation to\n"
 	.string "protect the POKéMON in the area.\p"
@@ -2916,7 +2914,7 @@ MatchCall_Text_MrStone6::
 
 MatchCall_Text_MrStone7::
 	.string "Hello!\n"
-	.string "This is DEVON CORPORATI…\l"
+	.string "This is MERIDIAN CORPORATI…\l"
 	.string "Oh, hello, {PLAYER}!\p"
 	.string "Our PRESIDENT was here a little\n"
 	.string "while ago, but he's gone out.\p"
@@ -2952,5 +2950,5 @@ MatchCall_Text_MrStone11::
 	.string "Is this maybe {PLAYER}{KUN}?\p"
 	.string "Your voice is so full of confidence,\n"
 	.string "I didn't recognize you right off!\p"
-	.string "Hm! You must come visit us at DEVON\n"
-	.string "sometime!$"
+	.string "Hm! You must come visit us at\n"
+	.string "MERIDIAN sometime!$"

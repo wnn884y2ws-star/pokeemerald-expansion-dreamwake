@@ -127,7 +127,7 @@ SkyPillar_Top_EventScript_SetCircadraNight::
 	setwildbattle SPECIES_CIRCADRA_NIGHT, 70
 	return
 
-@ Dreamwake: Circadra's test. It battles the player at Lv50 before the
+@ Dreamwake: Circadra's test. It battles the player at Lv48 before the
 @ Elite Four in its fused Equinox Form, but FLAG_DREAMWAKE_NO_CATCHING (WE_FLAG_NO_CATCHING) stops
 @ Poké Balls from working. The player has to win to move the story on.
 SkyPillar_Top_EventScript_AwakenRayquaza::
@@ -153,7 +153,7 @@ SkyPillar_Top_EventScript_AwakenRayquaza::
 	msgbox SkyPillar_Top_Text_CircadraTestsYou, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_DREAMWAKE_NO_CATCHING
-	setwildbattle SPECIES_CIRCADRA_EQUINOX, 50
+	setwildbattle SPECIES_CIRCADRA_EQUINOX, 48
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_DREAMWAKE_NO_CATCHING
 	specialvar VAR_RESULT, GetBattleOutcome

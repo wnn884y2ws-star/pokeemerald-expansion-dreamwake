@@ -232,6 +232,7 @@ void NewGameInitData(void)
     ResetTrainerTowerResults();
     ResetContestLinkResults();
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+    FlagSet(FLAG_LEVEL_CAP_ON); // Dreamwake: on by default, can be turned off in Options
     if (Dreamwake_ConsumePendingNuzlockeMode())
         FlagSet(FLAG_NUZLOCKE_MODE);
     ResetItemFlags();

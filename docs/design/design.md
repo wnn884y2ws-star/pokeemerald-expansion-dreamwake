@@ -53,19 +53,19 @@ A moss-covered bear that sleeps so long the land grows over it, until it wakes a
 
 | Stage | Name | Types | Evolves | Concept |
 | --- | --- | --- | --- | --- |
-| 1 | Dozecub | Normal | Lv 30 | Curled up asleep on a leaf pillow, moss starting to grow on it |
+| 1 | Dozecub | Normal | Lv 38 | Curled up asleep on a leaf pillow, moss starting to grow on it |
 | 2 | Lumbruin | Normal/Ground | Lv 55 | Upright, sleepy-eyed bear with a sod collar and a sprout on its head |
 | 3 | Behemoss | Normal/Ground | final | Horned, stone-plated kaiju bear; ferns and boulders on its back |
 
 **Behemoss stats:** 150 HP / 125 Atk / 110 Def / 55 SpA / 100 SpD / 60 Spe, total 600 (the standard pseudo total).
 
-**Abilities:** Thick Fat on Dozecub and Lumbruin; **Titan’s Slumber** on Behemoss (while asleep, takes 30% less damage from attacks; when it wakes up, raises Attack by 1 stage — no passive sleep heal). Hidden ability on the line: **Earth Eater** (heals from Ground moves).
+**Abilities:** the line goes from frustratingly sleepy, to groggy, to master of sleep. **Heavy Eyelids** on Dozecub (grows drowsy on entering battle and falls asleep at the end of the next turn, like Yawn; anything that stops or cures Yawn counters it); **Groggy** on Lumbruin (for its first turn Attack and Speed are halved and sleep moves can’t miss it); **Titan’s Slumber** on Behemoss (while asleep, takes 30% less damage from attacks; when it wakes up, raises Attack by 1 stage — no passive sleep heal). Hidden ability on the line: **Earth Eater** (heals from Ground moves).
 
 **Signature move, Landslide Slumber:** Ground physical, 85 power. If the user is asleep it can still use it, and it heals the user by half the damage dealt. That makes the Rest plus Sleep Talk playstyle from Snorlax its identity.
 
 **Typing:** immune to Ghost and Electric; weak to Water, Grass, Ice and Fighting.
 
-**How you find it:** a Dozecub has been napping across Route 120, east of Fortree City, for as long as anyone remembers. Locals gave up on getting through ever since Dozecub decided that was his spot, so Fortree folk take the long way round by boat. Over the years he has become a kind of local deity: people leave berries and flowers at his feet, kids are told not to wake him, and the Lullaby call him a saint. He replaces the Kecleon roadblock after the sixth badge. Steven gives you the Dawn Chime key item, you wake him, and he’s a catchable level 30 Dozecub that opens the road to Lilycove.
+**How you find it:** a Dozecub has been napping across Route 120, east of Fortree City, for as long as anyone remembers. Locals gave up on getting through ever since Dozecub decided that was his spot, so Fortree folk take the long way round by boat. Over the years he has become a kind of local deity: people leave berries and flowers at his feet, kids are told not to wake him, and the Lullaby call him a saint. He replaces the Kecleon roadblock after the sixth badge. Steven gives you the Dawn Chime key item, you wake him, and he’s a catchable level 28 Dozecub that opens the road to Lilycove.
 
 ## Legendary trio: Dream vs Waking
 
@@ -96,7 +96,7 @@ The two field abilities clash naturally. Electric Terrain blocks sleep, so Vigil
 
 The player chooses which rival legendary to catch before the Elite Four, and that choice shapes the rest of the story until Circadra restores balance.
 
-**The choice.** During the Sootopolis crisis, Somnyx and Vigilion are locked in battle inside the Dreaming Hollow (Cave of Origin). The player picks one to battle and catch at level 55. The other breaks away, and its power spreads across Hoenn unchecked.
+**The choice.** During the Sootopolis crisis, Somnyx and Vigilion are locked in battle inside the Dreaming Hollow (Cave of Origin). The player picks one to battle and catch at level 45. The other breaks away, and its power spreads across Hoenn unchecked.
 
 |  | You catch Somnyx | You catch Vigilion |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ The player chooses which rival legendary to catch before the Elite Four, and tha
 | Circadra story battle | Circadra calms Vigilion, which retreats to the Dawnwatch Vault (Magma Hideout) | Circadra calms Somnyx, which retreats to the Seafloor Cavern |
 | After the Elite Four | Catch Vigilion at level 70 in the Dawnwatch Vault | Catch Somnyx at level 70 in the Seafloor Cavern |
 
-Circadra’s Equinox Form is battled at level 50 before the Elite Four and can never be caught; the story battle uses a no-catching battle flag. After the Elite Four its Day or Night Form waits at the Sundial Spire summit (Sky Pillar) at level 70. A single story flag set at the choice drives every branch above.
+Circadra’s Equinox Form is battled at level 48 before the Elite Four and can never be caught; the story battle uses a no-catching battle flag. After the Elite Four its Day or Night Form waits at the Sundial Spire summit (Sky Pillar) at level 70. A single story flag set at the choice drives every branch above.
 
 ## Story key items
 
@@ -377,7 +377,7 @@ Every faction scene sits where a Magma or Aqua scene already sits in Emerald, so
 | 9 | After Mt. Pyre | Dawnwatch Vault (Magma Hideout) | Dawnwatch | Dawson uses the Daybreak Engine and the Dawn Ember to wake Vigilion, which bolts. Daylight starts to spread inland. | Bram, Lux, Dawson |
 | 10 | Before badge 7 | Lullaby Sanctuary (Aqua Hideout) | Lullaby | You fight through the dream hospice. Morpha stays behind and admits she isn’t sure any more, while Lethe leaves by submarine. | Hush, Morpha |
 | 11 | After badge 7 | Seafloor Cavern | Lullaby | Lethe uses the Dream Pearl to wake Somnyx, which rises toward Sootopolis. Twilight starts to spread over the coast. | Hush, Lethe |
-| 12 | Sootopolis crisis | Dreaming Hollow (Cave of Origin) | Both | Somnyx and Vigilion clash. You choose one and catch it at level 55, and the other breaks loose. | Chosen legendary |
+| 12 | Sootopolis crisis | Dreaming Hollow (Cave of Origin) | Both | Somnyx and Vigilion clash. You choose one and catch it at level 45, and the other breaks loose. | Chosen legendary |
 | 13 | After the choice | Sundial Spire (Sky Pillar) | The losing side | The desperate faction holds the Spire. You climb it with the other faction’s leader as your tag partner, then battle Circadra, which restores night and day. | Faction leader, then Circadra |
 | 14 | After badge 8 | Ever Grande | none | The factions stand down. Lethe reopens the hospice as a real sleep clinic, and Dawson brings back night shifts. | none |
 | 15 | After the Elite Four | Vault or Seafloor Cavern, then Sundial Spire | none | You catch the other legendary at level 70, then Circadra at level 70. | Legendaries |

@@ -7391,9 +7391,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lucid Lens"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A Devon lens that\n"
-            "finds dream echoes\n"
-            "left by sleepers."),
+            "A Meridian lens\n"
+            "that finds dream\n"
+            "echoes of sleepers."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -14561,7 +14561,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "A letter to Steven\n"
             "from the President\n"
-            "of the Devon Corp."),
+            "of Meridian Corp."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14572,12 +14572,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_DEVON_PARTS] =
     {
-        .name = ITEM_NAME("Devon Parts"),
-        .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
+        .name = ITEM_NAME("Meridian Parts"),
+        .pluralName = ITEM_PLURAL_NAME("Meridian Parts"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A package that\n"
-            "contains Devon's\n"
+            "contains Meridian\n"
             "machine parts."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
@@ -14606,10 +14606,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_DEVON_SCOPE] =
     {
-        .name = ITEM_NAME("Devon Scope"),
+        .name = ITEM_NAME("Meridian Scope"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device by Devon\n"
+            "A Meridian tool\n"
             "that signals any\n"
             "unseeable Pokémon."),
         .importance = 1,
