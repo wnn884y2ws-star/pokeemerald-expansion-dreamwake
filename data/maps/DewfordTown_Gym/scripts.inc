@@ -308,24 +308,24 @@ DewfordTown_Gym_Text_GymGuidePostVictory:
 	.string "Your future is bright, too!$"
 
 DewfordTown_Gym_Text_TakaoIntro:
-	.string "Might is right!\n"
+	.string "The dark hides my next move.\n"
 	.string "Come on!$"
 
 DewfordTown_Gym_Text_TakaoDefeat:
-	.string "Not enough power…$"
+	.string "You saw right through the gloom…$"
 
 DewfordTown_Gym_Text_TakaoPostBattle:
-	.string "Your skill overcame my strength!\n"
-	.string "Your technique is commendable!$"
+	.string "Your eyes adjusted faster than I\n"
+	.string "expected. Well done!$"
 
 DewfordTown_Gym_Text_JocelynIntro:
 	.string "There's no need for UMBRA to be\n"
 	.string "involved!\p"
-	.string "I'll crush you!$"
+	.string "My shadows will swallow you whole!$"
 
 DewfordTown_Gym_Text_JocelynDefeat:
 	.string "But… How?\n"
-	.string "How could I lose so easily?$"
+	.string "How did you find me in the dark?$"
 
 DewfordTown_Gym_Text_JocelynPostBattle:
 	.string "I'm not going to waste this loss.\n"
@@ -373,12 +373,12 @@ DewfordTown_Gym_Text_BrendenPostBattle:
 	.string "our GYM LEADER.$"
 
 DewfordTown_Gym_Text_CristianIntro:
-	.string "If you mean to pass, it has to be\n"
-	.string "through me!$"
+	.string "If you mean to pass, you'll have to\n"
+	.string "get through the night first!$"
 
 DewfordTown_Gym_Text_CristianDefeat:
 	.string "Grrrrr!\n"
-	.string "Vastly overpowered!$"
+	.string "My shadows were scattered!$"
 
 DewfordTown_Gym_Text_CristianPostBattle:
 	.string "You win!\n"

@@ -1383,12 +1383,9 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Swellow
+Ribombee
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Quick Attack
-- Agility
-- Wing Attack
 
 === TRAINER_PARKER ===
 Name: PARKER
@@ -1400,12 +1397,13 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Spinda
+Pillowisp
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Dizzy Punch
-- Focus Punch
+- Sweet Kiss
+- Confuse Ray
+- Draining Kiss
+- Hex
 
 === TRAINER_GEORGE ===
 Name: GEORGE
@@ -1417,12 +1415,12 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Slakoth @ Sitrus Berry
+Clefairy @ Sitrus Berry
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Slack Off
+- Moonlight
+- Draining Kiss
 - Counter
-- Shadow Ball
 
 === TRAINER_BERKE ===
 Name: BERKE
@@ -1434,11 +1432,13 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Vigoroth
+Togetic
+Ability: Super Luck
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Focus Energy
-- Slash
+- Air Cutter
+- Fairy Wind
 
 === TRAINER_BRAXTON ===
 Name: BRAXTON
@@ -1774,11 +1774,11 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Delcatty
+Kirlia
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Feint Attack
-- Shock Wave
+- Disarming Voice
+- Magical Leaf
 
 === TRAINER_ALEXIA ===
 Name: ALEXIA
@@ -1790,12 +1790,9 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wigglytuff
+Gleamite
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Defense Curl
-- Double Edge
-- Shadow Ball
 
 === TRAINER_JODY ===
 Name: JODY
@@ -1807,11 +1804,12 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Zangoose
+Mawile
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
-- Slash
+- Play Rough
+- Bite
 
 === TRAINER_WENDY ===
 Name: WENDY
@@ -2252,21 +2250,17 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move
 
-Luvdisc @ Nugget
+Dragonair @ Nugget
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Sweet Kiss
-- Flail
-- Water Pulse
 
-Luvdisc @ Nugget
+Altaria @ Nugget
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
+- Dragon Pulse
 - Safeguard
+- Cotton Guard
 - Take Down
-- Water Pulse
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: LINEMAN
@@ -2315,9 +2309,13 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move
 
-Seaking @ Nugget
+Altaria @ Nugget
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Sing
+- Cotton Guard
+- Take Down
 
 === TRAINER_NAOMI ===
 Name: NAOMI
@@ -2466,9 +2464,12 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
+Tatsugiri
 Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Pulse
+- Muddy Water
+- Taunt
 
 === TRAINER_BRIDGET ===
 Name: BRIDGET
@@ -2479,7 +2480,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Azumarill
+Druddigon
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -2492,28 +2493,25 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Clamperl
+Gabite
 Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Iron Defense
-- Whirlpool
-- Rain Dance
-- Water Pulse
+- Dragon Claw
+- Sand Tomb
+- Bite
+- Slash
 
-Corphish
+Hakamo-o
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Taunt
-- Crabhammer
-- Water Pulse
 
-Lombre
+Appletun
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Uproar
-- Fury Swipes
-- Fake Out
-- Water Pulse
+- Recover
+- Apple Acid
+- Body Slam
+- Dragon Pulse
 
 === TRAINER_TIFFANY ===
 Name: TIFFANY
@@ -2524,11 +2522,11 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Carvanha
+Shelgon
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Sharpedo
+Fraxure
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -3270,7 +3268,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+Poochyena
 Level: 13
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
@@ -3462,20 +3460,17 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Electrike
+Magnemite
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Quick Attack
-- Thunder Wave
-- Spark
-- Leer
 
-Voltorb
+Klink
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Charge
-- Shock Wave
-- Screech
+- Bind
+- Charge Beam
+- Metal Claw
+- Metal Sound
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
 Name: ACOLYTE
@@ -3516,7 +3511,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Voltorb
+Bronzor
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -3654,6 +3649,9 @@ AI: Check Bad Move
 Numel
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mud Shot
+- Incinerate
+- Amnesia
 
 === TRAINER_JEFF ===
 Name: JEFF
@@ -3664,13 +3662,20 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Slugma
+Barboach
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mud Shot
+- Water Pulse
+- Amnesia
 
-Slugma
+Phanpy
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flail
+- Rollout
+- Mud Shot
+- Endure
 
 === TRAINER_AXLE ===
 Name: AXLE
@@ -3681,9 +3686,12 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Numel
+Trapinch
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bite
+- Mud Shot
+- Sand Tomb
 
 === TRAINER_JACE ===
 Name: JACE
@@ -3694,7 +3702,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Slugma
+Baltoy
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -3707,7 +3715,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Slugma
+Hippopotas
 Level: 23
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -4220,7 +4228,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Kirlia
+Shuppet
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -4233,7 +4241,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Ralts
+Duskull
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -4246,9 +4254,13 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Girafarig
+Drifblim
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Shadow Ball
+- Stockpile
+- Swallow
+- Gust
 
 === TRAINER_WILLIAM ===
 Name: WILLIAM
@@ -4392,7 +4404,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Kirlia
+Misdreavus
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -4405,7 +4417,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Xatu
+Pillowisp
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -4418,7 +4430,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Kadabra
+Haunter
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -5897,17 +5909,24 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Azurill @ Oran Berry
+Applin @ Oran Berry
 Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Withdraw
+- Dragon Breath
 
-Marill @ Oran Berry
+Flapple @ Oran Berry
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Azumarill @ Oran Berry
+Appletun @ Oran Berry
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Recover
+- Apple Acid
+- Body Slam
+- Dragon Pulse
 
 === TRAINER_ISABEL_1 ===
 Name: ISABEL
@@ -6216,10 +6235,12 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+Surskit
 Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
+- Struggle Bug
+- Quick Attack
+- Sweet Scent
 
 === TRAINER_TOMMY ===
 Name: TOMMY
@@ -6230,11 +6251,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+Lullarva
 Level: 8
 IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 
-Geodude
+Spinarak
 Level: 8
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -6260,21 +6281,13 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Zigzagoon
+Aron
 Level: 17
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Headbutt
-- Sand Attack
-- Growl
-- Thunderbolt
 
-Gulpin
+Cindercoil
 Level: 17
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Amnesia
-- Sludge
-- Yawn
-- Pound
 
 === TRAINER_QUINCY ===
 Name: QUINCY
@@ -7595,15 +7608,15 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Doduo
+Lombre
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Skarmory
+Phantump
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Tropius
+Nuzleaf
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -7616,7 +7629,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Skarmory
+Sporeveil
 Level: 30
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
@@ -7646,13 +7659,17 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Doduo
+Roselia
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Pelipper
+Breloom
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Mega Drain
+- Feint
+- Counter
+- Force Palm
 
 === TRAINER_COLIN ===
 Name: COLIN
@@ -8086,7 +8103,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Purrloin
 Level: 13
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
@@ -8099,7 +8116,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Nickit
 Level: 13
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -9382,9 +9399,12 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Numel
+Mudbray
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Double Kick
+- Mud Shot
+- Stomp
 
 === TRAINER_ANNIKA ===
 Name: ANNIKA
@@ -9395,21 +9415,13 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Feebas @ Oran Berry
+Turtonator @ Oran Berry
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flail
-- Water Pulse
-- Return
-- Attract
 
-Feebas @ Oran Berry
+Drampa @ Oran Berry
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flail
-- Water Pulse
-- Return
-- Attract
 
 === TRAINER_JAZMYN ===
 Name: JAZMYN
@@ -10794,11 +10806,11 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+Nincada
 Level: 8
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-Geodude
+Wurmple
 Level: 8
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
@@ -10811,7 +10823,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+Snitchet
 Level: 13
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -10824,9 +10836,12 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Murkrow
 Level: 13
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Snarl
+- Peck
+- Haze
 
 === TRAINER_CRISTIAN ===
 Name: CRISTIAN
@@ -10837,9 +10852,13 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Makuhita
+Houndour
 Level: 13
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Bite
+- Ember
+- Howl
+- Smog
 
 === TRAINER_SYLVIA ===
 Name: SYLVIA
@@ -10850,7 +10869,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Sableye
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -10943,7 +10962,7 @@ Music: Rich
 Double Battle: No
 AI: Check Bad Move
 
-Spoink
+Nocturse
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -10956,9 +10975,13 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Kadabra
+Mimikyu
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Shadow Claw
+- Baby Doll Eyes
+- Hone Claws
+- Slash
 
 === TRAINER_CLIFFORD ===
 Name: CLIFFORD
@@ -10969,7 +10992,7 @@ Music: Rich
 Double Battle: No
 AI: Check Bad Move
 
-Girafarig
+Noctilith
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -10982,7 +11005,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Wobbuffet
+Trevenant
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11064,7 +11087,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Natu
+Litwick
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -11522,7 +11545,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Luvdisc
+Sliggoo
 Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -11535,13 +11558,21 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
+Vibrava
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Breath
+- Bug Buzz
+- Sandstorm
+- Earth Power
 
-Wailmer
+Noibat
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Air Cutter
+- Dragon Pulse
+- Super Fang
+- Air Slash
 
 === TRAINER_RICK ===
 Name: RICK
@@ -12280,13 +12311,9 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Kecleon
+Gligar
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Fury Swipes
-- Feint Attack
-- Bind
 
 === TRAINER_VIVIAN ===
 Name: VIVIAN
@@ -12297,21 +12324,17 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Pawniard
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bide
-- Detect
-- Confusion
-- Thunder Punch
 
-Meditite
+Honedge
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunder Punch
-- Detect
-- Confusion
-- Meditate
+- Shadow Sneak
+- Metal Claw
+- Aerial Ace
+- Metal Sound
 
 === TRAINER_DANIELLE ===
 Name: DANIELLE
@@ -12322,13 +12345,9 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
+Tucktail
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bide
-- Detect
-- Confusion
-- Fire Punch
 
 === TRAINER_HIDEO ===
 Name: HIDEO
@@ -12414,13 +12433,17 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Swellow
+Bokkenbark
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Xatu
+Heliodon
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Magical Leaf
+- Ancient Power
+- Synthesis
+- Helping Hand
 
 === TRAINER_ASHLEY ===
 Name: ASHLEY
@@ -12431,15 +12454,15 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Swablu
+Petilil
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Swablu
+Hushroom
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Swablu
+Tangela
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16597,19 +16620,13 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Illumise
+Watchlet
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Shock Wave
-- Quick Attack
-- Charm
 
-Volbeat
+Venenid
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Shock Wave
-- Quick Attack
-- Confuse Ray
 
 === TRAINER_DARIUS ===
 Name: DARIUS

@@ -52,7 +52,7 @@ SootopolisCity_Gym_B1F_EventScript_Daphne::
 	end
 
 SootopolisCity_Gym_B1F_Text_AndreaIntro:
-	.string "I'll show you the sublime techniques\n"
+	.string "I'll show you the DRAGON techniques\n"
 	.string "I learned from LEADER AURELIUS!$"
 
 SootopolisCity_Gym_B1F_Text_AndreaDefeat:
@@ -69,7 +69,7 @@ SootopolisCity_Gym_B1F_Text_CrissyIntro:
 
 SootopolisCity_Gym_B1F_Text_CrissyDefeat:
 	.string "You're strong!\n"
-	.string "I was fooled by your cute looks!$"
+	.string "My DRAGONS were caught off guard!$"
 
 SootopolisCity_Gym_B1F_Text_CrissyPostBattle:
 	.string "You might be good enough to avoid\n"
@@ -77,24 +77,24 @@ SootopolisCity_Gym_B1F_Text_CrissyPostBattle:
 	.string "AURELIUS.$"
 
 SootopolisCity_Gym_B1F_Text_DaphneIntro:
-	.string "The sight of AURELIUS conducting\n"
-	.string "a battle…\p"
-	.string "The very beauty of it compelled me to\n"
+	.string "The sight of AURELIUS commanding\n"
+	.string "DRAGONS…\p"
+	.string "That majesty compelled me to\n"
 	.string "become a TRAINER.$"
 
 SootopolisCity_Gym_B1F_Text_DaphneDefeat:
-	.string "You battled with more beauty than\n"
-	.string "I could muster…$"
+	.string "Your team's spirit outshone\n"
+	.string "my DRAGONS…$"
 
 SootopolisCity_Gym_B1F_Text_DaphnePostBattle:
-	.string "The grace you bring to battle is\n"
-	.string "fabulous.\p"
+	.string "The CALDERA MIRROR reflects a\n"
+	.string "TRAINER's true strength.\p"
 	.string "Oh… I'm so fortunate to have found\n"
 	.string "POKéMON.$"
 
 SootopolisCity_Gym_B1F_Text_ConnieIntro:
-	.string "I should teach you how harsh battles\n"
-	.string "can be.$"
+	.string "I should teach you how fierce a\n"
+	.string "DRAGON battle can be.$"
 
 SootopolisCity_Gym_B1F_Text_ConnieDefeat:
 	.string "Oh.\n"
@@ -120,7 +120,7 @@ SootopolisCity_Gym_B1F_Text_BridgetPostBattle:
 	.string "But above all, it looks more fun.$"
 
 SootopolisCity_Gym_B1F_Text_OliviaIntro:
-	.string "I train my POKéMON together with\n"
+	.string "I train my DRAGONS together with\n"
 	.string "AURELIUS.\p"
 	.string "Don't think I'm a pushover.$"
 
@@ -132,10 +132,10 @@ SootopolisCity_Gym_B1F_Text_OliviaPostBattle:
 	.string "Why don't you stay and train with us?$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyIntro:
-	.string "A graceful glide across the ice while\n"
-	.string "crossing no lines…\p"
+	.string "A DRAGON crossing thin ice while\n"
+	.string "leaving no crack unplanned…\p"
 	.string "A TRAINER putting on that performance\n"
-	.string "would be elegantly beautiful!$"
+	.string "would be truly majestic!$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyDefeat:
 	.string "Well, excuse me?!$"
@@ -146,8 +146,8 @@ SootopolisCity_Gym_B1F_Text_TiffanyPostBattle:
 	.string "with how young or old you are.$"
 
 SootopolisCity_Gym_B1F_Text_BethanyIntro:
-	.string "When I'm with my POKéMON, the time\n"
-	.string "flies by before you can say, “Oops!”$"
+	.string "When I'm with my little DRAGONS, time\n"
+	.string "flies before you can say, “Oops!”$"
 
 SootopolisCity_Gym_B1F_Text_BethanyDefeat:
 	.string "Oops!$"
@@ -157,7 +157,7 @@ SootopolisCity_Gym_B1F_Text_BethanyPostBattle:
 	.string "before I can manage an “Oops!”$"
 
 SootopolisCity_Gym_B1F_Text_AnnikaIntro:
-	.string "I can battle with really rare POKéMON\n"
+	.string "I can battle with really rare DRAGONS\n"
 	.string "if you'd like.$"
 
 SootopolisCity_Gym_B1F_Text_AnnikaDefeat:
@@ -172,7 +172,8 @@ SootopolisCity_Gym_B1F_Text_AnnikaPostBattle:
 
 SootopolisCity_Gym_B1F_Text_BriannaIntro:
 	.string "Giggle…\n"
-	.string "Your grim look is so charming.$"
+	.string "Your grim look is so charming.\l"
+	.string "My DRAGON thinks so, too.$"
 
 SootopolisCity_Gym_B1F_Text_BriannaDefeat:
 	.string "Oh, dear.\n"

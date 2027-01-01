@@ -1356,10 +1356,10 @@ PetalburgCity_Gym_Text_GymGuidePostVictory:
 	.string "What a stunning victory!$"
 
 PetalburgCity_Gym_Text_RandallIntro:
-	.string "The ability to attack before the\n"
-	.string "opponent…\p"
-	.string "Just that alone puts me at a great\n"
-	.string "advantage, don't you agree?$"
+	.string "Fairies flit faster than a dream\n"
+	.string "fades…\p"
+	.string "Striking before the opponent puts me\n"
+	.string "at a great advantage, don't you agree?$"
 
 PetalburgCity_Gym_Text_RandallDefeat:
 	.string "That was a magnificent battle!$"
@@ -1380,8 +1380,8 @@ PetalburgCity_Gym_Text_RandallPostBadge:
 
 PetalburgCity_Gym_Text_ParkerIntro:
 	.string "This is the CONFUSION ROOM.\p"
-	.string "Let me see how well bonded you are\n"
-	.string "with your POKéMON!$"
+	.string "Fairy kisses can muddle any heart.\n"
+	.string "Let me see how well bonded you are!$"
 
 PetalburgCity_Gym_Text_ParkerDefeat:
 	.string "I couldn't confuse your team enough…\n"
@@ -1397,7 +1397,7 @@ PetalburgCity_Gym_Text_ParkerPostBadge:
 
 PetalburgCity_Gym_Text_GeorgeIntro:
 	.string "Just when you think you're going to\n"
-	.string "win, your opponent restores HP…\p"
+	.string "win, moonlight restores my HP…\p"
 	.string "Can you just imagine how awful that\n"
 	.string "must feel?\p"
 	.string "I'll show you exactly how awful it\n"
@@ -1423,8 +1423,8 @@ PetalburgCity_Gym_Text_GeorgePostBadge:
 PetalburgCity_Gym_Text_BerkeIntro:
 	.string "I'm not going to take it easy just\n"
 	.string "because you're NORMAN's kid.\p"
-	.string "I'll show you how horrid it is for a\n"
-	.string "POKéMON to take a critical hit!$"
+	.string "A lucky fairy's critical hit is a\n"
+	.string "horrid thing. I'll show you!$"
 
 PetalburgCity_Gym_Text_BerkeDefeat:
 	.string "Your power…\n"
@@ -1446,8 +1446,8 @@ PetalburgCity_Gym_Text_BerkePostBadge:
 PetalburgCity_Gym_Text_MaryIntro:
 	.string "Giggle…\n"
 	.string "This is the ACCURACY ROOM.\p"
-	.string "It's pretty nasty when every attack\n"
-	.string "lands without fail.$"
+	.string "A fairy's charm never misses. It's\n"
+	.string "pretty nasty, isn't it?$"
 
 PetalburgCity_Gym_Text_MaryDefeat:
 	.string "You were a cut above me…$"
@@ -1467,8 +1467,8 @@ PetalburgCity_Gym_Text_MaryPostBadge:
 	.string "with our POKéMON.$"
 
 PetalburgCity_Gym_Text_AlexiaIntro:
-	.string "The higher the DEFENSE, the more\n"
-	.string "reckless I can be in attack.$"
+	.string "A shrine ward is hard to break.\n"
+	.string "The higher my DEFENSE, the better!$"
 
 PetalburgCity_Gym_Text_AlexiaDefeat:
 	.string "Our defenses weren't enough…$"
@@ -1489,7 +1489,8 @@ PetalburgCity_Gym_Text_AlexiaPostBadge:
 PetalburgCity_Gym_Text_JodyIntro:
 	.string "Our GYM LEADER told us to go all out\n"
 	.string "and beat you.\p"
-	.string "Even if you are NORMAN's kid!$"
+	.string "Even if you are NORMAN's kid!\n"
+	.string "Fairies can bite, you know!$"
 
 PetalburgCity_Gym_Text_JodyDefeat:
 	.string "But… I went all out!$"

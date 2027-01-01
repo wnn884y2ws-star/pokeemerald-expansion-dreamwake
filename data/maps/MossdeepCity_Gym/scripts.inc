@@ -395,8 +395,8 @@ MossdeepCity_Gym_Text_GymGuidePostVictory:
 	.string "You're one great TRAINER!$"
 
 MossdeepCity_Gym_Text_PrestonIntro:
-	.string "Battles hinge on the strength of your\n"
-	.string "spirit! The weak-spirited will never win!$"
+	.string "Ghosts answer only to a strong\n"
+	.string "spirit! The faint of heart never win!$"
 
 MossdeepCity_Gym_Text_PrestonDefeat:
 	.string "I lost!\n"
@@ -407,6 +407,7 @@ MossdeepCity_Gym_Text_PrestonPostBattle:
 	.string "That's my warning to you.$"
 
 MossdeepCity_Gym_Text_VirgilIntro:
+	.string "The starlight is bright tonight.\n"
 	.string "Let me see your talent!$"
 
 MossdeepCity_Gym_Text_VirgilDefeat:
@@ -419,19 +420,18 @@ MossdeepCity_Gym_Text_VirgilPostBattle:
 	.string "than them…$"
 
 MossdeepCity_Gym_Text_BlakeIntro:
-	.string "Fufufufu… Watch me levitate a POKé\n"
-	.string "BALL telekinetically!\p"
+	.string "Fufufufu… Watch me call a spirit\n"
+	.string "into this empty lantern!\p"
 	.string "Wrooooooooaaaar!\n"
 	.string "… … … … … … …\p"
-	.string "Sometimes, I'm out of sync…$"
+	.string "Sometimes, nobody answers…$"
 
 MossdeepCity_Gym_Text_BlakeDefeat:
-	.string "My POKéMON battling skills are out\n"
-	.string "of sync, too!$"
+	.string "My spirits have all drifted off!$"
 
 MossdeepCity_Gym_Text_BlakePostBattle:
-	.string "A POKé BALL was too heavy to lift\n"
-	.string "psychically. But this dust bunny…\p"
+	.string "No spirit would come to the lantern.\n"
+	.string "But this candle flame…\p"
 	.string "Whoooooooooooooooh!\n"
 	.string "… … … … … …\p"
 	.string "No, I'm not cheating!\n"
@@ -454,9 +454,9 @@ MossdeepCity_Gym_Text_HannahPostBattle:
 
 MossdeepCity_Gym_Text_SamanthaIntro:
 	.string "I see it…\n"
-	.string "I see your future…\p"
+	.string "A spirit is whispering your future…\p"
 	.string "If you can beat me, I will tell you\n"
-	.string "your future!$"
+	.string "what it said!$"
 
 MossdeepCity_Gym_Text_SamanthaDefeat:
 	.string "I surrender!$"
@@ -468,8 +468,8 @@ MossdeepCity_Gym_Text_SamanthaPostBattle:
 	.string "You won't hear it from me!$"
 
 MossdeepCity_Gym_Text_MauraIntro:
-	.string "The roads you have traveled…\n"
-	.string "What you have experienced…\p"
+	.string "The stars have watched every road\n"
+	.string "you've traveled…\p"
 	.string "Come at me with everything you've\n"
 	.string "learned!$"
 
@@ -484,8 +484,8 @@ MossdeepCity_Gym_Text_MauraPostBattle:
 	.string "What goes around comes around…$"
 
 MossdeepCity_Gym_Text_SylviaIntro:
-	.string "Even at the risk of life, I will win\n"
-	.string "this battle!$"
+	.string "Even if the spirits drag me off, I will\n"
+	.string "win this battle!$"
 
 MossdeepCity_Gym_Text_SylviaDefeat:
 	.string "What you do…\n"
@@ -499,7 +499,7 @@ MossdeepCity_Gym_Text_SylviaPostBattle:
 MossdeepCity_Gym_Text_NateIntro:
 	.string "Hohoho.\p"
 	.string "You need me to show you how tenacious\n"
-	.string "the PSYCHIC type can be.$"
+	.string "the GHOST type can be.$"
 
 MossdeepCity_Gym_Text_NateDefeat:
 	.string "Oh! My, my!\n"
@@ -542,20 +542,20 @@ MossdeepCity_Gym_Text_MaceyDefeat:
 
 MossdeepCity_Gym_Text_MaceyPostBattle:
 	.string "Humph! You may be strong, but you're\n"
-	.string "not suitable for the PSYCHIC type!\p"
+	.string "not suitable for the GHOST type!\p"
 	.string "The way you battle is somehow brutal!$"
 
 MossdeepCity_Gym_Text_NicholasIntro:
 	.string "Wroooar! Have a taste of my super\n"
-	.string "POKéMON hard-battling power!$"
+	.string "spooky starlit POKéMON power!$"
 
 MossdeepCity_Gym_Text_NicholasDefeat:
 	.string "Oh!\n"
 	.string "Done in!$"
 
 MossdeepCity_Gym_Text_NicholasPostBattle:
-	.string "All right! I think I'll develop a special\n"
-	.string "invincible POKéMON power next.$"
+	.string "All right! I think I'll summon an even\n"
+	.string "spookier partner next.$"
 
 MossdeepCity_Gym_Text_TateAndLizaIntro:
 	.string "VESPERA: Welcome to the twilight\n"
