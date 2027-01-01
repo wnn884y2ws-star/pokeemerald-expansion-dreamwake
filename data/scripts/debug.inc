@@ -1160,6 +1160,20 @@ Debug_EventScript_Dreamwake_RusturfReady::
 	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDA
 	return
 
+@ Dreamwake: unlock Portable PC, fill the Items pocket, and gift a Rare Candy to verify overflow to PC Storage.
+Debug_EventScript_Dreamwake_PortablePCTest::
+	lock
+	setflag FLAG_SYS_POKEMON_GET
+	callnative Debug_FillItemsPocket
+	giveitem ITEM_RARE_CANDY, 1
+	msgbox Debug_Text_Dreamwake_PortablePCTestDone, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_Dreamwake_PortablePCTestDone:
+	.string "Open START > PC to check POKéMON\n"
+	.string "Storage and Item Storage!$"
+
 Debug_EventScript_Dreamwake_GiveHM01::
 	additem ITEM_HM01
 	return

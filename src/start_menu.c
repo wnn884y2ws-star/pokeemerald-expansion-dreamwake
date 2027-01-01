@@ -5,6 +5,7 @@
 #include "battle_pyramid_bag.h"
 #include "bg.h"
 #include "debug.h"
+#include "dream_realm.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_object_lock.h"
@@ -50,6 +51,9 @@
 #include "dexnav.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
+#include "constants/maps.h"
+#include "constants/map_types.h"
+#include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -72,6 +76,7 @@ enum
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
     MENU_ACTION_FLY,
+    MENU_ACTION_PC,
 };
 
 // Save status
@@ -91,7 +96,7 @@ EWRAM_DATA static u8 sSafariBallsWindowId = 0;
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
-EWRAM_DATA static u8 sCurrentStartMenuActions[10] = {0};
+EWRAM_DATA static u8 sCurrentStartMenuActions[12] = {0};
 EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
@@ -115,6 +120,8 @@ static bool8 StartMenuBattlePyramidBagCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
 static bool8 StartMenuFlyCallback(void);
+static bool8 StartMenuPCCallback(void);
+static bool32 CanUsePortablePC(void);
 
 // Menu callbacks
 static bool8 SaveStartCallback(void);
@@ -193,6 +200,7 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
 static const u8 sText_MenuFly[] = _("FLY");
+static const u8 sText_MenuPC[] = _("PC");
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -212,6 +220,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_DEBUG]           = {sText_MenuDebug,   {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
     [MENU_ACTION_FLY]             = {sText_MenuFly,     {.u8_void = StartMenuFlyCallback}},
+    [MENU_ACTION_PC]              = {sText_MenuPC,      {.u8_void = StartMenuPCCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -341,6 +350,9 @@ static void BuildNormalStartMenu(void)
 
     AddStartMenuAction(MENU_ACTION_BAG);
 
+    if (CanUsePortablePC())
+        AddStartMenuAction(MENU_ACTION_PC);
+
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
 
@@ -361,6 +373,8 @@ static void BuildDebugStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
+    if (CanUsePortablePC())
+        AddStartMenuAction(MENU_ACTION_PC);
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
     if (IsFieldMoveUnlocked(FIELD_MOVE_FLY) && SetUpFieldMove_Fly())
@@ -389,6 +403,9 @@ static void BuildLinkModeStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
 
+    if (CanUsePortablePC())
+        AddStartMenuAction(MENU_ACTION_PC);
+
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
     {
         AddStartMenuAction(MENU_ACTION_POKENAV);
@@ -403,6 +420,9 @@ static void BuildUnionRoomStartMenu(void)
 {
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
+
+    if (CanUsePortablePC())
+        AddStartMenuAction(MENU_ACTION_PC);
 
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
     {
@@ -486,18 +506,20 @@ static void RemoveExtraStartMenuWindows(void)
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 {
     s8 index = *pIndex;
-    u8 topOffset = sNumStartMenuActions > 8 ? 1 : 9;
+    u8 fontId = sNumStartMenuActions > 9 ? FONT_SHORT : FONT_NORMAL;
+    u8 lineHeight = sNumStartMenuActions > 9 ? 14 : 16;
+    u8 topOffset = sNumStartMenuActions > 9 ? 2 : (sNumStartMenuActions > 8 ? 1 : 9);
 
     do
     {
-        if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+        if (fontId == FONT_NORMAL && sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
         {
-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + topOffset);
+            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index * lineHeight) + topOffset);
         }
         else
         {
             StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + topOffset, TEXT_SKIP_DRAW, NULL);
+            AddTextPrinterParameterized(GetStartMenuWindowId(), fontId, gStringVar4, 8, (index * lineHeight) + topOffset, TEXT_SKIP_DRAW, NULL);
         }
 
         index++;
@@ -546,9 +568,14 @@ static bool32 InitStartMenuStep(void)
             sInitStartMenuData[0]++;
         break;
     case 5:
-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, sNumStartMenuActions > 8 ? 1 : 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
+    {
+        u8 fontId = sNumStartMenuActions > 9 ? FONT_SHORT : FONT_NORMAL;
+        u8 lineHeight = sNumStartMenuActions > 9 ? 14 : 16;
+        u8 topOffset = sNumStartMenuActions > 9 ? 2 : (sNumStartMenuActions > 8 ? 1 : 9);
+        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), fontId, 0, topOffset, lineHeight, sNumStartMenuActions, sStartMenuCursorPos);
         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
         return TRUE;
+    }
     }
 
     return FALSE;
@@ -660,7 +687,8 @@ static bool8 HandleStartMenuInput(void)
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuDebugCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
-            && gMenuCallback != StartMenuBattlePyramidRetireCallback)
+            && gMenuCallback != StartMenuBattlePyramidRetireCallback
+            && gMenuCallback != StartMenuPCCallback)
         {
            FadeScreen(FADE_TO_BLACK, 0);
         }
@@ -752,6 +780,76 @@ static bool8 StartMenuFlyCallback(void)
     }
 
     return FALSE;
+}
+
+static bool32 CanUsePortablePC(void)
+{
+    u16 map;
+
+    if (!FlagGet(FLAG_SYS_POKEMON_GET))
+        return FALSE;
+
+    if (IsOverworldLinkActive()
+        || InUnionRoom()
+        || GetSafariZoneFlag()
+        || InBattlePike()
+        || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE
+        || InMultiPartnerRoom())
+        return FALSE;
+
+    if (IsInDreamRealm())
+        return FALSE;
+
+    if (gMapHeader.regionMapSectionId == MAPSEC_BATTLE_FRONTIER
+        && gMapHeader.mapType != MAP_TYPE_ROUTE
+        && gMapHeader.mapType != MAP_TYPE_TOWN
+        && gMapHeader.mapType != MAP_TYPE_CITY)
+        return FALSE;
+
+    if (gMapHeader.regionMapSectionId == MAPSEC_TRAINER_HILL
+        && gMapHeader.mapType == MAP_TYPE_INDOOR)
+        return FALSE;
+
+    map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_FALLARBOR_TOWN_BATTLE_TENT_LOBBY:
+    case MAP_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR:
+    case MAP_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM:
+    case MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY:
+    case MAP_VERDANTURF_TOWN_BATTLE_TENT_CORRIDOR:
+    case MAP_VERDANTURF_TOWN_BATTLE_TENT_BATTLE_ROOM:
+    case MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY:
+    case MAP_SLATEPORT_CITY_BATTLE_TENT_CORRIDOR:
+    case MAP_SLATEPORT_CITY_BATTLE_TENT_BATTLE_ROOM:
+    case MAP_TRADE_CENTER:
+    case MAP_RECORD_CORNER:
+    case MAP_BATTLE_COLOSSEUM_2P:
+    case MAP_BATTLE_COLOSSEUM_4P:
+    case MAP_UNION_ROOM:
+    case MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM:
+    case MAP_EVER_GRANDE_CITY_PHOEBES_ROOM:
+    case MAP_EVER_GRANDE_CITY_GLACIAS_ROOM:
+    case MAP_EVER_GRANDE_CITY_DRAKES_ROOM:
+    case MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM:
+    case MAP_EVER_GRANDE_CITY_HALL1:
+    case MAP_EVER_GRANDE_CITY_HALL2:
+    case MAP_EVER_GRANDE_CITY_HALL3:
+    case MAP_EVER_GRANDE_CITY_HALL4:
+    case MAP_EVER_GRANDE_CITY_HALL5:
+    case MAP_EVER_GRANDE_CITY_HALL_OF_FAME:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+static bool8 StartMenuPCCallback(void)
+{
+    RemoveExtraStartMenuWindows();
+    HideStartMenuWindow();
+    ScriptContext_SetupScript(EventScript_PortablePC);
+    return TRUE;
 }
 
 static bool8 StartMenuPlayerNameCallback(void)
