@@ -475,7 +475,7 @@ DreamRealm_Text_DestSaint:
 	.string "Saint's Dream (Route 120)$"
 
 DreamRealm_Text_DestFields:
-	.string "Fields of Rest (Mt. Pyre)$"
+	.string "Fields of Rest (Dusk Memorial)$"
 
 DreamRealm_Text_DestMatron:
 	.string "Matron's Daughter (Moonwell)$"

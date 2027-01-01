@@ -514,8 +514,8 @@ MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo:
 	.string "LETHE: DAWSON's people took the\n"
 	.string "DAWN EMBER before us, but we have\l"
 	.string "what we came for.\p"
-	.string "The DREAM PEARL, kept here at MT.\n"
-	.string "PYRE… It rests in my hands now.\p"
+	.string "The DREAM PEARL, kept here at DUSK\n"
+	.string "MEMORIAL… It rests in my hands now.\p"
 	.string "Shh… Now the long, gentle night can\n"
 	.string "begin.\p"
 	.string "Come, my children. We're going home.$"
@@ -594,12 +594,13 @@ MtPyre_Summit_Text_SuperAncientPokemonTaughtUs:
 	.string "taught us that…$"
 
 MtPyre_Summit_Text_WillYouHearOutMyTale:
-	.string "MT. PYRE is where we calm the spirits\n"
-	.string "of POKéMON that have passed on…\p"
-	.string "This is a high place where one can\n"
-	.string "see all of NOCTARA…\p"
-	.string "The disembodied spirits of POKéMON\n"
-	.string "must find solace here…\p"
+	.string "DUSK MEMORIAL is where we calm the\n"
+	.string "spirits of all who were lost to the Long\l"
+	.string "Sleep…\p"
+	.string "This is a high place where one can see\n"
+	.string "all of NOCTARA…\p"
+	.string "The spirits of sleepers and their\n"
+	.string "POKéMON must find solace here…\p"
 	.string "Is it coincidence that you are here…\p"
 	.string "Will you hear out my tale? A tale long\n"
 	.string "told in the NOCTARA region?$"
@@ -739,3 +740,39 @@ MtPyre_Summit_Text_MiraAfter:
 	.string "be so surprised when I walk up the\l"
 	.string "path. Thank you for waking me.$"
 
+
+MtPyre_Summit_EventScript_PearlPedestal::
+	msgbox MtPyre_Summit_Text_PearlPedestal, MSGBOX_SIGN
+	end
+
+MtPyre_Summit_Text_PearlPedestal:
+	.string "The resting place of the DREAM PEARL.\p"
+	.string "“So that those who sleep may dream in\n"
+	.string "peace.”$"
+
+MtPyre_Summit_EventScript_EmberPedestal::
+	msgbox MtPyre_Summit_Text_EmberPedestal, MSGBOX_SIGN
+	end
+
+MtPyre_Summit_Text_EmberPedestal:
+	.string "The resting place of the DAWN EMBER.\p"
+	.string "“So that those who sleep may one day\n"
+	.string "wake.”$"
+
+MtPyre_Summit_EventScript_SummitStoneWest::
+	msgbox MtPyre_Summit_Text_SummitStoneWest, MSGBOX_SIGN
+	end
+
+MtPyre_Summit_Text_SummitStoneWest:
+	.string "“Here NOCTARA remembers the victims of\n"
+	.string "the Long Sleep, and the POKéMON who\l"
+	.string "watched over them.”$"
+
+MtPyre_Summit_EventScript_SummitStoneEast::
+	msgbox MtPyre_Summit_Text_SummitStoneEast, MSGBOX_SIGN
+	end
+
+MtPyre_Summit_Text_SummitStoneEast:
+	.string "“Night and day are kept side by side\n"
+	.string "upon this peak, as they were in the\l"
+	.string "turning of the CYCLE.”$"

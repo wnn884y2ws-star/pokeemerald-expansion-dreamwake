@@ -169,8 +169,8 @@ DreamFieldsOfRest_Text_EliasPostBattle:
 DreamFieldsOfRest_Text_Memory1:
 	.string "Pressed white flowers sit tucked\n"
 	.string "beneath this drifting pillow.\p"
-	.string "Every evening, families still climb\n"
-	.string "MT. PYRE to visit the departed.\p"
+	.string "Every evening, families still climb DUSK\n"
+	.string "MEMORIAL to visit the departed.\p"
 	.string "When the Long Sleep fell, some\n"
 	.string "met their loved ones in the fog.$"
 

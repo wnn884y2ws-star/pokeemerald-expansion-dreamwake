@@ -1538,7 +1538,8 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Who might you be?\p"
 	.string "This is the CAVE OF ORIGIN.\p"
 	.string "The spirits of POKéMON, becalmed at\n"
-	.string "MT. PYRE, are said to be revived here.\p"
+	.string "DUSK MEMORIAL, are said to be revived\l"
+	.string "here.\p"
 	.string "Please leave.$"
 
 SootopolisCity_Text_LeadSuperiorTrainerToCave:
@@ -1690,7 +1691,7 @@ SootopolisCity_Text_MaxieArchieLeft:
 	.string "STEVEN: It looks like both DAWSON\n"
 	.string "and LETHE have gone away\l"
 	.string "somewhere.\p"
-	.string "Perhaps they've gone to MT. PYRE\n"
+	.string "Perhaps they've gone to DUSK MEMORIAL\n"
 	.string "to return those treasures…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar:
