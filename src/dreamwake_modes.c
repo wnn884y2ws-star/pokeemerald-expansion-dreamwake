@@ -37,7 +37,7 @@ static const struct DreamwakeLevelCapEntry sDreamwakeGymAceLevels[] =
     { FLAG_BADGE06_GET,    33 }, // Badge 6 ace 33 -> Cap 34
     { FLAG_BADGE07_GET,    42 }, // Badge 7 ace 42 -> Cap 43
     { FLAG_BADGE08_GET,    46 }, // Badge 8 ace 46 -> Cap 47
-    { FLAG_SYS_GAME_CLEAR, 60 }, // Champion ace 60 -> Cap 61
+    { FLAG_SYS_GAME_CLEAR, 59 }, // Champion ace 59 -> Cap 60
 };
 
 bool32 IsDreamwakeLevelCapActive(void)
