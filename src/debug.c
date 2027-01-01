@@ -418,6 +418,7 @@ extern const u8 Debug_EventScript_Dreamwake_SubStationZero[];
 extern const u8 Debug_EventScript_Dreamwake_NoctaraE4Rematch[];
 extern const u8 Debug_EventScript_Dreamwake_LullabySanctuary[];
 extern const u8 Debug_EventScript_Dreamwake_DawnwatchVault[];
+extern const u8 Debug_EventScript_Dreamwake_DadWakes[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -750,6 +751,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Noctara E4 & Rematch"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_NoctaraE4Rematch },
     { COMPOUND_STRING("Lullaby Sanctuary"),    DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_LullabySanctuary },
     { COMPOUND_STRING("Dawnwatch Vault"),      DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DawnwatchVault },
+    { COMPOUND_STRING("Dad wakes up"),         DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DadWakes },
     { NULL }
 };
 // Dreamwake: fails the build if Scripts… outgrows the debug menu list buffers.

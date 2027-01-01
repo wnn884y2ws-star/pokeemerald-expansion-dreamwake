@@ -496,6 +496,7 @@ SootopolisCity_EventScript_RayquazaSceneFromPokeCenter::
 	clearflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
 	fadenewbgm MUS_SOOTOPOLIS
 	delay 120
+	call_if_unset FLAG_NORMAN_AWAKENED, SootopolisCity_EventScript_MomCallsDadIsAwake
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	warpwhitefade MAP_SOOTOPOLIS_CITY, 43, 32
 	waitstate
@@ -547,10 +548,39 @@ SootopolisCity_EventScript_RayquazaSceneFromDive::
 	clearflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
 	fadenewbgm MUS_SURF
 	delay 120
+	call_if_unset FLAG_NORMAN_AWAKENED, SootopolisCity_EventScript_MomCallsDadIsAwake
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	warpwhitefade MAP_SOOTOPOLIS_CITY, 29, 53
 	waitstate
 	end
+
+@ Dreamwake: NORMAN wakes the moment CIRCADRA restores the sky.
+SootopolisCity_EventScript_MomCallsDadIsAwake::
+	pokenavcall SootopolisCity_Text_MomCallsDadIsAwake
+	waitmessage
+	delay 30
+	closemessage
+	delay 30
+	setflag FLAG_NORMAN_AWAKENED
+	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	return
+
+SootopolisCity_Text_MomCallsDadIsAwake:
+	.string "… … … … … …\p"
+	.string "… … … … … Beep!\p"
+	.string "MOM: {PLAYER}! Oh, thank\n"
+	.string "goodness you picked up!\p"
+	.string "The moment the twilight cleared\n"
+	.string "over DAWNBREAK, your DAD opened\l"
+	.string "his eyes!\p"
+	.string "He's awake… he's really awake!\p"
+	.string "He's still catching his breath, but\n"
+	.string "the first thing he asked was where\l"
+	.string "you were.\p"
+	.string "Please come home to visit when you\n"
+	.string "can!\p"
+	.string "… … … … … …\p"
+	.string "… … … … … Click!$"
 
 SootopolisCity_EventScript_SetRoughWater::
 	setmetatile 27, 43, METATILE_Sootopolis_RoughWater, FALSE

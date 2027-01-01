@@ -2377,3 +2377,30 @@ Debug_EventScript_Dreamwake_DawnwatchVault::
 	waitstate
 	release
 	end
+
+@ Dreamwake: warp into your DAWNBREAK home just after NORMAN wakes, to test the
+@ reunion. Only use on a throwaway save.
+Debug_EventScript_Dreamwake_DadWakes::
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 2
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setflag FLAG_NORMAN_AWAKENED
+	clearflag FLAG_VISITED_AWAKENED_NORMAN
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, Debug_EventScript_Dreamwake_DadWakesFemale
+	warp MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 8
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_DadWakesFemale::
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 8
+	waitstate
+	release
+	end

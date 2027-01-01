@@ -1,8 +1,25 @@
 #include "global.h"
+#include "event_data.h"
 #include "test/battle.h"
 
 // Checks for Pokémon Dreamwake's story items (Dream Pearl, Dawn Ember, Waking Bell),
 // Circadra's Day and Night forms, and the Bandwisp line.
+
+TEST("NORMAN's awakening flags are distinct saved flags")
+{
+    EXPECT_EQ(FLAG_NORMAN_AWAKENED, 0x1E3);
+    EXPECT_EQ(FLAG_VISITED_AWAKENED_NORMAN, 0x291);
+    EXPECT_NE(FLAG_NORMAN_AWAKENED, FLAG_VISITED_AWAKENED_NORMAN);
+
+    FlagClear(FLAG_NORMAN_AWAKENED);
+    FlagClear(FLAG_VISITED_AWAKENED_NORMAN);
+    FlagSet(FLAG_NORMAN_AWAKENED);
+    EXPECT(!FlagGet(FLAG_VISITED_AWAKENED_NORMAN));
+    FlagClear(FLAG_NORMAN_AWAKENED);
+    FlagSet(FLAG_VISITED_AWAKENED_NORMAN);
+    EXPECT(!FlagGet(FLAG_NORMAN_AWAKENED));
+    FlagClear(FLAG_VISITED_AWAKENED_NORMAN);
+}
 
 TEST("Dreamwake story items are set up as designed")
 {

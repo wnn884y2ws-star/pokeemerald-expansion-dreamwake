@@ -529,7 +529,7 @@
 #define FLAG_NOCTARA_DOUBLES_EXPLAINED       0x1E0 // Dreamwake: Gym 1 has explained that Double Battles are the Noctara standard
 #define FLAG_RECEIVED_BLANKIT_EGG            0x1E1 // Dreamwake: Dewford Shrine Caretaker gifted the Blankit Egg
 #define FLAG_RECEIVED_MOM_SAIL_CALL                      0x1E2 // Dreamwake: MOM's one-time call on Mr. Briney's boat
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_NORMAN_AWAKENED                 0x1E3 // Dreamwake: NORMAN woke from the Long Sleep (MOM's call after CIRCADRA)
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -709,7 +709,7 @@
 #define FLAG_DREAM_GAUNTLET_GYM7_CLEARED 0x28E // Dreamwake v2: Badge 7 Dream Gym Gauntlet cleared
 #define FLAG_DREAM_GAUNTLET_GYM8_CLEARED 0x28F // Dreamwake v2: Badge 8 Dream Gym Gauntlet cleared
 #define FLAG_CLASSIC_E4_GAUNTLET_CLEARED 0x290 // Dreamwake v2: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
+#define FLAG_VISITED_AWAKENED_NORMAN         0x291 // Dreamwake: homecoming reunion done and NORMAN's LUCKY EGG received
 #define FLAG_UNUSED_0x292  0x292 // Unused Flag
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag
 #define FLAG_UNUSED_0x294  0x294 // Unused Flag

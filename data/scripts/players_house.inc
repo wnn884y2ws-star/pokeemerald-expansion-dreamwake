@@ -430,10 +430,12 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	delay 20
 	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadApproachPlayerMale
 	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
-	msgbox PlayersHouse_1F_Text_TicketFromBrineyCameForYou, MSGBOX_DEFAULT
+	call_if_unset FLAG_VISITED_AWAKENED_NORMAN, PlayersHouse_1F_EventScript_DadTicketFirstMeeting
+	call_if_set FLAG_VISITED_AWAKENED_NORMAN, PlayersHouse_1F_EventScript_DadTicketAlreadyMet
 	setflag FLAG_ENABLE_NORMAN_MATCH_CALL
 	giveitem ITEM_SS_TICKET
 	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycove, MSGBOX_DEFAULT
+	call_if_unset FLAG_VISITED_AWAKENED_NORMAN, PlayersHouse_1F_EventScript_DadLuckyEggWithTicket
 	closemessage
 	delay 20
 	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_MomApproachDadMale
@@ -672,3 +674,262 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale:
 EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
+
+@ Dreamwake: NORMAN wakes from the Long Sleep once CIRCADRA restores the sky.
+@ Both houses share FLAG_HIDE_PLAYERS_HOUSE_DAD, so each one fixes it up on
+@ entry. VAR_0x8004 = the gender whose house this is.
+PlayersHouse_1F_EventScript_SyncNorman::
+	@ Saves that passed CIRCADRA before MOM's call existed wake him here.
+	call_if_set FLAG_SYS_GAME_CLEAR, PlayersHouse_1F_EventScript_SetNormanAwake
+	call_if_ge VAR_SKY_PILLAR_STATE, 2, PlayersHouse_1F_EventScript_SetNormanAwake
+	goto_if_unset FLAG_NORMAN_AWAKENED, Common_EventScript_NopReturn
+	checkplayergender
+	goto_if_ne VAR_RESULT, VAR_0x8004, PlayersHouse_1F_EventScript_HideNormanNextDoor
+	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	goto_if_set FLAG_VISITED_AWAKENED_NORMAN, Common_EventScript_NopReturn
+	@ The S.S. TICKET scene goes first; NORMAN gives the LUCKY EGG during it.
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, Common_EventScript_NopReturn
+	setvar VAR_TEMP_2, 1
+	return
+
+PlayersHouse_1F_EventScript_SetNormanAwake::
+	setflag FLAG_NORMAN_AWAKENED
+	return
+
+PlayersHouse_1F_EventScript_HideNormanNextDoor::
+	setflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	return
+
+PlayersHouse_1F_EventScript_NormanHomecoming::
+	lockall
+	setvar VAR_TEMP_2, 2
+	@ Step in from the front door (y = 8) or down from the stairs (y = 2).
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 8, PlayersHouse_1F_EventScript_PlayerStepInFromDoor
+	call_if_eq VAR_0x8005, 2, PlayersHouse_1F_EventScript_PlayerStepInFromStairs
+	playse SE_PIN
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_Delay48
+	waitmovement 0
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox PlayersHouse_1F_Text_LookWhosUp, MSGBOX_DEFAULT
+	closemessage
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PlayersHouse_1F_EventScript_NormanWalkOverMale
+	call_if_eq VAR_RESULT, FEMALE, PlayersHouse_1F_EventScript_NormanWalkOverFemale
+	applymovement LOCALID_PLAYERS_HOUSE_1F_DAD, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 30
+	call PlayersHouse_1F_EventScript_DadHomecoming
+	msgbox PlayersHouse_1F_Text_UnderOneRoof, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+PlayersHouse_1F_EventScript_PlayerStepInFromDoor::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_StepInFromDoor
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_PlayerStepInFromStairs::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_StepInFromStairs
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_NormanWalkOverMale::
+	@ Only if the player ended up on the spot NORMAN walks toward.
+	goto_if_ne VAR_0x8004, 8, Common_EventScript_NopReturn
+	applymovement LOCALID_PLAYERS_HOUSE_1F_DAD, PlayersHouse_1F_Movement_DadApproachPlayerMale
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_NormanWalkOverFemale::
+	goto_if_ne VAR_0x8004, 2, Common_EventScript_NopReturn
+	applymovement LOCALID_PLAYERS_HOUSE_1F_DAD, PlayersHouse_1F_Movement_DadApproachPlayerFemale
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+PlayersHouse_1F_Movement_StepInFromDoor:
+	walk_up
+	walk_up
+	step_end
+
+PlayersHouse_1F_Movement_StepInFromStairs:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+@ Shared by the homecoming scene and talking to NORMAN. If the LUCKY EGG does
+@ not fit (BAG and PC both full), the flag stays unset so he offers it again.
+PlayersHouse_1F_EventScript_DadHomecoming::
+	msgbox PlayersHouse_1F_Text_DadHomecoming, MSGBOX_DEFAULT
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_1F_EventScript_DadNoRoomForEgg
+	setflag FLAG_VISITED_AWAKENED_NORMAN
+	msgbox PlayersHouse_1F_Text_DadAboutLuckyEgg, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playfanfare MUS_REGISTER_MATCH_CALL
+	msgbox PlayersHouse_1F_Text_RegisteredDad, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	delay 30
+	setflag FLAG_ENABLE_NORMAN_MATCH_CALL
+	goto_if_set FLAG_SYS_GAME_CLEAR, PlayersHouse_1F_EventScript_DadSendOffChampion
+	goto_if_set FLAG_BADGE08_GET, PlayersHouse_1F_EventScript_DadSendOffLeague
+	msgbox PlayersHouse_1F_Text_DadSendOffCaldera, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_EventScript_DadSendOffLeague::
+	msgbox PlayersHouse_1F_Text_DadSendOffLeague, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_EventScript_DadSendOffChampion::
+	msgbox PlayersHouse_1F_Text_DadSendOffChampion, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_EventScript_DadNoRoomForEgg::
+	msgbox PlayersHouse_1F_Text_DadNoRoomForEgg, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_EventScript_Dad::
+	lock
+	faceplayer
+	goto_if_unset FLAG_VISITED_AWAKENED_NORMAN, PlayersHouse_1F_EventScript_DadStillHasEgg
+	goto_if_set FLAG_SYS_GAME_CLEAR, PlayersHouse_1F_EventScript_DadTalkChampion
+	goto_if_set FLAG_BADGE08_GET, PlayersHouse_1F_EventScript_DadTalkLeague
+	msgbox PlayersHouse_1F_Text_DadTalkCaldera, MSGBOX_DEFAULT
+	release
+	end
+
+PlayersHouse_1F_EventScript_DadStillHasEgg::
+	call PlayersHouse_1F_EventScript_DadHomecoming
+	release
+	end
+
+PlayersHouse_1F_EventScript_DadTalkLeague::
+	msgbox PlayersHouse_1F_Text_DadTalkLeague, MSGBOX_DEFAULT
+	release
+	end
+
+PlayersHouse_1F_EventScript_DadTalkChampion::
+	msgbox PlayersHouse_1F_Text_DadTalkChampion, MSGBOX_DEFAULT
+	release
+	end
+
+PlayersHouse_1F_EventScript_DadTicketFirstMeeting::
+	msgbox PlayersHouse_1F_Text_TicketFromBrineyCameForYou, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_EventScript_DadTicketAlreadyMet::
+	msgbox PlayersHouse_1F_Text_TicketForTheChampion, MSGBOX_DEFAULT
+	return
+
+@ The player skipped visiting until after the Hall of Fame.
+PlayersHouse_1F_EventScript_DadLuckyEggWithTicket::
+	msgbox PlayersHouse_1F_Text_DadEggWithTicket, MSGBOX_DEFAULT
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_1F_EventScript_DadNoRoomForEgg
+	setflag FLAG_VISITED_AWAKENED_NORMAN
+	msgbox PlayersHouse_1F_Text_DadAboutLuckyEgg, MSGBOX_DEFAULT
+	return
+
+PlayersHouse_1F_Text_LookWhosUp:
+	.string "MOM: {PLAYER}! You're home!\p"
+	.string "Look who's up on his own two feet!$"
+
+PlayersHouse_1F_Text_DadHomecoming:
+	.string "DAD: {PLAYER}…\p"
+	.string "There you are. Let me look at you.\p"
+	.string "I've wanted to see you with my own\n"
+	.string "eyes ever since I woke up.\p"
+	.string "In the deepest part of that sleep, I\n"
+	.string "dreamed I was back in a GYM, facing\l"
+	.string "a young TRAINER with your eyes…\p"
+	.string "I knew right then you were out there\n"
+	.string "fighting for NOCTARA.\p"
+	.string "Look how strong you've grown.\n"
+	.string "I'm so proud of you.\p"
+	.string "Here. I want you to have this.$"
+
+PlayersHouse_1F_Text_DadAboutLuckyEgg:
+	.string "DAD: A POKéMON holding that LUCKY\n"
+	.string "EGG earns extra EXP. Points.\p"
+	.string "And let me give you my number, so\n"
+	.string "you're never far from home.$"
+
+PlayersHouse_1F_Text_RegisteredDad:
+	.string "Registered DAD\n"
+	.string "in the POKéNAV.$"
+
+PlayersHouse_1F_Text_DadSendOffCaldera:
+	.string "DAD: CALDERA GYM comes next, and\n"
+	.string "after that, the summit of MOUNT\l"
+	.string "GNOMON.\p"
+	.string "Go on. You have my blessing.$"
+
+PlayersHouse_1F_Text_DadSendOffLeague:
+	.string "DAD: MOUNT GNOMON and the NOCTARA\n"
+	.string "LEAGUE are waiting for you.\p"
+	.string "Go on. You have my blessing.$"
+
+PlayersHouse_1F_Text_DadSendOffChampion:
+	.string "DAD: The CHAMPION of NOCTARA…\n"
+	.string "I slept, and you grew into that.\p"
+	.string "Wherever you go next, you have my\n"
+	.string "blessing.$"
+
+PlayersHouse_1F_Text_DadNoRoomForEgg:
+	.string "DAD: No room for it right now?\p"
+	.string "Make some space, then come talk to\n"
+	.string "me. I'll hold on to it for you.$"
+
+PlayersHouse_1F_Text_UnderOneRoof:
+	.string "MOM: The three of us, under one roof\n"
+	.string "and wide awake…\p"
+	.string "I've waited so long for this.$"
+
+PlayersHouse_1F_Text_DadTalkCaldera:
+	.string "DAD: Don't worry about me. My legs\n"
+	.string "get steadier every day.\p"
+	.string "Win that eighth BADGE at CALDERA GYM,\n"
+	.string "then take on MOUNT GNOMON.\p"
+	.string "Trust your POKéMON, and they'll\n"
+	.string "carry you to the top.$"
+
+PlayersHouse_1F_Text_DadTalkLeague:
+	.string "DAD: All eight BADGES!\p"
+	.string "The climb up MOUNT GNOMON is hard,\n"
+	.string "and the NOCTARA LEAGUE is harder.\p"
+	.string "But I've seen what you can do.\n"
+	.string "I'll be right here cheering.$"
+
+PlayersHouse_1F_Text_DadTalkChampion:
+	.string "DAD: My child, CHAMPION of NOCTARA!\n"
+	.string "I'm still getting used to saying it.\p"
+	.string "You know, I'm even feeling strong\n"
+	.string "enough to spar again.\p"
+	.string "Come find me at STILLBROOK GYM.\n"
+	.string "Or maybe at the TWILIGHT TOWER!$"
+
+PlayersHouse_1F_Text_TicketForTheChampion:
+	.string "DAD: {PLAYER}!\n"
+	.string "Our CHAMPION is home!\p"
+	.string "Oh, yes, I have something for you.\n"
+	.string "This came from someone named MR.\l"
+	.string "BRINEY.$"
+
+PlayersHouse_1F_Text_DadEggWithTicket:
+	.string "DAD: And this one is from me.\p"
+	.string "In the deepest part of my sleep, I\n"
+	.string "dreamed I was back in a GYM, facing\l"
+	.string "a young TRAINER with your eyes…\p"
+	.string "I knew right then you were out there\n"
+	.string "fighting for NOCTARA.\p"
+	.string "I'm so proud of you.$"

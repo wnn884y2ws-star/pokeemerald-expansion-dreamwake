@@ -30,11 +30,13 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x1E0`: `FLAG_NOCTARA_DOUBLES_EXPLAINED` (Gym 1 explained the Doubles rule).
 - `0x1E1`: `FLAG_RECEIVED_BLANKIT_EGG` (Dewford Shrine Caretaker 5-stage Blankit Egg gift).
 - `0x1E2`: `FLAG_RECEIVED_MOM_SAIL_CALL` (one-time PokeNav call on the first sail).
-- `0x1E3`: free (`0x1E4`-`0x1F3` are Mystery Gift flags, **not** free).
+- `0x1E3`: `FLAG_NORMAN_AWAKENED` (MOM's call after CIRCADRA; NORMAN is home).
+- `0x1E4`-`0x1F3` are Mystery Gift flags, **not** free.
 - `0x288`-`0x28F`: `FLAG_DREAM_GAUNTLET_GYM1_CLEARED` through `FLAG_DREAM_GAUNTLET_GYM8_CLEARED` (Badge 1-8 Dream Gym Gauntlet clear flags).
 - `0x290`: `FLAG_CLASSIC_E4_GAUNTLET_CLEARED` (Ever Grande League lobby Classic E4 Dream Gauntlet gate).
+- `0x291`: `FLAG_VISITED_AWAKENED_NORMAN` (homecoming reunion done, NORMAN's Lucky Egg received).
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
-- **Next free normal flags: `0x1E3`, then `0x291` onward** (`FLAG_UNUSED_0x291`, ...). Rename the
+- **Next free normal flags: `0x292` onward** (`FLAG_UNUSED_0x292`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`).
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
