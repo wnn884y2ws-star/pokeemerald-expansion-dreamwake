@@ -24,7 +24,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
 - `0x4E`-`0x4F`: Dreamwake difficulty toggles (`FLAG_LEVEL_CAP_ON`, `FLAG_BOSS_ITEM_LIMIT_ON`).
 - `0x68`: Dreamwake Nuzlocke Mode (`FLAG_NUZLOCKE_MODE`).
-- **Next free normal flags: `0xE9` onward** (`FLAG_UNUSED_0x0E9`, `FLAG_UNUSED_0x1AA`, ...). Rename the
+- `0xE9`: `FLAG_NOCTARA_DOUBLES_EXPLAINED` (Gym 1 explained the Doubles rule).
+- **Next free normal flags: `0x1AA` onward** (`FLAG_UNUSED_0x1AA`, `FLAG_UNUSED_0x1AB`, ...; `0xEA` is already used). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events

@@ -1,5 +1,29 @@
 RustboroCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_Gym_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_Gym_OnFrame
 	.byte 0
+
+@ Dreamwake: explain Noctara's Doubles rule on the first visit, even if the player walks past the guide.
+RustboroCity_Gym_OnTransition:
+	call_if_set FLAG_NOCTARA_DOUBLES_EXPLAINED, RustboroCity_Gym_EventScript_SkipDoublesRule
+	call_if_set FLAG_BADGE01_GET, RustboroCity_Gym_EventScript_SkipDoublesRule
+	end
+
+RustboroCity_Gym_EventScript_SkipDoublesRule:
+	setvar VAR_TEMP_1, 1
+	return
+
+RustboroCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, RustboroCity_Gym_EventScript_ExplainDoublesRule
+	.2byte 0
+
+RustboroCity_Gym_EventScript_ExplainDoublesRule:
+	lockall
+	setvar VAR_TEMP_1, 1
+	msgbox RustboroCity_Gym_Text_DoublesRule, MSGBOX_DEFAULT
+	setflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	releaseall
+	end
 
 RustboroCity_Gym_EventScript_Roxanne::
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
@@ -58,6 +82,8 @@ RustboroCity_Gym_EventScript_GymGuide::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, RustboroCity_Gym_EventScript_GymGuidePostVictory
 	msgbox RustboroCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	msgbox RustboroCity_Gym_Text_DoublesRule, MSGBOX_DEFAULT
+	setflag FLAG_NOCTARA_DOUBLES_EXPLAINED
 	release
 	end
 
@@ -124,6 +150,17 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "Come see me afterwards, if you beat\n"
 	.string "the GYM LEADER.\p"
 	.string "Well, go for it!$"
+
+RustboroCity_Gym_Text_DoublesRule:
+	.string "GYM GUIDE: Hold on, challenger!\p"
+	.string "The TRAINERS you've met so far were\n"
+	.string "taking it easy on a newcomer.\p"
+	.string "From here on, DOUBLE BATTLES are the\n"
+	.string "standard all across NOCTARA!\p"
+	.string "That goes for the STONE BADGE's DREAM\n"
+	.string "GYM GAUNTLET, too.\p"
+	.string "Carry at least two healthy POKéMON,\n"
+	.string "and pick a pair that work together!$"
 
 RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "Whoa! What a breathtaking victory!\n"
