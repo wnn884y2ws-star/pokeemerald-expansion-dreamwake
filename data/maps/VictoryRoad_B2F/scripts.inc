@@ -58,13 +58,13 @@ VictoryRoad_B2F_Text_OwenPostBattle:
 	.string "kid is from STILLBROOK CITY.$"
 
 VictoryRoad_B2F_Text_CarolineIntro:
-	.string "You must be getting a little tired.$"
+	.string "The height must be making you tired.$"
 
 VictoryRoad_B2F_Text_CarolineDefeat:
 	.string "No signs of tiring at all!$"
 
 VictoryRoad_B2F_Text_CarolinePostBattle:
-	.string "VICTORY ROAD and the POKéMON LEAGUE\n"
+	.string "MOUNT GNOMON and the POKéMON LEAGUE\n"
 	.string "are long and grueling challenges.\l"
 	.string "Beware of fatigue!$"
 
@@ -95,9 +95,9 @@ VictoryRoad_B2F_Text_FelixPostBattle:
 	.string "It's all I can do to feign calm.$"
 
 VictoryRoad_B2F_Text_DianneIntro:
-	.string "The elite among the elite gather in\n"
-	.string "this cave.\p"
-	.string "How are you finding it?$"
+	.string "The elite among the elite gather on\n"
+	.string "this high ridge.\p"
+	.string "How are you finding the air up here?$"
 
 VictoryRoad_B2F_Text_DianneDefeat:
 	.string "Not rattled in the least bit!$"
@@ -106,3 +106,11 @@ VictoryRoad_B2F_Text_DiannePostBattle:
 	.string "You do have guts! I like that!\n"
 	.string "Keep it going!$"
 
+VictoryRoad_B2F_EventScript_UpperRidgeMarker::
+	msgbox VictoryRoad_B2F_Text_UpperRidgeMarker, MSGBOX_SIGN
+	end
+
+VictoryRoad_B2F_Text_UpperRidgeMarker:
+	.string "MOUNT GNOMON ASCENT - UPPER RIDGE\p"
+	.string "“Hour before Dawn. Meltwater falls\n"
+	.string "from the summit. Follow it upward.”$"

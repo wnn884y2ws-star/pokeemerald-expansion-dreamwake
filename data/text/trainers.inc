@@ -4205,7 +4205,7 @@ Route128_Text_KatelynRematchDefeat:
 
 Route128_Text_KatelynPostRematch:
 	.string "You should give serious thought to\n"
-	.string "challenges on VICTORY ROAD.$"
+	.string "challenges on MOUNT GNOMON.$"
 
 Route128_Text_AlexaIntro:
 	.string "We've been working so hard to mount\n"
