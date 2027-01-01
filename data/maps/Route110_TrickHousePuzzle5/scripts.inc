@@ -948,7 +948,7 @@ Route110_TrickHousePuzzle5_Text_Mechadoll2Intro:
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz1:
 	.string "MECHADOLL 2 QUIZ.\p"
 	.string "Which of these POKéMON did WALLY\n"
-	.string "borrow from your father?$"
+	.string "borrow from SERAPHINA?$"
 
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz2:
 	.string "MECHADOLL 2 QUIZ.\p"
@@ -1018,5 +1018,5 @@ Route110_TrickHousePuzzle5_Text_Mechadoll5Quiz2:
 
 Route110_TrickHousePuzzle5_Text_Mechadoll5Quiz3:
 	.string "MECHADOLL 5 QUIZ.\p"
-	.string "On the CYCLING ROAD, how many\n"
+	.string "On the HIGH-VOLTAGE SKYWAY, how many\n"
 	.string "TRIATHLETES were there?$"

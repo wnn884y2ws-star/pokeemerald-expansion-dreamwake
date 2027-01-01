@@ -323,70 +323,70 @@ const u8 gText_MatchCallPkmnTrainer_Wally_Pokemon[] = _("The 1st POKéMON I caug
 const u8 gText_MatchCallPkmnTrainer_Wally_Intro1[] = _("POKéMON and I have grown");
 const u8 gText_MatchCallPkmnTrainer_Wally_Intro2[] = _("stronger together.");
 
-const u8 gText_MatchCallRockinWhiz_Roxanne_Strategy[] = _("ROCK-type power attack.");
-const u8 gText_MatchCallRockinWhiz_Roxanne_Pokemon[] = _("I prefer rock-hard POKéMON.");
-const u8 gText_MatchCallRockinWhiz_Roxanne_Intro1[] = _("A LEADER of a big GYM bears");
-const u8 gText_MatchCallRockinWhiz_Roxanne_Intro2[] = _("a lot of responsibility.");
+const u8 gText_MatchCallRockinWhiz_Roxanne_Strategy[] = _("BUG-type silk weaving.");
+const u8 gText_MatchCallRockinWhiz_Roxanne_Pokemon[] = _("Lantern-lit BUG POKéMON.");
+const u8 gText_MatchCallRockinWhiz_Roxanne_Intro1[] = _("Two partners are like two");
+const u8 gText_MatchCallRockinWhiz_Roxanne_Intro2[] = _("threads in one pattern.");
 
-const u8 gText_MatchCallTheBigHit_Brawly_Strategy[] = _("Direct physical action!");
-const u8 gText_MatchCallTheBigHit_Brawly_Pokemon[] = _("FIGHTING POKéMON rule!");
-const u8 gText_MatchCallTheBigHit_Brawly_Intro1[] = _("The world awaits me as the");
-const u8 gText_MatchCallTheBigHit_Brawly_Intro2[] = _("next big wave!");
+const u8 gText_MatchCallTheBigHit_Brawly_Strategy[] = _("Strike from the shadows.");
+const u8 gText_MatchCallTheBigHit_Brawly_Pokemon[] = _("DARK POKéMON of the reef.");
+const u8 gText_MatchCallTheBigHit_Brawly_Intro1[] = _("I read the shadows where");
+const u8 gText_MatchCallTheBigHit_Brawly_Intro2[] = _("others see only night.");
 
-const u8 gText_MatchCallSwellShock_Wattson_Strategy[] = _("I choose to electrify.");
-const u8 gText_MatchCallSwellShock_Wattson_Pokemon[] = _("Get shocked by electricity!");
-const u8 gText_MatchCallSwellShock_Wattson_Intro1[] = _("One must never throw a");
-const u8 gText_MatchCallSwellShock_Wattson_Intro2[] = _("match. Even I must not.");
+const u8 gText_MatchCallSwellShock_Wattson_Strategy[] = _("Interlocking STEEL guard.");
+const u8 gText_MatchCallSwellShock_Wattson_Pokemon[] = _("Tempered like clockwork.");
+const u8 gText_MatchCallSwellShock_Wattson_Intro1[] = _("Every gear in the grid");
+const u8 gText_MatchCallSwellShock_Wattson_Intro2[] = _("turns on precision.");
 
-const u8 gText_MatchCallPassionBurn_Flannery_Strategy[] = _("Battle aggressively.");
-const u8 gText_MatchCallPassionBurn_Flannery_Pokemon[] = _("Burn with passion!");
-const u8 gText_MatchCallPassionBurn_Flannery_Intro1[] = _("Completely wash away daily");
-const u8 gText_MatchCallPassionBurn_Flannery_Intro2[] = _("fatigue in hot springs!");
+const u8 gText_MatchCallPassionBurn_Flannery_Strategy[] = _("Shake the GROUND below.");
+const u8 gText_MatchCallPassionBurn_Flannery_Pokemon[] = _("Canyon sand and stone.");
+const u8 gText_MatchCallPassionBurn_Flannery_Intro1[] = _("I guard the hot springs");
+const u8 gText_MatchCallPassionBurn_Flannery_Intro2[] = _("of EMBERSPRING.");
 
 const u8 gText_MatchCallReliableOne_Dad_Strategy[] = _("I flexibly adapt my style.");
 const u8 gText_MatchCallReliableOne_Dad_Pokemon[] = _("Grown in a balanced manner.");
-const u8 gText_MatchCallReliableOne_Dad_Intro1[] = _("I walk the 30 minutes from");
-const u8 gText_MatchCallReliableOne_Dad_Intro2[] = _("home to here every day.");
+const u8 gText_MatchCallReliableOne_Dad_Intro1[] = _("Awake at last, and savoring");
+const u8 gText_MatchCallReliableOne_Dad_Intro2[] = _("every morning at home.");
 
-const u8 gText_MatchCallSkyTamer_Winona_Strategy[] = _("I take advantage of speed.");
-const u8 gText_MatchCallSkyTamer_Winona_Pokemon[] = _("Graceful sky dancers.");
-const u8 gText_MatchCallSkyTamer_Winona_Intro1[] = _("The ultimate would be to");
-const u8 gText_MatchCallSkyTamer_Winona_Intro2[] = _("live as one with nature.");
+const u8 gText_MatchCallSkyTamer_Winona_Strategy[] = _("TAILWIND and GRASS blooms.");
+const u8 gText_MatchCallSkyTamer_Winona_Pokemon[] = _("Healing canopy flora.");
+const u8 gText_MatchCallSkyTamer_Winona_Intro1[] = _("A good herb and a good nap");
+const u8 gText_MatchCallSkyTamer_Winona_Intro2[] = _("can mend almost anything.");
 
-const u8 gText_MatchCallMysticDuo_TateAndLiza_Strategy[] = _("We battle in cooperation.");
-const u8 gText_MatchCallMysticDuo_TateAndLiza_Pokemon[] = _("Always friendly POKéMON.");
-const u8 gText_MatchCallMysticDuo_TateAndLiza_Intro1[] = _("Papa has trouble telling");
-const u8 gText_MatchCallMysticDuo_TateAndLiza_Intro2[] = _("the two of us apart!");
+const u8 gText_MatchCallMysticDuo_TateAndLiza_Strategy[] = _("TRICK ROOM twists time.");
+const u8 gText_MatchCallMysticDuo_TateAndLiza_Pokemon[] = _("GHOSTS of the twilight.");
+const u8 gText_MatchCallMysticDuo_TateAndLiza_Intro1[] = _("The night sky tells me who");
+const u8 gText_MatchCallMysticDuo_TateAndLiza_Intro2[] = _("will climb the GYM stairs.");
 
-const u8 gText_MatchCallDandyCharm_Juan_Strategy[] = _("I use splendid waterpower.");
-const u8 gText_MatchCallDandyCharm_Juan_Pokemon[] = _("POKéMON of elegance!");
-const u8 gText_MatchCallDandyCharm_Juan_Intro1[] = _("The adulation of beautiful");
-const u8 gText_MatchCallDandyCharm_Juan_Intro2[] = _("ladies fills me with energy!");
+const u8 gText_MatchCallDandyCharm_Juan_Strategy[] = _("DRAGONS ride the TAILWIND.");
+const u8 gText_MatchCallDandyCharm_Juan_Pokemon[] = _("Ancient DRAGON guardians.");
+const u8 gText_MatchCallDandyCharm_Juan_Intro1[] = _("I keep watch over what");
+const u8 gText_MatchCallDandyCharm_Juan_Intro2[] = _("CIRCADRA left behind.");
 
-const u8 gText_MatchCallEliteFour_Sidney_Strategy[] = _("Offense over defense!");
-const u8 gText_MatchCallEliteFour_Sidney_Pokemon[] = _("The DARK side's beauties.");
-const u8 gText_MatchCallEliteFour_Sidney_Intro1[] = _("They said I was a punk, but");
-const u8 gText_MatchCallEliteFour_Sidney_Intro2[] = _("I'm one of the ELITE FOUR!");
+const u8 gText_MatchCallEliteFour_Sidney_Strategy[] = _("POISON controls the pace.");
+const u8 gText_MatchCallEliteFour_Sidney_Pokemon[] = _("Toxic, and proud of it!");
+const u8 gText_MatchCallEliteFour_Sidney_Intro1[] = _("Every breath of a battle");
+const u8 gText_MatchCallEliteFour_Sidney_Intro2[] = _("belongs to me!");
 
-const u8 gText_MatchCallEliteFour_Phoebe_Strategy[] = _("Confuse and confound.");
-const u8 gText_MatchCallEliteFour_Phoebe_Pokemon[] = _("There's nothing definite.");
-const u8 gText_MatchCallEliteFour_Phoebe_Intro1[] = _("I wonder how my grandma at");
-const u8 gText_MatchCallEliteFour_Phoebe_Intro2[] = _("DUSK MEMORIAL?");
+const u8 gText_MatchCallEliteFour_Phoebe_Strategy[] = _("ICE and snow as one.");
+const u8 gText_MatchCallEliteFour_Phoebe_Pokemon[] = _("Raised in endless frost.");
+const u8 gText_MatchCallEliteFour_Phoebe_Intro1[] = _("The ridges never thawed in");
+const u8 gText_MatchCallEliteFour_Phoebe_Intro2[] = _("the LONG SLEEP. We endured.");
 
-const u8 gText_MatchCallEliteFour_Glacia_Strategy[] = _("I use items for help.");
-const u8 gText_MatchCallEliteFour_Glacia_Pokemon[] = _("Flaming passion in icy cold!");
-const u8 gText_MatchCallEliteFour_Glacia_Intro1[] = _("The ICE type can be better");
-const u8 gText_MatchCallEliteFour_Glacia_Intro2[] = _("trained in this hot land.");
+const u8 gText_MatchCallEliteFour_Glacia_Strategy[] = _("PSYCHIC tempo control.");
+const u8 gText_MatchCallEliteFour_Glacia_Pokemon[] = _("Lucid, dreaming minds.");
+const u8 gText_MatchCallEliteFour_Glacia_Intro1[] = _("A turn is only as fixed");
+const u8 gText_MatchCallEliteFour_Glacia_Intro2[] = _("as you believe it to be.");
 
-const u8 gText_MatchCallEliteFour_Drake_Strategy[] = _("Harness strong abilities.");
-const u8 gText_MatchCallEliteFour_Drake_Pokemon[] = _("The raw power of DRAGONS!");
-const u8 gText_MatchCallEliteFour_Drake_Intro1[] = _("I dedicate myself to the");
-const u8 gText_MatchCallEliteFour_Drake_Intro2[] = _("POKéMON that saved me.");
+const u8 gText_MatchCallEliteFour_Drake_Strategy[] = _("FIGHTING at full tilt!");
+const u8 gText_MatchCallEliteFour_Drake_Pokemon[] = _("Fists like a wake-up bell!");
+const u8 gText_MatchCallEliteFour_Drake_Intro1[] = _("No tricks and no stalling.");
+const u8 gText_MatchCallEliteFour_Drake_Intro2[] = _("Just hit and hit hard!");
 
-const u8 gText_MatchCallChampion_Wallace_Strategy[] = _("Dignity and respect.");
-const u8 gText_MatchCallChampion_Wallace_Pokemon[] = _("I prefer POKéMON of grace.");
-const u8 gText_MatchCallChampion_Wallace_Intro1[] = _("I represent beauty as");
-const u8 gText_MatchCallChampion_Wallace_Intro2[] = _("well as intelligence.");
+const u8 gText_MatchCallChampion_Wallace_Strategy[] = _("Equinox: Dawn and Dusk.");
+const u8 gText_MatchCallChampion_Wallace_Pokemon[] = _("Partners of every hour.");
+const u8 gText_MatchCallChampion_Wallace_Intro1[] = _("I guard the balance of the");
+const u8 gText_MatchCallChampion_Wallace_Intro2[] = _("restored day and night.");
 
 const u8 *const gMatchCallFlavorTexts[REMATCH_TABLE_ENTRIES][CHECK_PAGE_ENTRY_COUNT] =
 {

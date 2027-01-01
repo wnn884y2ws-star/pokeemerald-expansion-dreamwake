@@ -137,8 +137,13 @@ Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
 	call Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake
 	goto_if_set FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
+	call_if_set FLAG_RECEIVED_MEGA_RING, Route119_WeatherInstitute_2F_EventScript_SorrelMegaRing
 	release
 	end
+
+Route119_WeatherInstitute_2F_EventScript_SorrelMegaRing::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelMegaRing, MSGBOX_DEFAULT
+	return
 
 Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather::
 	setvar VAR_0x8004, 0
@@ -335,6 +340,11 @@ Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
 	.string "ridiculous.\p"
 	.string "We need sleep, and we need to wake.\n"
 	.string "Both of them.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelMegaRing:
+	.string "I see my parcel found you through\n"
+	.string "WALLY's family. That MEGA RING\l"
+	.string "suits you!$"
 
 Route119_WeatherInstitute_2F_Text_GroudonWeather:
 	.string "I chart how people sleep all over\n"
