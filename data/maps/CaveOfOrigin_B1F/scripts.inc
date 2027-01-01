@@ -43,7 +43,7 @@ CaveOfOrigin_B1F_EventScript_ChoseSomnyx::
 	setvar VAR_TEMP_3, DREAMWAKE_CHOICE_SOMNYX
 	setvar VAR_TEMP_4, SPECIES_SOMNYX
 	call CaveOfOrigin_B1F_EventScript_LegendaryRises
-	setwildbattle SPECIES_SOMNYX, 55
+	setwildbattle SPECIES_SOMNYX, 45
 	goto CaveOfOrigin_B1F_EventScript_BattleChosenLegendary
 	end
 
@@ -55,7 +55,7 @@ CaveOfOrigin_B1F_EventScript_ChoseVigilion::
 	setvar VAR_TEMP_3, DREAMWAKE_CHOICE_VIGILION
 	setvar VAR_TEMP_4, SPECIES_VIGILION
 	call CaveOfOrigin_B1F_EventScript_LegendaryRises
-	setwildbattle SPECIES_VIGILION, 55
+	setwildbattle SPECIES_VIGILION, 45
 	goto CaveOfOrigin_B1F_EventScript_BattleChosenLegendary
 	end
 
