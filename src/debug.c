@@ -407,6 +407,7 @@ extern const u8 Debug_EventScript_Dreamwake_ExpAllTest[];
 extern const u8 Debug_EventScript_Dreamwake_OpeningIntro[];
 extern const u8 Debug_EventScript_Dreamwake_HmUnlockTest[];
 extern const u8 Debug_EventScript_Dreamwake_PortablePCTest[];
+extern const u8 Debug_EventScript_Dreamwake_DreamNetworkTest[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -728,6 +729,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Opening intro test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_OpeningIntro },
     { COMPOUND_STRING("HM unlock test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_HmUnlockTest },
     { COMPOUND_STRING("PC & overflow test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_PortablePCTest },
+    { COMPOUND_STRING("Dream network test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DreamNetworkTest },
     { NULL }
 };
 // Dreamwake: fails the build if Scripts… outgrows the debug menu list buffers.
