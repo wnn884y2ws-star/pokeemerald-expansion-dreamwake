@@ -542,7 +542,7 @@ Route120_Text_AcolyteShrine:
 
 Route120_Text_LinemanAlarm:
 	.string "DAWNWATCH LINEMAN: We're rigging the\n"
-	.string "loudest alarm HOENN has ever heard.\p"
+	.string "loudest alarm NOCTARA has ever heard.\p"
 	.string "If the DAWNWATCH can wake this bear,\n"
 	.string "we can wake anybody.\p"
 	.string "…If those acolytes would quit\n"
@@ -558,7 +558,7 @@ Route120_Text_ShrineKeeperLore:
 	.string "We leave him berries and flowers.\n"
 	.string "Children are told never to wake him.\p"
 	.string "They say as long as DOZECUB sleeps,\n"
-	.string "HOENN dreams sweetly.$"
+	.string "NOCTARA dreams sweetly.$"
 
 Route120_Text_ShrineKeeperAfter:
 	.string "You woke him…\n"

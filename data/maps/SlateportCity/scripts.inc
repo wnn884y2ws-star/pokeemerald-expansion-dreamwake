@@ -1178,7 +1178,7 @@ SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
 	.string "Please don't struggle. It's so much\n"
 	.string "easier if you just relax.\p"
 	.string "Rest now… and dream of what the\n"
-	.string "LULLABY will bring to HOENN.$"
+	.string "LULLABY will bring to NOCTARA.$"
 
 SlateportCity_Text_SternWhatWasAllThat:
 	.string "CAPT. STERN: What was that all about?\p"

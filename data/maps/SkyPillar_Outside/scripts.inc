@@ -352,7 +352,7 @@ SkyPillar_Outside_Text_PickThree:
 SkyPillar_Outside_Text_LetheHoldsSpire:
 	.string "LETHE: So the key turned for you.\p"
 	.string "You chose VIGILION, and now SOMNYX\n"
-	.string "sings all of HOENN to sleep.\p"
+	.string "sings all of NOCTARA to sleep.\p"
 	.string "And you came to wake that serpent\n"
 	.string "and take this gentle night away?\p"
 	.string "No. The LULLABY hold this SPIRE.\n"
@@ -390,7 +390,7 @@ SkyPillar_Outside_Text_DawsonAfter:
 SkyPillar_Outside_Text_DawsonHoldsSpire:
 	.string "DAWSON: So the key turned for you.\p"
 	.string "You chose SOMNYX, and now VIGILION\n"
-	.string "keeps HOENN awake. As it should be!\p"
+	.string "keeps NOCTARA awake. As it should be!\p"
 	.string "And you came to wake that serpent\n"
 	.string "and bring the night back?\p"
 	.string "No. The DAWNWATCH hold this SPIRE.\n"

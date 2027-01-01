@@ -28,7 +28,7 @@
         .weight = 60,
         .description = COMPOUND_STRING(
             "It wakes before everyone else and crows\n"
-            "at first light. Hoenn's farmers say a\n"
+            "at first light. Noctara's farmers say a\n"
             "morning without its call means the day\n"
             "will go badly."),
         .pokemonScale = 420,
@@ -838,7 +838,7 @@
             "A hot spring bubbles in the ring of\n"
             "stones on its back, and wild Pokemon\n"
             "climb in to bathe. The Lullaby say it is\n"
-            "the most restful creature in Hoenn."),
+            "the most restful creature in Noctara."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 256,

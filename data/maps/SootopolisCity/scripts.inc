@@ -1611,7 +1611,7 @@ SootopolisCity_Text_GroudonPleaseStop:
 	.string "DAWSON: V… VIGILION… Please!\n"
 	.string "Stop!\p"
 	.string "I understand your power now!\p"
-	.string "If you keep going, all of HOENN, not\n"
+	.string "If you keep going, all of NOCTARA, not\n"
 	.string "just SOOTOPOLIS, will burn without\l"
 	.string "rest!$"
 
@@ -1635,7 +1635,7 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 	.string "LETHE: One of them stands with you\n"
 	.string "now, and the other has fled.\p"
 	.string "Night and day are coming back to\n"
-	.string "HOENN…\p"
+	.string "NOCTARA…\p"
 	.string "Haha… Hahaha…\p"
 	.string "Maybe what we tried to do was\n"
 	.string "something small, even meaningless, to\l"
@@ -1726,7 +1726,7 @@ SootopolisCity_Text_DawsonVigilionLoose:
 	.string "DAWSON: V… VIGILION… Please!\n"
 	.string "Stop!\p"
 	.string "It won't even look at me…\p"
-	.string "If it keeps going, all of HOENN will\n"
+	.string "If it keeps going, all of NOCTARA will\n"
 	.string "burn without rest!$"
 
 SootopolisCity_Text_LetheSomnyxCaught:
@@ -1771,7 +1771,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "WALLACE: {PLAYER}{KUN}…\n"
 	.string "My eyes didn't deceive me.\p"
 	.string "Thanks to your help, SOOTOPOLIS…\n"
-	.string "No, all of HOENN was saved.\p"
+	.string "No, all of NOCTARA was saved.\p"
 	.string "On behalf of the people, I thank you.\p"
 	.string "This is a gift from me.\n"
 	.string "Please accept it.$"

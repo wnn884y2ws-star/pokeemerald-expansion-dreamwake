@@ -136,7 +136,7 @@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
 Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "On the 2nd floor of the INSTITUTE,\n"
 	.string "we chart how people sleep all over\l"
-	.string "the HOENN region.\p"
+	.string "the NOCTARA region.\p"
 	.string "Lately we've had odd reports. Whole\n"
 	.string "towns share one deep dream, or lie\l"
 	.string "awake all night under a hot glow…$"

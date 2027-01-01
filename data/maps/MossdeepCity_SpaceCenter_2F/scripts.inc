@@ -440,7 +440,7 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieUseFuelToEruptVolcano:
 	.string "barely sets inland already. With this\l"
 	.string "fuel, we'll light the coast too!\p"
 	.string "Not one more night, anywhere in\n"
-	.string "HOENN!\p"
+	.string "NOCTARA!\p"
 	.string "It will be glorious!$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenAreYouReadyToBattle:

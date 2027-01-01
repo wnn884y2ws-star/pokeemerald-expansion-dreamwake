@@ -343,15 +343,16 @@ SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
 	.string "light in your eyes.\p"
 	.string "… … … … … … … … … … … …\p"
 	.string "Ten years ago, the LONG SLEEP took\n"
-	.string "hundreds of people in HOENN. My\l"
+	.string "hundreds of people in NOCTARA. My\l"
 	.string "husband and my daughter among them.\p"
 	.string "I cared for them. And I learned\n"
 	.string "something. They were at peace. Far\l"
 	.string "happier than the waking world ever\l"
 	.string "let them be.\p"
 	.string "So the LULLABY will give that peace\n"
-	.string "to everyone. All of HOENN will sleep,\l"
-	.string "and dream, and never hurt again.\p"
+	.string "to everyone. All of NOCTARA will\l"
+	.string "sleep, and dream, and never hurt\l"
+	.string "again.\p"
 	.string "You're too young to understand.\n"
 	.string "That's all right.\p"
 	.string "But please don't stand in our way\n"
@@ -413,9 +414,9 @@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "thousands of tons on a small area.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel:
-	.string "“MODEL OF HOENN REGION”\p"
+	.string "“MODEL OF NOCTARA REGION”\p"
 	.string "It's a miniature diorama of the\n"
-	.string "HOENN region.\p"
+	.string "NOCTARA region.\p"
 	.string "Where is LITTLEROOT TOWN on this?$"
 
 SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:

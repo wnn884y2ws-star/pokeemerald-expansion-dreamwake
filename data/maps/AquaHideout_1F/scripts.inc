@@ -241,7 +241,7 @@ AquaHideout_1F_Text_LetheDreamTooDeep:
 	.string "again, and the LONG SLEEP is lifting…\p"
 	.string "Yet WILLA's dream is still too deep.\n"
 	.string "She has slept longer than anyone.\p"
-	.string "While other sleepers across HOENN\n"
+	.string "While other sleepers across NOCTARA\n"
 	.string "remain lost, her dream won't let\l"
 	.string "anyone in.\p"
 	.string "DR. SORREL at the SLEEP INSTITUTE\n"
@@ -251,7 +251,7 @@ AquaHideout_1F_Text_LetheDreamTooDeep:
 
 AquaHideout_1F_Text_LetheMorningCame:
 	.string "LETHE: Word reached the clinic…\n"
-	.string "Every other sleeper in HOENN has\l"
+	.string "Every other sleeper in NOCTARA has\l"
 	.string "found peace at last.\p"
 	.string "And just now, the air beside WILLA's\n"
 	.string "bed grew lighter.\p"

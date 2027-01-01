@@ -441,7 +441,7 @@ RusturfTunnel_Text_GruntTakePackage:
 	.string "quiet, easy job.\p"
 	.string "All I had to do was take DEVON's new\n"
 	.string "sound emitter. With it, we could sing\l"
-	.string "all of HOENN to sleep.\p"
+	.string "all of NOCTARA to sleep.\p"
 	.string "Fine! If you want it back so badly,\n"
 	.string "take it!$"
 
