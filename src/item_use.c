@@ -1,5 +1,6 @@
 #include "global.h"
 #include "dream_realm.h"
+#include "dreamwake_modes.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1173,6 +1174,13 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
     else if (FlagGet(WE_FLAG_NO_CATCHING) || !IsAllowedToUseBag())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
+    else if (IsDreamwakeNuzlockeActive() && !IsTrainerBattle() && gBattleStruct != NULL)
+    {
+        if (gBattleStruct->nuzlockeBlockReason == NUZLOCKE_CATCH_BLOCKED_AREA_USED)
+            return BALL_THROW_UNABLE_NUZLOCKE_AREA;
+        else if (gBattleStruct->nuzlockeBlockReason == NUZLOCKE_CATCH_BLOCKED_DUPES)
+            return BALL_THROW_UNABLE_NUZLOCKE_DUPES;
+    }
 
     return BALL_THROW_ABLE;
 }
@@ -1185,6 +1193,10 @@ bool32 CanThrowBall(void)
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
+static const u8 sText_CantThrowPokeBall_NuzlockeArea[] = _("NUZLOCKE RULE!\nYou already had an encounter here!\p");
+static const u8 sText_CantThrowPokeBall_NuzlockeDupes[] = _("NUZLOCKE DUPES CLAUSE!\nYou already own this species line!\p");
+static const u8 sText_BossItemLimitReached[] = _("Boss Item Limit! You can only use\n2 healing items per boss battle!\p");
+static const u8 sText_CantReviveNuzlockeFallen[] = _("NUZLOCKE RULE!\nFallen POKéMON cannot be revived!");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
@@ -1202,12 +1214,30 @@ static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 
 void ItemUseInBattle_PartyMenu(u8 taskId)
 {
+    if (IsDreamwakeBossItemLimitReached(gSpecialVar_ItemId))
+    {
+        StringExpandPlaceholders(gStringVar4, sText_BossItemLimitReached);
+        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+            DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+        else
+            DisplayItemMessageInBattlePyramid(taskId, gStringVar4, Task_CloseBattlePyramidBagMessage);
+        return;
+    }
     gItemUseCB = ItemUseCB_BattleScript;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
 void ItemUseInBattle_PartyMenuChooseMove(u8 taskId)
 {
+    if (IsDreamwakeBossItemLimitReached(gSpecialVar_ItemId))
+    {
+        StringExpandPlaceholders(gStringVar4, sText_BossItemLimitReached);
+        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+            DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+        else
+            DisplayItemMessageInBattlePyramid(taskId, gStringVar4, Task_CloseBattlePyramidBagMessage);
+        return;
+    }
     gItemUseCB = ItemUseCB_BattleChooseMove;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
@@ -1257,6 +1287,13 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             return TRUE;
     }
 
+    // Dreamwake Boss Item Limit Check
+    if (IsDreamwakeBossItemLimitReached(itemId))
+    {
+        StringExpandPlaceholders(gStringVar4, sText_BossItemLimitReached);
+        return TRUE;
+    }
+
     // battleUsage checks
     switch (battleUsage)
     {
@@ -1299,6 +1336,14 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             failStr = sText_CantThrowPokeBall_Disabled;
             cannotUse = TRUE;
             break;
+        case BALL_THROW_UNABLE_NUZLOCKE_AREA:
+            failStr = sText_CantThrowPokeBall_NuzlockeArea;
+            cannotUse = TRUE;
+            break;
+        case BALL_THROW_UNABLE_NUZLOCKE_DUPES:
+            failStr = sText_CantThrowPokeBall_NuzlockeDupes;
+            cannotUse = TRUE;
+            break;
         }
         break;
     case EFFECT_ITEM_INCREASE_ALL_STATS:
@@ -1338,6 +1383,11 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
     case EFFECT_ITEM_REVIVE:
         if (hp != 0)
             cannotUse = TRUE;
+        else if (Nuzlocke_IsMonFallen(mon))
+        {
+            failStr = sText_CantReviveNuzlockeFallen;
+            cannotUse = TRUE;
+        }
         break;
     case EFFECT_ITEM_RESTORE_PP:
         if (GetItemEffect(itemId)[4] == ITEM4_HEAL_PP)

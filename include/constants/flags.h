@@ -97,8 +97,8 @@
 #define FLAG_SPIRE_DOOR_OPENED               0x4B // Dreamwake: unlocked the Sundial Spire with the key and beat the faction holding it
 #define FLAG_SAW_CIRCADRA_SPLIT              0x4C // Dreamwake: saw postgame Circadra explained as split into Day and Night forms
 #define FLAG_ITEM_DREAM_MATRON_DREAM_BALLS   0x4D // Dreamwake: Dream Ball x5 item ball in The Matron's Daughter dream
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_LEVEL_CAP_ON                    0x4E // Dreamwake: Mid-game toggleable Level Cap (Next Gym Ace + 1)
+#define FLAG_BOSS_ITEM_LIMIT_ON              0x4F // Dreamwake: Mid-game toggleable Boss Battle healing item limit (max 2)
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -128,7 +128,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_NUZLOCKE_MODE                   0x68  // Dreamwake: New-game Nuzlocke Mode toggle
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A

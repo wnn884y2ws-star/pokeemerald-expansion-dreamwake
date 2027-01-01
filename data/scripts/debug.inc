@@ -1864,3 +1864,99 @@ Debug_EventScript_TellTheTime_Text_0:
 
 DebugEventScript_PrintWeekday_Text_0:
 	.string "Time of day: {STR_VAR_1}$"
+
+Debug_EventScript_Dreamwake_DifficultyNuzlocke::
+	lockall
+	specialvar VAR_RESULT, Special_DreamwakeGetLevelCap
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_DiffLevelCap, Debug_Text_Dreamwake_DiffBossItems, Debug_Text_Dreamwake_DiffNuzlocke, Debug_Text_Dreamwake_DiffResetNuz, Debug_Text_Dreamwake_DiffClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_ToggleLevelCap
+	case 1, Debug_EventScript_Dreamwake_ToggleBossItems
+	case 2, Debug_EventScript_Dreamwake_ToggleNuzlocke
+	case 3, Debug_EventScript_Dreamwake_ResetNuzlocke
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_ToggleLevelCap::
+	goto_if_set FLAG_LEVEL_CAP_ON, Debug_EventScript_Dreamwake_LevelCapOff
+	setflag FLAG_LEVEL_CAP_ON
+	specialvar VAR_RESULT, Special_DreamwakeGetLevelCap
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_Dreamwake_LevelCapEnabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_LevelCapOff::
+	clearflag FLAG_LEVEL_CAP_ON
+	msgbox Debug_Text_Dreamwake_LevelCapDisabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_ToggleBossItems::
+	goto_if_set FLAG_BOSS_ITEM_LIMIT_ON, Debug_EventScript_Dreamwake_BossItemsOff
+	setflag FLAG_BOSS_ITEM_LIMIT_ON
+	msgbox Debug_Text_Dreamwake_BossItemsEnabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_BossItemsOff::
+	clearflag FLAG_BOSS_ITEM_LIMIT_ON
+	msgbox Debug_Text_Dreamwake_BossItemsDisabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_ToggleNuzlocke::
+	goto_if_set FLAG_NUZLOCKE_MODE, Debug_EventScript_Dreamwake_NuzlockeOff
+	setflag FLAG_NUZLOCKE_MODE
+	msgbox Debug_Text_Dreamwake_NuzlockeEnabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_NuzlockeOff::
+	clearflag FLAG_NUZLOCKE_MODE
+	msgbox Debug_Text_Dreamwake_NuzlockeDisabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_ResetNuzlocke::
+	special Special_DreamwakeResetNuzlockeData
+	msgbox Debug_Text_Dreamwake_NuzlockeReset, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_DiffLevelCap:
+	.string "Toggle Level Cap (Cap: {STR_VAR_1})$"
+
+Debug_Text_Dreamwake_DiffBossItems:
+	.string "Toggle Boss Item Limit$"
+
+Debug_Text_Dreamwake_DiffNuzlocke:
+	.string "Toggle Nuzlocke Mode$"
+
+Debug_Text_Dreamwake_DiffResetNuz:
+	.string "Reset Nuzlocke Areas/Fallen$"
+
+Debug_Text_Dreamwake_DiffClose:
+	.string "Cancel$"
+
+Debug_Text_Dreamwake_LevelCapEnabled:
+	.string "Level Cap ON.\nCurrent level cap: {STR_VAR_1}.$"
+
+Debug_Text_Dreamwake_LevelCapDisabled:
+	.string "Level Cap OFF.$"
+
+Debug_Text_Dreamwake_BossItemsEnabled:
+	.string "Boss Item Limit ON (max 2 healing\nitems per boss battle).$"
+
+Debug_Text_Dreamwake_BossItemsDisabled:
+	.string "Boss Item Limit OFF.$"
+
+Debug_Text_Dreamwake_NuzlockeEnabled:
+	.string "Nuzlocke Mode ON.$"
+
+Debug_Text_Dreamwake_NuzlockeDisabled:
+	.string "Nuzlocke Mode OFF.$"
+
+Debug_Text_Dreamwake_NuzlockeReset:
+	.string "Cleared Nuzlocke encountered areas\nand fallen flags.$"

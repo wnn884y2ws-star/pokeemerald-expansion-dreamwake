@@ -640,3 +640,5 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special CountDreamEchoes
+	def_special Special_DreamwakeGetLevelCap
+	def_special Special_DreamwakeResetNuzlockeData

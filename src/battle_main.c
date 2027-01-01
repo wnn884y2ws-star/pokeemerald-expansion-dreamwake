@@ -10,6 +10,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "dreamwake_modes.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_safari.h"
@@ -611,6 +612,7 @@ static void CB2_InitBattleInternal(void)
         TryFormChange(&gParties[B_TRAINER_OPPONENT_A][0], FORM_CHANGE_BEGIN_WILD_ENCOUNTER, B_TRAINER_OPPONENT_A);
         if (IsDoubleBattle())
             TryFormChange(&gParties[B_TRAINER_OPPONENT_A][1], FORM_CHANGE_BEGIN_WILD_ENCOUNTER, B_TRAINER_OPPONENT_A);
+        Nuzlocke_OnWildBattleStart();
     }
 
     for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
@@ -5420,6 +5422,7 @@ static void ReturnFromBattleToOverworld(void)
 {
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
+        Nuzlocke_MarkFaintedPartyMonsFallen();
         CalculatePlayerPartyCount();
         RandomlyGivePartyPokerus();
         PartySpreadPokerus();

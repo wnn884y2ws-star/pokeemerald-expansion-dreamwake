@@ -35,6 +35,7 @@
 #include "string_util.h"
 #include "pokemon_icon.h"
 #include "caps.h"
+#include "dreamwake_modes.h"
 #include "m4a.h"
 #include "mail.h"
 #include "event_data.h"
@@ -1829,6 +1830,17 @@ static void Cmd_getexp(void)
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
 
+                    bool32 dreamwakeLevelCapped = FALSE;
+                    if (IsDreamwakeLevelCapActive() && gBattleStruct->battlerExpReward != 0)
+                    {
+                        u32 dreamwakeCap = GetDreamwakeLevelCap();
+                        if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL) >= dreamwakeCap)
+                        {
+                            gBattleStruct->battlerExpReward = 1;
+                            dreamwakeLevelCapped = TRUE;
+                        }
+                    }
+
                     if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
                     {
                         enum GrowthRate growthRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES)].growthRate;
@@ -1841,7 +1853,7 @@ static void Cmd_getexp(void)
                             gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
                     }
 
-                    if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
+                    if (!dreamwakeLevelCapped && IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
                     {
                         stringId = STRINGID_ABOOSTED;
                     }

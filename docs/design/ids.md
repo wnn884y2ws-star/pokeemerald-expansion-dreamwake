@@ -22,7 +22,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_ITEM_DREAM_FIELDS_PURE_INCENSE`).
 - `0x48`-`0x4C`: Dreamwake story flags (`FLAG_DREAMWAKE_NO_CATCHING` through `FLAG_SAW_CIRCADRA_SPLIT`).
 - `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
-- **Next free normal flags: `0x4E` onward** (`FLAG_UNUSED_0x04E`, ...). Rename the
+- `0x4E`-`0x4F`: Dreamwake difficulty toggles (`FLAG_LEVEL_CAP_ON`, `FLAG_BOSS_ITEM_LIMIT_ON`).
+- `0x68`: Dreamwake Nuzlocke Mode (`FLAG_NUZLOCKE_MODE`).
+- **Next free normal flags: `0xE9` onward** (`FLAG_UNUSED_0x0E9`, `FLAG_UNUSED_0x1AA`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -74,5 +76,5 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test. Add one entry per new
+Dream network test, Difficulty & Nuzlocke. Add one entry per new
 feature so it can be tested without replaying the game.
