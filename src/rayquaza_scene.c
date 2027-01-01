@@ -212,7 +212,6 @@ enum
     SCALE_BIG,
     SCALE_LOOM,          // Circadra over the other two
     SCALE_ZOOM_IN,
-    SCALE_ZOOM_OUT,
 };
 
 #define AFFINE_SCALE(name, x, y)                 \
@@ -236,13 +235,6 @@ static const union AffineAnimCmd sAffineAnim_ZoomIn[] =
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd sAffineAnim_ZoomOut[] =
-{
-    AFFINEANIMCMD_FRAME(512, 512, 0, 0),
-    AFFINEANIMCMD_FRAME(16, 16, 0, 32),
-    AFFINEANIMCMD_END
-};
-
 static const union AffineAnimCmd *const sAffineAnims_Legend[] =
 {
     [SCALE_DUO]           = sAffineAnim_Duo,
@@ -252,7 +244,6 @@ static const union AffineAnimCmd *const sAffineAnims_Legend[] =
     [SCALE_BIG]           = sAffineAnim_Big,
     [SCALE_LOOM]          = sAffineAnim_Loom,
     [SCALE_ZOOM_IN]       = sAffineAnim_ZoomIn,
-    [SCALE_ZOOM_OUT]      = sAffineAnim_ZoomOut,
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_Somnyx =
@@ -1034,12 +1025,12 @@ static void Task_HandleRayTakesFlight(u8 taskId)
         if (tTimer > 300)
         {
             tState++;
-            StartSpriteAffineAnim(&gSprites[tSpriteId], SCALE_ZOOM_OUT);
             BeginNormalPaletteFade(PALETTES_ALL, 6, 0, 0x10, RGB_BLACK);
         }
         break;
     case 3:
-        // Fly away, fade out
+        // Fly away upward, fade out. (Growing past 2x would clip against the sprite's box.)
+        gSprites[tSpriteId].y2 -= 5;
         Task_RayTakesFlightEnd(taskId);
         break;
     }
