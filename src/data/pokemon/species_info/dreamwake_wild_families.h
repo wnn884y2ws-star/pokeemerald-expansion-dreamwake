@@ -27,10 +27,10 @@
         .height = 4,
         .weight = 60,
         .description = COMPOUND_STRING(
-            "It wakes before everyone else and crows\n"
-            "at first light. Noctara's farmers say a\n"
-            "morning without its call means the day\n"
-            "will go badly."),
+            "It wakes before dawn across Noctara and\n"
+            "crows at first light. Farmers keep one\n"
+            "by the coop to snap drowsy sleepers out\n"
+            "of the Long Sleep's pull."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -86,10 +86,10 @@
         .height = 12,
         .weight = 280,
         .description = COMPOUND_STRING(
-            "Its bugle-like beak can wake a whole\n"
-            "town at dawn. The Dawnwatch made it\n"
-            "their mascot, and its crow is played\n"
-            "over the radio at the start of each shift."),
+            "Trained by the Dawnwatch as living\n"
+            "alarm clocks, its bugle-like beak wakes\n"
+            "whole Noctara towns at dawn. Its crow\n"
+            "airs on radio at every shift change."),
         .pokemonScale = 320,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -143,10 +143,10 @@
         .height = 3,
         .weight = 40,
         .description = COMPOUND_STRING(
-            "It naps under leaves for most of the\n"
-            "day. The tuft on its head flops over\n"
-            "like a nightcap, and it frowns if it is\n"
-            "woken before it is ready."),
+            "It naps under Noctara's forest leaves\n"
+            "with its tuft flopped like a nightcap.\n"
+            "Drawn to calm air left by the Long\n"
+            "Sleep, it frowns if woken too soon."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -201,10 +201,10 @@
         .height = 5,
         .weight = 90,
         .description = COMPOUND_STRING(
-            "It wraps itself in silk as soft as a\n"
-            "quilt and sleeps until it evolves. It\n"
-            "only peeks out to make sure nobody is\n"
-            "about to wake it."),
+            "It wraps itself in quilted silk and\n"
+            "sleeps until evolution. Lullaby novices\n"
+            "hang these calm cocoons near wards to\n"
+            "hush the noise of waking life."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -260,10 +260,10 @@
         .height = 11,
         .weight = 250,
         .description = COMPOUND_STRING(
-            "The silver scales that fall from its\n"
-            "wings send anyone nearby into deep,\n"
-            "happy dreams. The Lullaby release\n"
-            "clouds of them before every raid."),
+            "Silver scales from its wings lull foes\n"
+            "into deep, lucid dreams. Across Noctara,\n"
+            "the Lullaby release clouds of them to\n"
+            "cloak their raids in slumber."),
         .pokemonScale = 320,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -317,10 +317,10 @@
         .height = 4,
         .weight = 300,
         .description = COMPOUND_STRING(
-            "It looks like an ordinary rock until it\n"
-            "opens its crack. People say the crystals\n"
-            "inside hold a dream that someone lost\n"
-            "deep underground long ago."),
+            "It looks like plain rock until its crack\n"
+            "flashes with stored daylight. Dawnwatch\n"
+            "scouts gather Gleamite in Noctara's\n"
+            "caves to build night-shift lamps."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -375,10 +375,10 @@
         .height = 17,
         .weight = 2800,
         .description = COMPOUND_STRING(
-            "Its stone shell has split open to let\n"
-            "the crystals inside grow. They glow\n"
-            "softly at night, and miners follow that\n"
-            "light to find their way out of caves."),
+            "Its split stone shell holds dazzling\n"
+            "facets that bounce sunlight for miles.\n"
+            "The Dawnwatch use it as a solar-mirror\n"
+            "relay to keep Noctara lit all night."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 300,
@@ -432,10 +432,10 @@
         .height = 6,
         .weight = 350,
         .description = COMPOUND_STRING(
-            "It practices its punches on the waves\n"
-            "every morning. Dewford's fishermen tie\n"
-            "sweatbands on the ones that hang around\n"
-            "the docks for good luck."),
+            "It spars against crashing waves every\n"
+            "dawn. Noctara's harbor crews tie cloth\n"
+            "sweatbands on wild Pugseal that guard\n"
+            "the piers from both warring factions."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -490,10 +490,10 @@
         .height = 17,
         .weight = 2300,
         .description = COMPOUND_STRING(
-            "It wraps its flippers in seaweed before\n"
-            "a fight. The belt of shells it wears is\n"
-            "made from the shells of every rival it\n"
-            "has ever beaten."),
+            "A proud partner of Noctara's harbor\n"
+            "dockworkers, it hauls heavy cargo by day\n"
+            "and spars by night. Its shell belt holds\n"
+            "trophies from every rival it bested."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 300,
@@ -547,10 +547,10 @@
         .height = 5,
         .weight = 90,
         .description = COMPOUND_STRING(
-            "It sneaks into homes at night and\n"
-            "steals batteries to snack on the charge.\n"
-            "If the lights flicker in Mauville,\n"
-            "people check their cupboards first."),
+            "A mischievous Noctara bandit that taps\n"
+            "Dawnwatch power lines and steals spare\n"
+            "batteries at night. When floodlights\n"
+            "flicker, locals check for its tracks."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -605,10 +605,10 @@
         .height = 11,
         .weight = 380,
         .description = COMPOUND_STRING(
-            "It chews through power lines and stores\n"
-            "the electricity in its ringed tail. A\n"
-            "single one living under a city can cause\n"
-            "a blackout that lasts for days."),
+            "It chews through Dawnwatch power lines\n"
+            "to hoard charge in its ringed tail. One\n"
+            "nesting beneath a Noctara city can shut\n"
+            "down an entire grid for days."),
         .pokemonScale = 320,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -662,10 +662,10 @@
         .height = 3,
         .weight = 30,
         .description = COMPOUND_STRING(
-            "It floats over Route 119 at night with\n"
-            "its tail glowing. It has never been seen\n"
-            "asleep, and Dr. Sorrel studies it to\n"
-            "learn how it goes without rest."),
+            "A tiny lantern-bug of Noctara that has\n"
+            "never been seen asleep. Its tail glow\n"
+            "refuses to dim even in thick Dream Fog,\n"
+            "fascinating Long Sleep researchers."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -720,10 +720,10 @@
         .height = 13,
         .weight = 290,
         .description = COMPOUND_STRING(
-            "The lantern on its tail holds enough\n"
-            "charge to light a house all night. It\n"
-            "flies without stopping for weeks and\n"
-            "never seems to need sleep."),
+            "Its blazing tail lantern cuts through\n"
+            "Dream Fog and can light a house all\n"
+            "night. Dawnwatch patrols rely on it to\n"
+            "stay alert across sleepless Noctara."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 256,
@@ -777,10 +777,10 @@
         .height = 5,
         .weight = 180,
         .description = COMPOUND_STRING(
-            "It soaks in Lavaridge's hot springs\n"
-            "until steam rises from its fur, then\n"
-            "naps with a towel on its head. Nothing\n"
-            "seems to bother it."),
+            "It soaks in Emberspring's geothermal\n"
+            "springs until steam curls off its fur,\n"
+            "then naps beside Long Sleep patients\n"
+            "with a folded towel on its head."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -835,10 +835,10 @@
         .height = 13,
         .weight = 1100,
         .description = COMPOUND_STRING(
-            "A hot spring bubbles in the ring of\n"
-            "stones on its back, and wild Pokemon\n"
-            "climb in to bathe. The Lullaby say it is\n"
-            "the most restful creature in Noctara."),
+            "A soothing spring bubbles on its back.\n"
+            "In Emberspring's Long Sleep therapy\n"
+            "springs, healers and the Lullaby prize\n"
+            "its mist for calming troubled minds."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 256,
@@ -892,10 +892,10 @@
         .height = 4,
         .weight = 5,
         .description = COMPOUND_STRING(
-            "It is said to be a dream someone forgot\n"
-            "the moment they woke up. It drifts\n"
-            "around Mt. Pyre at night, looking for\n"
-            "the person who dreamed it."),
+            "Born from a dream forgotten on waking,\n"
+            "it drifts through Noctara's shrines at\n"
+            "night. During the Long Sleep, flocks of\n"
+            "them searched for their lost dreamers."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -951,10 +951,10 @@
         .height = 16,
         .weight = 100,
         .description = COMPOUND_STRING(
-            "A night sky full of stars can be seen\n"
-            "inside its veil. People who see it in a\n"
-            "dream wake up rested, but they can never\n"
-            "remember its face."),
+            "A starry night sky shimmers inside its\n"
+            "curtain veil. Revered by the Lullaby,\n"
+            "those who meet it in Noctara's dreams\n"
+            "wake rested yet forget its face."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 300,
@@ -1008,10 +1008,10 @@
         .height = 5,
         .weight = 400,
         .description = COMPOUND_STRING(
-            "It was found buried in the desert near\n"
-            "ancient ruins. The worn carvings on its\n"
-            "sides tell the legend of a serpent that\n"
-            "turned the sky from day to night."),
+            "Unearthed from Noctara's desert ruins,\n"
+            "this living sundial bears carvings of\n"
+            "Circadra turning day to night. Scholars\n"
+            "link its stones to the Sundial Key."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -1067,10 +1067,10 @@
         .height = 20,
         .weight = 3200,
         .description = COMPOUND_STRING(
-            "Its shadow always points to the true\n"
-            "time, even at night. The eye in its\n"
-            "face shines gold by day and silver by\n"
-            "night, the way Circadra's halves do."),
+            "Its shadow marks Noctara's true hour,\n"
+            "even in pitch dark. Its eye glows gold\n"
+            "by day and silver by night, echoing\n"
+            "Circadra and guiding Dawnwatch clocks."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 300,
@@ -1106,7 +1106,7 @@
         .baseSpeed     = 30,
         .baseSpAttack  = 50,
         .baseSpDefense = 60,
-        .types = MON_TYPES(TYPE_ICE, TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_ICE, TYPE_GROUND),
         .catchRate = 190,
         .expYield = 60,
         .evYield_SpDefense = 1,
@@ -1114,20 +1114,20 @@
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FIELD),
         .abilities = { ABILITY_ICE_BODY, ABILITY_THICK_FAT, ABILITY_COMATOSE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Snowsy"),
         .cryId = CRY_MINCCINO,
         .natDexNum = NATIONAL_DEX_SNOWSY,
-        .categoryName = _("Snowball"),
+        .categoryName = _("Snow Burrow"),
         .height = 3,
         .weight = 40,
         .description = COMPOUND_STRING(
-            "It curls up inside a ball of snow to\n"
-            "keep warm. At low tide in Shoal Cave,\n"
-            "rows of them can be found sleeping\n"
-            "side by side."),
+            "It burrows deep beneath frozen soil and\n"
+            "curls into a snow-packed den to sleep.\n"
+            "In Noctara's icy caves, rows of them\n"
+            "doze undisturbed through low tide."),
         .pokemonScale = 420,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -1164,7 +1164,7 @@
         .baseSpeed     = 40,
         .baseSpAttack  = 85,
         .baseSpDefense = 105,
-        .types = MON_TYPES(TYPE_ICE, TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_ICE, TYPE_GROUND),
         .catchRate = 60,
         .expYield = 170,
         .evYield_HP = 1,
@@ -1173,7 +1173,7 @@
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FIELD),
         .abilities = { ABILITY_ICE_BODY, ABILITY_THICK_FAT, ABILITY_COMATOSE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Hibermouse"),
@@ -1183,10 +1183,10 @@
         .height = 12,
         .weight = 750,
         .description = COMPOUND_STRING(
-            "It sleeps through half the year wrapped\n"
-            "in its own fur like a blanket. It heals\n"
-            "as it sleeps, and wakes up stronger\n"
-            "every spring."),
+            "It tunnels deep under permafrost to\n"
+            "hibernate half the year in a fur-lined\n"
+            "burrow. During Noctara's Long Sleep, it\n"
+            "healed underground and woke stronger."),
         .pokemonScale = 320,
         .pokemonOffset = 8,
         .trainerScale = 256,
