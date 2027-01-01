@@ -21,6 +21,10 @@ FallarborTown_EventScript_ExpertMNormal::
 	release
 	end
 
+FallarborTown_EventScript_ClockCarver::
+	msgbox FallarborTown_Text_ClockCarver, MSGBOX_NPC
+	end
+
 FallarborTown_EventScript_Girl::
 	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
 	end
@@ -55,13 +59,14 @@ FallarborTown_Text_ShadyCharactersCozmosHome:
 	.string "Something's happening,\n"
 	.string "and I don't like it!\p"
 	.string "I've seen shady characters wandering\n"
-	.string "in and out of PROF. COZMO's home…$"
+	.string "in and out of PROF. COZMO's workshop…$"
 
 FallarborTown_Text_RegionKnownForMeteors:
-	.string "This region's been known for meteors\n"
-	.string "since the olden days.\p"
-	.string "They say METEOR FALLS was gouged out\n"
-	.string "by a falling meteorite long ago.$"
+	.string "Every house here has a sundial.\n"
+	.string "The carvers cut them from fallen\l"
+	.string "sky stone out of METEOR FALLS.\p"
+	.string "Now the sun sticks, and the shadows\n"
+	.string "don't move right. Worrying times.$"
 
 FallarborTown_Text_MyPreciousAzurill:
 	.string "See! Take a look!\n"
@@ -87,9 +92,20 @@ FallarborTown_Text_BattleTentSign:
 
 FallarborTown_Text_TownSign:
 	.string "ASHCLOCK TOWN\n"
-	.string "“A farm community with small gardens.”$"
+	.string "“Where the clock-carvers tell time\l"
+	.string "by ash and shadow.”$"
 
 FallarborTown_Text_MoveTutorSign:
 	.string "MOVE TUTOR'S HOUSE\n"
 	.string "“New moves taught to POKéMON.”$"
 
+
+FallarborTown_Text_ClockCarver:
+	.string "Tap, tap… I carve sundial faces.\n"
+	.string "Twelve marks, one GNOMON.\p"
+	.string "When a neighbor falls into the LONG\n"
+	.string "SLEEP, we set one by their window.\p"
+	.string "That way, they can find the hour when\n"
+	.string "they're ready to come back.\p"
+	.string "PROF. COZMO can fit old shards into a\n"
+	.string "key. Steadier hands than mine.$"

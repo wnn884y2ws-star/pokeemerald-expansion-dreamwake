@@ -24,6 +24,10 @@ VerdanturfTown_EventScript_TwinTunnelOpen::
 	release
 	end
 
+VerdanturfTown_EventScript_RestingKeeper::
+	msgbox VerdanturfTown_Text_RestingKeeper, MSGBOX_NPC
+	end
+
 VerdanturfTown_EventScript_Man::
 	msgbox VerdanturfTown_Text_AirCleanHere, MSGBOX_NPC
 	end
@@ -62,15 +66,13 @@ VerdanturfTown_EventScript_RusturfTunnelSign::
 	end
 
 VerdanturfTown_Text_ManTryingToDigTunnel:
-	.string "My papa told me.\p"
-	.string "He says this tunnel is full of\n"
-	.string "timid POKéMON.\p"
-	.string "They get all scared of loud noise and\n"
-	.string "make a big uproar.\p"
-	.string "So they had to stop the big tunnel\n"
-	.string "project.\p"
-	.string "But there's one man. He's trying to dig\n"
-	.string "the tunnel by himself!$"
+	.string "Keep your voice down, would you?\n"
+	.string "People are resting.\p"
+	.string "The POKéMON in that tunnel are timid\n"
+	.string "too. Loud noise sets them off.\p"
+	.string "So the big project was stopped.\p"
+	.string "One man's still digging by hand,\n"
+	.string "nice and quiet.$"
 
 VerdanturfTown_Text_ManDugTunnelForLove:
 	.string "There was a man who dug a tunnel for\n"
@@ -78,17 +80,19 @@ VerdanturfTown_Text_ManDugTunnelForLove:
 	.string "I don't really get it, but hey!$"
 
 VerdanturfTown_Text_AirCleanHere:
-	.string "The way the winds blow, volcanic ash\n"
-	.string "is never blown in this direction.\p"
-	.string "The air is clean and delicious here.\n"
-	.string "Living here should do wonders for even\l"
-	.string "frail and sickly people.$"
+	.string "HUSHMEADOW sits in the valley, away\n"
+	.string "from the VOLTWORKS floodlights.\p"
+	.string "We turned ours down on purpose.\n"
+	.string "One soft lamp to a house.\p"
+	.string "For weary folk, there's no better\n"
+	.string "place to rest.$"
 
 VerdanturfTown_Text_MakeBattleTentDebut:
 	.string "My POKéMON and I, we've been riding\n"
 	.string "a hot winning streak.\p"
 	.string "So I decided to make my BATTLE TENT\n"
-	.string "debut in this town.$"
+	.string "debut in this town.\p"
+	.string "…Quietly, of course.$"
 
 VerdanturfTown_Text_GuyTryingToBustThroughCave:
 	.string "Did you see the cave next to the\n"
@@ -107,8 +111,8 @@ VerdanturfTown_Text_EasyToGetToRustboroNow:
 
 VerdanturfTown_Text_TownSign:
 	.string "HUSHMEADOW TOWN\p"
-	.string "“The windswept highlands with the\n"
-	.string "sweet fragrance of grass.”$"
+	.string "“Dim the lamps and lower your voice.\n"
+	.string "Someone here is resting.”$"
 
 VerdanturfTown_Text_WandasHouse:
 	.string "WANDA'S HOUSE$"
@@ -118,8 +122,17 @@ VerdanturfTown_Text_BattleTentSign:
 	.string "“Feast Your Eyes on Battles!”$"
 
 VerdanturfTown_Text_RusturfTunnelSign:
-	.string "RUSTURF TUNNEL\n"
-	.string "“Linking LOOMSPIRE and HUSHMEADOW\p"
+	.string "QUIETPASS TUNNEL\n"
+	.string "“Linking LOOMSPIRE and HUSHMEADOW”\p"
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"
 
+
+VerdanturfTown_Text_RestingKeeper:
+	.string "Some folk here couldn't sleep under\n"
+	.string "the DAWNWATCH floodlights.\p"
+	.string "They walked out of VOLTWORKS until the\n"
+	.string "hum faded, and stopped here.\p"
+	.string "LOOMSPIRE is through the tunnel one\n"
+	.string "way, the city the other. We're the\l"
+	.string "quiet in between.$"

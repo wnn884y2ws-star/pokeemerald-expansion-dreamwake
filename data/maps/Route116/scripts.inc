@@ -444,7 +444,7 @@ Route116_Text_RouteSignRustboro:
 	.string "{LEFT_ARROW} LOOMSPIRE CITY$"
 
 Route116_Text_RusturfTunnelSign:
-	.string "RUSTURF TUNNEL\n"
+	.string "QUIETPASS TUNNEL\n"
 	.string "“Linking LOOMSPIRE and HUSHMEADOW\p"
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"

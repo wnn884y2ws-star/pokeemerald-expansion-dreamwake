@@ -291,7 +291,7 @@ SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
 SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis:
 	.string "Aiyeeeh! Don't wake me up like that!\p"
 	.string "Me? I'm the LULLABY acolyte you\n"
-	.string "beat in RUSTURF TUNNEL, remember?\p"
+	.string "beat in QUIETPASS TUNNEL, remember?\p"
 	.string "Here, take this! Please let me go\n"
 	.string "back to sleep!$"
 
