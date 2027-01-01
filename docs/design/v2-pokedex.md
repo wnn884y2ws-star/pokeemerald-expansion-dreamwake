@@ -142,6 +142,19 @@ Every existing v1 species gets a v2 review so its abilities, moves, and Pokédex
 
 **Rule:** Standard Mega Evolutions remain available, **and every Pokémon with a Mega Evolution in the game must be obtainable in-game** (wild encounter, in-game trade, gift event, or Dream Realm) along with its Mega Stone (found via exploration, Boss rewards, or the Frontier/Department Store shop).
 
+### Mega Evolution coverage (framework pass)
+- **Mega Ring:** Wally's house after Badge 5, with one of Gardevoirite / Manectite / Sharpedonite / Cameruptite.
+- **Stones:** Lilycove Dept. Store rooftop dealer (¥10,000), plus item balls on Routes 111, 119, 121 and 123.
+- **Added lines:** the rooftop breeder sells eggs of Bulbasaur, Charmander, Squirtle, Treecko, Torchic,
+  Mudkip, Weedle, Gastly, Onix, Scyther, Snover, Larvitar, Dratini, Gible and Riolu.
+- **Still unobtainable (Wave 3):**
+  Aerodactyl, Audino, Barbaracle,
+  Baxcalibur, Chandelure, Chesnaught, Clefable, Crabominable, Darkrai, Delphox, Diancie, Dragalge, Drampa,
+  Eelektross, Emboar, Excadrill, Falinks, Floette (Eternal), Glimmora, Golisopod, Golurk, Greninja, Hawlucha,
+  Heatran, Kangaskhan, Lopunny, Magearna, Malamar, Medicham, Meowstic, Mewtwo, Pidgeot, Pyroar, Scolipede,
+  Scovillain, Scrafty, Slowbro, Staraptor, Tatsugiri, Victreebel, Zeraora, Zygarde. Rayquaza is replaced by
+  Circadra.
+
 ### Custom Dreamwake Mega Evolutions
 | Category | Mega Pokémon | Mega Typing / Role & Ability Idea |
 |---|---|---|
