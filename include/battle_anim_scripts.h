@@ -941,6 +941,9 @@ extern const u8 gBattleAnimMove_FreezeRay[];
 extern const u8 gBattleAnimMove_FoxfireVeil[];
 extern const u8 gBattleAnimMove_IaiSlash[];
 extern const u8 gBattleAnimMove_RivetCannon[];
+extern const u8 gBattleAnimMove_LullabyTide[];
+extern const u8 gBattleAnimMove_Reveille[];
+extern const u8 gBattleAnimMove_TwilightCoil[];
 
 // status animations
 extern const u8 gBattleAnimStatus_Poison[];

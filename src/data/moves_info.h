@@ -22726,7 +22726,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_SLEEP,
             .chance = 20,
         }),
-        .battleAnimScript = gBattleAnimMove_SparklingAria,
+        .battleAnimScript = gBattleAnimMove_LullabyTide,
     },
 
     [MOVE_REVEILLE] =
@@ -22755,7 +22755,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_BURN,
             .chance = 30,
         }),
-        .battleAnimScript = gBattleAnimMove_VoltTackle,
+        .battleAnimScript = gBattleAnimMove_Reveille,
     },
 
     [MOVE_TWILIGHT_COIL] =
@@ -22777,7 +22777,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .mirrorMoveBanned = TRUE,
         .copycatBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_DragonRush,
+        .battleAnimScript = gBattleAnimMove_TwilightCoil,
     },
 
     // Pokémon Dreamwake starter and Behemoss signature moves
