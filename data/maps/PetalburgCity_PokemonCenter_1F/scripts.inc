@@ -35,22 +35,22 @@ PetalburgCity_PokemonCenter_1F_EventScript_Woman::
 	end
 
 PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo::
-	call_if_eq VAR_STARTER_MON, 0, PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType
-	call_if_eq VAR_STARTER_MON, 1, PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType
-	call_if_eq VAR_STARTER_MON, 2, PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType
+	call_if_eq VAR_STARTER_MON, 0, PetalburgCity_PokemonCenter_1F_EventScript_SayEmbritType
+	call_if_eq VAR_STARTER_MON, 1, PetalburgCity_PokemonCenter_1F_EventScript_SayRivetterType
+	call_if_eq VAR_STARTER_MON, 2, PetalburgCity_PokemonCenter_1F_EventScript_SayTwiggitType
 	release
 	end
 
-PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType, MSGBOX_DEFAULT
+PetalburgCity_PokemonCenter_1F_EventScript_SayEmbritType::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_EmbritIsFairyType, MSGBOX_DEFAULT
 	return
 
-PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType, MSGBOX_DEFAULT
+PetalburgCity_PokemonCenter_1F_EventScript_SayRivetterType::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_RivetterIsSteelType, MSGBOX_DEFAULT
 	return
 
-PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType, MSGBOX_DEFAULT
+PetalburgCity_PokemonCenter_1F_EventScript_SayTwiggitType::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_TwiggitIsFightingType, MSGBOX_DEFAULT
 	return
 
 PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem:
@@ -70,26 +70,29 @@ PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon:
 	.string "Depending on the types of POKéMON,\n"
 	.string "a battle could be easy or hard.$"
 
-PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType:
-	.string "For example, your TREECKO\n"
-	.string "is a GRASS type.\p"
-	.string "It's strong against the WATER and\n"
-	.string "GROUND types.\p"
-	.string "But, it's weak against FIRE-type\n"
+PetalburgCity_PokemonCenter_1F_Text_EmbritIsFairyType:
+	.string "For example, your EMBRIT\n"
+	.string "is a FAIRY type.\p"
+	.string "It's strong against the FIGHTING,\n"
+	.string "DRAGON, and DARK types.\p"
+	.string "But, it's weak against POISON-type\n"
+	.string "and STEEL-type POKéMON.$"
+
+PetalburgCity_PokemonCenter_1F_Text_RivetterIsSteelType:
+	.string "For example, your RIVETTER\n"
+	.string "is a STEEL type.\p"
+	.string "It's strong against the ICE, ROCK,\n"
+	.string "and FAIRY types.\p"
+	.string "But, it's weak against FIRE-type,\n"
+	.string "FIGHTING-type, and GROUND-type\l"
 	.string "POKéMON.$"
 
-PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType:
-	.string "For example, your TORCHIC\n"
-	.string "is a FIRE type.\p"
-	.string "It's strong against the GRASS and\n"
-	.string "BUG types.\p"
-	.string "But, it's weak against WATER-type\n"
+PetalburgCity_PokemonCenter_1F_Text_TwiggitIsFightingType:
+	.string "For example, your TWIGGIT\n"
+	.string "is a FIGHTING type.\p"
+	.string "It's strong against the NORMAL,\n"
+	.string "ROCK, and STEEL types.\p"
+	.string "But, it's weak against FLYING-type,\n"
+	.string "PSYCHIC-type, and FAIRY-type\l"
 	.string "POKéMON.$"
-
-PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType:
-	.string "For example, your MUDKIP\n"
-	.string "is a WATER type.\p"
-	.string "It's strong against the FIRE type.\p"
-	.string "But, it's weak against GRASS-type\n"
-	.string "and ELECTRIC-type POKéMON.$"
 

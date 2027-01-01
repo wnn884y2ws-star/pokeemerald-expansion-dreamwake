@@ -1680,7 +1680,7 @@ SootopolisCity_Text_KnowWhatsNeededToHelpHim:
 	.string "needed to help him…$"
 
 SootopolisCity_Text_NeverBeenToSkyPillar:
-	.string "STEVEN: The SKY PILLAR…\p"
+	.string "STEVEN: The SUNDIAL SPIRE…\p"
 	.string "I've never been there.\n"
 	.string "I wonder where it could be?$"
 
@@ -1700,10 +1700,10 @@ SootopolisCity_Text_MaxieArchieLeft:
 SootopolisCity_Text_HaventYouScaledSkyPillar:
 	.string "WALLACE: Oh?\n"
 	.string "{PLAYER}{KUN}?\p"
-	.string "Haven't you scaled the SKY PILLAR\n"
+	.string "Haven't you scaled the SUNDIAL SPIRE\n"
 	.string "yet?\p"
 	.string "I'm sure that you can make it to\n"
-	.string "the top of the SKY PILLAR…$"
+	.string "the top of the SUNDIAL SPIRE…$"
 
 SootopolisCity_Text_WallaceNeedSundialKey:
 	.string "WALLACE: {PLAYER}{KUN}, the SPIRE's door\n"

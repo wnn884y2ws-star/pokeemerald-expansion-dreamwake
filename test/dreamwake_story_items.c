@@ -14,6 +14,7 @@ TEST("Dreamwake story items are set up as designed")
     EXPECT_EQ(GetItemPocket(ITEM_SUNDIAL_KEY), POCKET_KEY_ITEMS);
     EXPECT_EQ(GetItemPocket(ITEM_LUCID_LENS), POCKET_KEY_ITEMS);
     EXPECT_EQ(GetItemHoldEffect(ITEM_WAKING_BELL), HOLD_EFFECT_CURE_SLP);
+    EXPECT_EQ(GetItemImportance(ITEM_WAKING_BELL), 0);
     EXPECT_NE(GetItemPocket(ITEM_WAKING_BELL), POCKET_BERRIES);
 }
 
