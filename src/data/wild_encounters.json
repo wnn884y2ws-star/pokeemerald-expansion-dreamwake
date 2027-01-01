@@ -1227,14 +1227,14 @@
                 "species": "SPECIES_BALTOY"
               },
               {
-                "min_level": 21,
+                "min_level": 20,
                 "max_level": 21,
-                "species": "SPECIES_BALTOY"
+                "species": "SPECIES_SANDWISP"
               },
               {
                 "min_level": 19,
-                "max_level": 19,
-                "species": "SPECIES_SANDSHREW"
+                "max_level": 20,
+                "species": "SPECIES_SANDWISP"
               },
               {
                 "min_level": 19,
@@ -1411,9 +1411,9 @@
                 "species": "SPECIES_BALTOY"
               },
               {
-                "min_level": 21,
+                "min_level": 20,
                 "max_level": 21,
-                "species": "SPECIES_BALTOY"
+                "species": "SPECIES_SANDWISP"
               },
               {
                 "min_level": 19,
@@ -1427,8 +1427,8 @@
               },
               {
                 "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_BALTOY"
+                "max_level": 21,
+                "species": "SPECIES_SANDWISP"
               },
               {
                 "min_level": 21,
@@ -2756,9 +2756,9 @@
                 "species": "SPECIES_CASCOON"
               },
               {
-                "min_level": 6,
+                "min_level": 5,
                 "max_level": 6,
-                "species": "SPECIES_WURMPLE"
+                "species": "SPECIES_WYRMLARVA"
               },
               {
                 "min_level": 5,
@@ -2776,9 +2776,9 @@
                 "species": "SPECIES_SLAKOTH"
               },
               {
-                "min_level": 6,
+                "min_level": 5,
                 "max_level": 6,
-                "species": "SPECIES_TAILLOW"
+                "species": "SPECIES_WYRMLARVA"
               },
               {
                 "min_level": 6,
@@ -4082,9 +4082,9 @@
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 16,
+                "min_level": 15,
                 "max_level": 16,
-                "species": "SPECIES_CINDERCOIL"
+                "species": "SPECIES_VENENID"
               },
               {
                 "min_level": 16,
@@ -4103,8 +4103,8 @@
               },
               {
                 "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_GRIMER"
+                "max_level": 15,
+                "species": "SPECIES_VENENID"
               },
               {
                 "min_level": 14,
@@ -4884,14 +4884,14 @@
                 "species": "SPECIES_WATCHLET"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_CINDERCOIL"
+                "min_level": 24,
+                "max_level": 25,
+                "species": "SPECIES_VENENID"
               },
               {
-                "min_level": 26,
+                "min_level": 25,
                 "max_level": 26,
-                "species": "SPECIES_WATCHLET"
+                "species": "SPECIES_VENENID"
               },
               {
                 "min_level": 22,
@@ -4953,14 +4953,14 @@
                 "species": "SPECIES_SNITCHET"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_VOLTORB"
+                "min_level": 24,
+                "max_level": 25,
+                "species": "SPECIES_VENENID"
               },
               {
-                "min_level": 26,
+                "min_level": 25,
                 "max_level": 26,
-                "species": "SPECIES_MAGNEMITE"
+                "species": "SPECIES_VENENID"
               },
               {
                 "min_level": 22,
@@ -5019,7 +5019,7 @@
               {
                 "min_level": 25,
                 "max_level": 26,
-                "species": "SPECIES_HUSHROOM"
+                "species": "SPECIES_WYRMSILK"
               },
               {
                 "min_level": 27,
@@ -10562,9 +10562,9 @@
                 "species": "SPECIES_SNOWSY"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 32,
@@ -10631,9 +10631,9 @@
                 "species": "SPECIES_SNOWSY"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 32,
@@ -10700,9 +10700,9 @@
                 "species": "SPECIES_SNOWSY"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 32,
@@ -10854,9 +10854,9 @@
                 "species": "SPECIES_SNOWSY"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 32,
@@ -11665,9 +11665,9 @@
                 "species": "SPECIES_SNOWSY"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 26,
@@ -11675,9 +11675,9 @@
                 "species": "SPECIES_SNORUNT"
               },
               {
-                "min_level": 32,
-                "max_level": 32,
-                "species": "SPECIES_SPHEAL"
+                "min_level": 28,
+                "max_level": 29,
+                "species": "SPECIES_GLACIFANG"
               },
               {
                 "min_level": 30,
