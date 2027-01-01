@@ -22808,7 +22808,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .accuracy = 1,
             .chance = 30,
         }),
-        .battleAnimScript = gBattleAnimMove_MysticalFire,
+        .battleAnimScript = gBattleAnimMove_FoxfireVeil,
     },
 
     [MOVE_IAI_SLASH] =
@@ -22832,7 +22832,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .mirrorMoveBanned = TRUE,
         .copycatBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_LeafBlade,
+        .battleAnimScript = gBattleAnimMove_IaiSlash,
     },
 
     [MOVE_RIVET_CANNON] =
@@ -22853,7 +22853,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .mirrorMoveBanned = TRUE,
         .copycatBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_DoubleIronBash,
+        .battleAnimScript = gBattleAnimMove_RivetCannon,
     },
 
     [MOVE_LANDSLIDE_SLUMBER] =
