@@ -41,6 +41,8 @@ TEST("Dreamwake pseudo legendary line has its designed types, stats and evolutio
     if (sDreamwakePseudo[j].evolvesInto == SPECIES_NONE)
     {
         EXPECT(evos == NULL || evos[0].method == EVOLUTIONS_END);
+        EXPECT_EQ(info->height, 180);
+        EXPECT_EQ(info->weight, 9999);
     }
     else
     {

@@ -698,8 +698,8 @@
         .cryId = CRY_URSALUNA,
         .natDexNum = NATIONAL_DEX_BEHEMOSS,
         .categoryName = _("Hillside"),
-        .height = 35,
-        .weight = 5200,
+        .height = 180,
+        .weight = 9999,
         .description = COMPOUND_STRING(
             "Boulders and ferns cover its back, so a\n"
             "sleeping Behemoss looks like a hill. Old\n"

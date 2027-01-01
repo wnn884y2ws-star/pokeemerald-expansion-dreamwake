@@ -57,30 +57,33 @@ Dreamwake_EventScript_RescueStarter2::
 Dreamwake_EventScript_RescueStarterReturn::
 	return
 
-@ Sets VAR_TEMP_TRANSFERRED_SPECIES and VAR_0x8009 (level) for rescue 1.
+@ Sets VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009 (level), and VAR_0x800A (evolution move) for rescue 1.
 Dreamwake_EventScript_SetRescue1SpeciesAndLevel::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_FAEXEN
+	setvar VAR_0x800A, MOVE_MYSTICAL_FIRE
 	call_if_eq VAR_STARTER_MON, 0, Dreamwake_EventScript_SetRescueSpeciesBokkenbark
 	setvar VAR_0x8009, 18
 	return
 
-@ Sets VAR_TEMP_TRANSFERRED_SPECIES and VAR_0x8009 (level) for rescue 2.
+@ Sets VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009 (level), and VAR_0x800A (evolution move) for rescue 2.
 Dreamwake_EventScript_SetRescue2SpeciesAndLevel::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TORQUOTTER
+	setvar VAR_0x800A, MOVE_RAZOR_SHELL
 	call_if_eq VAR_STARTER_MON, 1, Dreamwake_EventScript_SetRescueSpeciesBokkenbark
 	setvar VAR_0x8009, 30
 	return
 
 Dreamwake_EventScript_SetRescueSpeciesBokkenbark::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_BOKKENBARK
+	setvar VAR_0x800A, MOVE_TROP_KICK
 	return
 
-@ Species in VAR_TEMP_TRANSFERRED_SPECIES, level in VAR_0x8009.
+@ Species in VAR_TEMP_TRANSFERRED_SPECIES, level in VAR_0x8009, evo move in VAR_0x800A.
 @ abilityNum 2 = hidden ability (Magic Guard, Sharpness or Heavy Metal).
 Dreamwake_EventScript_GiveRescuedStarter::
 	bufferspeciesname STR_VAR_1, VAR_TEMP_TRANSFERRED_SPECIES
 	msgbox Dreamwake_Text_StolenStarterLeftBehind, MSGBOX_DEFAULT
-	givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2
+	givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2, move1=VAR_0x800A
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Dreamwake_EventScript_RescuedStarterParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Dreamwake_EventScript_RescuedStarterPC
 	msgbox Dreamwake_Text_NoRoomForRescuedStarter, MSGBOX_DEFAULT
