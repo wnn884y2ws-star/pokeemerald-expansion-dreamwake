@@ -390,6 +390,10 @@ LittlerootTown_EventScript_GoSaveBirchTrigger::
 	releaseall
 	end
 
+LittlerootTown_EventScript_SundialPlaque::
+	msgbox LittlerootTown_Text_SundialPlaque, MSGBOX_SIGN
+	end
+
 LittlerootTown_EventScript_TownSign::
 	msgbox LittlerootTown_Text_TownSign, MSGBOX_SIGN
 	end
@@ -909,14 +913,19 @@ LittlerootTown_EventScript_GiveRunningShoes::
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "MOM: {PLAYER}, we're here, honey!\p"
-	.string "It must be tiring riding with our things\n"
-	.string "in the moving truck.\p"
+	.string "It must be tiring riding with our\n"
+	.string "things in the moving truck.\p"
 	.string "Well, this is DAWNBREAK VILLAGE.\p"
-	.string "How do you like it?\n"
-	.string "This is our new home!\p"
-	.string "It has a quaint feel, but it seems to be\n"
-	.string "an easy place to live, don't you think?\p"
-	.string "And, you get your own room, {PLAYER}!\n"
+	.string "PROF. BIRCH's LONG SLEEP RESEARCH\n"
+	.string "STATION is right here.\p"
+	.string "Ever since your father fell into the\n"
+	.string "LONG SLEEP…\p"
+	.string "Well. The doctors are looking after\n"
+	.string "him, and this is the best place for\l"
+	.string "us to help.\p"
+	.string "He'd want you to be happy. So this\n"
+	.string "is our new home!\p"
+	.string "And you get your own room, {PLAYER}!\n"
 	.string "Let's go inside.$"
 
 LittlerootTown_Text_WaitPlayer:
@@ -925,12 +934,14 @@ LittlerootTown_Text_WaitPlayer:
 LittlerootTown_Text_WearTheseRunningShoes:
 	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
 	.string "introduce yourself to PROF. BIRCH?\p"
-	.string "Oh! What an adorable POKéMON!\n"
-	.string "You got it from PROF. BIRCH. How nice!\p"
-	.string "You're your father's child, all right.\n"
-	.string "You look good together with POKéMON!\p"
-	.string "Here, honey! If you're going out on an\n"
-	.string "adventure, wear these RUNNING SHOES.\p"
+	.string "Oh! What an adorable POKéMON! You\n"
+	.string "got it from PROF. BIRCH. How nice!\p"
+	.string "You're your father's child, all\n"
+	.string "right. You look good together with\l"
+	.string "POKéMON!\p"
+	.string "Here, honey! If you're going out on\n"
+	.string "an adventure, wear these RUNNING\l"
+	.string "SHOES.\p"
 	.string "They'll put a zip in your step!$"
 
 LittlerootTown_Text_SwitchShoesWithRunningShoes:
@@ -946,13 +957,13 @@ LittlerootTown_Text_ExplainRunningShoes:
 	.string "in the great outdoors!”$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "To think that you have your very own\n"
-	.string "POKéMON now…\l"
-	.string "Your father will be overjoyed.\p"
-	.string "…But please be careful.\n"
-	.string "If anything happens, you can come home.\p"
+	.string "POKéMON now…\p"
+	.string "I'll tell your father all about it\n"
+	.string "tonight. I think he can hear me.\p"
+	.string "…But please be careful. If anything\n"
+	.string "happens, you can come home.\p"
 	.string "Go on, go get them, honey!$"
 
 LittlerootTown_Text_CanUsePCToStoreItems:
@@ -998,7 +1009,8 @@ LittlerootTown_Text_TownSign:
 	.string "“A town that can't be shaded any hue.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
-	.string "PROF. BIRCH'S POKéMON LAB$"
+	.string "PROF. BIRCH'S POKéMON LAB\p"
+	.string "LONG SLEEP RESEARCH STATION$"
 
 LittlerootTown_Text_PlayersHouse:
 	.string "{PLAYER}'s HOUSE$"
@@ -1271,3 +1283,10 @@ LittlerootTown_Text_RaidSpotted:
 	.string "LULLABY ACOLYTE: …Someone saw us.\n"
 	.string "Split up! Now!$"
 
+
+LittlerootTown_Text_SundialPlaque:
+	.string "VILLAGE SUNDIAL: 6:00\p"
+	.string "NOCTARA's day begins here, at\n"
+	.string "DAWNBREAK.\p"
+	.string "The night lanterns burn until the\n"
+	.string "sun takes over their watch.$"

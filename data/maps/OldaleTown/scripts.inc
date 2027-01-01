@@ -29,6 +29,25 @@ OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
+@ Dreamwake: the two factions argue about the town lamps.
+OldaleTown_EventScript_Lineman::
+	lock
+	faceplayer
+	msgbox OldaleTown_Text_LinemanLamps, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_AcolyteLamps, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_LinemanReply, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_Acolyte::
+	lock
+	faceplayer
+	msgbox OldaleTown_Text_AcolyteLamps, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_LinemanReply, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_AcolyteLast, MSGBOX_DEFAULT
+	release
+	end
+
 OldaleTown_EventScript_Girl::
 	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
 	end
@@ -392,6 +411,33 @@ OldaleTown_Text_BrendanLetsGoBack:
 	.string "{PLAYER}, you should hustle back, too.$"
 
 OldaleTown_Text_TownSign:
-	.string "FIRSTLIGHT TOWN\n"
-	.string "“Where things start off scarce.”$"
+	.string "FIRSTLIGHT TOWN\p"
+	.string "“Where the shift bell meets the\n"
+	.string "evening lamp.”$"
 
+
+OldaleTown_Text_LinemanLamps:
+	.string "LINEMAN: Every lamp in FIRSTLIGHT\n"
+	.string "stays on tonight. All night!\p"
+	.string "If someone's up with a sick kid,\n"
+	.string "they shouldn't have to fumble in the\l"
+	.string "dark.$"
+
+OldaleTown_Text_AcolyteLamps:
+	.string "ACOLYTE: And how will anyone sleep\n"
+	.string "with daylight pouring through the\l"
+	.string "window?\p"
+	.string "Tired people get sick, too. Dim\n"
+	.string "them. Let the town rest.$"
+
+OldaleTown_Text_LinemanReply:
+	.string "LINEMAN: Rest, rest. Some folks\n"
+	.string "rested ten years ago and never got\l"
+	.string "up!$"
+
+OldaleTown_Text_AcolyteLast:
+	.string "ACOLYTE: …I know. I nurse them. That\n"
+	.string "is why I want their dreams to be\l"
+	.string "quiet.\p"
+	.string "You there. Which would you choose?\n"
+	.string "Hush now, don't answer yet.$"

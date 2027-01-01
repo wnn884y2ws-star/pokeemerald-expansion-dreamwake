@@ -36,10 +36,17 @@ PetalburgCity_Gym_EventScript_UnlockAllDoors::
 	return
 
 PetalburgCity_Gym_OnTransition:
+	@ SERAPHINA leads the GYM while NORMAN sleeps; he is back after the Hall of Fame.
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_BEAUTY
+	call_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_SetNormanGfx
 	call_if_eq VAR_PETALBURG_GYM_STATE, 1, PetalburgCity_Gym_EventScript_MoveWallyToEntrance
 	call_if_lt VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_MoveNormanToEntrance
 	call_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_CheckNormanForRematch
 	end
+
+PetalburgCity_Gym_EventScript_SetNormanGfx::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_NORMAN
+	return
 
 PetalburgCity_Gym_EventScript_MoveWallyToEntrance::
 	setobjectxyperm LOCALID_PETALBURG_GYM_WALLY, 5, 108
@@ -1146,25 +1153,24 @@ PetalburgCity_Gym_EventScript_GymStatue::
 	end
 
 PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
-	.string "DAD: Hm?\p"
-	.string "Well, if it isn't {PLAYER}!\n"
-	.string "So you're all finished moving in?\p"
-	.string "I'm surprised that you managed to\n"
-	.string "get here by yourself.\p"
-	.string "Oh, I see.\n"
-	.string "You're with your POKéMON.\p"
-	.string "Hm… Then I guess you're going to\n"
-	.string "become a TRAINER like me, {PLAYER}.\p"
-	.string "That's great news!\n"
-	.string "I'll be looking forward to it!$"
+	.string "SERAPHINA: Hm?\p"
+	.string "Why, you must be {PLAYER}! NORMAN's\n"
+	.string "child. So you're all moved in?\p"
+	.string "I'm SERAPHINA. I've led this GYM\n"
+	.string "since your father fell asleep.\p"
+	.string "Oh, I see. You're with your POKéMON.\n"
+	.string "Then you're going to be a TRAINER\l"
+	.string "like him.\p"
+	.string "That's lovely news. I'll be cheering\n"
+	.string "for you!$"
 
 PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
 	.string "Um… I…\n"
 	.string "I'd like to get a POKéMON, please…$"
 
 PetalburgCity_Gym_Text_DadOhYoureWallyRight:
-	.string "DAD: Hm? You're… Uh… Oh, right.\n"
-	.string "You're WALLY, right?$"
+	.string "SERAPHINA: Oh? You're… Yes, of\n"
+	.string "course. You're WALLY, aren't you?$"
 
 PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 	.string "WALLY: I'm going to go stay with my\n"
@@ -1175,23 +1181,23 @@ PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 	.string "I don't know how…$"
 
 PetalburgCity_Gym_Text_DadHmISee:
-	.string "DAD: Hm. I see.$"
+	.string "SERAPHINA: Mm. I see.$"
 
 PetalburgCity_Gym_Text_DadPlayerGoWithWally:
-	.string "DAD: {PLAYER}, you heard that,\n"
+	.string "SERAPHINA: {PLAYER}, you heard that,\n"
 	.string "right?\p"
 	.string "Go with WALLY and make sure that he\n"
 	.string "safely catches a POKéMON.$"
 
 PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon:
-	.string "WALLY, here, I'll loan you my POKéMON.\p"
+	.string "WALLY, here, I'll loan you a\n"
+	.string "POKéMON.\p"
 	.string "WALLY received a ZIGZAGOON!$"
 
 PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
-	.string "WALLY: Oh, wow!\n"
-	.string "A POKéMON!\p"
-	.string "DAD: Hm. I'll give you a POKé BALL, too.\n"
-	.string "Go for it!\p"
+	.string "WALLY: Oh, wow! A POKéMON!\p"
+	.string "SERAPHINA: And here's a POKé BALL,\n"
+	.string "too. Go for it!\p"
 	.string "WALLY received a POKé BALL!$"
 
 PetalburgCity_Gym_Text_WallyOhWowThankYou:
@@ -1203,7 +1209,7 @@ PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
 	.string "with me?$"
 
 PetalburgCity_Gym_Text_DadSoDidItWorkOut:
-	.string "DAD: So, did it work out?$"
+	.string "SERAPHINA: So, did it work out?$"
 
 PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "WALLY: Thank you, yes, it did.\n"
@@ -1219,54 +1225,49 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "Bye, {PLAYER}!$"
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
-	.string "DAD: Now…\p"
+	.string "SERAPHINA: Now…\p"
 	.string "{PLAYER}, if you want to become a\n"
 	.string "strong TRAINER, here's my advice.\p"
 	.string "Head for LOOMSPIRE CITY beyond this\n"
-	.string "town.\p"
-	.string "There, you should challenge\n"
-	.string "the GYM LEADER, ROXANNE.\p"
-	.string "After her, go on to other POKéMON\n"
+	.string "town. Challenge the GYM LEADER\l"
+	.string "there.\p"
+	.string "After that, go on to other POKéMON\n"
 	.string "GYMS and defeat their LEADERS.\p"
 	.string "Collect BADGES from them,\n"
 	.string "understood?\p"
 	.string "Of course, I'm a GYM LEADER, too.\n"
 	.string "We'll battle one day, {PLAYER}.\p"
-	.string "But that's only after you become\n"
-	.string "stronger.$"
+	.string "But only after you become stronger.$"
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
-	.string "DAD: Hm? Aren't you going to the\n"
-	.string "POKéMON GYM in LOOMSPIRE CITY?\p"
-	.string "There's no challenge for me to\n"
-	.string "battle a greenhorn TRAINER.\p"
+	.string "SERAPHINA: Hm? Aren't you going to\n"
+	.string "the POKéMON GYM in LOOMSPIRE CITY?\p"
 	.string "{PLAYER}, I want you to challenge me\n"
-	.string "when you become a lot stronger.\p"
-	.string "I'll battle you, {PLAYER}, when you\n"
-	.string "can show me four GYM BADGES, okay?$"
+	.string "when you're a lot stronger.\p"
+	.string "I'll battle you when you can show me\n"
+	.string "four GYM BADGES, okay?$"
 
 PetalburgCity_Gym_Text_NormanGoToDewford:
-	.string "DAD: I see… So, you've beaten\n"
-	.string "the GYM LEADER in LOOMSPIRE CITY.\p"
-	.string "But there are many more TRAINERS\n"
-	.string "who are stronger than you, {PLAYER}.\p"
+	.string "SERAPHINA: So, you've beaten the GYM\n"
+	.string "LEADER in LOOMSPIRE CITY.\p"
+	.string "But there are many more TRAINERS who\n"
+	.string "are stronger than you, {PLAYER}.\p"
 	.string "Across the sea in TIDEHUSH COVE is a\n"
-	.string "GYM LEADER named BRAWLY.\p"
+	.string "GYM LEADER named UMBRA.\p"
 	.string "You should go challenge him.$"
 
 PetalburgCity_Gym_Text_YouHaveGottenStronger:
-	.string "DAD: Hm… {PLAYER}, you have gotten\n"
+	.string "SERAPHINA: {PLAYER}, you have gotten\n"
 	.string "stronger.\p"
 	.string "I can tell by the number of BADGES\n"
 	.string "that you've earned.$"
 
 PetalburgCity_Gym_Text_NormanIntro:
-	.string "SERAPHINA: Welcome back to STILLBROOK\n"
-	.string "GYM, {PLAYER}.\p"
-	.string "While your father tends to the Long\n"
-	.string "Sleep's aftermath, I keep this\l"
-	.string "sanctuary as NOCTARA's FAIRY-type GYM\l"
-	.string "LEADER.\p"
+	.string "SERAPHINA: Welcome back to\n"
+	.string "STILLBROOK GYM, {PLAYER}.\p"
+	.string "While your father sleeps, I keep\n"
+	.string "this sanctuary as NOCTARA's\l"
+	.string "FAIRY-type GYM LEADER.\p"
 	.string "WALLY and I have watched how dreams\n"
 	.string "shape a TRAINER's heart.\p"
 	.string "Now show me the dream you and your\n"
@@ -1283,26 +1284,28 @@ PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "from SERAPHINA!$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
-	.string "DAD: With that BADGE, the DEFENSE\n"
-	.string "of all your POKéMON will increase.\p"
+	.string "SERAPHINA: With that BADGE, the\n"
+	.string "DEFENSE of all your POKéMON will\l"
+	.string "increase.\p"
 	.string "POKéMON that know the HM move SURF\n"
 	.string "will be able to travel over water.\p"
 	.string "This is my gift to you. {PLAYER}, I'm\n"
 	.string "sure you can use it correctly.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
-	.string "DAD: TM42 contains FACADE.\p"
-	.string "It doubles the power of moves if\n"
-	.string "the POKéMON is poisoned, paralyzed,\l"
-	.string "or burned.\p"
-	.string "It might be able to turn a bad\n"
-	.string "situation into an advantage.$"
+	.string "SERAPHINA: TM42 contains FACADE.\p"
+	.string "It doubles the power of moves if the\n"
+	.string "POKéMON is poisoned, paralyzed, or\l"
+	.string "burned.\p"
+	.string "It might turn a bad situation into\n"
+	.string "an advantage.$"
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
-	.string "DAD: As the GYM LEADER, I can't\n"
-	.string "express how upset I am…\p"
-	.string "But as a father, it makes me both\n"
-	.string "happy and a little sad. It's odd…$"
+	.string "SERAPHINA: As a GYM LEADER, I'm a\n"
+	.string "little upset to lose…\p"
+	.string "But your father would be so happy.\n"
+	.string "Tell him, when you visit. He'll hear\l"
+	.string "you.$"
 
 PetalburgCity_Gym_Text_PleaseComeWithMe:
 	.string "Ah, there you are, {PLAYER}{KUN}!\p"
@@ -1310,17 +1313,15 @@ PetalburgCity_Gym_Text_PleaseComeWithMe:
 	.string "I have something I want you to have.$"
 
 PetalburgCity_Gym_Text_LetMeBorrowPlayer:
-	.string "NORMAN, you don't mind, do you?\p"
-	.string "Let me borrow your {PLAYER}{KUN} for\n"
-	.string "a minute or two.$"
+	.string "SERAPHINA, you don't mind, do you?\p"
+	.string "Let me borrow {PLAYER}{KUN} for a minute\n"
+	.string "or two.$"
 
 PetalburgCity_Gym_Text_DadGoingToKeepTraining:
-	.string "DAD: {PLAYER}, you should go visit\n"
-	.string "your mother every so often.\p"
-	.string "I'm going to stay here and redouble\n"
-	.string "my training.\p"
-	.string "It would bother me as a TRAINER to\n"
-	.string "not avenge my loss to you, {PLAYER}!$"
+	.string "SERAPHINA: {PLAYER}, you should go\n"
+	.string "visit your mother every so often.\p"
+	.string "I'll be here, tending the SHRINE and\n"
+	.string "training. I want a rematch someday!$"
 
 PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 	.string "DAD: {PLAYER}, how are things going?\p"
@@ -1397,7 +1398,7 @@ PetalburgCity_Gym_Text_GeorgeDefeat:
 
 PetalburgCity_Gym_Text_GeorgePostBattle:
 	.string "I should have expected no less from\n"
-	.string "our LEADER's kid.\p"
+	.string "NORMAN's kid.\p"
 	.string "No, wait! A TRAINER's abilities are\n"
 	.string "earned only through effort.\p"
 	.string "I lost because my own efforts\n"
@@ -1410,25 +1411,25 @@ PetalburgCity_Gym_Text_GeorgePostBadge:
 
 PetalburgCity_Gym_Text_BerkeIntro:
 	.string "I'm not going to take it easy just\n"
-	.string "because you're our LEADER's kid.\p"
-	.string "I'll show you how horrid it is for\n"
-	.string "a POKéMON to take a critical hit!$"
+	.string "because you're NORMAN's kid.\p"
+	.string "I'll show you how horrid it is for a\n"
+	.string "POKéMON to take a critical hit!$"
 
 PetalburgCity_Gym_Text_BerkeDefeat:
 	.string "Your power…\n"
 	.string "You're the real deal.$"
 
 PetalburgCity_Gym_Text_BerkePostBattle:
-	.string "Your father really is strong.\n"
-	.string "He's a TRAINER worth my respect.\p"
+	.string "Your father was our LEADER. He's a\n"
+	.string "TRAINER worth my respect.\p"
 	.string "And, I sense the same glow coming\n"
-	.string "from you as your father.\p"
+	.string "from you.\p"
 	.string "I hope that you'll stage a terrific\n"
-	.string "battle with your father!$"
+	.string "battle with our new LEADER!$"
 
 PetalburgCity_Gym_Text_BerkePostBadge:
-	.string "Since your dad became the LEADER,\n"
-	.string "the TRAINERS of STILLBROOK CITY have\l"
+	.string "Since SERAPHINA took over, the\n"
+	.string "TRAINERS of STILLBROOK CITY have\l"
 	.string "become a lot tougher.$"
 
 PetalburgCity_Gym_Text_MaryIntro:
@@ -1477,17 +1478,15 @@ PetalburgCity_Gym_Text_AlexiaPostBadge:
 PetalburgCity_Gym_Text_JodyIntro:
 	.string "Our GYM LEADER told us to go all out\n"
 	.string "and beat you.\p"
-	.string "Even if you happen to be the\n"
-	.string "LEADER's kid!$"
+	.string "Even if you are NORMAN's kid!$"
 
 PetalburgCity_Gym_Text_JodyDefeat:
 	.string "But… I went all out!$"
 
 PetalburgCity_Gym_Text_JodyPostBattle:
-	.string "The way you use your POKéMON…\n"
-	.string "It's like your father's style.\p"
-	.string "Go on through! The GYM LEADER, your\n"
-	.string "father, is waiting!$"
+	.string "The way you use your POKéMON… It's\n"
+	.string "like your father's style.\p"
+	.string "Go on through! SERAPHINA is waiting!$"
 
 PetalburgCity_Gym_Text_JodyPostBadge:
 	.string "Sure, it's fine to make your POKéMON\n"
