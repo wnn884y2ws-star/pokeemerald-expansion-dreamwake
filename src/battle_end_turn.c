@@ -1035,6 +1035,7 @@ static bool32 HandleEndTurnYawn(struct BattleCalcValues *cv, enum BattlerId batt
 static bool32 HandleEndTurnDreamwakeTimers(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     gBattleStruct->eventState.endTurnBattler++;
+    gBattleStruct->shiftHandoff &= ~(1u << battler);
 
     if (gBattleMons[battler].volatiles.sleepBlockTimer > 0)
         gBattleMons[battler].volatiles.sleepBlockTimer--;
@@ -1407,6 +1408,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_MOODY:
         case ABILITY_PICKUP:
         case ABILITY_SPEED_BOOST:
+        case ABILITY_WAKE_STREAK: // Pokémon Dreamwake
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
             break;

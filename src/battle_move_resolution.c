@@ -5803,6 +5803,12 @@ static enum MoveEndResult MoveEndMoveSwitchUser(struct BattleCalcValues *cv)
     }
 
     gBattleStruct->allowPartingShot = FALSE;
+    // Pokémon Dreamwake: U-turn, Baton Pass and friends count as leaving voluntarily.
+    if (result == MOVEEND_RESULT_RUN_SCRIPT
+     && cv->abilities[cv->battlerAtk] == ABILITY_SHIFT_HANDOFF
+     && IsBattlerAlive(cv->battlerAtk))
+        gBattleStruct->shiftHandoff |= 1u << cv->battlerAtk;
+
     gBattleScripting.moveendState++;
     return result;
 }

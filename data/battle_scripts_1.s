@@ -300,7 +300,6 @@ BattleScript_MoveSwitchOpenPartyScreenRet:
 
 BattleScript_MoveSwitchOpenPartyScreenReturnWithNoAnim:
 	returntoball BS_ATTACKER, FALSE
-	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_MoveSwitchEnd
 	waitstate
@@ -1341,7 +1340,6 @@ BattleScript_MoveEffectAttract::
 
 BattleScript_BatonPass::
 	returntoball BS_ATTACKER, FALSE
-	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_ButItFailed
 	waitstate

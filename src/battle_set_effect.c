@@ -4569,7 +4569,7 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
         return TRUE;
 
     // Pokémon Dreamwake
-    if (cv->move == MOVE_MIDNIGHT_TOLL && se->moveEffect == STAT_CHANGE_EFFECT_MINUS && !IsMidnightTollEmpowered())
+    if (cv->move == MOVE_MIDNIGHT_TOLL && se->moveEffect == MOVE_EFFECT_STAT_MINUS && !IsMidnightTollEmpowered())
         return FALSE;
 
     if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
