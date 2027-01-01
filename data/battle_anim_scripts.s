@@ -35073,6 +35073,274 @@ FreezeRayBeamRings:
 	delay 2
 	return
 
+@@@ DREAMWAKE SIGNATURE MOVES
+@ Each animation may only have 8 sprite sheets/palettes loaded at once.
+
+@ Pink-gold wisps orbit the user, fly over, then a violet-amber fire veil rises.
+gBattleAnimMove_FoxfireVeil::
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_HOLLOW_ORB, 0, 14, 14, RGB(31, 14, 22)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SMALL_EMBER, 0, 12, 12, RGB(31, 25, 5)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WISP_ORB, 0, 12, 12, RGB(31, 24, 8)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_WISP_FIRE, 0, 12, 12, RGB(21, 6, 31)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=9, color=RGB(8, 2, 14)
+	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
+	call CreateDragonDanceOrbs
+	delay 8
+	createsprite gFireSpiralOutwardSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 56, 0
+	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
+	delay 16
+	createsprite gFireSpiralOutwardSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 40, 0
+	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
+	delay 24
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 1
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 2
+	delay 3
+	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 3
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	delay 1
+	monbg ANIM_TARGET
+	simple_palette_blend selector=F_PAL_TARGET, delay=1, initial_blend_y=0, target_blend_y=9, color=RGB(20, 6, 31)
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 0
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 42
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 84
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 126
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 168
+	createsprite gWillOWispFireSpriteTemplate, ANIM_TARGET, 2, 210
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 32, 1
+	call FireSpinEffect
+	call FireSpinEffect
+	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET
+	call FireSpinEffect
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_TARGET, delay=1, initial_blend_y=9, target_blend_y=0, color=RGB(20, 6, 31)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=9, target_blend_y=0, color=RGB(8, 2, 14)
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
+@ Stillness, a dark-green flash, then one quick cross of leaf blades.
+gBattleAnimMove_IaiSlash::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SLASH, 0, 11, 11, RGB(8, 31, 8)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=14, color=RGB(0, 6, 2)
+	playsewithpan SE_M_SWORDS_DANCE, SOUND_PAN_ATTACKER
+	waitforvisualfinish
+	delay 20
+	simple_palette_blend selector=F_PAL_BG, delay=0, initial_blend_y=16, target_blend_y=12, color=RGB(2, 20, 4)
+	createsprite gNightSlashLeftSpriteTemplate, ANIM_TARGET, 2, 1, -8, 0
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	delay 5
+	createsprite gNightSlashRightSpriteTemplate, ANIM_TARGET, 2, 1, 8, 0
+	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
+	delay 5
+	create_cross_impact_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=1, duration=24
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 7, 0, 16, 1
+	playsewithpan SE_M_LEER, SOUND_PAN_TARGET
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, 192, 176, 32
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, -192, 240, 32
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, 192, -160, 32
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, -192, -112, 32
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, -224, 32, 32
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, 224, 48, 32
+	delay 8
+	playsewithpan SE_M_SWORDS_DANCE, SOUND_PAN_TARGET
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=12, target_blend_y=0, color=RGB(2, 20, 4)
+	waitforvisualfinish
+	end
+
+@ Water pressure builds, a hydro jet fires, then three heavy rivets slam home.
+gBattleAnimMove_RivetCannon::
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	createsprite gSparklingAriaBlueChargeTemplate, ANIM_ATTACKER, 2, 0
+	call SparklingAriaCharge
+	waitforvisualfinish
+	metallic_shine permanent=0
+	playsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
+	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 16, 1
+	call HydroPumpBeams
+	call HydroPumpBeams
+	call HydroPumpBeams
+	call HydroPumpBeams
+	call HydroPumpHitSplats
+	call HydroPumpBeams
+	call HydroPumpBeams
+	call HydroPumpHitSplats
+	waitforvisualfinish
+	call DreamwakeRivetShot
+	call DreamwakeRivetShot
+	call DreamwakeRivetShot
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 8, 24
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_TARGET, 8, 24
+	waitforvisualfinish
+	blendoff
+	end
+DreamwakeRivetShot:
+	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_ATTACKER
+	createsprite gFlashCannonBallMovementTemplate, ANIM_TARGET, 2, 0, 0, 10
+	delay 11
+	playsewithpan SE_M_HARDEN, SOUND_PAN_TARGET
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 4, 8
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 6, 1
+	delay 8
+	return
+
+@ A twilight sky, a crescent moon and a lullaby, then a starlit wave.
+gBattleAnimMove_LullabyTide::
+	setalpha 0, 16
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=12, color=RGB(5, 3, 15)
+	waitforvisualfinish
+	createsprite gMoonSpriteTemplate, ANIM_ATTACKER, 2, 120, 40
+	createvisualtask AnimTask_AlphaFadeIn, 3, 0, 16, 16, 0, 1
+	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_MIDDLE
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, -12, 0
+	delay 24
+	panse SE_M_SING, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
+	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 7, 0, 12
+	delay 8
+	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 1, 1, 12
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, 18, 0
+	delay 8
+	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 3, 2, 12
+	delay 8
+	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 5, 3, 12
+	delay 36
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_TARGET
+	createvisualtask AnimTask_MoonlightEndFade, 2
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=0, initial_blend_y=0, target_blend_y=12, color=RGB(5, 3, 15)
+	create_surf_wave palette=ANIM_SURF_PAL_SURF
+	delay 24
+	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, -20, -8, 1, 0, 32, 60, 1
+	delay 12
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, 16, 4, 1, 0, 32, 60, 1
+	delay 12
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, -6, 14, 1, 0, 32, 60, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_TARGET
+	delay 12
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 16, 22, -14, 1, 0, 32, 60, 1
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=12, target_blend_y=0, color=RGB(5, 3, 15)
+	waitforvisualfinish
+	blendoff
+	end
+
+@ Sunrise breaks behind the user, then pillars of solar lightning strike.
+gBattleAnimMove_Reveille::
+	createvisualtask AnimTask_MorningSunLightBeam, 5
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+	delay 30
+	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_LIGHTNING, 0, 9, 9, RGB(31, 24, 0)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SMALL_EMBER, 0, 7, 7, RGB(31, 26, 4)
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_BATTLERS), delay=0, initial_blend_y=0, target_blend_y=16, color=RGB(31, 28, 10)
+	playsewithpan SE_M_TRI_ATTACK, SOUND_PAN_TARGET
+	waitforvisualfinish
+	delay 6
+	simple_palette_blend selector=F_PAL_BATTLERS, delay=1, initial_blend_y=16, target_blend_y=0, color=RGB(31, 28, 10)
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=16, target_blend_y=9, color=RGB(24, 9, 0)
+	waitforvisualfinish
+	call DreamwakeSolarPillarLeft
+	delay 8
+	call DreamwakeSolarPillarRight
+	delay 8
+	call DreamwakeSolarPillarCenter
+	createvisualtask AnimTask_ShakeTargetInPattern, 2, 30, 4, TRUE, 0
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 6, 30
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	call FireSpinEffect
+	call FireSpinEffect
+	waitforvisualfinish
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=9, target_blend_y=0, color=RGB(24, 9, 0)
+	waitforvisualfinish
+	end
+DreamwakeSolarPillarLeft:
+	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_TARGET
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, -24, -32
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, -24, -16
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, -24, 16
+	return
+DreamwakeSolarPillarRight:
+	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_TARGET
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 24, -32
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 24, -16
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 24, 16
+	return
+DreamwakeSolarPillarCenter:
+	playsewithpan SE_M_TRI_ATTACK2, SOUND_PAN_TARGET
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -48
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -32
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -16
+	delay 1
+	createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, 16
+	return
+
+@ Sun and moon rings coil around the target, close in, and burst at equinox.
+gBattleAnimMove_TwilightCoil::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_GOLD_RING, 0, 6, 6, RGB(31, 27, 4)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_PURPLE_RING, 0, 12, 12, RGB(7, 6, 24)
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=10, color=RGB(4, 3, 12)
+	waitforvisualfinish
+	call DreamwakeTwilightCoilRings
+	call DreamwakeTwilightCoilRings
+	call DreamwakeTwilightCoilRings
+	delay 20
+	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
+	createsprite gThinRingShrinkingSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	delay 10
+	createsprite gThinRingShrinkingSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	waitforvisualfinish
+	playsewithpan SE_M_HYPER_BEAM2, SOUND_PAN_TARGET
+	simple_palette_blend selector=(F_PAL_BG | F_PAL_BATTLERS), delay=0, initial_blend_y=0, target_blend_y=16, color=RGB(31, 30, 24)
+	waitforvisualfinish
+	delay 8
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 8, 0, 20, 1
+	createvisualtask AnimTask_HorizontalShake, 5, (MAX_BATTLERS_COUNT + 1), 8, 28
+	simple_palette_blend selector=F_PAL_BATTLERS, delay=2, initial_blend_y=16, target_blend_y=0, color=RGB(31, 30, 24)
+	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=16, target_blend_y=0, color=RGB(31, 30, 24)
+	delay 12
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+DreamwakeTwilightCoilRings:
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
+	createsprite gSpriteTemplate_TwilightCoilSunRing, ANIM_TARGET, 2, 0, 28, 384, 44, 7, 36, ANIM_TARGET
+	delay 9
+	createsprite gSpriteTemplate_BitterMaliceRing, ANIM_TARGET, 2, 0, 28, 384, 44, -7, 36, ANIM_TARGET
+	delay 9
+	return
+
 @@@ DYNAMAX AND MAX RAIDS
 gBattleAnimGeneral_DynamaxGrowth:: @ PORTED FROM CFRU
 	createvisualtask SoundTask_PlayDynamaxCry, 0
