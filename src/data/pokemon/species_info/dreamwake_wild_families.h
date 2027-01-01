@@ -1096,6 +1096,8 @@
         FOOTPRINT(Sundialith)
         .levelUpLearnset = sSundialithLevelUpLearnset,
         .teachableLearnset = sSundialithTeachableLearnset,
+        .formSpeciesIdTable = sSundialithFormSpeciesIdTable,
+        .formChangeTable = sSundialithFormChangeTable,
     },
 
     [SPECIES_SNOWSY] =

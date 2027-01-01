@@ -2576,3 +2576,64 @@ static const u16 sCircadraFormSpeciesIdTable[] = {
     SPECIES_CIRCADRA_EQUINOX,
     FORM_SPECIES_END,
 };
+
+// Pokémon Dreamwake custom Mega Evolutions
+static const u16 sKyuurionFormSpeciesIdTable[] = {
+    SPECIES_KYUURION,
+    SPECIES_KYUURION_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sBushidoakFormSpeciesIdTable[] = {
+    SPECIES_BUSHIDOAK,
+    SPECIES_BUSHIDOAK_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sDreadnautFormSpeciesIdTable[] = {
+    SPECIES_DREADNAUT,
+    SPECIES_DREADNAUT_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sBehemossFormSpeciesIdTable[] = {
+    SPECIES_BEHEMOSS,
+    SPECIES_BEHEMOSS_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sTurtflareFormSpeciesIdTable[] = {
+    SPECIES_TURTFLARE,
+    SPECIES_TURTFLARE_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sBlankopawsFormSpeciesIdTable[] = {
+    SPECIES_BLANKOPAWS,
+    SPECIES_BLANKOPAWS_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sCherrihogFormSpeciesIdTable[] = {
+    SPECIES_CHERRIHOG,
+    SPECIES_CHERRIHOG_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sVolteilleFormSpeciesIdTable[] = {
+    SPECIES_VOLTEILLE,
+    SPECIES_VOLTEILLE_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sKilnforgeFormSpeciesIdTable[] = {
+    SPECIES_KILNFORGE,
+    SPECIES_KILNFORGE_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sSundialithFormSpeciesIdTable[] = {
+    SPECIES_SUNDIALITH,
+    SPECIES_SUNDIALITH_MEGA,
+    FORM_SPECIES_END,
+};

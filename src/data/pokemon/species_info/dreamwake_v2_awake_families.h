@@ -177,6 +177,8 @@
         FOOTPRINT(Blaziken)
         .levelUpLearnset = sVolteilleLevelUpLearnset,
         .teachableLearnset = sVolteilleTeachableLearnset,
+        .formSpeciesIdTable = sVolteilleFormSpeciesIdTable,
+        .formChangeTable = sVolteilleFormChangeTable,
     },
 
     [SPECIES_CINDERCOIL] =
@@ -293,6 +295,8 @@
         FOOTPRINT(Typhlosion)
         .levelUpLearnset = sKilnforgeLevelUpLearnset,
         .teachableLearnset = sKilnforgeTeachableLearnset,
+        .formSpeciesIdTable = sKilnforgeFormSpeciesIdTable,
+        .formChangeTable = sKilnforgeFormChangeTable,
     },
 
     [SPECIES_WATCHLET] =

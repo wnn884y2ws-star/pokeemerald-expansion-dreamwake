@@ -180,6 +180,8 @@
         FOOTPRINT(Kyuurion)
         .levelUpLearnset = sKyuurionLevelUpLearnset,
         .teachableLearnset = sKyuurionTeachableLearnset,
+        .formSpeciesIdTable = sKyuurionFormSpeciesIdTable,
+        .formChangeTable = sKyuurionFormChangeTable,
     },
 
     [SPECIES_TWIGGIT] =
@@ -360,6 +362,8 @@
         FOOTPRINT(Bushidoak)
         .levelUpLearnset = sBushidoakLevelUpLearnset,
         .teachableLearnset = sBushidoakTeachableLearnset,
+        .formSpeciesIdTable = sBushidoakFormSpeciesIdTable,
+        .formChangeTable = sBushidoakFormChangeTable,
     },
 
     [SPECIES_RIVETTER] =
@@ -540,6 +544,8 @@
         FOOTPRINT(Dreadnaut)
         .levelUpLearnset = sDreadnautLevelUpLearnset,
         .teachableLearnset = sDreadnautTeachableLearnset,
+        .formSpeciesIdTable = sDreadnautFormSpeciesIdTable,
+        .formChangeTable = sDreadnautFormChangeTable,
     },
 
 // Pokémon Dreamwake: the sleeping mountain pseudo legendary line.
@@ -732,6 +738,8 @@
         FOOTPRINT(Behemoss)
         .levelUpLearnset = sBehemossLevelUpLearnset,
         .teachableLearnset = sBehemossTeachableLearnset,
+        .formSpeciesIdTable = sBehemossFormSpeciesIdTable,
+        .formChangeTable = sBehemossFormChangeTable,
     },
 
 // Pokémon Dreamwake legendaries: Somnyx (the Lullaby), Vigilion (the Dawnwatch)
