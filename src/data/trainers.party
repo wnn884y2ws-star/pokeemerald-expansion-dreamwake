@@ -18451,3 +18451,854 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Snorlax-Dream
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+
+=== TRAINER_DREAM_GAUNTLET_BROCK ===
+Name: BROCK
+Class: Leader
+Pic: Leader Brock Frlg
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Geodude
+Level: 12
+Ability: Sturdy
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rock Tomb
+- Mud Slap
+- Defense Curl
+- Protect
+
+Bonsly
+Level: 13
+Ability: Sturdy
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rock Throw
+- Low Kick
+- Fake Tears
+- Protect
+
+Onix @ Oran Berry
+Level: 14
+Ability: Sturdy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Rock Tomb
+- Bind
+- Screech
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_FALKNER ===
+Name: FALKNER
+Class: Leader
+Pic: Bird Keeper
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Pidgey
+Level: 12
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Protect
+
+Hoothoot
+Level: 13
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Air Cutter
+- Hypnosis
+- Reflect
+- Protect
+
+Pidgeotto @ Oran Berry
+Level: 14
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gust
+- Quick Attack
+- Roost
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_ROXANNE ===
+Name: ROXANNE
+Class: Leader
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Geodude
+Level: 12
+Ability: Sturdy
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rock Tomb
+- Tackle
+- Defense Curl
+- Protect
+
+Lileep
+Level: 13
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Mega Drain
+- Acid
+- Rock Throw
+- Confuse Ray
+
+Nosepass @ Oran Berry
+Level: 14
+Ability: Sturdy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Rock Tomb
+- Thunder Wave
+- Block
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_MISTY ===
+Name: MISTY
+Class: Leader
+Pic: Leader Misty Frlg
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Psyduck
+Level: 16
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Water Pulse
+- Confusion
+- Disable
+- Protect
+
+Staryu
+Level: 17
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Water Pulse
+- Swift
+- Recover
+- Protect
+
+Starmie @ Sitrus Berry
+Level: 18
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Water Pulse
+- Psybeam
+- Icy Wind
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_BUGSY ===
+Name: BUGSY
+Class: Leader
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Spinarak
+Level: 16
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Bite
+- Poison Sting
+- String Shot
+- Protect
+
+Yanma
+Level: 17
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Struggle Bug
+- Air Cutter
+- Quick Attack
+- Protect
+
+Scyther @ Sitrus Berry
+Level: 18
+Ability: Technician
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Bug Bite
+- Wing Attack
+- Quick Attack
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_BRAWLY ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Machop
+Level: 16
+Ability: Guts
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Karate Chop
+- Rock Tomb
+- Bulk Up
+- Protect
+
+Meditite
+Level: 17
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Fake Out
+- Force Palm
+- Confusion
+- Detect
+
+Makuhita @ Sitrus Berry
+Level: 18
+Ability: Thick Fat
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Arm Thrust
+- Knock Off
+- Fake Out
+- Bulk Up
+
+=== TRAINER_DREAM_GAUNTLET_LT_SURGE ===
+Name: LT. SURGE
+Class: Leader
+Pic: Leader Lt Surge Frlg
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Voltorb
+Level: 21
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Shock Wave
+- Swift
+- Light Screen
+- Protect
+
+Pikachu
+Level: 22
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Fake Out
+- Shock Wave
+- Quick Attack
+- Protect
+
+Raichu @ Sitrus Berry
+Level: 23
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Shock Wave
+- Brick Break
+- Thunder Wave
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_WHITNEY ===
+Name: WHITNEY
+Class: Leader
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Clefairy
+Level: 21
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Follow Me
+- Disarming Voice
+- Encore
+- Protect
+
+Jigglypuff
+Level: 22
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Hyper Voice
+- Sing
+- Helping Hand
+- Protect
+
+Miltank @ Sitrus Berry
+Level: 23
+Ability: Scrappy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Body Slam
+- Rollout
+- Milk Drink
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_WATTSON ===
+Name: WATTSON
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Voltorb
+Level: 21
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Shock Wave
+- Sonic Boom
+- Thunder Wave
+- Protect
+
+Magneton
+Level: 22
+Ability: Sturdy
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Shock Wave
+- Mirror Shot
+- Supersonic
+- Protect
+
+Manectric @ Sitrus Berry
+Level: 23
+Ability: Static
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Shock Wave
+- Bite
+- Quick Attack
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_ERIKA ===
+Name: ERIKA
+Class: Leader
+Pic: Leader Erika Frlg
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Tangela
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Giga Drain
+- Sleep Powder
+- Ancient Power
+- Protect
+
+Victreebel
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Leaf Blade
+- Acid
+- Sunny Day
+- Protect
+
+Vileplume @ Sitrus Berry
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Giga Drain
+- Sludge Bomb
+- Moonlight
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_MORTY ===
+Name: MORTY
+Class: Leader
+Pic: Psychic M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Haunter
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shadow Ball
+- Hypnosis
+- Confuse Ray
+- Protect
+
+Misdreavus
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shadow Ball
+- Psybeam
+- Will-O-Wisp
+- Protect
+
+Gengar @ Sitrus Berry
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Shadow Ball
+- Sludge Bomb
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_FLANNERY ===
+Name: FLANNERY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Slugma
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Flame Burst
+- Rock Tomb
+- Yawn
+- Protect
+
+Torkoal
+Level: 27
+Ability: Drought
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Heat Wave
+- Solar Beam
+- Body Slam
+- Protect
+
+Camerupt @ Sitrus Berry
+Level: 28
+Ability: Solid Rock
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Lava Plume
+- Bulldoze
+- Rock Slide
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_KOGA ===
+Name: KOGA
+Class: Leader
+Pic: Leader Koga Frlg
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Golbat
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Poison Fang
+- Air Cutter
+- Confuse Ray
+- Protect
+
+Muk
+Level: 29
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Poison Jab
+- Shadow Sneak
+- Acid Armor
+- Protect
+
+Weezing @ Sitrus Berry
+Level: 30
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Flamethrower
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_CHUCK ===
+Name: CHUCK
+Class: Leader
+Pic: Black Belt
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Primeape
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Cross Chop
+- Rock Slide
+- Assurance
+- Protect
+
+Hitmontop
+Level: 29
+Ability: Intimidate
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Fake Out
+- Brick Break
+- Helping Hand
+- Protect
+
+Poliwrath @ Sitrus Berry
+Level: 30
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Brick Break
+- Waterfall
+- Hypnosis
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_NORMAN ===
+Name: NORMAN
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Vigoroth
+Level: 28
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Slash
+- Brick Break
+- Encore
+- Protect
+
+Spinda
+Level: 29
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Fake Out
+- Skill Swap
+- Dizzy Punch
+- Protect
+
+Slaking @ Sitrus Berry
+Level: 30
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Facade
+- Rock Slide
+- Slack Off
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_SABRINA ===
+Name: SABRINA
+Class: Leader
+Pic: Leader Sabrina Frlg
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Mr. Mime
+Level: 30
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Dazzling Gleam
+- Psychic
+- Light Screen
+- Reflect
+
+Espeon
+Level: 31
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Shadow Ball
+- Morning Sun
+- Protect
+
+Alakazam @ Sitrus Berry
+Level: 32
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Dazzling Gleam
+- Energy Ball
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_JASMINE ===
+Name: JASMINE
+Class: Leader
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Magneton
+Level: 30
+Ability: Sturdy
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flash Cannon
+- Thunderbolt
+- Thunder Wave
+- Protect
+
+Skarmory
+Level: 31
+Ability: Sturdy
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Steel Wing
+- Air Cutter
+- Tailwind
+- Roost
+
+Steelix @ Sitrus Berry
+Level: 32
+Ability: Sturdy
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Iron Tail
+- Bulldoze
+- Rock Slide
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_WINONA ===
+Name: WINONA
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Pelipper
+Level: 30
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Scald
+- Air Slash
+- Tailwind
+- Protect
+
+Swellow
+Level: 31
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Aerial Ace
+- Quick Attack
+- Facade
+- Protect
+
+Altaria @ Sitrus Berry
+Level: 32
+Ability: Natural Cure
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Pulse
+- Air Slash
+- Cotton Guard
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_BLAINE ===
+Name: BLAINE
+Class: Leader
+Pic: Leader Blaine Frlg
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Ninetales
+Level: 38
+Ability: Drought
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Heat Wave
+- Solar Beam
+- Will-O-Wisp
+- Protect
+
+Magmar
+Level: 39
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flamethrower
+- Follow Me
+- Psychic
+- Protect
+
+Arcanine @ Sitrus Berry
+Level: 40
+Ability: Intimidate
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flare Blitz
+- Extreme Speed
+- Snarl
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_PRYCE ===
+Name: PRYCE
+Class: Leader
+Pic: Expert M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Dewgong
+Level: 38
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Fake Out
+- Icy Wind
+- Surf
+- Protect
+
+Lapras
+Level: 39
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Blizzard
+- Freeze-Dry
+- Surf
+- Protect
+
+Mamoswine @ Sitrus Berry
+Level: 40
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_TATE_AND_LIZA ===
+Name: TATE&LIZA
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Claydol
+Level: 38
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Earth Power
+- Psychic
+- Light Screen
+- Reflect
+
+Xatu
+Level: 39
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Air Slash
+- Tailwind
+- Protect
+
+Solrock @ Sitrus Berry
+Level: 40
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Rock Slide
+- Flamethrower
+- Zen Headbutt
+- Protect
+
+Lunatone @ Sitrus Berry
+Level: 40
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Moonblast
+- Psychic
+- Ice Beam
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_GIOVANNI ===
+Name: GIOVANNI
+Class: Leader
+Pic: Leader Giovanni Frlg
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Dugtrio
+Level: 42
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Rock Slide
+- Sucker Punch
+- Protect
+
+Nidoqueen
+Level: 43
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Protect
+
+Nidoking
+Level: 43
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earth Power
+- Sludge Bomb
+- Thunderbolt
+- Protect
+
+Rhyperior @ Sitrus Berry
+Level: 44
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- High Horsepower
+- Megahorn
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_CLAIR ===
+Name: CLAIR
+Class: Leader
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Dragonair
+Level: 42
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Pulse
+- Thunder Wave
+- Ice Beam
+- Protect
+
+Gyarados
+Level: 43
+Ability: Intimidate
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Altaria
+Level: 43
+Ability: Natural Cure
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Pulse
+- Moonblast
+- Tailwind
+- Protect
+
+Kingdra @ Sitrus Berry
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Dragon Pulse
+- Ice Beam
+- Protect
+
+=== TRAINER_DREAM_GAUNTLET_WALLACE ===
+Name: WALLACE
+Class: Leader
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Smart Switching / Ace Pokemon
+
+Luvdisc
+Level: 42
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Surf
+- Icy Wind
+- Helping Hand
+- Protect
+
+Whiscash
+Level: 43
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Waterfall
+- Zen Headbutt
+- Protect
+
+Tentacruel
+Level: 43
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Muddy Water
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Milotic @ Sitrus Berry
+Level: 44
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Ice Beam
+- Recover
+- Protect
