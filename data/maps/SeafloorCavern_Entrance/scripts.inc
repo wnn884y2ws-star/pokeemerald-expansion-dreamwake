@@ -81,3 +81,39 @@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort:
 	.string "All that noise… they'll scare the\n"
 	.string "WAILMER.$"
 
+
+SeafloorCavern_Entrance_EventScript_ShrineInscriptionWest::
+	msgbox SeafloorCavern_Entrance_Text_ShrineInscriptionWest, MSGBOX_SIGN
+	end
+
+SeafloorCavern_Entrance_Text_ShrineInscriptionWest:
+	.string "SLEEP SHRINE\p"
+	.string "“Lay down your weariness, traveler.\n"
+	.string "Beyond this door lies the sea where\l"
+	.string "every dream is kept.”$"
+
+SeafloorCavern_Entrance_EventScript_ShrineInscriptionEast::
+	msgbox SeafloorCavern_Entrance_Text_ShrineInscriptionEast, MSGBOX_SIGN
+	end
+
+SeafloorCavern_Entrance_Text_ShrineInscriptionEast:
+	.string "“Below, SOMNYX swims among the stars of\n"
+	.string "the DREAM SEA.”\p"
+	.string "“Let none wake the singer in anger, nor\n"
+	.string "keep the sleepers from the morning.”$"
+
+SeafloorCavern_Entrance_EventScript_ShrineKeeper::
+	msgbox SeafloorCavern_Entrance_Text_ShrineKeeper, MSGBOX_NPC
+	end
+
+SeafloorCavern_Entrance_Text_ShrineKeeper:
+	.string "Welcome to the SLEEP SHRINE, child.\p"
+	.string "For generations, families came here to\n"
+	.string "pray that their sleepers would have\l"
+	.string "gentle dreams.\p"
+	.string "Past that door the rock thins, and you\n"
+	.string "walk into the DREAM SEA ABYSS itself.\l"
+	.string "You'll see stars where there should be\l"
+	.string "no sky.\p"
+	.string "The singing you hear is not yet awake.\n"
+	.string "Please… see that it stays gentle.$"

@@ -404,8 +404,8 @@ Route119_WeatherInstitute_1F_Text_FinaleWilla:
 	.string "PALACE. Come challenge me!$"
 
 Route119_WeatherInstitute_1F_Text_FinaleMira:
-	.string "MIRA: Walking down MT. PYRE to see\n"
-	.string "all these bright faces…\p"
+	.string "MIRA: Walking down DUSK MEMORIAL to\n"
+	.string "see all these bright faces…\p"
 	.string "My husband would have loved today.\n"
 	.string "Thank you for bringing me back.$"
 

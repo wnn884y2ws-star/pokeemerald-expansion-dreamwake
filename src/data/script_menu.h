@@ -775,7 +775,7 @@ static const struct MenuAction MultichoiceList_BattleTowerFeelings[] =
 static const struct MenuAction MultichoiceList_WheresRayquaza[] =
 {
     {COMPOUND_STRING("CAVE OF ORIGIN")},
-    {COMPOUND_STRING("MT. PYRE")},
+    {COMPOUND_STRING("DUSK MEMORIAL")},
     {COMPOUND_STRING("SUNDIAL SPIRE")},
     {COMPOUND_STRING("Don't remember")},
 };

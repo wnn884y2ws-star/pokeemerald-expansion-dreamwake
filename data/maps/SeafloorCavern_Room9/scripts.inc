@@ -277,12 +277,13 @@ SeafloorCavern_Room9_Text_ArchieSoItWasYou:
 
 SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
 	.string "LETHE: Look.\p"
-	.string "See how beautiful it is, the sleeping\n"
-	.string "form of the ancient POKéMON\l"
-	.string "SOMNYX.\p"
+	.string "Stars beneath the sea… Every one of\n"
+	.string "them is someone's dream.\p"
+	.string "And there, sleeping among them, the\n"
+	.string "ancient POKéMON SOMNYX.\p"
 	.string "The whale who swims through a sea of\n"
-	.string "dreams… I have waited ten long\l"
-	.string "years for this night.$"
+	.string "dreams… I have waited ten long years\l"
+	.string "for this night.$"
 
 SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
 	.string "LETHE: It surprises me that you\n"

@@ -28,10 +28,12 @@ PacifidlogTown_EventScript_TownSign::
 	end
 
 PacifidlogTown_Text_FastRunningCurrent:
-	.string "The sea between DRIFTWAKE and\n"
-	.string "EQUINOX has a fast-running tide.\p"
-	.string "If you decide to SURF, you could end\n"
-	.string "up swept away somewhere else.$"
+	.string "The sea between DRIFTWAKE and EQUINOX\n"
+	.string "has a fast-running tide.\p"
+	.string "At evening it turns, and you can see\n"
+	.string "lanterns riding it out to the sleepers.\p"
+	.string "If you SURF then, you could end up\n"
+	.string "swept away somewhere else.$"
 
 PacifidlogTown_Text_NeatHousesOnWater:
 	.string "See, isn't it neat?\n"
@@ -40,15 +42,35 @@ PacifidlogTown_Text_NeatHousesOnWater:
 
 PacifidlogTown_Text_SkyPillarTooScary:
 	.string "The SUNDIAL SPIRE?\p"
-	.string "…Oh, you must mean that tall, tall\n"
-	.string "tower a little further out.\p"
-	.string "If you asked me, I wouldn't climb it.\n"
-	.string "It's too scary to get up that high.\p"
-	.string "Life at sea level in DRIFTWAKE,\n"
-	.string "that suits me fine.$"
+	.string "…Oh, you must mean that tall, tall tower\n"
+	.string "a little further out.\p"
+	.string "It stands on the low southern shoulder\n"
+	.string "of MOUNT GNOMON. Follow the causeway\l"
+	.string "of rocks west on ROUTE 131.\p"
+	.string "But the door stays sealed. Climbing it\n"
+	.string "isn't something you do on a whim.\p"
+	.string "Life at sea level in DRIFTWAKE, that\n"
+	.string "suits me fine.$"
 
 PacifidlogTown_Text_TownSign:
 	.string "DRIFTWAKE FLOAT\p"
-	.string "“Where the morning sun smiles upon\n"
-	.string "the waters.”$"
+	.string "“Where the evening tide carries every\n"
+	.string "lantern home.”$"
 
+
+PacifidlogTown_EventScript_CausewayWarden::
+	msgbox PacifidlogTown_Text_CausewayWarden, MSGBOX_NPC
+	end
+
+PacifidlogTown_Text_CausewayWarden:
+	.string "I tend the ropes on the old causeway,\n"
+	.string "dear.\p"
+	.string "West of here, past ROUTE 131, the rocks\n"
+	.string "rise toward the SUNDIAL SPIRE on MOUNT\l"
+	.string "GNOMON's lower shoulder.\p"
+	.string "But the true ascent of MOUNT GNOMON is\n"
+	.string "another matter. The 8-BADGE SEAL holds\l"
+	.string "it shut.\p"
+	.string "Only a TRAINER who has bested all eight\n"
+	.string "GYMS, even the DRAGONS of CALDERA\l"
+	.string "MIRROR, may climb to the summit.$"

@@ -798,7 +798,7 @@ Debug_Text_SleeperWren:
 	.string "Wren (Ward)$"
 
 Debug_Text_SleeperMira:
-	.string "Mira (Pyre)$"
+	.string "Mira (Memorial)$"
 
 Debug_Text_SleeperKeeper:
 	.string "Keeper (Desert)$"
@@ -1263,7 +1263,7 @@ Debug_Text_Dreamwake_GoWard:
 
 Debug_Text_Dreamwake_GoSaint:
 	.string "Go to The Saint's Dream rift\n"
-	.string "(Dozecub's shrine)? NO = Mt. Pyre.$"
+	.string "(Dozecub's shrine)? NO = Memorial.$"
 
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size

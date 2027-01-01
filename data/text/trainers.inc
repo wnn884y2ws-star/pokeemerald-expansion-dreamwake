@@ -3190,9 +3190,8 @@ Route121_Text_TammyDefeat:
 	.string "I have lost…$"
 
 Route121_Text_TammyPostBattle:
-	.string "MT. PYRE…\n"
-	.string "There is a mysterious power\l"
-	.string "at work there…$"
+	.string "DUSK MEMORIAL… There is a mysterious\n"
+	.string "power at work there…$"
 
 Route121_Text_KateIntro:
 	.string "KATE: Together, we're fearless!\n"
@@ -3400,8 +3399,8 @@ Route123_Text_CameronRematchDefeat:
 	.string "I feel sad…$"
 
 Route123_Text_CameronPostRematch:
-	.string "I should train at MT. PYRE…\n"
-	.string "I'll never beat you this way…$"
+	.string "I should train at DUSK MEMORIAL… I'll\n"
+	.string "never beat you this way…$"
 
 Route123_Text_JackiIntro:
 	.string "Don't be too happy if your POKéMON\n"
@@ -3462,16 +3461,15 @@ Route123_Text_YukiNotEnoughMons:
 	.string "don't have two POKéMON.$"
 
 Route123_Text_KindraIntro:
-	.string "MT. PYRE…\n"
-	.string "Where the spirits of POKéMON sleep…\l"
-	.string "Will your POKéMON sleep?$"
+	.string "DUSK MEMORIAL… Where the spirits of\n"
+	.string "POKéMON sleep… Will your POKéMON sleep?$"
 
 Route123_Text_KindraDefeat:
 	.string "Overflowing with vitality…$"
 
 Route123_Text_KindraPostBattle:
-	.string "MT. PYRE…\n"
-	.string "Where the spirits of POKéMON sleep…\p"
+	.string "DUSK MEMORIAL… Where the spirits of\n"
+	.string "POKéMON sleep…\p"
 	.string "It must overflow with a power that\n"
 	.string "soothes spirits…$"
 
@@ -3615,8 +3613,9 @@ Route124_Text_RolandDefeat:
 
 Route124_Text_RolandPostBattle:
 	.string "I'm getting chilled…\n"
-	.string "I've been in the water too long…\p"
-	.string "I wish I could ride a POKéMON like you…$"
+	.string "That mist isn't just mist, you know.\p"
+	.string "Something was swimming beside me, and\n"
+	.string "it didn't have any legs…$"
 
 Route124_Text_JennyIntro:
 	.string "If you just float in the sea like\n"
@@ -3767,8 +3766,10 @@ Route124_Text_DeclanDefeat:
 	.string "Blue as the sky…$"
 
 Route124_Text_DeclanPostBattle:
-	.string "I should chat up lady SWIMMERS\n"
-	.string "and invite them on a long swim.$"
+	.string "Little lights follow swimmers here at\n"
+	.string "dusk.\p"
+	.string "They're sleepers' dreams, drifting over\n"
+	.string "from DUSK MEMORIAL.$"
 
 Route124_Text_IsabellaIntro:
 	.string "I'm not going to lose to some\n"
@@ -3812,8 +3813,9 @@ Route125_Text_TanyaDefeat:
 	.string "You're too much!$"
 
 Route125_Text_TanyaPostBattle:
-	.string "Whew…\n"
-	.string "Which way is it to STARGAZE CITY?$"
+	.string "Whew… I lost my way in the evening mist.\p"
+	.string "A BANDWISP was playing a lullaby, and I\n"
+	.string "nearly followed it out to sea.$"
 
 Route125_Text_SharonIntro:
 	.string "How would you like to take on the\n"
@@ -3902,10 +3904,10 @@ Route125_Text_PresleyDefeat:
 	.string "I'll tell you why I'm here.$"
 
 Route125_Text_PresleyPostBattle:
-	.string "I put a message in a bottle and put\n"
-	.string "it out to sea.\p"
-	.string "I'm sure that a girl SWIMMER will\n"
-	.string "find it!$"
+	.string "I put a lantern in a bottle and put it\n"
+	.string "out to sea.\p"
+	.string "If a restless spirit finds it, maybe it\n"
+	.string "can drift home.$"
 
 Route125_Text_AuronIntro:
 	.string "Hey! Was it you throwing garbage\n"
