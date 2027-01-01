@@ -144,6 +144,10 @@ enum BagCounts
     BAG_POKEBALLS_COUNT = 16,
     BAG_TMHM_COUNT = 64,
     BAG_BERRIES_COUNT = 46,
+    // Pokémon Dreamwake: with TM58-TM65 there are 73 TMs + HMs. The extra slots live at the
+    // end of SaveBlock1 so that nothing in an existing save file moves.
+    BAG_TMHM_OVERFLOW_COUNT = 16,
+    BAG_TMHM_CAPACITY = BAG_TMHM_COUNT + BAG_TMHM_OVERFLOW_COUNT,
 };
 
 // Number of facilities for Ranking Hall.

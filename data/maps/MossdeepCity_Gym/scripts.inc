@@ -96,7 +96,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind2::
-	giveitem ITEM_TM_CALM_MIND
+	giveitem ITEM_TM_ASTRAL_LANTERN
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_CALM_MIND
@@ -104,7 +104,7 @@ MossdeepCity_Gym_EventScript_GiveCalmMind2::
 	end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind::
-	giveitem ITEM_TM_CALM_MIND
+	giveitem ITEM_TM_ASTRAL_LANTERN
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_CALM_MIND
@@ -584,9 +584,10 @@ MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "Take this TECHNICAL MACHINE as well.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
-	.string "VESPERA: That TM04 contains CALM MIND.\p"
-	.string "It steadies both SP. ATK and SP. DEF\n"
-	.string "when the night grows fierce.$"
+	.string "VESPERA: TM64 is ASTRAL LANTERN.\p"
+	.string "Its lights sweep over both foes and\n"
+	.string "shatter REFLECT, LIGHT SCREEN and\l"
+	.string "AURORA VEIL.$"
 
 MossdeepCity_Gym_Text_RegisteredTateAndLiza:
 	.string "Registered GYM LEADER VESPERA\n"

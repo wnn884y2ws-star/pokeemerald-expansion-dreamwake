@@ -108,8 +108,14 @@ Always double-check with `grep` before using one. Last checked against `master` 
 
 ## Moves, abilities, items (v2 mechanics pack)
 
-- Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken; **next free TM: TM58**
-  (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
+- Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken.
+- Gym Leader signature moves `MOVE_SILK_SNARE`-`MOVE_EQUINOX_ROAR` sit after `MOVE_GENESIS_CHORUS`
+  (last before `MOVES_COUNT_DREAMWAKE`), taught by TM58-TM65 in Gym order:
+  TM58 Silk Snare, TM59 Eclipse Feint, TM60 Arc Weld, TM61 Thermal Tremor, TM62 Lucid Ribbon,
+  TM63 Briar Tonic, TM64 Astral Lantern, TM65 Equinox Roar. **Next free TM: TM66.**
+- Move effects `MOVE_EFFECT_ARC_WELD`, `MOVE_EFFECT_LUCID_RIBBON`, `MOVE_EFFECT_EQUINOX_ROAR`.
+- TM pocket: 73 TMs + HMs, `BAG_TMHM_CAPACITY` = 80 (64 in `struct Bag` plus `SaveBlock1.tmOverflow[16]`,
+  appended at the very end of SaveBlock1, now 15652 bytes, so older saves still load).
 - Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
 - `ABILITY_HEAVY_EYELIDS` (Dozecub) and `ABILITY_GROGGY` (Lumbruin) sit after `ABILITY_EQUINOX_SOUL`, last before
   `ABILITIES_COUNT`.

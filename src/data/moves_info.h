@@ -22908,6 +22908,184 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DazzlingGleam,
     },
 
+    [MOVE_SILK_SNARE] =
+    {
+        .name = COMPOUND_STRING("Silk Snare"),
+        .description = COMPOUND_STRING(
+            "Snares both foes, lowering\n"
+            "Speed. Doubled on sleepers."),
+        .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
+        .power = 55,
+        .type = TYPE_BUG,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .status = STATUS1_SLEEP },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .speed = 1,
+            .chance = 100,
+        }),
+        .battleAnimScript = gBattleAnimMove_SilkSnare,
+    },
+
+    [MOVE_ECLIPSE_FEINT] =
+    {
+        .name = COMPOUND_STRING("Eclipse Feint"),
+        .description = COMPOUND_STRING(
+            "Breaks protection. Raises\n"
+            "Speed if a guard shatters."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .ignoresProtect = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FEINT,
+            .argument.brokeProtect = B_MSG_FEINT,
+        }),
+        .battleAnimScript = gBattleAnimMove_EclipseFeint,
+    },
+
+    [MOVE_ARC_WELD] =
+    {
+        .name = COMPOUND_STRING("Arc Weld"),
+        .description = COMPOUND_STRING(
+            "May paralyze. Raises an\n"
+            "ally's Defense."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 20,
+        },{
+            .moveEffect = MOVE_EFFECT_ARC_WELD,
+            .self = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_ArcWeld,
+    },
+
+    [MOVE_THERMAL_TREMOR] =
+    {
+        .name = COMPOUND_STRING("Thermal Tremor"),
+        .description = COMPOUND_STRING(
+            "A scalding quake under both\n"
+            "foes that may burn."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 20,
+        }),
+        .battleAnimScript = gBattleAnimMove_ThermalTremor,
+    },
+
+    [MOVE_LUCID_RIBBON] =
+    {
+        .name = COMPOUND_STRING("Lucid Ribbon"),
+        .description = COMPOUND_STRING(
+            "Also rouses a sleepy ally\n"
+            "and restores its HP."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_LUCID_RIBBON,
+            .self = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_LucidRibbon,
+    },
+
+    [MOVE_BRIAR_TONIC] =
+    {
+        .name = COMPOUND_STRING("Briar Tonic"),
+        .description = COMPOUND_STRING(
+            "Drains HP and shares it\n"
+            "with a hurt ally."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .healingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 50,
+        }),
+        .battleAnimScript = gBattleAnimMove_BriarTonic,
+    },
+
+    [MOVE_ASTRAL_LANTERN] =
+    {
+        .name = COMPOUND_STRING("Astral Lantern"),
+        .description = COMPOUND_STRING(
+            "Ghost lights sear both foes\n"
+            "and shatter barriers."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BREAK_SCREEN,
+            .preAttackEffect = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_AstralLantern,
+    },
+
+    [MOVE_EQUINOX_ROAR] =
+    {
+        .name = COMPOUND_STRING("Equinox Roar"),
+        .description = COMPOUND_STRING(
+            "Uses the stronger attack.\n"
+            "Clears weather and terrain."),
+        .effect = EFFECT_PHOTON_GEYSER,
+        .power = 95,
+        .type = TYPE_DRAGON,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_EQUINOX_ROAR,
+            .self = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_EquinoxRoar,
+    },
+
     [MOVE_LIFELINE_FLARE] =
     {
         .name = COMPOUND_STRING("Lifeline Flare"),

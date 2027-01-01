@@ -63,11 +63,22 @@ const struct TmHmIndexKey gTMHMItemMoveIds[NUM_ALL_MACHINES + 1] =
 #undef UNPACK_TM_ITEM_ID
 #undef UNPACK_HM_ITEM_ID
 
+// Pokémon Dreamwake: the TM pocket continues in SaveBlock1's tmOverflow array.
+static inline struct ItemSlot *NONNULL BagPocket_GetSlotPtr(struct BagPocket *pocket, u32 pocketPos)
+{
+    if (pocket->id == POCKET_TM_HM && pocketPos >= BAG_TMHM_COUNT)
+        return &gSaveBlock1Ptr->tmOverflow[pocketPos - BAG_TMHM_COUNT];
+    return &pocket->itemSlots[pocketPos];
+}
+
 static inline struct ItemSlot NONNULL BagPocket_GetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos)
 {
+    struct ItemSlot *slot = BagPocket_GetSlotPtr(pocket, pocketPos);
+
+    // Overflow slots in an older save are zero, not encrypted zero.
     return (struct ItemSlot) {
-        .itemId = pocket->itemSlots[pocketPos].itemId,
-        .quantity = pocket->itemSlots[pocketPos].quantity ^ gSaveBlock2Ptr->encryptionKey,
+        .itemId = slot->itemId,
+        .quantity = slot->itemId == ITEM_NONE ? 0 : slot->quantity ^ gSaveBlock2Ptr->encryptionKey,
     };
 }
 
@@ -81,8 +92,10 @@ static inline struct ItemSlot NONNULL BagPocket_GetSlotDataPC(struct BagPocket *
 
 static inline void NONNULL BagPocket_SetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
 {
-    pocket->itemSlots[pocketPos].itemId = newSlot.itemId;
-    pocket->itemSlots[pocketPos].quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
+    struct ItemSlot *slot = BagPocket_GetSlotPtr(pocket, pocketPos);
+
+    slot->itemId = newSlot.itemId;
+    slot->quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
 }
 
 static inline void NONNULL BagPocket_SetSlotDataPC(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
@@ -138,7 +151,7 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey)
     for (pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
     {
         for (item = ITEM_NONE; item < gBagPockets[pocketId].capacity; item++)
-            ApplyNewEncryptionKeyToHword(&(gBagPockets[pocketId].itemSlots[item].quantity), newKey);
+            ApplyNewEncryptionKeyToHword(&(BagPocket_GetSlotPtr(&gBagPockets[pocketId], item)->quantity), newKey);
     }
 }
 
@@ -154,7 +167,7 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->bag.items);
     InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bag.keyItems);
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
-    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock1Ptr->bag.TMsHMs);
+    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_CAPACITY, gSaveBlock1Ptr->bag.TMsHMs);
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
 }
 
@@ -639,6 +652,7 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    CpuFill16(0, gSaveBlock1Ptr->tmOverflow, sizeof(gSaveBlock1Ptr->tmOverflow)); // Pokémon Dreamwake
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)

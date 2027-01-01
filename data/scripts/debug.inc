@@ -1984,6 +1984,14 @@ Debug_Text_Dreamwake_FiveStageReady:
 @ Dreamwake v2: the new TMs and held items, for testing.
 Debug_EventScript_Dreamwake_MechanicsKit::
 	lockall
+	additem ITEM_TM_SILK_SNARE
+	additem ITEM_TM_ECLIPSE_FEINT
+	additem ITEM_TM_ARC_WELD
+	additem ITEM_TM_THERMAL_TREMOR
+	additem ITEM_TM_LUCID_RIBBON
+	additem ITEM_TM_BRIAR_TONIC
+	additem ITEM_TM_ASTRAL_LANTERN
+	additem ITEM_TM_EQUINOX_ROAR
 	additem ITEM_TM_CAFFEINATE
 	additem ITEM_TM_REM_CYCLE
 	additem ITEM_TM_LULLABY_PULSE
@@ -2000,7 +2008,7 @@ Debug_EventScript_Dreamwake_MechanicsKit::
 	end
 
 Debug_Text_Dreamwake_MechanicsKit:
-	.string "Got TM51-TM57 and the four new\nheld items.$"
+	.string "Got TM51-TM65 and the four new\nheld items.$"
 
 @ Dreamwake: test Doubles-first battles. Use a test save, as this changes story flags.
 Debug_EventScript_Dreamwake_DoublesTest::
