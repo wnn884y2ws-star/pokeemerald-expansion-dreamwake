@@ -97,8 +97,8 @@ CaveOfOrigin_B1F_EventScript_CaughtChosenLegendary::
 	goto CaveOfOrigin_B1F_EventScript_AskWhereIsCircadra
 	end
 
-@ Somnyx and Vigilion still use Kyogre's and Groudon's overworld sprites in
-@ Sootopolis, so hide the one the player just caught.
+@ In Sootopolis, Somnyx and Vigilion sit in Kyogre's and Groudon's object slots
+@ (the *_KYOGRE / *_GROUDON graphics draw them), so hide the one the player just caught.
 CaveOfOrigin_B1F_EventScript_HideSomnyxInSootopolis::
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
 	return
