@@ -1080,4 +1080,17 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_LullabySanctuary
+#define METATILE_LullabySanctuary_Floor        0x228
+#define METATILE_LullabySanctuary_FloorShadow  0x229
+#define METATILE_LullabySanctuary_FloorLit     0x3B0
+#define METATILE_LullabySanctuary_LanternOff   0x3B1
+#define METATILE_LullabySanctuary_LanternLit   0x3B2
+
+// gTileset_DawnwatchVault
+#define METATILE_DawnwatchVault_Floor          0x2F0
+#define METATILE_DawnwatchVault_Gate           0x3B0
+#define METATILE_DawnwatchVault_BreakerOff     0x3B2
+#define METATILE_DawnwatchVault_BreakerOn      0x3B3
+
 #endif // GUARD_METATILE_LABELS_H

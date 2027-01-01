@@ -51,6 +51,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - Vanilla "Unused Var" slots (e.g. `VAR_VERDANTURF_TOWN_STATE` 0x4055, `VAR_PACIFIDLOG_TOWN_STATE` 0x4056)
   can be renamed for new counters; grep that they are really unused first.
 
+- Hideout puzzles claim no flags. They use temp vars only: `VAR_TEMP_2`-`VAR_TEMP_4` on
+  `AquaHideout_1F` (lanterns) and `MagmaHideout_4F` (breakers).
+
 ## Trainers
 
 - Vanilla trainer flag slots `0`–`863` are all used (`MAX_TRAINERS_COUNT_EMERALD` stays `864` so
@@ -72,7 +75,7 @@ Always double-check with `grep` before using one. Last checked against `master` 
     `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
     `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
     `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
-    entries are added to `gTrainers` (currently `922`, max `1002`; next free slot: `922`):
+    entries are added to `gTrainers` (currently `925`, max `1002`; next free slot: `925`):
     - Badge 1-8 Dream Gym Gauntlets (`874`–`897`, 24 slots):
       `TRAINER_DREAM_GAUNTLET_BROCK` (`874`), `TRAINER_DREAM_GAUNTLET_FALKNER` (`875`),
       `TRAINER_DREAM_GAUNTLET_ROXANNE` (`876`), `TRAINER_DREAM_GAUNTLET_MISTY` (`877`),
@@ -90,6 +93,7 @@ Always double-check with `grep` before using one. Last checked against `master` 
       `TRAINER_DREAM_E4_LORELEI`..`TRAINER_DREAM_E4_DRAKE`.
     - Twilight Tower maxed-strength Dream Gym Leader rematches (`906`–`921`, 16 slots):
       `TRAINER_REMATCH_DREAM_BROCK`..`TRAINER_REMATCH_NOCTARA_DRAGON`.
+    - Lullaby Sanctuary Slumber Ward night watch (`922`-`924`): `TRAINER_SANCTUARY_WATCH_1`..`_3`.
   - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
@@ -120,5 +124,5 @@ Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sle
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
 Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
 5-stage line test, Dream Gym Gauntlets. Add one entry per new
-5-stage line test, Noctara E4 & Rematch. Add one entry per new
+5-stage line test, Noctara E4 & Rematch, Lullaby Sanctuary, Dawnwatch Vault. Add one entry per new
 feature so it can be tested without replaying the game.

@@ -1,5 +1,6 @@
 MagmaHideout_4F_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MagmaHideout_4F_OnResume
+	map_script MAP_SCRIPT_ON_LOAD, MagmaHideout_4F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, MagmaHideout_4F_OnTransition
 	.byte 0
 
@@ -276,3 +277,172 @@ MagmaHideout_4F_Text_MaxieImGoingAfterGroudon:
 	.string "more need for this VAULT.\p"
 	.string "I am going after VIGILION, so this\n"
 	.string "is where we part!$"
+
+@ ---------------------------------------------------------------------------
+@ Breaker-switch puzzle: three electric gates stand between the Vault's
+@ entrance and the Daybreak Engine. VAR_TEMP_2..4 = breaker 1..3 flipped.
+@   Gate A is open if breaker 1 is flipped.
+@   Gate B is open if breaker 2 is flipped.
+@   Gate C is open if an odd number of breakers are flipped.
+@ Once Dawson has been beaten the grid stays off for good.
+@ ---------------------------------------------------------------------------
+MagmaHideout_4F_OnLoad:
+	call MagmaHideout_4F_EventScript_DrawGrid
+	end
+
+MagmaHideout_4F_EventScript_DrawGrid::
+	setmetatile 44, 7, METATILE_DawnwatchVault_BreakerOn, TRUE
+	call_if_eq VAR_TEMP_2, 1, MagmaHideout_4F_EventScript_Panel1Off
+	setmetatile 40, 16, METATILE_DawnwatchVault_BreakerOn, TRUE
+	call_if_eq VAR_TEMP_3, 1, MagmaHideout_4F_EventScript_Panel2Off
+	setmetatile 12, 3, METATILE_DawnwatchVault_BreakerOn, TRUE
+	call_if_eq VAR_TEMP_4, 1, MagmaHideout_4F_EventScript_Panel3Off
+	call MagmaHideout_4F_EventScript_EnergizeA
+	call MagmaHideout_4F_EventScript_EnergizeB
+	call MagmaHideout_4F_EventScript_EnergizeC
+	goto_if_set FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, MagmaHideout_4F_EventScript_AllGatesOpen
+	call_if_eq VAR_TEMP_2, 1, MagmaHideout_4F_EventScript_OpenA
+	call_if_eq VAR_TEMP_3, 1, MagmaHideout_4F_EventScript_OpenB
+	setvar VAR_0x8004, 0
+	call_if_eq VAR_TEMP_2, 1, MagmaHideout_4F_EventScript_CountBreaker
+	call_if_eq VAR_TEMP_3, 1, MagmaHideout_4F_EventScript_CountBreaker
+	call_if_eq VAR_TEMP_4, 1, MagmaHideout_4F_EventScript_CountBreaker
+	call_if_eq VAR_0x8004, 1, MagmaHideout_4F_EventScript_OpenC
+	call_if_eq VAR_0x8004, 3, MagmaHideout_4F_EventScript_OpenC
+	return
+
+MagmaHideout_4F_EventScript_AllGatesOpen::
+	call MagmaHideout_4F_EventScript_OpenA
+	call MagmaHideout_4F_EventScript_OpenB
+	call MagmaHideout_4F_EventScript_OpenC
+	return
+
+MagmaHideout_4F_EventScript_CountBreaker::
+	addvar VAR_0x8004, 1
+	return
+
+MagmaHideout_4F_EventScript_Panel1Off::
+	setmetatile 44, 7, METATILE_DawnwatchVault_BreakerOff, TRUE
+	return
+
+MagmaHideout_4F_EventScript_Panel2Off::
+	setmetatile 40, 16, METATILE_DawnwatchVault_BreakerOff, TRUE
+	return
+
+MagmaHideout_4F_EventScript_Panel3Off::
+	setmetatile 12, 3, METATILE_DawnwatchVault_BreakerOff, TRUE
+	return
+
+MagmaHideout_4F_EventScript_EnergizeA::
+	setmetatile 45, 13, METATILE_DawnwatchVault_Gate, TRUE
+	setmetatile 46, 13, METATILE_DawnwatchVault_Gate, TRUE
+	return
+
+MagmaHideout_4F_EventScript_OpenA::
+	setmetatile 45, 13, METATILE_DawnwatchVault_Floor, FALSE
+	setmetatile 46, 13, METATILE_DawnwatchVault_Floor, FALSE
+	return
+
+MagmaHideout_4F_EventScript_EnergizeB::
+	setmetatile 30, 16, METATILE_DawnwatchVault_Gate, TRUE
+	setmetatile 31, 16, METATILE_DawnwatchVault_Gate, TRUE
+	setmetatile 32, 16, METATILE_DawnwatchVault_Gate, TRUE
+	return
+
+MagmaHideout_4F_EventScript_OpenB::
+	setmetatile 30, 16, METATILE_DawnwatchVault_Floor, FALSE
+	setmetatile 31, 16, METATILE_DawnwatchVault_Floor, FALSE
+	setmetatile 32, 16, METATILE_DawnwatchVault_Floor, FALSE
+	return
+
+MagmaHideout_4F_EventScript_EnergizeC::
+	setmetatile 4, 14, METATILE_DawnwatchVault_Gate, TRUE
+	setmetatile 5, 14, METATILE_DawnwatchVault_Gate, TRUE
+	setmetatile 6, 14, METATILE_DawnwatchVault_Gate, TRUE
+	return
+
+MagmaHideout_4F_EventScript_OpenC::
+	setmetatile 4, 14, METATILE_DawnwatchVault_Floor, FALSE
+	setmetatile 5, 14, METATILE_DawnwatchVault_Floor, FALSE
+	setmetatile 6, 14, METATILE_DawnwatchVault_Floor, FALSE
+	return
+
+MagmaHideout_4F_EventScript_Breaker1::
+	lockall
+	goto_if_set FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, MagmaHideout_4F_EventScript_GridDead
+	msgbox MagmaHideout_4F_Text_Breaker1, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MagmaHideout_4F_EventScript_BreakerLeave
+	goto_if_eq VAR_TEMP_2, 1, MagmaHideout_4F_EventScript_Reset1
+	setvar VAR_TEMP_2, 1
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_Reset1::
+	setvar VAR_TEMP_2, 0
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_Breaker2::
+	lockall
+	goto_if_set FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, MagmaHideout_4F_EventScript_GridDead
+	msgbox MagmaHideout_4F_Text_Breaker2, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MagmaHideout_4F_EventScript_BreakerLeave
+	goto_if_eq VAR_TEMP_3, 1, MagmaHideout_4F_EventScript_Reset2
+	setvar VAR_TEMP_3, 1
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_Reset2::
+	setvar VAR_TEMP_3, 0
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_Breaker3::
+	lockall
+	goto_if_set FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, MagmaHideout_4F_EventScript_GridDead
+	msgbox MagmaHideout_4F_Text_Breaker3, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MagmaHideout_4F_EventScript_BreakerLeave
+	goto_if_eq VAR_TEMP_4, 1, MagmaHideout_4F_EventScript_Reset3
+	setvar VAR_TEMP_4, 1
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_Reset3::
+	setvar VAR_TEMP_4, 0
+	goto MagmaHideout_4F_EventScript_BreakerThrown
+
+MagmaHideout_4F_EventScript_BreakerThrown::
+	playse SE_SWITCH
+	call MagmaHideout_4F_EventScript_DrawGrid
+	special DrawWholeMapView
+	playse SE_DOOR
+	msgbox MagmaHideout_4F_Text_GridHums, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MagmaHideout_4F_EventScript_GridDead::
+	msgbox MagmaHideout_4F_Text_GridDead, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MagmaHideout_4F_EventScript_BreakerLeave::
+	releaseall
+	end
+
+MagmaHideout_4F_Text_Breaker1:
+	.string "DAWNWATCH BREAKER 1\n"
+	.string "Feeds: GATE A and GATE C.\p"
+	.string "Throw the switch?$"
+
+MagmaHideout_4F_Text_Breaker2:
+	.string "DAWNWATCH BREAKER 2\n"
+	.string "Feeds: GATE B and GATE C.\p"
+	.string "Throw the switch?$"
+
+MagmaHideout_4F_Text_Breaker3:
+	.string "DAWNWATCH BREAKER 3\n"
+	.string "Feeds: GATE C only.\p"
+	.string "Throw the switch?$"
+
+MagmaHideout_4F_Text_GridHums:
+	.string "Somewhere down the catwalk, the\n"
+	.string "electric gates crackle and shift.$"
+
+MagmaHideout_4F_Text_GridDead:
+	.string "The DAYBREAK ENGINE's grid is off.\n"
+	.string "The switch does nothing.$"
