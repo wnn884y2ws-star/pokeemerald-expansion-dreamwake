@@ -273,10 +273,13 @@ CaveOfOrigin_B1F_Text_SomnyxBreaksFree:
 	.string "NOCTARA into endless twilight!$"
 
 CaveOfOrigin_B1F_Text_CircadraLegend:
-	.string "WALLACE: There is only one POKéMON\n"
-	.string "that can stop it now.\p"
-	.string "A great serpent named CIRCADRA,\n"
-	.string "one half sunlit and one half moonlit.\p"
+	.string "WALLACE: There is only one POKéMON that\n"
+	.string "can stop it now.\p"
+	.string "A great serpent named CIRCADRA, one\n"
+	.string "half sunlit and one half moonlit.\p"
+	.string "It carved this very crater when it made\n"
+	.string "its nest here, before there was ever a\l"
+	.string "CALDERA MIRROR.\p"
 	.string "It's said that CIRCADRA once coiled\n"
 	.string "around the two of them and set night\l"
 	.string "and day back in order.\p"
@@ -318,3 +321,24 @@ CaveOfOrigin_B1F_Text_WellHeadToSkyPillar:
 	.string "We'll head to the SUNDIAL SPIRE right\l"
 	.string "away!$"
 
+
+CaveOfOrigin_B1F_EventScript_NestInscription::
+	msgbox CaveOfOrigin_B1F_Text_NestInscription, MSGBOX_SIGN
+	end
+
+CaveOfOrigin_B1F_Text_NestInscription:
+	.string "The stone is worn into long, smooth\n"
+	.string "curves, like the bed of something\l"
+	.string "enormous.\p"
+	.string "“CIRCADRA's nest. Where it rested\n"
+	.string "between each turning of day and night.”$"
+
+CaveOfOrigin_B1F_EventScript_TrialInscription::
+	msgbox CaveOfOrigin_B1F_Text_TrialInscription, MSGBOX_SIGN
+	end
+
+CaveOfOrigin_B1F_Text_TrialInscription:
+	.string "“The GUARDIAN left its DRAGON kin to\n"
+	.string "keep this sanctuary.”\p"
+	.string "“Their keeper shall be the last to try\n"
+	.string "any who climb toward the SUNDIAL.”$"
