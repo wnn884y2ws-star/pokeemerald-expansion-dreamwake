@@ -683,6 +683,48 @@ const u16 gTilesetPalettes_Facility[][16] =
     INCGFX_U16("data/tilesets/secondary/facility/palettes/15.pal", ".gbapal"),
 };
 
+// Dreamwake: Facility tiles with new palettes
+const u16 gTilesetPalettes_DawnwatchVault[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dawnwatch_vault/palettes/15.pal", ".gbapal"),
+};
+
+// Dreamwake: Facility tiles with new palettes
+const u16 gTilesetPalettes_LullabySanctuary[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lullaby_sanctuary/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_BikeShop[] = INCGFX_U32("data/tilesets/secondary/bike_shop/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_BikeShop[][16] =

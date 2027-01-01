@@ -1,5 +1,6 @@
 AquaHideout_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_1F_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, AquaHideout_1F_OnLoad
 	.byte 0
 
 @ Dreamwake: after the Elite Four, Lethe reopens the Sanctuary as a real sleep clinic.
@@ -7,6 +8,7 @@ AquaHideout_1F_MapScripts::
 AquaHideout_1F_OnTransition:
 	call_if_set FLAG_SYS_GAME_CLEAR, AquaHideout_1F_EventScript_ShowClinic
 	call_if_unset FLAG_SYS_GAME_CLEAR, AquaHideout_1F_EventScript_HideClinic
+	call AquaHideout_1F_EventScript_InitLanterns
 	end
 
 AquaHideout_1F_EventScript_ShowClinic::
@@ -411,3 +413,334 @@ AquaHideout_1F_Text_ClinicNurseOffer:
 
 AquaHideout_1F_Text_ClinicNurseDecline:
 	.string "Sleep well tonight, then.$"
+
+@ ---------------------------------------------------------------------------
+@ The Slumber Ward: lantern-switch stealth puzzle (rows 11-23 of the map).
+@ VAR_TEMP_2..4 = lantern 1..3 (0 = dim, its acolyte sleeps; 1 = lit, awake).
+@ A lit acolyte watches the three floor tiles in front of them (coord events).
+@ Beaten acolytes stay beaten; the lanterns reset when you come back.
+@ ---------------------------------------------------------------------------
+
+AquaHideout_1F_EventScript_InitLanterns::
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, Common_EventScript_NopReturn
+	@ Coming down from upstairs: everything stays dim so the way out is open.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8005, 12, Common_EventScript_NopReturn
+	setvar VAR_TEMP_2, 1
+	call AquaHideout_1F_EventScript_Face1
+	call AquaHideout_1F_EventScript_Face2
+	call AquaHideout_1F_EventScript_Face3
+	return
+
+AquaHideout_1F_EventScript_Face1::
+	goto_if_eq VAR_TEMP_2, 1, AquaHideout_1F_EventScript_FaceLit1
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_1, MOVEMENT_TYPE_FACE_UP
+	return
+
+AquaHideout_1F_EventScript_FaceLit1::
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_1, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+AquaHideout_1F_EventScript_Face2::
+	goto_if_eq VAR_TEMP_3, 1, AquaHideout_1F_EventScript_FaceLit2
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_2, MOVEMENT_TYPE_FACE_UP
+	return
+
+AquaHideout_1F_EventScript_FaceLit2::
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_2, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+AquaHideout_1F_EventScript_Face3::
+	goto_if_eq VAR_TEMP_4, 1, AquaHideout_1F_EventScript_FaceLit3
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_3, MOVEMENT_TYPE_FACE_UP
+	return
+
+AquaHideout_1F_EventScript_FaceLit3::
+	setobjectmovementtype LOCALID_SANCTUARY_WATCH_3, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+AquaHideout_1F_OnLoad:
+	call AquaHideout_1F_EventScript_DrawLanterns
+	end
+
+AquaHideout_1F_EventScript_DrawLanterns::
+	call AquaHideout_1F_EventScript_Draw1
+	call AquaHideout_1F_EventScript_Draw2
+	call AquaHideout_1F_EventScript_Draw3
+	return
+
+AquaHideout_1F_EventScript_Draw1::
+	setmetatile 11, 19, METATILE_LullabySanctuary_LanternOff, TRUE
+	setmetatile 10, 20, METATILE_LullabySanctuary_FloorShadow, FALSE
+	setmetatile 10, 21, METATILE_LullabySanctuary_Floor, FALSE
+	setmetatile 10, 22, METATILE_LullabySanctuary_Floor, FALSE
+	goto_if_ne VAR_TEMP_2, 1, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_1, Common_EventScript_NopReturn
+	setmetatile 11, 19, METATILE_LullabySanctuary_LanternLit, TRUE
+	setmetatile 10, 20, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 10, 21, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 10, 22, METATILE_LullabySanctuary_FloorLit, FALSE
+	return
+
+AquaHideout_1F_EventScript_Toggle1::
+	goto_if_eq VAR_TEMP_2, 1, AquaHideout_1F_EventScript_Douse1
+	setvar VAR_TEMP_2, 1
+	goto AquaHideout_1F_EventScript_Turn1
+
+AquaHideout_1F_EventScript_Douse1::
+	setvar VAR_TEMP_2, 0
+	goto AquaHideout_1F_EventScript_Turn1
+
+AquaHideout_1F_EventScript_Turn1::
+	call AquaHideout_1F_EventScript_Face1
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, Common_EventScript_NopReturn
+	goto_if_eq VAR_TEMP_2, 1, AquaHideout_1F_EventScript_TurnLit1
+	turnobject LOCALID_SANCTUARY_WATCH_1, DIR_NORTH
+	return
+
+AquaHideout_1F_EventScript_TurnLit1::
+	turnobject LOCALID_SANCTUARY_WATCH_1, DIR_SOUTH
+	return
+
+@ Stepped into the light.
+AquaHideout_1F_EventScript_Sight1::
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, AquaHideout_1F_EventScript_SightNothing
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_1, AquaHideout_1F_EventScript_SightNothing
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_1, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchSpotted, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight1
+
+@ Bumped into a sleeper (or talked to one who is awake).
+AquaHideout_1F_EventScript_Watch1::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_1, AquaHideout_1F_EventScript_WatchBeaten
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_1, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchBumped, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight1
+
+AquaHideout_1F_EventScript_Fight1::
+	closemessage
+	trainerbattle_no_intro TRAINER_SANCTUARY_WATCH_1, AquaHideout_1F_Text_WatchDefeat
+	call AquaHideout_1F_EventScript_Draw1
+	special DrawWholeMapView
+	msgbox AquaHideout_1F_Text_WatchBeaten, MSGBOX_DEFAULT
+	releaseall
+	end
+
+AquaHideout_1F_EventScript_Draw2::
+	setmetatile 17, 15, METATILE_LullabySanctuary_LanternOff, TRUE
+	setmetatile 16, 16, METATILE_LullabySanctuary_FloorShadow, FALSE
+	setmetatile 16, 17, METATILE_LullabySanctuary_Floor, FALSE
+	setmetatile 16, 18, METATILE_LullabySanctuary_Floor, FALSE
+	goto_if_ne VAR_TEMP_3, 1, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_2, Common_EventScript_NopReturn
+	setmetatile 17, 15, METATILE_LullabySanctuary_LanternLit, TRUE
+	setmetatile 16, 16, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 16, 17, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 16, 18, METATILE_LullabySanctuary_FloorLit, FALSE
+	return
+
+AquaHideout_1F_EventScript_Toggle2::
+	goto_if_eq VAR_TEMP_3, 1, AquaHideout_1F_EventScript_Douse2
+	setvar VAR_TEMP_3, 1
+	goto AquaHideout_1F_EventScript_Turn2
+
+AquaHideout_1F_EventScript_Douse2::
+	setvar VAR_TEMP_3, 0
+	goto AquaHideout_1F_EventScript_Turn2
+
+AquaHideout_1F_EventScript_Turn2::
+	call AquaHideout_1F_EventScript_Face2
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, Common_EventScript_NopReturn
+	goto_if_eq VAR_TEMP_3, 1, AquaHideout_1F_EventScript_TurnLit2
+	turnobject LOCALID_SANCTUARY_WATCH_2, DIR_NORTH
+	return
+
+AquaHideout_1F_EventScript_TurnLit2::
+	turnobject LOCALID_SANCTUARY_WATCH_2, DIR_SOUTH
+	return
+
+@ Stepped into the light.
+AquaHideout_1F_EventScript_Sight2::
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, AquaHideout_1F_EventScript_SightNothing
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_2, AquaHideout_1F_EventScript_SightNothing
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchSpotted, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight2
+
+@ Bumped into a sleeper (or talked to one who is awake).
+AquaHideout_1F_EventScript_Watch2::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_2, AquaHideout_1F_EventScript_WatchBeaten
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchBumped, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight2
+
+AquaHideout_1F_EventScript_Fight2::
+	closemessage
+	trainerbattle_no_intro TRAINER_SANCTUARY_WATCH_2, AquaHideout_1F_Text_WatchDefeat
+	call AquaHideout_1F_EventScript_Draw2
+	special DrawWholeMapView
+	msgbox AquaHideout_1F_Text_WatchBeaten, MSGBOX_DEFAULT
+	releaseall
+	end
+
+AquaHideout_1F_EventScript_Draw3::
+	setmetatile 9, 11, METATILE_LullabySanctuary_LanternOff, TRUE
+	setmetatile 8, 12, METATILE_LullabySanctuary_FloorShadow, FALSE
+	setmetatile 8, 13, METATILE_LullabySanctuary_Floor, FALSE
+	setmetatile 8, 14, METATILE_LullabySanctuary_Floor, FALSE
+	goto_if_ne VAR_TEMP_4, 1, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_3, Common_EventScript_NopReturn
+	setmetatile 9, 11, METATILE_LullabySanctuary_LanternLit, TRUE
+	setmetatile 8, 12, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 8, 13, METATILE_LullabySanctuary_FloorLit, FALSE
+	setmetatile 8, 14, METATILE_LullabySanctuary_FloorLit, FALSE
+	return
+
+AquaHideout_1F_EventScript_Toggle3::
+	goto_if_eq VAR_TEMP_4, 1, AquaHideout_1F_EventScript_Douse3
+	setvar VAR_TEMP_4, 1
+	goto AquaHideout_1F_EventScript_Turn3
+
+AquaHideout_1F_EventScript_Douse3::
+	setvar VAR_TEMP_4, 0
+	goto AquaHideout_1F_EventScript_Turn3
+
+AquaHideout_1F_EventScript_Turn3::
+	call AquaHideout_1F_EventScript_Face3
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, Common_EventScript_NopReturn
+	goto_if_eq VAR_TEMP_4, 1, AquaHideout_1F_EventScript_TurnLit3
+	turnobject LOCALID_SANCTUARY_WATCH_3, DIR_NORTH
+	return
+
+AquaHideout_1F_EventScript_TurnLit3::
+	turnobject LOCALID_SANCTUARY_WATCH_3, DIR_SOUTH
+	return
+
+@ Stepped into the light.
+AquaHideout_1F_EventScript_Sight3::
+	goto_if_set FLAG_HIDE_AQUA_HIDEOUT_GRUNTS, AquaHideout_1F_EventScript_SightNothing
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_3, AquaHideout_1F_EventScript_SightNothing
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_3, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchSpotted, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight3
+
+@ Bumped into a sleeper (or talked to one who is awake).
+AquaHideout_1F_EventScript_Watch3::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_SANCTUARY_WATCH_3, AquaHideout_1F_EventScript_WatchBeaten
+	playse SE_PIN
+	applymovement LOCALID_SANCTUARY_WATCH_3, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox AquaHideout_1F_Text_WatchBumped, MSGBOX_DEFAULT
+	goto AquaHideout_1F_EventScript_Fight3
+
+AquaHideout_1F_EventScript_Fight3::
+	closemessage
+	trainerbattle_no_intro TRAINER_SANCTUARY_WATCH_3, AquaHideout_1F_Text_WatchDefeat
+	call AquaHideout_1F_EventScript_Draw3
+	special DrawWholeMapView
+	msgbox AquaHideout_1F_Text_WatchBeaten, MSGBOX_DEFAULT
+	releaseall
+	end
+
+AquaHideout_1F_EventScript_SightNothing::
+	end
+
+AquaHideout_1F_EventScript_WatchBeaten::
+	msgbox AquaHideout_1F_Text_WatchBeaten, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_SwitchA::
+	lockall
+	msgbox AquaHideout_1F_Text_LanternSwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_SwitchLeave
+	playse SE_SWITCH
+	call AquaHideout_1F_EventScript_Toggle1
+	call AquaHideout_1F_EventScript_Toggle2
+	goto AquaHideout_1F_EventScript_SwitchDone
+
+AquaHideout_1F_EventScript_SwitchB::
+	lockall
+	msgbox AquaHideout_1F_Text_LanternSwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_SwitchLeave
+	playse SE_SWITCH
+	call AquaHideout_1F_EventScript_Toggle2
+	call AquaHideout_1F_EventScript_Toggle3
+	goto AquaHideout_1F_EventScript_SwitchDone
+
+AquaHideout_1F_EventScript_SwitchC::
+	lockall
+	msgbox AquaHideout_1F_Text_LanternSwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_SwitchLeave
+	playse SE_SWITCH
+	call AquaHideout_1F_EventScript_Toggle1
+	call AquaHideout_1F_EventScript_Toggle3
+	goto AquaHideout_1F_EventScript_SwitchDone
+
+@ The night nurse's switch by the gate: puts every lantern out.
+AquaHideout_1F_EventScript_SwitchMaster::
+	lockall
+	msgbox AquaHideout_1F_Text_MasterSwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_SwitchLeave
+	playse SE_SWITCH
+	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_3, 0
+	setvar VAR_TEMP_4, 0
+	call AquaHideout_1F_EventScript_Turn1
+	call AquaHideout_1F_EventScript_Turn2
+	call AquaHideout_1F_EventScript_Turn3
+	goto AquaHideout_1F_EventScript_SwitchDone
+
+AquaHideout_1F_EventScript_SwitchDone::
+	call AquaHideout_1F_EventScript_DrawLanterns
+	special DrawWholeMapView
+	releaseall
+	end
+
+AquaHideout_1F_EventScript_SwitchLeave::
+	releaseall
+	end
+
+AquaHideout_1F_Text_LanternSwitch:
+	.string "A lantern switch. The wires run to\n"
+	.string "more than one lamp in the ward.\p"
+	.string "Flip it?$"
+
+AquaHideout_1F_Text_MasterSwitch:
+	.string "The night nurse's switch.\p"
+	.string "Put every lantern out?$"
+
+AquaHideout_1F_Text_WatchSpotted:
+	.string "ACOLYTE: Mmh… That light…\p"
+	.string "You! Nobody walks the SLUMBER WARD\n"
+	.string "while we keep the night!$"
+
+AquaHideout_1F_Text_WatchBumped:
+	.string "ACOLYTE: Zzz… zz… Huh?!\p"
+	.string "Did you just wake me up?$"
+
+AquaHideout_1F_Text_WatchDefeat:
+	.string "So bright… I can't keep up…$"
+
+AquaHideout_1F_Text_WatchBeaten:
+	.string "ACOLYTE: The sleepers didn't stir.\n"
+	.string "Go on, but walk softly.$"

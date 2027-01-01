@@ -360,6 +360,30 @@ const struct Tileset gTileset_Facility =
     .callback = NULL,
 };
 
+// Dreamwake hideout: shares gTilesetTiles_Facility
+const struct Tileset gTileset_DawnwatchVault =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Facility,
+    .palettes = gTilesetPalettes_DawnwatchVault,
+    .metatiles = gMetatiles_DawnwatchVault,
+    .metatileAttributes = gMetatileAttributes_DawnwatchVault,
+    .callback = NULL,
+};
+
+// Dreamwake hideout: shares gTilesetTiles_Facility
+const struct Tileset gTileset_LullabySanctuary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Facility,
+    .palettes = gTilesetPalettes_LullabySanctuary,
+    .metatiles = gMetatiles_LullabySanctuary,
+    .metatileAttributes = gMetatileAttributes_LullabySanctuary,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BikeShop =
 {
     .isCompressed = TRUE,

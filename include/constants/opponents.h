@@ -941,6 +941,11 @@
 #define TRAINER_REMATCH_NOCTARA_GHOST       920
 #define TRAINER_REMATCH_NOCTARA_DRAGON      921
 
+// Lullaby Sanctuary Slumber Ward
+#define TRAINER_SANCTUARY_WATCH_1           922
+#define TRAINER_SANCTUARY_WATCH_2           923
+#define TRAINER_SANCTUARY_WATCH_3           924
+
 // NOTE: MAX_TRAINERS_COUNT_EMERALD stays 864 so TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860)
 //       do not shift. Extended trainers in [MAX_TRAINERS_COUNT_EMERALD, MAX_EXT_TRAINERS_COUNT_EMERALD)
 //       are mapped transparently by GetTrainerFlagId():
@@ -948,7 +953,7 @@
 //         - 874..1001 (128 slots): EXT_TRAINER_BITSET_FLAGS_START (0x4800..0x487F -> SaveBlock1.extTrainerFlags[16])
 //       Bump TRAINERS_COUNT_EMERALD as new trainer entries are added to gTrainers (up to 1002).
 
-#define TRAINERS_COUNT_EMERALD         922
+#define TRAINERS_COUNT_EMERALD         925
 #define MAX_TRAINERS_COUNT_EMERALD     864
 #define MAX_EXT_TRAINERS_COUNT_EMERALD 1002
 

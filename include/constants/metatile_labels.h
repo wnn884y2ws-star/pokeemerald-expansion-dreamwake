@@ -1080,4 +1080,11 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_LullabySanctuary
+#define METATILE_LullabySanctuary_Floor        0x228
+#define METATILE_LullabySanctuary_FloorShadow  0x229
+#define METATILE_LullabySanctuary_FloorLit     0x3B0
+#define METATILE_LullabySanctuary_LanternOff   0x3B1
+#define METATILE_LullabySanctuary_LanternLit   0x3B2
+
 #endif // GUARD_METATILE_LABELS_H
