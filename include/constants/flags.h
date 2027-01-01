@@ -700,15 +700,15 @@
 #define FLAG_HIDDEN_ITEM_DREAM_SAINT_BIG_MUSHROOM (FLAG_HIDDEN_ITEMS_START + 0x91) // Dreamwake: dream item (0x285)
 #define FLAG_HIDDEN_ITEM_DREAM_FIELDS_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x92) // Dreamwake: dream item (0x286)
 #define FLAG_HIDDEN_ITEM_DREAM_MATRON_PP_MAX     (FLAG_HIDDEN_ITEMS_START + 0x93) // Dreamwake: dream item (0x287)
-#define FLAG_CLASSIC_E4_GAUNTLET_CLEARED         0x288 // Dreamwake: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby (0x1EA is FLAG_MYSTERY_GIFT_6)
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
+#define FLAG_DREAM_GAUNTLET_GYM1_CLEARED 0x288 // Dreamwake v2: Badge 1 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM2_CLEARED 0x289 // Dreamwake v2: Badge 2 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM3_CLEARED 0x28A // Dreamwake v2: Badge 3 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM4_CLEARED 0x28B // Dreamwake v2: Badge 4 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM5_CLEARED 0x28C // Dreamwake v2: Badge 5 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM6_CLEARED 0x28D // Dreamwake v2: Badge 6 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM7_CLEARED 0x28E // Dreamwake v2: Badge 7 Dream Gym Gauntlet cleared
+#define FLAG_DREAM_GAUNTLET_GYM8_CLEARED 0x28F // Dreamwake v2: Badge 8 Dream Gym Gauntlet cleared
+#define FLAG_CLASSIC_E4_GAUNTLET_CLEARED 0x290 // Dreamwake v2: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby
 #define FLAG_UNUSED_0x291  0x291 // Unused Flag
 #define FLAG_UNUSED_0x292  0x292 // Unused Flag
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag

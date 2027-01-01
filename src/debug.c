@@ -413,6 +413,7 @@ extern const u8 Debug_EventScript_Dreamwake_MegaEvolutionTest[];
 extern const u8 Debug_EventScript_Dreamwake_DoublesTest[];
 extern const u8 Debug_EventScript_Dreamwake_MechanicsKit[];
 extern const u8 Debug_EventScript_Dreamwake_FiveStageTest[];
+extern const u8 Debug_EventScript_Dreamwake_DreamGymGauntlets[];
 extern const u8 Debug_EventScript_Dreamwake_NoctaraE4Rematch[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -741,6 +742,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Doubles engine test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DoublesTest },
     { COMPOUND_STRING("Mechanics kit"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MechanicsKit },
     { COMPOUND_STRING("5-stage line test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_FiveStageTest },
+    { COMPOUND_STRING("Dream Gym Gauntlets"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DreamGymGauntlets },
     { COMPOUND_STRING("Noctara E4 & Rematch"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_NoctaraE4Rematch },
     { NULL }
 };

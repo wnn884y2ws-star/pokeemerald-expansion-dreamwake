@@ -2119,6 +2119,131 @@ Debug_Text_Dreamwake_MegaReady:
 	.string "MEGA RING and holders added.\n"
 	.string "Press START on the move menu.$"
 
+
+Debug_EventScript_Dreamwake_DreamGymGauntlets::
+	lockall
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Gauntlet1, Debug_Text_Gauntlet2, Debug_Text_Gauntlet3, Debug_Text_Gauntlet4, Debug_Text_Gauntlet5, Debug_Text_Gauntlet6, Debug_Text_Gauntlet7, Debug_Text_Gauntlet8, Debug_Text_GauntletClearAll, Debug_Text_GauntletSetAll, Debug_Text_GauntletClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_Gauntlet1
+	case 1, Debug_EventScript_Dreamwake_Gauntlet2
+	case 2, Debug_EventScript_Dreamwake_Gauntlet3
+	case 3, Debug_EventScript_Dreamwake_Gauntlet4
+	case 4, Debug_EventScript_Dreamwake_Gauntlet5
+	case 5, Debug_EventScript_Dreamwake_Gauntlet6
+	case 6, Debug_EventScript_Dreamwake_Gauntlet7
+	case 7, Debug_EventScript_Dreamwake_Gauntlet8
+	case 8, Debug_EventScript_Dreamwake_GauntletClearAll
+	case 9, Debug_EventScript_Dreamwake_GauntletSetAll
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet1::
+	call DreamGymGauntlet_EventScript_Gym1
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet2::
+	call DreamGymGauntlet_EventScript_Gym2
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet3::
+	call DreamGymGauntlet_EventScript_Gym3
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet4::
+	call DreamGymGauntlet_EventScript_Gym4
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet5::
+	call DreamGymGauntlet_EventScript_Gym5
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet6::
+	call DreamGymGauntlet_EventScript_Gym6
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet7::
+	call DreamGymGauntlet_EventScript_Gym7
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_Gauntlet8::
+	call DreamGymGauntlet_EventScript_Gym8
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_GauntletClearAll::
+	clearflag FLAG_DREAM_GAUNTLET_GYM1_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM2_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM3_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM4_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM5_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM6_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM7_CLEARED
+	clearflag FLAG_DREAM_GAUNTLET_GYM8_CLEARED
+	msgbox Debug_Text_GauntletFlagsCleared, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_GauntletSetAll::
+	setflag FLAG_DREAM_GAUNTLET_GYM1_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM2_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM3_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM4_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM5_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM6_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM7_CLEARED
+	setflag FLAG_DREAM_GAUNTLET_GYM8_CLEARED
+	msgbox Debug_Text_GauntletFlagsSet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Gauntlet1:
+	.string "BADGE 1 GAUNTLET$"
+
+Debug_Text_Gauntlet2:
+	.string "BADGE 2 GAUNTLET$"
+
+Debug_Text_Gauntlet3:
+	.string "BADGE 3 GAUNTLET$"
+
+Debug_Text_Gauntlet4:
+	.string "BADGE 4 GAUNTLET$"
+
+Debug_Text_Gauntlet5:
+	.string "BADGE 5 GAUNTLET$"
+
+Debug_Text_Gauntlet6:
+	.string "BADGE 6 GAUNTLET$"
+
+Debug_Text_Gauntlet7:
+	.string "BADGE 7 GAUNTLET$"
+
+Debug_Text_Gauntlet8:
+	.string "BADGE 8 GAUNTLET$"
+
+Debug_Text_GauntletClearAll:
+	.string "CLEAR ALL FLAGS$"
+
+Debug_Text_GauntletSetAll:
+	.string "SET ALL FLAGS$"
+
+Debug_Text_GauntletClose:
+	.string "CLOSE$"
+
+Debug_Text_GauntletFlagsCleared:
+	.string "All 8 Dream Gym Gauntlet flags\n"
+	.string "were cleared.$"
+
+Debug_Text_GauntletFlagsSet:
+	.string "All 8 Dream Gym Gauntlet flags\n"
+	.string "were set.$"
+
 Debug_EventScript_Dreamwake_NoctaraE4Rematch::
 	lockall
 	msgbox Debug_Text_Dreamwake_E4RematchPrompt, MSGBOX_DEFAULT
