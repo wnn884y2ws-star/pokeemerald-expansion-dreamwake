@@ -569,7 +569,7 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_FIELD),
-        .abilities = { ABILITY_THICK_FAT, ABILITY_NONE, ABILITY_EARTH_EATER },
+        .abilities = { ABILITY_HEAVY_EYELIDS, ABILITY_NONE, ABILITY_EARTH_EATER },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Dozecub"),
         .cryId = CRY_TEDDIURSA,
@@ -618,7 +618,7 @@
         )
         .levelUpLearnset = sDozecubLevelUpLearnset,
         .teachableLearnset = sDozecubTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_LUMBRUIN}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 38, SPECIES_LUMBRUIN}),
     },
 
     [SPECIES_LUMBRUIN] =
@@ -638,7 +638,7 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_FIELD),
-        .abilities = { ABILITY_THICK_FAT, ABILITY_NONE, ABILITY_EARTH_EATER },
+        .abilities = { ABILITY_GROGGY, ABILITY_NONE, ABILITY_EARTH_EATER },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Lumbruin"),
         .cryId = CRY_URSARING,

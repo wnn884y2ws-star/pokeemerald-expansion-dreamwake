@@ -211,7 +211,7 @@ Route120_EventScript_AskRingDawnChime::
 	playmoncry SPECIES_DOZECUB, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_DOZECUB, 30
+	setwildbattle SPECIES_DOZECUB, 28
 	setvar VAR_0x8009, 0
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle

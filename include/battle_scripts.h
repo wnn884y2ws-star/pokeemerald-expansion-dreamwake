@@ -2,6 +2,7 @@
 #define GUARD_BATTLE_SCRIPTS_H
 
 extern const u8 BattleScript_MoveResolution[];
+extern const u8 BattleScript_HeavyEyelidsActivates[];
 extern const u8 BattleScript_SupersweetSyrupActivates[];
 extern const u8 BattleScript_OpportunistCopyStatChange[];
 extern const u8 BattleScript_MirrorHerbCopyStatChange[];
@@ -363,6 +364,7 @@ extern const u8 BattleScript_BattlerFormChangeDisguise[];
 extern const u8 BattleScript_TargetFormChange[];
 extern const u8 BattleScript_AnticipationActivates[];
 extern const u8 BattleScript_SlowStartEnds[];
+extern const u8 BattleScript_GroggyEnds[];
 extern const u8 BattleScript_HealerActivates[];
 extern const u8 BattleScript_ReceiverActivates[];
 extern const u8 BattleScript_FriskActivates[];

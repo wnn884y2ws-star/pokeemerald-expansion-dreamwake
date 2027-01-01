@@ -36,3 +36,12 @@ than running it as-is.
 - New overworld people need their **own palette tag** in `include/constants/event_objects.h`; Emerald's NPC
   palettes are shared. Tags used so far run up to `0x1182`, so the next free one is `0x1183`.
 - Build with `make -j$(sysctl -n hw.ncpu)` and check it in mGBA.
+
+## Region map (Sundial)
+
+The Town Map, Fly map and Pokedex area map are drawn by code, not cut from a sheet.
+`gen_region_map.py` reads `src/data/region_map/region_map_layout.h` and draws every town
+and route on its cursor cells. After moving a cell (and its x/y in
+`region_map_sections.json`), run:
+
+    /usr/bin/python3 tools/art/gen_region_map.py --preview /tmp/map.png

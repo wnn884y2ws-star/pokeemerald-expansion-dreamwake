@@ -103,6 +103,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken; **next free TM: TM58**
   (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
 - Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
+- `ABILITY_HEAVY_EYELIDS` (Dozecub) and `ABILITY_GROGGY` (Lumbruin) sit after `ABILITY_EQUINOX_SOUL`, last before
+  `ABILITIES_COUNT`.
 - Items `881`-`882`: Noctara fossils (`ITEM_DUSK_FOSSIL`, `ITEM_DAWN_FOSSIL`).
 - Items `883`-`886` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). Next block:
 - Items `887`-`896`: custom Dreamwake Mega Stones (`ITEM_KYUURIONITE`, `ITEM_BUSHIDOAKITE`, `ITEM_DREADNAUTITE`,
