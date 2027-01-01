@@ -615,7 +615,8 @@ struct BattleStruct
     enum PartySlot expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
-    u8 padding0:4;
+    u8 playerBossItemsUsed:2; // Dreamwake: healing items used by player in boss battles
+    u8 nuzlockeBlockReason:2; // Dreamwake: 0=allowed, 1=area used, 2=dupes clause
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
     u8 wildVictorySong;

@@ -11,6 +11,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "dreamwake_modes.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -1737,6 +1738,12 @@ bool32 HandleFaintedMonActions(void)
                 if (gBattleMons[gBattleStruct->eventState.faintedActionBattler].hp == 0
                  && !(gAbsentBattlerFlags & (1u << gBattleStruct->eventState.faintedActionBattler)))
                 {
+                    if (GetBattlerTrainer(gBattlerFainted) == B_TRAINER_PLAYER
+                        && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER
+                                            | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_CATCH_TUTORIAL))
+                    {
+                        Nuzlocke_MarkMonFallen(&gParties[B_TRAINER_PLAYER][gBattlerPartyIndexes[gBattlerFainted]]);
+                    }
                     BattleScriptExecute(BattleScript_HandleFaintedMon);
                     gBattleStruct->eventState.faintedAction = FAINTED_ACTIONS_HANDLE_NEXT_BATTLER;
                     return TRUE;

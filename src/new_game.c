@@ -51,6 +51,7 @@
 #include "constants/map_groups.h"
 #include "constants/items.h"
 #include "difficulty.h"
+#include "dreamwake_modes.h"
 #include "follower_npc.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -231,6 +232,8 @@ void NewGameInitData(void)
     ResetTrainerTowerResults();
     ResetContestLinkResults();
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+    if (Dreamwake_ConsumePendingNuzlockeMode())
+        FlagSet(FLAG_NUZLOCKE_MODE);
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();

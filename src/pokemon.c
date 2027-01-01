@@ -13,6 +13,7 @@
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "caps.h"
+#include "dreamwake_modes.h"
 #include "data.h"
 #include "daycare.h"
 #include "dexnav.h"
@@ -2429,6 +2430,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        case MON_DATA_NUZLOCKE_FALLEN:
+            retVal = GetSubstruct0(boxMon)->nuzlockeFallen;
+            break;
         default:
             break;
         }
@@ -2861,6 +2865,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             substruct1->evolutionTracker2 = evoTracker.tracker2;
             break;
         }
+        case MON_DATA_NUZLOCKE_FALLEN:
+            SET8(GetSubstruct0(boxMon)->nuzlockeFallen);
+            break;
         default:
             break;
         }
@@ -3663,7 +3670,8 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
                         }
                         // Check use validity.
                         if ((effectFlags & (ITEM4_REVIVE >> 2) && currentHP != 0)
-                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0))
+                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0)
+                              || ((effectFlags & (ITEM4_REVIVE >> 2)) && Nuzlocke_IsMonFallen(mon)))
                         {
                             itemEffectParam++;
                             break;
@@ -6521,6 +6529,13 @@ void HealPokemon(struct Pokemon *mon)
 {
     u32 data;
 
+    if (Nuzlocke_IsMonFallen(mon))
+    {
+        data = 0;
+        SetMonData(mon, MON_DATA_HP, &data);
+        return;
+    }
+
     data = GetMonData(mon, MON_DATA_MAX_HP);
     SetMonData(mon, MON_DATA_HP, &data);
 
@@ -6533,6 +6548,9 @@ void HealPokemon(struct Pokemon *mon)
 void HealBoxPokemon(struct BoxPokemon *boxMon)
 {
     u32 data;
+
+    if (Nuzlocke_IsBoxMonFallen(boxMon))
+        return;
 
     data = 0;
     SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);

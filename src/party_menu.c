@@ -35,6 +35,7 @@
 #include "item_menu.h"
 #include "item_use.h"
 #include "caps.h"
+#include "dreamwake_modes.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "mail.h"
@@ -4872,7 +4873,7 @@ void ItemUseCB_BattleScript(u8 taskId, TaskFunc task)
     {
         gPartyMenuUseExitCallback = FALSE;
         PlaySE(SE_SELECT);
-        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
         ScheduleBgCopyTilemapToVram(2);
         gTasks[taskId].func = task;
     }
@@ -4883,6 +4884,7 @@ void ItemUseCB_BattleScript(u8 taskId, TaskFunc task)
         PlaySE(SE_SELECT);
         if (!IsItemFlute(gSpecialVar_ItemId))
             RemoveBagItem(gSpecialVar_ItemId, 1);
+        RecordDreamwakeBossItemUsed(gSpecialVar_ItemId);
         ScheduleBgCopyTilemapToVram(2);
         gTasks[taskId].func = task;
     }
@@ -5489,7 +5491,7 @@ static void TryUseItemOnMove(u8 taskId)
         {
             gPartyMenuUseExitCallback = FALSE;
             PlaySE(SE_SELECT);
-            DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+            DisplayPartyMenuMessage(gStringVar4, TRUE);
             ScheduleBgCopyTilemapToVram(2);
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         }
@@ -5499,6 +5501,7 @@ static void TryUseItemOnMove(u8 taskId)
             gBattleStruct->itemMoveIndex[gBattlerInMenuId] = (enum MoveSlot)ptr->data1;
             gPartyMenuUseExitCallback = TRUE;
             RemoveBagItem(gSpecialVar_ItemId, 1);
+            RecordDreamwakeBossItemUsed(gSpecialVar_ItemId);
             ScheduleBgCopyTilemapToVram(2);
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         }

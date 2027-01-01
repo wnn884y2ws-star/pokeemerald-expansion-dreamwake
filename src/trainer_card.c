@@ -27,6 +27,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "contest_util.h"
 #include "decompress.h"
+#include "dreamwake_modes.h"
 #include "constants/songs.h"
 #include "constants/game_stat.h"
 #include "constants/battle_frontier.h"
@@ -1037,6 +1038,8 @@ static void PrintNameOnCardFront(void)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
 }
 
+static const u8 sText_TrainerCardNuzlocke[] = _("NUZLOCKE");
+
 static void PrintIdOnCard(void)
 {
     u8 buffer[32];
@@ -1057,6 +1060,12 @@ static void PrintIdOnCard(void)
     }
 
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xPos, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
+
+    if (!sData->isLink && IsDreamwakeNuzlockeActive())
+    {
+        s32 nuzX = GetStringCenterAlignXOffset(FONT_SMALL, sText_TrainerCardNuzlocke, 72) + 144;
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, nuzX, 21, sTrainerCardTextColors, TEXT_SKIP_DRAW, sText_TrainerCardNuzlocke);
+    }
 }
 
 static void PrintMoneyOnCard(void)
