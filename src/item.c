@@ -353,6 +353,92 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     return BagPocket_AddItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
 }
 
+bool32 CanSendItemToPC(enum Item itemId)
+{
+    enum Pocket pocket;
+
+    itemId = SanitizeBagItemId(itemId);
+    if (itemId == ITEM_NONE)
+        return FALSE;
+
+    pocket = GetItemPocket(itemId);
+    if (pocket >= POCKETS_COUNT || pocket == POCKET_KEY_ITEMS)
+        return FALSE;
+
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
+        return FALSE;
+
+    return TRUE;
+}
+
+u32 GetFreeSpaceForItemInPC(enum Item itemId)
+{
+    struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;
+
+    if (!CanSendItemToPC(itemId))
+        return 0;
+
+    return BagPocket_GetFreeSpaceForItem(&dummyPocket, SanitizeBagItemId(itemId));
+}
+
+bool32 CheckPCHasSpace(enum Item itemId, u16 count)
+{
+    return GetFreeSpaceForItemInPC(itemId) >= count;
+}
+
+enum AddItemResult AddBagItemOrPC(enum Item itemId, u16 count)
+{
+    if (AddBagItem(itemId, count))
+        return ADD_ITEM_BAG;
+
+    if (CanSendItemToPC(itemId) && AddPCItem(SanitizeBagItemId(itemId), count))
+        return ADD_ITEM_PC;
+
+    return ADD_ITEM_FAILED;
+}
+
+void Script_AddBagItemOrPC(void)
+{
+    gSpecialVar_Result = AddBagItemOrPC(gSpecialVar_0x8000, gSpecialVar_0x8001);
+}
+
+void Script_CheckBagOrPCSpace(void)
+{
+    if (CheckBagHasSpace(gSpecialVar_0x8004, gSpecialVar_0x8005))
+        gSpecialVar_Result = ADD_ITEM_BAG;
+    else if (CheckPCHasSpace(gSpecialVar_0x8004, gSpecialVar_0x8005))
+        gSpecialVar_Result = ADD_ITEM_PC;
+    else
+        gSpecialVar_Result = ADD_ITEM_FAILED;
+}
+
+void Script_AddPCItemFromVars(void)
+{
+    gSpecialVar_Result = AddPCItem(SanitizeBagItemId(gSpecialVar_0x8004), gSpecialVar_0x8005);
+}
+
+void Script_AddHiddenItemOrPC(void)
+{
+    gSpecialVar_Result = AddBagItemOrPC(gSpecialVar_0x8005, gSpecialVar_0x8009);
+}
+
+void Debug_FillItemsPocket(void)
+{
+    enum Item itemId;
+
+    for (itemId = ITEM_POTION; itemId < ITEMS_COUNT; itemId++)
+    {
+        if (itemId == ITEM_RARE_CANDY)
+            continue;
+        if (GetItemPocket(itemId) != POCKET_ITEMS)
+            continue;
+        if (!CheckBagHasSpace(itemId, 1))
+            break;
+        if (!CheckBagHasItem(itemId, 1))
+            AddBagItem(itemId, 1);
+    }
+}
+
 static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item itemId, u16 count)
 {
     u32 itemLookupIndex, itemRemoveIndex = 0, totalQuantity = 0;

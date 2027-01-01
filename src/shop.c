@@ -1147,11 +1147,19 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
-        if (AddBagItem(tItemId, tItemCount) == TRUE)
+        enum AddItemResult result = AddBagItemOrPC(tItemId, tItemCount);
+        if (result == ADD_ITEM_BAG)
         {
             GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
             RecordItemPurchase(taskId);
             BuyMenuDisplayMessage(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney);
+        }
+        else if (result == ADD_ITEM_PC)
+        {
+            GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
+            RecordItemPurchase(taskId);
+            CopyItemNameHandlePlural(tItemId, gStringVar2, tItemCount);
+            BuyMenuDisplayMessage(taskId, gText_ShopBagFullSentToPC, BuyMenuSubtractMoney);
         }
         else
         {
@@ -1194,13 +1202,32 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
         u16 premierBallsToAdd = tItemCount / 10;
+        bool8 sentPremierToPC = FALSE;
         if (premierBallsToAdd >= 1
          && ((I_PREMIER_BALL_BONUS <= GEN_7 && tItemId == ITEM_POKE_BALL)
           || (I_PREMIER_BALL_BONUS >= GEN_8 && (GetItemPocket(tItemId) == POCKET_POKE_BALLS))))
         {
             u32 spaceAvailable = GetFreeSpaceForItemInBag(ITEM_PREMIER_BALL);
-            if (spaceAvailable < premierBallsToAdd)
+            if (spaceAvailable >= premierBallsToAdd)
+            {
+                AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
+            }
+            else if (spaceAvailable > 0)
+            {
                 premierBallsToAdd = spaceAvailable;
+                AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
+            }
+            else
+            {
+                u32 pcSpace = GetFreeSpaceForItemInPC(ITEM_PREMIER_BALL);
+                if (pcSpace < premierBallsToAdd)
+                    premierBallsToAdd = pcSpace;
+                if (premierBallsToAdd > 0)
+                {
+                    AddPCItem(ITEM_PREMIER_BALL, premierBallsToAdd);
+                    sentPremierToPC = TRUE;
+                }
+            }
         }
         else
         {
@@ -1208,11 +1235,18 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
         }
 
         PlaySE(SE_SELECT);
-        AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
         if (premierBallsToAdd > 0)
         {
-            ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
-            BuyMenuDisplayMessage(taskId, (premierBallsToAdd >= 2 ? gText_ThrowInPremierBalls : gText_ThrowInPremierBall), BuyMenuReturnToItemList);
+            if (sentPremierToPC)
+            {
+                CopyItemNameHandlePlural(ITEM_PREMIER_BALL, gStringVar2, premierBallsToAdd);
+                BuyMenuDisplayMessage(taskId, COMPOUND_STRING("The BAG is full!\nSent {STR_VAR_2} to PC Storage.{PAUSE_UNTIL_PRESS}"), BuyMenuReturnToItemList);
+            }
+            else
+            {
+                ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
+                BuyMenuDisplayMessage(taskId, (premierBallsToAdd >= 2 ? gText_ThrowInPremierBalls : gText_ThrowInPremierBall), BuyMenuReturnToItemList);
+            }
         }
         else
         {

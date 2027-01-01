@@ -1,6 +1,9 @@
 Text_BootUpPC:
 	.string "{PLAYER} booted up the PC.$"
 
+Text_BootUpPortablePC:
+	.string "{PLAYER} opened the Portable PC.$"
+
 gText_WhichPCShouldBeAccessed::
 	.string "Which PC should be accessed?$"
 

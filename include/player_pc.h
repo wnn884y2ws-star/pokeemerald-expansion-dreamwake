@@ -20,6 +20,7 @@ void ReshowPlayerPC(u8 var);
 void CB2_PlayerPCExitBagMenu(void);
 void Mailbox_ReturnToMailListAfterDeposit(void);
 void NewGameInitPCItems(void);
+void PortableItemStoragePC(void);
 
 
 #endif //GUARD_PLAYER_PC_H
