@@ -62,31 +62,23 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
-	.string "I am the last of the POKéMON LEAGUE\n"
-	.string "ELITE FOUR, DRAKE the DRAGON master!\p"
-	.string "In their natural state, POKéMON are\n"
-	.string "wild living things. They are free.\p"
-	.string "At times, they hinder us.\n"
-	.string "At times, they help us.\p"
-	.string "For us to battle with POKéMON as\n"
-	.string "partners, do you know what it takes?\p"
-	.string "Do you know what is needed?\p"
-	.string "If you don't, then you will never\n"
-	.string "prevail over me!$"
+	.string "I am GARRICK, final guardian of\n"
+	.string "NOCTARA's ELITE FOUR!\p"
+	.string "No tricks, no stalling—my FIGHTING\n"
+	.string "team hits like a Rude Awakening at\l"
+	.string "full tilt from the opening bell!\p"
+	.string "If you want to face CHAMPION SOLARIS,\n"
+	.string "prove you can stand up to my fists\l"
+	.string "and MEGA LUCARIO!$"
 
 EverGrandeCity_DrakesRoom_Text_Defeat:
-	.string "Superb, it should be said.$"
+	.string "Hahaha! What a clash!\n"
+	.string "You stood toe-to-toe and didn't blink!$"
 
 EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
-	.string "You deserve every credit for coming\n"
-	.string "this far as a TRAINER of POKéMON.\p"
-	.string "You do seem to know what is needed.\p"
-	.string "Yes, what a TRAINER needs is a\n"
-	.string "virtuous heart.\p"
-	.string "POKéMON touch the good hearts of\n"
-	.string "TRAINERS and learn good from wrong.\p"
-	.string "They touch the good hearts of\n"
-	.string "TRAINERS and grow strong.\p"
-	.string "Go! Go onwards!\n"
-	.string "The CHAMPION is waiting!$"
+	.string "You've got grit, discipline, and a\n"
+	.string "team that fights as a single unit.\p"
+	.string "Go on through that door!\n"
+	.string "CHAMPION SOLARIS awaits under the\l"
+	.string "restored skies of NOCTARA!$"
 

@@ -4615,283 +4615,287 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Roar
 
 === TRAINER_SIDNEY ===
-Name: SIDNEY
+Name: VERA
 Class: Elite Four
-Pic: Elite Four Sidney
-Gender: Male
+Pic: Elite Four Phoebe
+Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Purple
 
-Mightyena
+Glimmora
 Level: 48
-Ability: Intimidate
-Adamant Nature
+Ability: Toxic Debris
+Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
-- Sucker Punch
-- Fire Fang
-- Taunt
+- Sludge Wave
+- Power Gem
+- Earth Power
+- Spiky Shield
 
-Shiftry
+Toxapex
 Level: 49
-Naughty Nature
+Ability: Regenerator
+Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Blade
-- Night Slash
-- Extrasensory
-- Swords Dance
+- Scald
+- Baneful Bunker
+- Venoshock
+- Toxic
 
-Crawdaunt
+Salazzle
 Level: 49
-Adamant Nature
+Ability: Corrosion
+Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crabhammer
-- Crunch
-- Aerial Ace
-- Swords Dance
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
 
 Drapion
 Level: 49
 Ability: Sniper
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Poison Jab
-- Night Slash
-- Earthquake
-- Swords Dance
-
-Honchkrow
-Level: 50
-Ability: Super Luck
-Brave Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Night Slash
-- Sucker Punch
-- Heat Wave
-
-Absol @ Sitrus Berry
-Level: 51
-Ability: Super Luck
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Night Slash
-- Psycho Cut
-- Play Rough
-- Swords Dance
-
-=== TRAINER_PHOEBE ===
-Name: PHOEBE
-Class: Elite Four
-Pic: Elite Four Phoebe
-Gender: Female
-Music: Elite Four
-Items: Full Restore / Full Restore
-Double Battle: No
-AI: Smart Trainer / Ace Pokemon
-Mugshot: Green
-
-Dreamveil
-Level: 50
-Ability: Levitate
-Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Moonblast
-- Shadow Ball
-- Hypnosis
-- Calm Mind
-
-Banette
-Level: 50
-Ability: Insomnia
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Claw
-- Gunk Shot
-- Sucker Punch
+- Cross Poison
 - Knock Off
+- Rock Slide
+- Protect
 
-Mimikyu
-Level: 51
-Ability: Disguise
+Crobat
+Level: 50
+Ability: Inner Focus
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Play Rough
-- Shadow Claw
-- Shadow Sneak
-- Swords Dance
+- Brave Bird
+- Sludge Bomb
+- Tailwind
+- Taunt
 
-Golurk
+Gengar @ Gengarite
 Level: 51
-Ability: No Guard
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Shadow Punch
-- Dynamic Punch
-- Ice Punch
-
-Chandelure
-Level: 52
-Ability: Flash Fire
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Flamethrower
-- Energy Ball
-- Calm Mind
-
-Dusknoir @ Sitrus Berry
-Level: 53
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Punch
-- Thunder Punch
-- Earthquake
-- Will O Wisp
-
-=== TRAINER_GLACIA ===
-Name: GLACIA
-Class: Elite Four
-Pic: Elite Four Glacia
-Gender: Female
-Music: Elite Four
-Items: Full Restore / Full Restore
-Double Battle: No
-AI: Smart Trainer / Ace Pokemon
-Mugshot: Pink
-
-Froslass
-Level: 52
+Ability: Cursed Body
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Ice Beam
+- Sludge Bomb
 - Shadow Ball
-- Thunderbolt
-- Will O Wisp
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_PHOEBE ===
+Name: BOREAS
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Blue
+
+Ninetales-Alola @ Light Clay
+Level: 50
+Ability: Snow Warning
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Dazzling Gleam
+- Aurora Veil
+- Protect
 
 Hibermouse
-Level: 52
+Level: 50
 Ability: Thick Fat
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Moonblast
 - Chilly Reception
-- Rest
+- Protect
 
-Jynx
-Level: 53
-Ability: Dry Skin
-Modest Nature
+Blankopaws
+Level: 51
+Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Ice Beam
-- Psychic
-- Lovely Kiss
-- Nasty Plot
+- Freeze Ray
+- Ice Shatter
+- Moonblast
+- Protect
 
-Lapras
-Level: 53
-Ability: Water Absorb
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Ice Beam
-- Thunderbolt
-- Sing
-
-Mamoswine
-Level: 54
-Ability: Thick Fat
+Cetitan
+Level: 51
+Ability: Slush Rush
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
 - Icicle Crash
-- Stone Edge
+- High Horsepower
 - Ice Shard
+- Protect
 
-Walrein @ Sitrus Berry
-Level: 55
-Ability: Thick Fat
-Modest Nature
+Froslass
+Level: 52
+Ability: Snow Cloak
+Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Ice Beam
-- Earthquake
-- Yawn
+- Blizzard
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Abomasnow @ Abomasite
+Level: 53
+Ability: Snow Warning
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Energy Ball
+- Earth Power
+- Protect
+
+=== TRAINER_GLACIA ===
+Name: LYRA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Pink
+
+Indeedee-F
+Level: 52
+Ability: Psychic Surge
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Expanding Force
+- Follow Me
+- Helping Hand
+- Protect
+
+Dreamveil
+Level: 52
+Ability: Levitate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Shadow Ball
+- Dream Swap
+- Protect
+
+Armarouge
+Level: 53
+Ability: Flash Fire
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Expanding Force
+- Heat Wave
+- Wide Guard
+- Trick Room
+
+Hatterene
+Level: 53
+Ability: Magic Bounce
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dazzling Gleam
+- Psychic
+- Trick Room
+- Protect
+
+Metagross
+Level: 54
+Ability: Clear Body
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Psychic Fangs
+- Bullet Punch
+- Protect
+
+Gardevoir @ Gardevoirite
+Level: 55
+Ability: Trace
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Psychic
+- Mystical Fire
+- Protect
 
 === TRAINER_DRAKE ===
-Name: DRAKE
+Name: GARRICK
 Class: Elite Four
 Pic: Elite Four Drake
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
-Mugshot: Blue
+Mugshot: Green
 
-Altaria
+Hitmontop
 Level: 54
-Ability: Natural Cure
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
-- Flamethrower
-- Dazzling Gleam
-- Roost
-
-Flygon
-Level: 55
-Ability: Levitate
-Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Dragon Claw
-- Fire Punch
-- U Turn
-
-Dragalge
-Level: 55
-Ability: Adaptability
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sludge Bomb
-- Dragon Pulse
-- Focus Blast
-- Toxic
-
-Goodra
-Level: 55
-Ability: Sap Sipper
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Pulse
-- Thunderbolt
-- Flamethrower
-- Sludge Bomb
-
-Duraludon
-Level: 56
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flash Cannon
-- Dragon Pulse
-- Thunderbolt
-- Body Press
-
-Salamence @ Sitrus Berry
-Level: 57
 Ability: Intimidate
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Claw
-- Earthquake
-- Fire Fang
-- Dragon Dance
+- Fake Out
+- Close Combat
+- Wide Guard
+- Helping Hand
+
+Annihilape
+Level: 55
+Ability: Defiant
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rage Fist
+- Drain Punch
+- Rude Awakening
+- Protect
+
+Gallade
+Level: 55
+Ability: Sharpness
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sacred Sword
+- Psycho Cut
+- Wide Guard
+- Protect
+
+Hawlucha
+Level: 55
+Ability: Unburden
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Acrobatics
+- Close Combat
+- Tailwind
+- Protect
+
+Kommo-o
+Level: 56
+Ability: Soundproof
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Clanging Scales
+- Aura Sphere
+- Flamethrower
+- Protect
+
+Lucario @ Lucarionite
+Level: 57
+Ability: Inner Focus
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Flash Cannon
+- Extreme Speed
+- Protect
 
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
@@ -6422,74 +6426,72 @@ Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_WALLACE ===
-Name: WALLACE
+Name: SOLARIS
 Class: Champion
 Pic: Champion Wallace
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Tentacruel
+Sundialith
 Level: 57
-Ability: Clear Body
-Calm Nature
+Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sludge Bomb
-- Surf
-- Ice Beam
-- Toxic Spikes
+- Power Gem
+- Earth Power
+- Trick Room
+- Protect
 
-Starmie
+Espeon
 Level: 58
-Ability: Natural Cure
+Ability: Magic Bounce
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
-- Thunderbolt
-- Surf
-- Recover
+- Dazzling Gleam
+- Morning Sun
+- Protect
 
-Swampert
+Umbreon
 Level: 58
-Adamant Nature
+Ability: Synchronize
+Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Waterfall
-- Ice Punch
-- Stealth Rock
+- Foul Play
+- Snarl
+- Moonlight
+- Helping Hand
 
-Ludicolo
+Solaratops
 Level: 58
-Ability: Swift Swim
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Surf
-- Ice Beam
-- Rain Dance
+- Solar Surge
+- Rock Slide
+- Earth Power
+- Protect
 
-Gyarados
+Umbradon
 Level: 58
-Ability: Intimidate
-Adamant Nature
+Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Waterfall
-- Earthquake
-- Ice Fang
-- Dragon Dance
-
-Milotic @ Leftovers
-Level: 60
-Ability: Marvel Scale
-Bold Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Ice Beam
+- Midnight Toll
 - Dragon Pulse
-- Recover
+- Dark Pulse
+- Protect
+
+Charizard @ Charizardite Y
+Level: 60
+Ability: Blaze
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Solar Beam
+- Air Slash
+- Protect
 
 === TRAINER_ANDREW ===
 Name: ANDREW
