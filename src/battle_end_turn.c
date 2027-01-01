@@ -657,6 +657,29 @@ static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId
     return effect;
 }
 
+// Pokémon Dreamwake: Nightmare Tether hurts while anyone on the field is asleep.
+static bool32 HandleEndTurnNightmareTether(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (!gBattleMons[battler].volatiles.nightmareTether
+     || !IsBattlerPresent(battler)
+     || IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+        return FALSE;
+
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (IsBattlerAlive(i) && IsAsleepOrComatose(i, cv->abilities[i]))
+        {
+            gBattlerAttacker = battler;
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
+            BattleScriptCall(BattleScript_NightmareTetherTurnDmg);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 static bool32 HandleEndTurnCurse(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -950,6 +973,7 @@ static bool32 HandleEndTurnYawn(struct BattleCalcValues *cv, enum BattlerId batt
          && !(gBattleMons[battler].status1 & STATUS1_ANY)
          && ability != ABILITY_VITAL_SPIRIT
          && ability != ABILITY_INSOMNIA
+         && !IsSleepBlockedByDreamwake(battler)
          && !UproarWakeUpCheck(battler)
          && !IsLeafGuardProtected(battler, ability))
         {
@@ -1004,6 +1028,17 @@ static bool32 HandleEndTurnYawn(struct BattleCalcValues *cv, enum BattlerId batt
     }
 
     return effect;
+}
+
+// Pokémon Dreamwake: counts down the timers that have no message of their own.
+static bool32 HandleEndTurnDreamwakeTimers(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (gBattleMons[battler].volatiles.sleepBlockTimer > 0)
+        gBattleMons[battler].volatiles.sleepBlockTimer--;
+
+    return FALSE;
 }
 
 static bool32 HandleEndTurnPerishSong(struct BattleCalcValues *cv, enum BattlerId battler)
@@ -1619,6 +1654,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_BURN] = HandleEndTurnBurn,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
+    [ENDTURN_NIGHTMARE_TETHER] = HandleEndTurnNightmareTether,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,
     [ENDTURN_SALT_CURE] = HandleEndTurnSaltCure,
@@ -1633,6 +1669,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_HEAL_BLOCK] = HandleEndTurnHealBlock,
     [ENDTURN_EMBARGO] = HandleEndTurnEmbargo,
     [ENDTURN_YAWN] = HandleEndTurnYawn,
+    [ENDTURN_DREAMWAKE_TIMERS] = HandleEndTurnDreamwakeTimers,
     [ENDTURN_PERISH_SONG] = HandleEndTurnPerishSong,
     [ENDTURN_ROOST] = HandleEndTurnRoost,
     [ENDTURN_SEND_OUT_REPLACEMENTS_3] = HandleEndTurnSendOutReplacements,

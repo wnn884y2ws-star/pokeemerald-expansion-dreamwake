@@ -51,7 +51,14 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(CAFFEINATE) \
+    F(REM_CYCLE) \
+    F(LULLABY_PULSE) \
+    F(RUDE_AWAKENING) \
+    F(MIDNIGHT_TOLL) \
+    F(SOLAR_SURGE) \
+    F(WAKE_UP_CALL)
 
 #define FOREACH_HM(F) \
     F(CUT) \

@@ -536,6 +536,35 @@ BattleScript_WaitMessage::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ Pokémon Dreamwake v2 moves
+BattleScript_Caffeinate::
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_WakeUpCallBoost::
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_EFFECT_BATTLER
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_DreamSwap::
+	call BattleScript_MoveEffectPsychoShift
+	callnative BS_TryDreamSwapHeal
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_IGNORE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_DreamSwapNoHeal::
+	return
+
+BattleScript_NightmareTetherTurnDmg::
+	printstring STRINGID_DREAMWAKETETHERHURT
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_HurtAttackerNoMsg
+	tryfaintmon BS_ATTACKER
+	return
+
 BattleScript_PrintSavedMessage::
 	printsavedstring
 	waitmessage B_WAIT_TIME_LONG

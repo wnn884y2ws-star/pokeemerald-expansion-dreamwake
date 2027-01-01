@@ -31,6 +31,7 @@
 #include "util.h"
 #include "battle_scripts.h"
 #include "random.h"
+#include "rtc.h"
 #include "text.h"
 #include "safari_zone.h"
 #include "sound.h"
@@ -1972,6 +1973,28 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
     return WEATHER_FAILURE_SUCCESS;
 }
 
+// Pokémon Dreamwake: Caffeinate keeps the user awake for a few turns.
+bool32 IsSleepBlockedByDreamwake(enum BattlerId battler)
+{
+    return gBattleMons[battler].volatiles.sleepBlockTimer > 0;
+}
+
+// Pokémon Dreamwake: "Day" for moves, abilities and items means morning or day;
+// everything else is evening or night.
+bool32 IsBattleDaytime(void)
+{
+    enum TimeOfDay time = GetTimeOfDay();
+    return time == TIME_MORNING || time == TIME_DAY;
+}
+
+// Pokémon Dreamwake: Midnight Toll's Sp. Def drop needs night, Dream Fog or Psychic Terrain.
+bool32 IsMidnightTollEmpowered(void)
+{
+    return GetTimeOfDay() == TIME_NIGHT
+        || gFieldTimers.terrain == B_TERRAIN_PSYCHIC
+        || (IsAbilityOnField(ABILITY_DREAM_FOG) && !IsAbilityOnField(ABILITY_CYCLE_LOCK));
+}
+
 // Pokémon Dreamwake: Dream Fog makes every opposing Pokémon drowsy, like Yawn.
 // Cycle Lock on the field cancels it. Returns TRUE if any foe became drowsy.
 bool32 TryDreamFogDrowsy(enum BattlerId battler)
@@ -1987,7 +2010,7 @@ bool32 TryDreamFogDrowsy(enum BattlerId battler)
 
         if (IsBattlerAlly(battler, i) || !IsBattlerAlive(i))
             continue;
-        if (gBattleMons[i].status1 & STATUS1_ANY || gBattleMons[i].volatiles.yawn)
+        if (gBattleMons[i].status1 & STATUS1_ANY || gBattleMons[i].volatiles.yawn || IsSleepBlockedByDreamwake(i))
             continue;
         ability = GetBattlerAbility(i);
         if (ability == ABILITY_INSOMNIA || ability == ABILITY_VITAL_SPIRIT
@@ -5739,6 +5762,10 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_CantMakeAsleep;
         }
+        else if (IsSleepBlockedByDreamwake(battlerDef))
+        {
+            battleScript = BattleScript_ButItFailedRet;
+        }
         else if (!gBattleStruct->sleepClauseNotBlocked && CanSleepDueToSleepClause(battlerAtk, battlerDef, option))
         {
             battleScript = BattleScript_SleepClauseBlocked;
@@ -6624,6 +6651,10 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
          && !((GetMoveAdditionalEffectById(move, 0)->moveEffect == MOVE_EFFECT_REMOVE_STATUS) && DoesSubstituteBlockMove(battlerAtk, battlerDef, move)))
             basePower *= 2;
         break;
+    case EFFECT_LULLABY_PULSE: // Pokémon Dreamwake
+        if (IsAsleepOrComatose(battlerDef, ctx->abilities[battlerDef]) || gBattleMons[battlerDef].volatiles.yawn)
+            basePower *= 2;
+        break;
     case EFFECT_POWER_BASED_ON_TARGET_HP:
         basePower = gBattleMons[battlerDef].hp * basePower / gBattleMons[battlerDef].maxHP;
         break;
@@ -6834,6 +6865,14 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case EFFECT_FACADE:
         if (gBattleMons[battlerAtk].status1 & (STATUS1_BURN | STATUS1_PSN_ANY | STATUS1_PARALYSIS | STATUS1_FROSTBITE))
             modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
+        break;
+    case EFFECT_RUDE_AWAKENING: // Pokémon Dreamwake
+        if (IsAsleepOrComatose(battlerDef, ctx->abilities[battlerDef]) || gProtectStructs[battlerAtk].wokeUpThisTurn)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
+    case EFFECT_SOLAR_SURGE: // Pokémon Dreamwake
+        if (IsBattleDaytime() || ctx->terrain == B_TERRAIN_ELECTRIC || (ctx->weather & B_WEATHER_SUN))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
         break;
     case EFFECT_BRINE:
         if (gBattleMons[battlerDef].hp <= (gBattleMons[battlerDef].maxHP / 2))
@@ -11449,6 +11488,7 @@ bool32 IsUsableWhileAsleepEffect(enum BattleMoveEffects effect)
     case EFFECT_SNORE:
     case EFFECT_SLEEP_TALK:
     case EFFECT_LANDSLIDE_SLUMBER: // Pokémon Dreamwake
+    case EFFECT_DREAM_SWAP:
         return TRUE;
     default:
         return FALSE;
@@ -11795,6 +11835,8 @@ const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
         gLastUsedAbility = ability;
         return BattleScript_InsomniaProtects;
     }
+    if (IsSleepBlockedByDreamwake(battler))
+        return BattleScript_ButItFailed;
     return NULL;
 }
 

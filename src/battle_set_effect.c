@@ -454,6 +454,7 @@ static void CureNonVolatile(struct BattleCalcValues *cv, struct SetEffect *se, u
         gBattlescriptCurrInstr = GetCureNonVolatileScript(currentNonVolatile);
         if (currentNonVolatile & STATUS1_SLEEP)
         {
+            gProtectStructs[se->effectBattler].wokeUpThisTurn = TRUE;
             TryDeactivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
         }
     }
@@ -2736,6 +2737,106 @@ static void HandleSetEffectSketch(struct BattleCalcValues *cv, struct SetEffect 
     }
 }
 
+// Pokémon Dreamwake v2 moves
+
+static void HandleSetEffectCaffeinate(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (cv->onlyChecking) return;
+
+    enum BattlerId battler = se->effectBattler;
+
+    gBattleMons[battler].volatiles.yawn = 0;
+    gBattleMons[battler].volatiles.sleepBlockTimer = 3;
+    SetStatChange(battler, STAT_SPEED, 2);
+    PrepareStringBattleWithWait(STRINGID_DREAMWAKECAFFEINATED, battler);
+    BattleScriptPushAndSet(se->script, BattleScript_Caffeinate);
+}
+
+static void HandleSetEffectNightmareTether(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    enum BattlerId battler = se->effectBattler;
+
+    if (gBattleMons[battler].volatiles.nightmareTether)
+    {
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
+    else if (!cv->onlyChecking)
+    {
+        gBattleMons[battler].volatiles.nightmareTether = TRUE;
+        gBattleMons[battler].volatiles.escapePrevention = TRUE;
+        gBattleMons[battler].volatiles.battlerPreventingEscape = cv->battlerAtk;
+        PrepareStringBattleWithWait(STRINGID_DREAMWAKETETHERED, battler);
+        BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+    }
+}
+
+static void HandleSetEffectDreamSwap(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    u32 attackerStatus = gBattleMons[cv->battlerAtk].status1 & STATUS1_ANY;
+    enum Ability attackerAbility = cv->abilities[cv->battlerAtk];
+    enum MoveEffect statusEffect = GetSynchronizeEffect(attackerStatus);
+    bool32 triggerSleepClause = IsSleepClauseActiveForSide(GetBattlerSide(se->effectBattler))
+                             && (attackerStatus & STATUS1_SLEEP);
+
+    if (!attackerStatus
+     || (gBattleMons[se->effectBattler].status1 & STATUS1_ANY)
+     || IsSafeguardProtected(cv->battlerAtk, se->effectBattler, attackerAbility)
+     || !CanSetNonVolatileStatus(cv->battlerAtk, se->effectBattler, attackerAbility,
+                                 cv->abilities[se->effectBattler], statusEffect, CHECK_TRIGGER))
+    {
+        SetEffectFail(triggerSleepClause ? BattleScript_SleepClausePrevents : BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
+    else if (!cv->onlyChecking)
+    {
+        gBattleMons[se->effectBattler].status1 = attackerStatus;
+        BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                     sizeof(gBattleMons[se->effectBattler].status1), &gBattleMons[se->effectBattler].status1);
+        MarkBattlerForControllerExec(se->effectBattler);
+        gBattleScripting.savedStringId = GetStatus1String(attackerStatus);
+        if (attackerStatus & STATUS1_SLEEP)
+            TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
+        gBattleMons[cv->battlerAtk].volatiles.nightmare = FALSE;
+        TrySynchronizeActivation(cv->battlerAtk, se->effectBattler, statusEffect);
+        BattleScriptPushAndSet(se->script, BattleScript_DreamSwap);
+    }
+}
+
+static void HandleSetEffectWakeUpCall(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    enum BattlerId battler = se->effectBattler;
+    bool32 asleep = gBattleMons[battler].status1 & STATUS1_SLEEP;
+
+    if (battler == cv->battlerAtk
+     || !IsBattlerAlive(battler)
+     || (!asleep && !gBattleMons[battler].volatiles.yawn && !gBattleMons[battler].volatiles.confusionTimer))
+    {
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
+    else if (!cv->onlyChecking)
+    {
+        gBattleMons[battler].volatiles.yawn = 0;
+        gBattleMons[battler].volatiles.confusionTimer = 0;
+        PrepareStringBattleWithWait(STRINGID_DREAMWAKEWAKEUPCALL, battler);
+        if (asleep)
+        {
+            TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+            gBattleMons[battler].status1 &= ~STATUS1_SLEEP;
+            gBattleMons[battler].volatiles.nightmare = FALSE;
+            gProtectStructs[battler].wokeUpThisTurn = TRUE;
+            BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                         sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
+            MarkBattlerForControllerExec(battler);
+            SetStatChange(battler, STAT_ATK, 1);
+            SetStatChange(battler, STAT_SPATK, 1);
+            BattleScriptPushAndSet(se->script, BattleScript_WakeUpCallBoost);
+        }
+        else
+        {
+            BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+        }
+    }
+}
+
 static void HandleSetEffectRest(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     enum Ability ability = cv->abilities[se->effectBattler];
@@ -2772,11 +2873,13 @@ static void HandleSetEffectRest(struct BattleCalcValues *cv, struct SetEffect *s
     }
     else if (!cv->onlyChecking)
     {
-        SetHealAmount(se->effectBattler, gBattleMons[se->effectBattler].maxHP);
+        // Pokémon Dreamwake: REM Cycle is a shorter Rest (half HP, one turn asleep).
+        bool32 isNap = se->moveEffect == MOVE_EFFECT_REM_CYCLE;
+        SetHealAmount(se->effectBattler, isNap ? GetMaxHpWithRounding(se->effectBattler) / 2 : gBattleMons[se->effectBattler].maxHP);
         gBattleCommunication[MULTISTRING_CHOOSER] = gBattleMons[se->effectBattler].status1 & ((u8)(~STATUS1_SLEEP))
                                                     ? B_MSG_REST_STATUSED
                                                     : B_MSG_REST;
-        gBattleMons[se->effectBattler].status1 = STATUS1_SLEEP_TURN(3);
+        gBattleMons[se->effectBattler].status1 = STATUS1_SLEEP_TURN(isNap ? 2 : 3);
         BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
                                      sizeof(gBattleMons[se->effectBattler].status1), &gBattleMons[se->effectBattler].status1);
         MarkBattlerForControllerExec(se->effectBattler);
@@ -4367,6 +4470,11 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_MIMIC] = HandleSetEffectMimic,
     [MOVE_EFFECT_SKETCH] = HandleSetEffectSketch,
     [MOVE_EFFECT_REST] = HandleSetEffectRest,
+    [MOVE_EFFECT_REM_CYCLE] = HandleSetEffectRest,
+    [MOVE_EFFECT_CAFFEINATE] = HandleSetEffectCaffeinate,
+    [MOVE_EFFECT_NIGHTMARE_TETHER] = HandleSetEffectNightmareTether,
+    [MOVE_EFFECT_DREAM_SWAP] = HandleSetEffectDreamSwap,
+    [MOVE_EFFECT_WAKE_UP_CALL] = HandleSetEffectWakeUpCall,
     [MOVE_EFFECT_TRANSFORM] = HandleSetEffectTransform,
     [MOVE_EFFECT_HEAL_BELL] = HandleSetEffectHealBell,
     [MOVE_EFFECT_MAGIC_COAT] = HandleSetEffectMagicCoat,
@@ -4457,6 +4565,10 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
 
     if (cv->isStatusMove)
         return TRUE;
+
+    // Pokémon Dreamwake
+    if (cv->move == MOVE_MIDNIGHT_TOLL && se->moveEffect == STAT_CHANGE_EFFECT_MINUS && !IsMidnightTollEmpowered())
+        return FALSE;
 
     if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
         return FALSE;

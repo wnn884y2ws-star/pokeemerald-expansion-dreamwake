@@ -9187,3 +9187,18 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
+
+// Pokémon Dreamwake: Dream Swap's 25% heal. Skips the health bar when there is nothing to heal.
+void BS_TryDreamSwapHeal(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattlerAttacker;
+
+    if (!IsBattlerAlive(battler) || IsBattlerAtMaxHp(battler) || gBattleMons[battler].volatiles.healBlockTimer)
+    {
+        gBattlescriptCurrInstr = BattleScript_DreamSwapNoHeal;
+        return;
+    }
+    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}

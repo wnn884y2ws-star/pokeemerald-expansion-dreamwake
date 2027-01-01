@@ -139,6 +139,8 @@ static const u8 *GetWokeUpScript(struct BattleCalcValues *cv)
 {
     enum BattlerId battler = cv->battlerAtk;
 
+    gProtectStructs[battler].wokeUpThisTurn = TRUE;
+
     if (cv->abilities[battler] == ABILITY_TITANS_SLUMBER
      && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_TITANS_SLUMBER))
     {
@@ -190,7 +192,8 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 {
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
-                else if (cv->moveEffect == EFFECT_LANDSLIDE_SLUMBER) // Pokémon Dreamwake
+                else if (cv->moveEffect == EFFECT_LANDSLIDE_SLUMBER // Pokémon Dreamwake
+                      || cv->moveEffect == EFFECT_DREAM_SWAP)
                 {
                     BattleScriptCall(BattleScript_BeforeSnoreMessage);
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
