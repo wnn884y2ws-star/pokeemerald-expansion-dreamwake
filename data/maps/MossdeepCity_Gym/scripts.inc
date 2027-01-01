@@ -570,14 +570,14 @@ MossdeepCity_Gym_Text_TateAndLizaDefeat:
 	.string "VESPERA: The shadows disperse…\n"
 	.string "Our TRICK ROOM unraveled!\p"
 	.string "Your bond outshone the twilight.\n"
-	.string "Take the MIND BADGE.$"
+	.string "Take the LANTERN BADGE.$"
 
 MossdeepCity_Gym_Text_ReceivedMindBadge:
-	.string "{PLAYER} received the MIND BADGE\n"
+	.string "{PLAYER} received the LANTERN BADGE\n"
 	.string "from VESPERA.$"
 
 MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
-	.string "VESPERA: The MIND BADGE enhances the\n"
+	.string "VESPERA: The LANTERN BADGE raises the\n"
 	.string "SP. ATK and SP. DEF of your POKéMON.\p"
 	.string "It also lets you use the HM move\n"
 	.string "DIVE outside of battle.\p"

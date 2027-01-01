@@ -14,13 +14,9 @@ MarineCave_End_EventScript_TryRemoveKyogre::
 	return
 
 MarineCave_End_OnTransition:
-	call_if_unset FLAG_DEFEATED_KYOGRE, MarineCave_End_EventScript_ShowKyogre
+	@ Dreamwake: vanilla KYOGRE never appears, even if an old save reaches this cave.
+	setflag FLAG_HIDE_MARINE_CAVE_KYOGRE
 	end
-
-MarineCave_End_EventScript_ShowKyogre::
-	clearflag FLAG_HIDE_MARINE_CAVE_KYOGRE
-	setvar VAR_TEMP_1, 1
-	return
 
 MarineCave_End_EventScript_Kyogre::
 	lockall

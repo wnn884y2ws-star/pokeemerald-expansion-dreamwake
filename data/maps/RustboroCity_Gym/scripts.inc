@@ -164,7 +164,7 @@ RustboroCity_Gym_Text_DoublesRule:
 	.string "taking it easy on a newcomer.\p"
 	.string "From here on, DOUBLE BATTLES are the\n"
 	.string "standard all across NOCTARA!\p"
-	.string "That goes for the STONE BADGE's DREAM\n"
+	.string "That goes for the COCOON BADGE's DREAM\n"
 	.string "GYM GAUNTLET, too.\p"
 	.string "Carry at least two healthy POKéMON,\n"
 	.string "and pick a pair that work together!$"
@@ -174,7 +174,7 @@ RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "My cheering must've worked!\p"
 	.string "Great!\n"
 	.string "Check your TRAINER CARD.\p"
-	.string "The STONE BADGE you got should be\n"
+	.string "The COCOON BADGE you got should be\n"
 	.string "properly recorded on it.\p"
 	.string "In other words…\p"
 	.string "You've climbed the first step on\n"
@@ -235,14 +235,14 @@ RustboroCity_Gym_Text_RoxanneDefeat:
 	.string "Your pair fought in true harmony.\p"
 	.string "By the rules of NOCTARA's LEAGUE,\n"
 	.string "please accept the official\l"
-	.string "STONE BADGE.$"
+	.string "COCOON BADGE.$"
 
 RustboroCity_Gym_Text_ReceivedStoneBadge:
-	.string "{PLAYER} received the STONE BADGE\n"
+	.string "{PLAYER} received the COCOON BADGE\n"
 	.string "from SILKA.$"
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
-	.string "The STONE BADGE heightens the ATTACK\n"
+	.string "The COCOON BADGE heightens the ATTACK\n"
 	.string "power of your POKéMON.\p"
 	.string "It also enables them to use the HM move\n"
 	.string "CUT outside of battle.\p"

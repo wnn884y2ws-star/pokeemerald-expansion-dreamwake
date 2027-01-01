@@ -403,7 +403,7 @@ const struct ItemInfo gItemsInfo[] =
         #if B_DREAM_BALL_MODIFIER >= GEN_8
             "A Ball that works\n"
             "better on Pokémon\n"
-            "that are alseep."),
+            "that are asleep."),
         #else
             "A special Ball that\n"
             "appears in the\n"
@@ -14894,9 +14894,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Basement Key"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "The key for New\n"
-            "Voltworks beneath\n"
-            "Voltworks City."),
+            "The key for\n"
+            "Sub-Station Zero\n"
+            "beneath Voltworks."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

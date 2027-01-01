@@ -197,8 +197,30 @@ MtPyre_Summit_EventScript_OldLadyLegendariesAwake::
 	release
 	end
 
+@ Dreamwake: once you've also caught the other legendary, she hands you its relic.
 MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned::
+	goto_if_set FLAG_RECEIVED_SECOND_RELIC, MtPyre_Summit_EventScript_OldLadyTaughtUs
+	goto_if_unset FLAG_CAUGHT_OTHER_LEGENDARY, MtPyre_Summit_EventScript_OldLadyTaughtUs
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, MtPyre_Summit_EventScript_GiveSecondDawnEmber
+	goto_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, MtPyre_Summit_EventScript_GiveSecondDreamPearl
+MtPyre_Summit_EventScript_OldLadyTaughtUs::
 	msgbox MtPyre_Summit_Text_SuperAncientPokemonTaughtUs, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_GiveSecondDawnEmber::
+	msgbox MtPyre_Summit_Text_TakeSecondDawnEmber, MSGBOX_DEFAULT
+	giveitem ITEM_DAWN_EMBER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SECOND_RELIC
+	release
+	end
+
+MtPyre_Summit_EventScript_GiveSecondDreamPearl::
+	msgbox MtPyre_Summit_Text_TakeSecondDreamPearl, MSGBOX_DEFAULT
+	giveitem ITEM_DREAM_PEARL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SECOND_RELIC
 	release
 	end
 
@@ -581,6 +603,18 @@ MtPyre_Summit_Text_TakeTheDawnEmber:
 	.string "with you, didn't it?\p"
 	.string "Then the DAWN EMBER belongs with\n"
 	.string "you both. Please, take it.$"
+
+MtPyre_Summit_Text_TakeSecondDawnEmber:
+	.string "I can feel VIGILION's warmth beside\n"
+	.string "you now, too.\p"
+	.string "Then the DAWN EMBER should travel\n"
+	.string "with you. Please, take it.$"
+
+MtPyre_Summit_Text_TakeSecondDreamPearl:
+	.string "I can feel SOMNYX's calm beside\n"
+	.string "you now, too.\p"
+	.string "Then the DREAM PEARL should travel\n"
+	.string "with you. Please, take it.$"
 
 MtPyre_Summit_Text_SuperAncientPokemonTaughtUs:
 	.string "The embodiments of dreams, of\n"

@@ -220,18 +220,18 @@ SootopolisCity_Gym_1F_Text_JuanIntro:
 SootopolisCity_Gym_1F_Text_JuanDefeat:
 	.string "Magnificent!\n"
 	.string "You weathered the storm of DRAGONS.\p"
-	.string "Take the RAIN BADGE, challenger.\n"
+	.string "Take the EQUINOX BADGE, challenger.\n"
 	.string "The POKéMON LEAGUE awaits you!$"
 
 SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
-	.string "{PLAYER} received the RAIN BADGE\n"
+	.string "{PLAYER} received the EQUINOX BADGE\n"
 	.string "from AURELIUS.$"
 
 SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
-	.string "Having the RAIN BADGE shall assure you\n"
+	.string "The EQUINOX BADGE shall assure you\n"
 	.string "the full obedience of all your POKéMON\l"
 	.string "to your every command.\p"
-	.string "The RAIN BADGE also allows the use\n"
+	.string "The EQUINOX BADGE also allows the use\n"
 	.string "of the HM move WATERFALL to scale\l"
 	.string "walls of cascading water.\p"
 	.string "And, so that you never forget the\n"

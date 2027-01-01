@@ -39,7 +39,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x292`-`0x297`: v2 held item and TM gifts (`FLAG_RECEIVED_SCHOOL_ANTI_SLEEP_KIT`,
   `FLAG_RECEIVED_GROTTO_BLANKET_KIT`, `FLAG_RECEIVED_TM_RUDE_AWAKENING`,
   `FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT`, `FLAG_RECEIVED_TM_REM_CYCLE`, `FLAG_RECEIVED_TM_MIDNIGHT_TOLL`).
-- **Next free normal flags: `0x298` onward** (`FLAG_UNUSED_0x298`, ...). Rename the
+- `0x298`: `FLAG_RECEIVED_SECOND_RELIC` (Dusk Memorial gives the other legendary's relic).
+- **Next free normal flags: `0x299` onward** (`FLAG_UNUSED_0x299`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`).
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events

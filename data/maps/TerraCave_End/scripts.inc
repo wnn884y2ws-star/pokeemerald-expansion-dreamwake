@@ -14,13 +14,9 @@ TerraCave_End_EventScript_TryRemoveGroudon::
 	return
 
 TerraCave_End_OnTransition:
-	call_if_unset FLAG_DEFEATED_GROUDON, TerraCave_End_EventScript_ShowGroudon
+	@ Dreamwake: vanilla GROUDON never appears, even if an old save reaches this cave.
+	setflag FLAG_HIDE_TERRA_CAVE_GROUDON
 	end
-
-TerraCave_End_EventScript_ShowGroudon::
-	clearflag FLAG_HIDE_TERRA_CAVE_GROUDON
-	setvar VAR_TEMP_1, 1
-	return
 
 TerraCave_End_EventScript_Groudon::
 	lockall
