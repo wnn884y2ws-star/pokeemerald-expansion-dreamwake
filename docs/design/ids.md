@@ -28,8 +28,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x1AA`-`0x1AB`, `0x1DE`-`0x1DF`: Mega Stone item balls (`FLAG_ITEM_ROUTE_111_GARCHOMPITE`,
   `FLAG_ITEM_ROUTE_119_LUCARIONITE`, `FLAG_ITEM_ROUTE_121_BANETTITE`, `FLAG_ITEM_ROUTE_123_HOUNDOOMINITE`).
 - `0x1E0`: `FLAG_NOCTARA_DOUBLES_EXPLAINED` (Gym 1 explained the Doubles rule).
+- `0x1E1`: `FLAG_RECEIVED_BLANKIT_EGG` (Dewford Shrine Caretaker 5-stage Blankit Egg gift).
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
-- **Next free normal flags: `0x1E1` onward** (`FLAG_UNUSED_0x1E1`-`0x1E3`, ...). Rename the
+- **Next free normal flags: `0x1E2` onward** (`FLAG_UNUSED_0x1E2`-`0x1E3`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -97,5 +98,6 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit. Add one entry per new
+Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
+5-stage line test. Add one entry per new
 feature so it can be tested without replaying the game.

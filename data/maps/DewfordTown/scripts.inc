@@ -789,3 +789,86 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+@ Pokémon Dreamwake v2: Dewford Shrine Caretaker gifts a mysterious Blankit Egg after Badge 2.
+DewfordTown_EventScript_ShrineCaretaker::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_BLANKIT_EGG, DewfordTown_EventScript_ShrineCaretakerAfter
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_EventScript_ShrineCaretakerNeedBadge
+	msgbox DewfordTown_Text_ShrineCaretakerOfferEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_ShrineCaretakerDecline
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DewfordTown_EventScript_ShrineCaretakerNoRoom
+	setflag FLAG_RECEIVED_BLANKIT_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message DewfordTown_Text_ReceivedBlankitEgg
+	waitfanfare
+	giveegg SPECIES_BLANKIT
+	msgbox DewfordTown_Text_ShrineCaretakerEggGiven, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_ShrineCaretakerNeedBadge::
+	msgbox DewfordTown_Text_ShrineCaretakerNeedBadge, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_ShrineCaretakerDecline::
+	msgbox DewfordTown_Text_ShrineCaretakerDecline, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_ShrineCaretakerNoRoom::
+	msgbox DewfordTown_Text_ShrineCaretakerNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_ShrineCaretakerAfter::
+	msgbox DewfordTown_Text_ShrineCaretakerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Text_ShrineCaretakerNeedBadge:
+	.string "CARETAKER: A luminous Egg drifted\n"
+	.string "onto Dewford's tide shrine last night.\p"
+	.string "It hums with a dream that has not yet\n"
+	.string "chosen a shape. Prove your resolve at\l"
+	.string "Dewford's Gym, and I will entrust it\l"
+	.string "to you.$"
+
+DewfordTown_Text_ShrineCaretakerOfferEgg:
+	.string "CARETAKER: Ah… the Knuckle Badge!\n"
+	.string "You have the patience this Egg seeks.\p"
+	.string "Old legends call what sleeps inside\n"
+	.string "a Formless Seeker, a creature that\l"
+	.string "sheds its nature four times as it\l"
+	.string "searches for its true self.\p"
+	.string "Will you take this mysterious Egg?$"
+
+DewfordTown_Text_ReceivedBlankitEgg:
+	.string "{PLAYER} received the mysterious EGG\n"
+	.string "from the SHRINE CARETAKER!$"
+
+DewfordTown_Text_ShrineCaretakerEggGiven:
+	.string "CARETAKER: Walk with it, battle with\n"
+	.string "it, and never rush its journey.\p"
+	.string "At Levels 20, 40, 60, and at last 80,\n"
+	.string "it will awaken anew, until waking light\l"
+	.string "and dream become one.$"
+
+DewfordTown_Text_ShrineCaretakerDecline:
+	.string "CARETAKER: The shrine is patient.\n"
+	.string "Return whenever you are ready to\l"
+	.string "guide a seeker.$"
+
+DewfordTown_Text_ShrineCaretakerNoRoom:
+	.string "CARETAKER: Your party is full.\n"
+	.string "Make room for one more, and I will\l"
+	.string "place this Egg in your hands.$"
+
+DewfordTown_Text_ShrineCaretakerAfter:
+	.string "CARETAKER: How fares the seeker?\n"
+	.string "They say its final form at Level 80\l"
+	.string "sings a chorus of dragonfire and\l"
+	.string "starlight.$"

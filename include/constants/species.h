@@ -1765,6 +1765,12 @@ enum __attribute__((packed)) Species
     SPECIES_UMBRADON,
     SPECIES_HELIODON,
     SPECIES_SOLARATOPS,
+    // Pokémon Dreamwake 5-stage type-shifting pseudo/legendary
+    SPECIES_BLANKIT,
+    SPECIES_WONDRIFT,
+    SPECIES_STRIVEX,
+    SPECIES_AETHERON,
+    SPECIES_EUDAIMOS,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

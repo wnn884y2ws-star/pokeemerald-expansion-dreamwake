@@ -2642,7 +2642,6 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Raises Defense below half HP."),
         .aiRating = 5,
     },
-
     [ABILITY_WAKE_STREAK] =
     {
         .name = _("Wake Streak"),
@@ -2699,5 +2698,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Shift Handoff"),
         .description = COMPOUND_STRING("Speeds up its replacement."),
         .aiRating = 4,
+    },
+
+    // Pokémon Dreamwake 5-stage apex ability (Eudaimos)
+
+    [ABILITY_EQUINOX_SOUL] =
+    {
+        .name = _("Equinox Soul"),
+        .description = COMPOUND_STRING("No Sleep/Confuse; +20% Drg/Fry in Terrain."),
+        .aiRating = 7,
     },
 };

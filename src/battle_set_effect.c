@@ -124,7 +124,7 @@ static void HandleSetEffectConfusion(struct BattleCalcValues *cv, struct SetEffe
     enum Ability atkAbility = cv->abilities[cv->battlerAtk];
     enum HoldEffect effectHoldEffect = cv->holdEffects[se->effectBattler];
 
-    if (effectAbility == ABILITY_OWN_TEMPO)
+    if (effectAbility == ABILITY_OWN_TEMPO || effectAbility == ABILITY_EQUINOX_SOUL)
     {
         SetEffectFailAndCheckReturn;
         gBattlerAbility = se->effectBattler;

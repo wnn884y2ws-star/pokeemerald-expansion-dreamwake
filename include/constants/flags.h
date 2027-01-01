@@ -527,7 +527,7 @@
 #define FLAG_ITEM_ROUTE_121_BANETTITE        0x1DE // Dreamwake: Mega Stone item ball
 #define FLAG_ITEM_ROUTE_123_HOUNDOOMINITE    0x1DF // Dreamwake: Mega Stone item ball
 #define FLAG_NOCTARA_DOUBLES_EXPLAINED       0x1E0 // Dreamwake: Gym 1 has explained that Double Battles are the Noctara standard
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
+#define FLAG_RECEIVED_BLANKIT_EGG            0x1E1 // Dreamwake: Dewford Shrine Caretaker gifted the Blankit Egg
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 

@@ -935,6 +935,9 @@ enum __attribute__((packed)) Move
     MOVE_SOLAR_SURGE,
     MOVE_WAKE_UP_CALL,
     MOVE_DROWSY_MIST,
+
+    // Pokémon Dreamwake 5-stage apex signature move (Eudaimos)
+    MOVE_GENESIS_CHORUS,
     MOVES_COUNT_DREAMWAKE,
 
     MOVES_COUNT = MOVES_COUNT_DREAMWAKE,
