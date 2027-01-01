@@ -74,8 +74,8 @@ static const struct LevelUpMove sCherrihogLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-// Beau's Mewzette line. Mewzette learns its signature move Blanket Snuggle at level 1,
-// and Blankopaws keeps it.
+// Beau's Mewzette line. Mewzette learns Blanket Snuggle at level 1 and Freeze Ray
+// at level 15; Blankopaws keeps both and learns Ice Shatter on evolution.
 static const struct LevelUpMove sMewzetteLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_BLANKET_SNUGGLE),
@@ -83,6 +83,7 @@ static const struct LevelUpMove sMewzetteLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_SING),
     LEVEL_UP_MOVE(10, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(13, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(15, MOVE_FREEZE_RAY),
     LEVEL_UP_MOVE(16, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(19, MOVE_YAWN),
     LEVEL_UP_MOVE(22, MOVE_DRAINING_KISS),
@@ -95,6 +96,7 @@ static const struct LevelUpMove sMewzetteLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBlankopawsLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_ICE_SHATTER),
     LEVEL_UP_MOVE( 0, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_BLANKET_SNUGGLE),
@@ -102,6 +104,7 @@ static const struct LevelUpMove sBlankopawsLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_SING),
     LEVEL_UP_MOVE(10, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(13, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(15, MOVE_FREEZE_RAY),
     LEVEL_UP_MOVE(16, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(19, MOVE_YAWN),
     LEVEL_UP_MOVE(22, MOVE_DRAINING_KISS),
