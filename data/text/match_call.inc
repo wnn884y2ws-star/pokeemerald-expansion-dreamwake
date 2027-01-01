@@ -2410,9 +2410,9 @@ MatchCall_Text_May9::
 MatchCall_Text_May10::
 	.string "MAY: Hi, {PLAYER}{KUN}!\n"
 	.string "Did you see the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
+	.string "They say CAPT. STERN discovered the\n"
+	.string "DREAM SEA ABYSS while on his submarine\l"
+	.string "expedition.$"
 
 MatchCall_Text_May11::
 	.string "MAY: Hi, {PLAYER}{KUN}!\n"
@@ -2539,9 +2539,9 @@ MatchCall_Text_Brendan9::
 MatchCall_Text_Brendan10::
 	.string "BRENDAN: Hi, {PLAYER}!\n"
 	.string "Did you catch the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
+	.string "They say CAPT. STERN discovered the\n"
+	.string "DREAM SEA ABYSS while on his submarine\l"
+	.string "expedition.$"
 
 MatchCall_Text_Brendan11::
 	.string "BRENDAN: Hey there, {PLAYER}!\n"

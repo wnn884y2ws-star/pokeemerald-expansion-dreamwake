@@ -250,6 +250,43 @@ const struct Tileset gTileset_Cave =
     .callback = InitTilesetAnim_Cave,
 };
 
+// Dreamwake: the Sleep Shrine and Dream Sea Abyss (Seafloor Cavern).
+// The Cave tileset with indigo palettes.
+const struct Tileset gTileset_DreamAbyss =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave,
+    .palettes = gTilesetPalettes_DreamAbyss,
+    .metatiles = gMetatiles_Cave,
+    .metatileAttributes = gMetatileAttributes_Cave,
+    .callback = InitTilesetAnim_Cave,
+};
+
+// Dreamwake: the flooded rooms of the Dream Sea Abyss.
+const struct Tileset gTileset_DreamAbyssTide =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Pacifidlog,
+    .palettes = gTilesetPalettes_DreamAbyssTide,
+    .metatiles = gMetatiles_Pacifidlog,
+    .metatileAttributes = gMetatileAttributes_Pacifidlog,
+    .callback = InitTilesetAnim_Pacifidlog,
+};
+
+// Dreamwake: General with lavender stone instead of sand, for the Sleep Shrine.
+const struct Tileset gTileset_SleepShrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General,
+    .palettes = gTilesetPalettes_SleepShrine,
+    .metatiles = gMetatiles_General,
+    .metatileAttributes = gMetatileAttributes_General,
+    .callback = InitTilesetAnim_General,
+};
+
 const struct Tileset gTileset_PokemonSchool =
 {
     .isCompressed = TRUE,

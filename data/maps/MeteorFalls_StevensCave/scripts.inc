@@ -98,6 +98,6 @@ MeteorFalls_StevensCave_Text_VigilionHint:
 MeteorFalls_StevensCave_Text_SomnyxHint:
 	.string "And SOMNYX… After CIRCADRA calmed\n"
 	.string "it, it went back to where it woke.\p"
-	.string "The deepest chamber of the SEAFLOOR\n"
-	.string "CAVERN. I'd guess it's still there,\l"
+	.string "The deepest chamber of the DREAM SEA\n"
+	.string "ABYSS. I'd guess it's still there,\l"
 	.string "singing to itself.$"

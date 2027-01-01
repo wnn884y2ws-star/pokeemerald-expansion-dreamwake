@@ -457,8 +457,8 @@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
 	.string "CAPT. STERN: Why…\p"
-	.string "Why would the LULLABY steal my\n"
-	.string "SUBMARINE EXPLORER 1?\p"
+	.string "Why would the LULLABY steal my DREAM\n"
+	.string "SUBMARINE?\p"
 	.string "They can't be after the slumbering\n"
 	.string "POKéMON at the bottom of the sea…\p"
 	.string "But even if I were to chase them, I\n"
