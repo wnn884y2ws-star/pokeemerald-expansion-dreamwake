@@ -442,7 +442,7 @@
     },
     {
       "id": "MAPSEC_GRANITE_CAVE",
-      "name": "GRANITE CAVE",
+      "name": "UMBRA GROTTO",
       "x": 1,
       "y": 13,
       "width": 1,
@@ -474,7 +474,7 @@
     },
     {
       "id": "MAPSEC_PETALBURG_WOODS",
-      "name": "STILLBROOK WOODS",
+      "name": "SLUMBERGLADE",
       "x": 0,
       "y": 8,
       "width": 1,

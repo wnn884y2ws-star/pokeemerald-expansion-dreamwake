@@ -1013,8 +1013,8 @@ RustboroCity_EventScript_Boy1::
 	end
 
 RustboroCity_Text_WeShortenItToDevon:
-	.string "The DEVON CORPORATION…\n"
-	.string "We all just shorten it to DEVON.\p"
+	.string "The MERIDIAN CORPORATION…\n"
+	.string "We all just shorten it to MERIDIAN.\p"
 	.string "That company makes all sorts of\n"
 	.string "convenient products.$"
 
@@ -1098,9 +1098,9 @@ RustboroCity_Text_WaitDontTakeMyGoods:
 RustboroCity_Text_HelpMeIWasRobbed:
 	.string "Oh, it's you!\p"
 	.string "You're that fantastic TRAINER who\n"
-	.string "helped me in STILLBROOK WOODS!\p"
+	.string "helped me in SLUMBERGLADE!\p"
 	.string "Help me! The LULLABY robbed me! I\n"
-	.string "have to get the DEVON GOODS back!\p"
+	.string "have to get the MERIDIAN GOODS back!\p"
 	.string "If I don't… I'm going to be in\n"
 	.string "serious trouble.$"
 
@@ -1110,7 +1110,7 @@ RustboroCity_Text_ShadyCharacterTookOffTowardsTunnel:
 
 RustboroCity_Text_YouGotItThankYou:
 	.string "Oh! How did it go?\n"
-	.string "The DEVON GOODS?\p"
+	.string "The MERIDIAN GOODS?\p"
 	.string "You did!\n"
 	.string "You got them back!\p"
 	.string "You really are a great TRAINER!\p"
@@ -1139,7 +1139,7 @@ RustboroCity_Text_RegisteredMay:
 
 RustboroCity_Text_MayPassedBrineyWantToBattle:
 	.string "MAY: Oh, by the way, I passed\n"
-	.string "MR. BRINEY in STILLBROOK WOODS.\p"
+	.string "MR. BRINEY in SLUMBERGLADE.\p"
 	.string "I guess he's on his way home to his\n"
 	.string "cottage by the sea.\p"
 	.string "How's your POKéDEX coming along,\n"
@@ -1185,8 +1185,9 @@ RustboroCity_Text_RegisteredBrendan:
 	.string "in the POKéNAV.$"
 
 RustboroCity_Text_BrendanPassedBrineyWantToBattle:
-	.string "BRENDAN: By the way, {PLAYER}, I walked\n"
-	.string "by MR. BRINEY in STILLBROOK WOODS.\p"
+	.string "BRENDAN: By the way, {PLAYER}, I\n"
+	.string "walked by MR. BRINEY in\l"
+	.string "SLUMBERGLADE.\p"
 	.string "I bet he was on his way home to his\n"
 	.string "cottage by the sea.\p"
 	.string "{PLAYER}, how's your POKéDEX?\n"
@@ -1226,19 +1227,20 @@ RustboroCity_Text_TunnelNearingCompletion:
 	.string "across it in red paint…$"
 
 RustboroCity_Text_DevonCorpSign:
-	.string "DEVON CORPORATION\p"
-	.string "“For all your living needs, we make\n"
-	.string "it all.”$"
+	.string "MERIDIAN CORPORATION\p"
+	.string "“Midday and midnight, side by side.”\p"
+	.string "2F AWAKE-TECH & FOSSIL LAB\p"
+	.string "3F DREAM-TECH & LUCID LENS WING$"
 
 RustboroCity_Text_GymSign:
-	.string "LOOMSPIRE CITY POKéMON GYM\n"
-	.string "LEADER: ROXANNE\p"
-	.string "“The ROCK-loving honors student!”$"
+	.string "LOOMSPIRE CITY POKéMON GYM\p"
+	.string "LEADER: SILKA\p"
+	.string "“The weaver of BUG-type threads!”$"
 
 RustboroCity_Text_DevonCorpBranchOfficeSign:
-	.string "DEVON CORP. BRANCH OFFICE\p"
-	.string "“Access limited to DEVON employees\n"
-	.string "and authorized personnel.”$"
+	.string "MERIDIAN CORP. BRANCH OFFICE\p"
+	.string "“Access limited to MERIDIAN\n"
+	.string "employees and authorized personnel.”$"
 
 RustboroCity_Text_CitySign:
 	.string "LOOMSPIRE CITY\p"

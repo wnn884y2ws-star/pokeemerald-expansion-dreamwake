@@ -57,6 +57,10 @@ DewfordTown_EventScript_Woman::
 	msgbox DewfordTown_Text_TinyIslandCommunity, MSGBOX_NPC
 	end
 
+DewfordTown_EventScript_PierSign::
+	msgbox DewfordTown_Text_PierSign, MSGBOX_SIGN
+	end
+
 DewfordTown_EventScript_TownSign::
 	msgbox DewfordTown_Text_TownSign, MSGBOX_SIGN
 	end
@@ -633,13 +637,14 @@ DewfordTown_Text_TinyIslandCommunity:
 	.string "everyone picks up on it right away.$"
 
 DewfordTown_Text_TownSign:
-	.string "TIDEHUSH COVE\n"
-	.string "“A tiny island in the blue sea.”$"
+	.string "TIDEHUSH COVE\p"
+	.string "“Where the moon fishes alongside\n"
+	.string "you.”$"
 
 DewfordTown_Text_GymSign:
-	.string "TIDEHUSH COVE POKéMON GYM\n"
-	.string "LEADER: BRAWLY\l"
-	.string "“A big wave in fighting!”$"
+	.string "TIDEHUSH COVE POKéMON GYM\p"
+	.string "LEADER: UMBRA\p"
+	.string "“The calm shadow of the cove.”$"
 
 DewfordTown_Text_HallSign:
 	.string "TIDEHUSH HALL\n"
@@ -692,8 +697,11 @@ DewfordTown_Text_JustTellMeWhenYouNeedToSetSail:
 	.string "you need to set sail again!$"
 
 DewfordTown_Text_GettingItchToFish:
-	.string "This is a renowned fishing spot.\n"
-	.string "Are you getting the itch to fish?$"
+	.string "The night tide is the best.\n"
+	.string "Moonlight draws the fish up to the\l"
+	.string "pier.\p"
+	.string "This is a renowned fishing spot. Are\n"
+	.string "you getting the itch to fish?$"
 
 DewfordTown_Text_GiveYouOneOfMyRods:
 	.string "I hear you, and I like what\n"
@@ -872,3 +880,10 @@ DewfordTown_Text_ShrineCaretakerAfter:
 	.string "They say its final form at Level 80\l"
 	.string "sings a chorus of dragonfire and\l"
 	.string "starlight.$"
+
+DewfordTown_Text_PierSign:
+	.string "TIDE SHRINE PIER\p"
+	.string "Lanterns here are left low, so the\n"
+	.string "moon can find the water.\p"
+	.string "The CARETAKER minds what the tide\n"
+	.string "brings.$"
