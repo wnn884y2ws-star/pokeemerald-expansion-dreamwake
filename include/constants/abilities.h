@@ -373,6 +373,10 @@ enum __attribute__((packed)) Ability
 
     // Pokémon Dreamwake 5-stage apex ability (Eudaimos)
     ABILITY_EQUINOX_SOUL,
+
+    // Pokémon Dreamwake: Dozecub's and Lumbruin's abilities
+    ABILITY_HEAVY_EYELIDS,
+    ABILITY_GROGGY,
     ABILITIES_COUNT_DREAMWAKE,
 
     ABILITIES_COUNT = ABILITIES_COUNT_DREAMWAKE,
