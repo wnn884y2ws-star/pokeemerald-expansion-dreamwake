@@ -626,8 +626,8 @@ static const struct MenuAction MultichoiceList_UnusedSSTidal4[] =
 
 static const struct MenuAction MultichoiceList_Fossil[] =
 {
-    {COMPOUND_STRING("CLAW FOSSIL")},
-    {COMPOUND_STRING("ROOT FOSSIL")},
+    {COMPOUND_STRING("DUSK FOSSIL")},
+    {COMPOUND_STRING("DAWN FOSSIL")},
     {gText_Exit},
 };
 

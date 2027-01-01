@@ -16229,6 +16229,53 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    // Pokémon Dreamwake v2 Noctara fossils
+    [ITEM_DUSK_FOSSIL] =
+    {
+        .name = ITEM_NAME("Dusk Fossil"),
+        .description = COMPOUND_STRING(
+            "A fossil of an\n"
+            "ancient nocturnal\n"
+            "Noctara Pokémon."),
+    #if I_KEY_FOSSILS >= GEN_4
+        .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_FOSSIL,
+    #else
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+    #endif
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 100,
+        .iconPic = gItemIcon_ClawFossil,
+        .iconPalette = gItemIconPalette_DuskFossil,
+    },
+
+    [ITEM_DAWN_FOSSIL] =
+    {
+        .name = ITEM_NAME("Dawn Fossil"),
+        .description = COMPOUND_STRING(
+            "A fossil of an\n"
+            "ancient sun-crested\n"
+            "Noctara Pokémon."),
+    #if I_KEY_FOSSILS >= GEN_4
+        .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_FOSSIL,
+    #else
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+    #endif
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 100,
+        .iconPic = gItemIcon_RootFossil,
+        .iconPalette = gItemIconPalette_DawnFossil,
+    },
 };
 
 #undef ITEM_NAME

@@ -620,6 +620,8 @@ extern const u16 gItemIconPalette_OldAmber[];
 extern const u32 gItemIcon_RootFossil[];
 extern const u16 gItemIconPalette_HoennFossil[];
 extern const u32 gItemIcon_ClawFossil[];
+extern const u16 gItemIconPalette_DuskFossil[];
+extern const u16 gItemIconPalette_DawnFossil[];
 extern const u32 gItemIcon_ArmorFossil[];
 extern const u16 gItemIconPalette_ArmorFossil[];
 extern const u32 gItemIcon_SkullFossil[];
