@@ -1144,9 +1144,11 @@ struct SaveBlock1
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
     /*0x988*/ u8 nuzlockeEncountered[32]; // Dreamwake: 1 bit per region map section (256 bits)
-    /*0x9A8*/ u8 filler1[0x14]; // Remaining previously-Dex-Flags filler (0x20 + 0x14 = 0x34)
+    /*0x9A8*/ u8 extTrainerFlags[16];     // Dreamwake: 128 extra extended trainer defeated flags (slots 874..1001)
+    /*0x9B8*/ u8 filler1[0x04];           // Remaining previously-Dex-Flags filler (0x20 + 0x10 + 0x04 = 0x34)
 #else
     u8 nuzlockeEncountered[32];
+    u8 extTrainerFlags[16];
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C2*/ u8 unused_9C2[2];

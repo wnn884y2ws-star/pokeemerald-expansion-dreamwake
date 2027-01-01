@@ -49,18 +49,26 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Trainers
 
 - Vanilla trainer flag slots `0`–`863` are all used (`MAX_TRAINERS_COUNT_EMERALD` stays `864` so
-  `SYSTEM_FLAGS` never shifts). Three vanilla slots are still free: Cindy_2 `117`, Amy&Liv_3 `485`,
-  Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462` (dreamers); RED, LEAF,
-  BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
-- Extended trainer slots `864`–`873` (`TRAINERS_COUNT_EMERALD` = `874`) map to unused system flags
-  `FLAG_EXT_TRAINER_FLAGS_START`–`FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) via `GetTrainerFlagId()`
-  in `src/battle_setup.c`:
-  - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
-  - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
-  - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
-  - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
-  - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
-  Unused system flags `0x8EF`–`0x917` remain free.
+  `TRAINER_FLAGS_END` (`0x85F`) and `SYSTEM_FLAGS` (`0x860`) never shift). Three vanilla slots are still
+  free: Cindy_2 `117`, Amy&Liv_3 `485`, Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462`
+  (dreamers); RED, LEAF, BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
+- **Extended trainer slots `864`–`1001` (`MAX_EXT_TRAINERS_COUNT_EMERALD` = `1002`, 138 total extended
+  slots)** are mapped transparently by `GetTrainerFlagId()` in `src/battle_setup.c` and
+  `GetFlagPointer()` in `src/event_data.c` (100% transparent to scripts, `trainerbattle`,
+  `HasTrainerBeenFought()`, `SetTrainerFlag()`, and `ClearTrainerFlag()`):
+  - **Legacy extended range `864`–`873` (10 slots, in use):** maps to `FLAG_EXT_TRAINER_FLAGS_START`–
+    `FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) so v1 saves stay compatible:
+    - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
+    - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
+    - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
+    - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
+    - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
+  - **Expanded bitset range `874`–`1001` (128 free slots for Wave 4+):** maps to virtual flag IDs
+    `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
+    `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
+    `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
+    entries are added to `gTrainers` (currently `874`, max `1002`).
+  - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
 ## Object event palette tags (`include/constants/event_objects.h`)
