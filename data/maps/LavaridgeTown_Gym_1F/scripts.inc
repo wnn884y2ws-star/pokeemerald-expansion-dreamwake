@@ -349,7 +349,7 @@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "Next, head back to PETALBURG GYM.\p"
-	.string "Dream-weaver LYRA's FAIRY-type team\n"
+	.string "Dream-weaver SERAPHINA's FAIRY-type team\n"
 	.string "waits for challengers with four BADGES.$"
 
 LavaridgeTown_Gym_1F_Text_GymStatue:

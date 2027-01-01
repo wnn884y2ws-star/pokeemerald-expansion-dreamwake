@@ -1261,7 +1261,7 @@ PetalburgCity_Gym_Text_YouHaveGottenStronger:
 	.string "that you've earned.$"
 
 PetalburgCity_Gym_Text_NormanIntro:
-	.string "LYRA: Welcome back to PETALBURG GYM,\n"
+	.string "SERAPHINA: Welcome back to PETALBURG GYM,\n"
 	.string "{PLAYER}.\p"
 	.string "While your father tends to the Long\n"
 	.string "Sleep's aftermath, I keep this sanctuary\l"
@@ -1279,7 +1279,7 @@ PetalburgCity_Gym_Text_NormanDefeat:
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "{PLAYER} received the BALANCE BADGE\n"
-	.string "from LYRA!$"
+	.string "from SERAPHINA!$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "DAD: With that BADGE, the DEFENSE\n"
@@ -1330,7 +1330,7 @@ PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "PETALBURG's GYM LEADER LYRA is a\n"
+	.string "PETALBURG's GYM LEADER SERAPHINA is a\n"
 	.string "dream-weaver of FAIRY-type POKéMON.\p"
 	.string "POISON- and STEEL-type moves cut\n"
 	.string "through her shimmering FAIRY team!\p"
@@ -1338,7 +1338,7 @@ PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "go for it!$"
 
 PetalburgCity_Gym_Text_GymGuidePostVictory:
-	.string "{PLAYER}! Whoa! You bested LYRA's\n"
+	.string "{PLAYER}! Whoa! You bested SERAPHINA's\n"
 	.string "dream-weaving FAIRY team!\p"
 	.string "What a stunning victory!$"
 
@@ -1543,7 +1543,7 @@ PetalburgCity_Gym_Text_GymStatue:
 
 PetalburgCity_Gym_Text_GymStatueCertified:
 	.string "PETALBURG CITY POKéMON GYM\p"
-	.string "LYRA'S CERTIFIED TRAINERS:\n"
+	.string "SERAPHINA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 PetalburgCity_Gym_Text_NormanPreRematch:

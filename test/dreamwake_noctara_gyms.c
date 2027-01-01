@@ -19,10 +19,10 @@ TEST("Noctara Gym ace level caps and boss Doubles AI align with all 8 gyms")
         { FLAG_BADGE02_GET, 20 }, // Gym 2 (Dark, Umbra) ace Lv 19
         { FLAG_BADGE03_GET, 25 }, // Gym 3 (Steel, Ferro) ace Lv 24
         { FLAG_BADGE04_GET, 30 }, // Gym 4 (Ground, Terra) ace Lv 29
-        { FLAG_BADGE05_GET, 32 }, // Gym 5 (Fairy, Lyra) ace Lv 31
+        { FLAG_BADGE05_GET, 32 }, // Gym 5 (Fairy, Seraphina) ace Lv 31
         { FLAG_BADGE06_GET, 34 }, // Gym 6 (Grass, Sylvan) ace Lv 33
         { FLAG_BADGE07_GET, 43 }, // Gym 7 (Ghost, Vespera) ace Lv 42
-        { FLAG_BADGE08_GET, 47 }, // Gym 8 (Dragon, Solaris) ace Lv 46
+        { FLAG_BADGE08_GET, 47 }, // Gym 8 (Dragon, Aurelius) ace Lv 46
     };
 
     FlagSet(FLAG_LEVEL_CAP_ON);

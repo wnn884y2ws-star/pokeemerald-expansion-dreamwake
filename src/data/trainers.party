@@ -5084,7 +5084,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Protect
 
 === TRAINER_NORMAN_1 ===
-Name: LYRA
+Name: SERAPHINA
 Class: Leader
 Pic: Lady
 Gender: Female
@@ -5239,7 +5239,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Protect
 
 === TRAINER_JUAN_1 ===
-Name: SOLARIS
+Name: AURELIUS
 Class: Leader
 Pic: Dragon Tamer
 Gender: Male
