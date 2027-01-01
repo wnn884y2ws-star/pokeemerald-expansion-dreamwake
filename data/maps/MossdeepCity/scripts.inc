@@ -431,6 +431,6 @@ MossdeepCity_Text_SootopolisNewGymLeader:
 	.string "island city CALDERA MIRROR?\p"
 	.string "I think the GYM there had a new\n"
 	.string "LEADER come in.\p"
-	.string "People tell me the new LEADER once\n"
-	.string "mentored WALLACE.$"
+	.string "People tell me WALLACE entrusted it\n"
+	.string "to a DRAGON master named AURELIUS.$"
 

@@ -1566,7 +1566,7 @@ SootopolisCity_Text_CityRegainedCalm:
 
 SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Who might you be?\p"
-	.string "This is the CAVE OF ORIGIN.\p"
+	.string "This is the DREAMING HOLLOW.\p"
 	.string "The spirits of POKéMON, becalmed at\n"
 	.string "DUSK MEMORIAL, are said to be revived\l"
 	.string "here.\p"
@@ -1579,7 +1579,7 @@ SootopolisCity_Text_LeadSuperiorTrainerToCave:
 	.string "experience of many kinds of POKéMON…\p"
 	.string "If such a person were to appear, I was\n"
 	.string "instructed by WALLACE to lead that\l"
-	.string "TRAINER to this CAVE.$"
+	.string "TRAINER to this HOLLOW.$"
 
 SootopolisCity_Text_AwakenedPokemonClash:
 	.string "Oh, my…\p"
@@ -1588,9 +1588,9 @@ SootopolisCity_Text_AwakenedPokemonClash:
 	.string "of a third POKéMON…$"
 
 SootopolisCity_Text_CaveOfOriginSleepsToo:
-	.string "This is the CAVE OF ORIGIN…\p"
+	.string "This is the DREAMING HOLLOW…\p"
 	.string "With the passing of the crisis,\n"
-	.string "the cave, too, shall sleep…$"
+	.string "the hollow, too, shall sleep…$"
 
 SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "CALDERA MIRROR sprang up as a town in\n"
@@ -1818,8 +1818,8 @@ SootopolisCity_Text_ExplainWaterfallGoToGym:
 
 SootopolisCity_Text_DazzledByMentor:
 	.string "WALLACE: I'm sure that you will be\n"
-	.string "dazzled by my mentor's breathtakingly\l"
-	.string "elegant battle style.$"
+	.string "dazzled by AURELIUS and the DRAGONS\l"
+	.string "of CALDERA GYM.$"
 
 SootopolisCity_EventScript_DragonStoneWest::
 	msgbox SootopolisCity_Text_DragonStoneWest, MSGBOX_SIGN

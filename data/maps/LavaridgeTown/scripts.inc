@@ -297,7 +297,7 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "You're trying hard because you don't\n"
 	.string "want to lose to me, I bet!\p"
 	.string "{PLAYER}{KUN}, I think I should challenge\n"
-	.string "your dad in STILLBROOK GYM.\p"
+	.string "SERAPHINA at STILLBROOK GYM.\p"
 	.string "See you again!$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
@@ -322,8 +322,8 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "As for me… I'm considering\n"
 	.string "challenging SERAPHINA, the GYM\l"
 	.string "LEADER of STILLBROOK.\p"
-	.string "Unlike you, {PLAYER}, your dad looks like\n"
-	.string "he really is tough.\p"
+	.string "SERAPHINA looks gentle, but I hear\n"
+	.string "she's really tough.\p"
 	.string "See you around!$"
 
 LavaridgeTown_Text_HaveEggWillYouTakeIt:

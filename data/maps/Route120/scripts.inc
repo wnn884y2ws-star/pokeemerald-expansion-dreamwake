@@ -425,7 +425,7 @@ Route120_EventScript_Callie::
 Route120_Text_StevenGiveDawnChime:
 	.string "STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
 	.string "It's been a while.\p"
-	.string "I heard you earned WINONA's badge.\n"
+	.string "I heard you earned SYLVAN's badge.\n"
 	.string "Congratulations.\p"
 	.string "Have you met the little one sleeping\n"
 	.string "on the path? That's DOZECUB.\p"

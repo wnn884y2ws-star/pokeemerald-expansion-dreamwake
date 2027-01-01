@@ -307,17 +307,17 @@ MauvilleCity_Gym_Text_KirkPostBattle:
 	.string "whoa-yeah!$"
 
 MauvilleCity_Gym_Text_ShawnIntro:
-	.string "I trained under WATTSON!\n"
+	.string "I trained under FERRO!\n"
 	.string "There ain't no way I'll lose easily!$"
 
 MauvilleCity_Gym_Text_ShawnDefeat:
 	.string "Unplugged and turned off…$"
 
 MauvilleCity_Gym_Text_ShawnPostBattle:
-	.string "WATTSON, our GYM LEADER, has been\n"
-	.string "around for a long, long time.\p"
-	.string "He was battling even before your\n"
-	.string "daddy was born, that tough coot.$"
+	.string "FERRO, our GYM LEADER, has kept this\n"
+	.string "city's grid running for years.\p"
+	.string "Never once has he let a gear slip,\n"
+	.string "that tough old engineer.$"
 
 MauvilleCity_Gym_Text_BenIntro:
 	.string "This GYM's got puzzles!\n"
@@ -327,7 +327,7 @@ MauvilleCity_Gym_Text_BenDefeat:
 	.string "It's no fun to lose…$"
 
 MauvilleCity_Gym_Text_BenPostBattle:
-	.string "WATTSON says he likes setting up\n"
+	.string "FERRO says he likes setting up\n"
 	.string "little traps with switches.$"
 
 MauvilleCity_Gym_Text_VivianIntro:
@@ -338,8 +338,8 @@ MauvilleCity_Gym_Text_VivianDefeat:
 	.string "I'm shocked by your power!$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
-	.string "I've heard that VOLTWORKS was founded\n"
-	.string "by WATTSON.\p"
+	.string "I've heard that VOLTWORKS' power\n"
+	.string "grid was built under FERRO's watch.\p"
 	.string "He was a TRAINER long before we\n"
 	.string "became TRAINERS.\l"
 	.string "He must know all sorts of things!$"
@@ -352,8 +352,8 @@ MauvilleCity_Gym_Text_AngeloDefeat:
 	.string "My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "VOLTWORKS GYM's WATTSON has a shiny\n"
-	.string "forehead. It makes me happy!$"
+	.string "FERRO polishes his STEEL POKéMON\n"
+	.string "until they gleam. It makes me happy!$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
 	.string "Every gear in VOLTWORKS turns on\n"
@@ -407,32 +407,25 @@ MauvilleCity_Gym_Text_GymStatueCertified:
 	.string "{PLAYER}$"
 
 MauvilleCity_Gym_Text_WattsonPreRematch:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "I'll make sparks fly from you!\n"
-	.string "Don't say I didn't warn you!$"
+	.string "FERRO: Right on schedule!\p"
+	.string "I've overhauled every gear in my\n"
+	.string "STEEL team since we last battled.\p"
+	.string "Let's put them under load!$"
 
 MauvilleCity_Gym_Text_WattsonRematchDefeat:
-	.string "Oof…\n"
-	.string "Our batteries ran dry…$"
+	.string "Clank--!\n"
+	.string "The whole works seized up…$"
 
 MauvilleCity_Gym_Text_WattsonPostRematch:
-	.string "WATTSON: We'll have to recharge our\n"
-	.string "batteries again.\p"
-	.string "When we're fully charged up, we'll\n"
-	.string "gladly accept your challenge.\p"
-	.string "So, come back again sometime,\n"
-	.string "won't you?$"
+	.string "FERRO: Back to the workbench for\n"
+	.string "me.\p"
+	.string "Once the gears are oiled, come and\n"
+	.string "test them again, won't you?$"
 
 MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "Oops! Wait!\n"
-	.string "You've only one POKéMON with you!\p"
-	.string "Come see me with two or more\n"
-	.string "POKéMON, all right?$"
+	.string "FERRO: Right on schedule!\p"
+	.string "Hold on. You've only one POKéMON\n"
+	.string "that can battle!\p"
+	.string "A machine needs two gears to turn.\n"
+	.string "Come back with at least two.$"
 

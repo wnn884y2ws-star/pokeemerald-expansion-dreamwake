@@ -388,8 +388,8 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	setflag FLAG_BADGE05_GET
 	special ResetHealLocationFromDewford
 	call EventScript_HideMrBriney
-	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+	@ Dreamwake: FERRO only waits in the city if Sub-Station Zero is still running.
+	call_if_lt VAR_NEW_MAUVILLE_STATE, 2, PetalburgCity_Gym_EventScript_MoveFerroToCity
 	setvar VAR_0x8008, 5
 	call Common_EventScript_SetGymTrainers
 	clearflag FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN
@@ -408,6 +408,11 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	case DIR_WEST, PetalburgCity_Gym_EventScript_WallysDadArrivesWest
 	case DIR_EAST, PetalburgCity_Gym_EventScript_WallysDadArrivesEast
 	end
+
+PetalburgCity_Gym_EventScript_MoveFerroToCity::
+	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+	return
 
 PetalburgCity_Gym_EventScript_GiveFacade::
 	giveitem ITEM_TM_FACADE
@@ -1143,7 +1148,13 @@ PetalburgCity_Gym_EventScript_RightGymStatue::
 	end
 
 PetalburgCity_Gym_EventScript_GymStatueCertified::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_GymStatuePostgame
 	msgbox PetalburgCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PetalburgCity_Gym_EventScript_GymStatuePostgame::
+	msgbox PetalburgCity_Gym_Text_GymStatuePostgame, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -1544,6 +1555,12 @@ PetalburgCity_Gym_Text_GymStatue:
 PetalburgCity_Gym_Text_GymStatueCertified:
 	.string "STILLBROOK CITY POKéMON GYM\p"
 	.string "SERAPHINA'S CERTIFIED TRAINERS:\n"
+	.string "{PLAYER}$"
+
+PetalburgCity_Gym_Text_GymStatuePostgame:
+	.string "STILLBROOK CITY POKéMON GYM\p"
+	.string "NORMAN AND SERAPHINA'S\n"
+	.string "CERTIFIED TRAINERS:\l"
 	.string "{PLAYER}$"
 
 PetalburgCity_Gym_Text_NormanPreRematch:

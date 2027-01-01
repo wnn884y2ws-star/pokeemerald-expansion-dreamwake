@@ -218,7 +218,12 @@ PetalburgCity_Movement_WallyTutorialWally:
 	step_end
 
 PetalburgCity_EventScript_GymSign::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_EventScript_GymSignPostgame
 	msgbox PetalburgCity_Text_GymSign, MSGBOX_SIGN
+	end
+
+PetalburgCity_EventScript_GymSignPostgame::
+	msgbox PetalburgCity_Text_GymSignPostgame, MSGBOX_SIGN
 	end
 
 PetalburgCity_EventScript_CitySign::
@@ -749,6 +754,12 @@ PetalburgCity_Text_GymSign:
 	.string "STILLBROOK CITY POKéMON GYM\p"
 	.string "LEADER: SERAPHINA\p"
 	.string "“The dream-weaver of FAIRY types.”$"
+
+PetalburgCity_Text_GymSignPostgame:
+	.string "STILLBROOK CITY POKéMON GYM\p"
+	.string "LEADER: NORMAN\p"
+	.string "“With thanks to SERAPHINA, who kept\n"
+	.string "the GYM while he slept.”$"
 
 PetalburgCity_Text_CitySign:
 	.string "STILLBROOK CITY\p"
