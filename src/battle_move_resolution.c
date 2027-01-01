@@ -139,6 +139,17 @@ static const u8 *GetWokeUpScript(struct BattleCalcValues *cv)
 {
     enum BattlerId battler = cv->battlerAtk;
 
+    gProtectStructs[battler].wokeUpThisTurn = TRUE;
+
+    // Alarm Charm: +1 Attack and Sp. Atk on waking (Titan's Slumber adds to the Attack).
+    if (cv->holdEffects[battler] == HOLD_EFFECT_ALARM_CHARM)
+    {
+        gEffectBattler = gBattleScripting.battler = battler;
+        SetStatChange(battler, STAT_ATK, cv->abilities[battler] == ABILITY_TITANS_SLUMBER ? 2 : 1);
+        SetStatChange(battler, STAT_SPATK, 1);
+        return BattleScript_MoveUsedWokeUpAlarmCharm;
+    }
+
     if (cv->abilities[battler] == ABILITY_TITANS_SLUMBER
      && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_TITANS_SLUMBER))
     {
@@ -179,6 +190,11 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
             else
                 gBattleMons[cv->battlerAtk].status1 -= toSub;
 
+            // Pokémon Dreamwake: Alarm Charm wakes the holder a turn early.
+            if (cv->holdEffects[cv->battlerAtk] == HOLD_EFFECT_ALARM_CHARM
+             && (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP) <= 1)
+                gBattleMons[cv->battlerAtk].status1 &= ~STATUS1_SLEEP;
+
             if (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP)
             {
                 if (cv->moveEffect == EFFECT_SNORE)
@@ -190,7 +206,13 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 {
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
-                else if (cv->moveEffect == EFFECT_LANDSLIDE_SLUMBER) // Pokémon Dreamwake
+                else if (cv->moveEffect == EFFECT_LANDSLIDE_SLUMBER // Pokémon Dreamwake
+                      || cv->moveEffect == EFFECT_DREAM_SWAP)
+                {
+                    BattleScriptCall(BattleScript_BeforeSnoreMessage);
+                    result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+                }
+                else if (cv->abilities[cv->battlerAtk] == ABILITY_LUCID_DREAMER) // Pokémon Dreamwake
                 {
                     BattleScriptCall(BattleScript_BeforeSnoreMessage);
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
@@ -913,6 +935,29 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
     {
         gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = gSideTimers[side].followmeTarget; // follow me moxie fix
         return TRUE;
+    }
+
+    // Pokémon Dreamwake: Slumber Siphon draws single-target sleep moves in Double Battles.
+    if (IsDoubleBattle()
+     && moveTarget == TARGET_SELECTED
+     && gSideTimers[side].followmeTimer == 0
+     && IsSleepInducingMove(cv->move)
+     && cv->abilities[cv->battlerDef] != ABILITY_SLUMBER_SIPHON
+     && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_PROPELLER_TAIL)
+     && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_STALWART))
+    {
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            if (battler != cv->battlerAtk
+             && IsBattlerAlive(battler)
+             && cv->abilities[battler] == ABILITY_SLUMBER_SIPHON)
+            {
+                gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = battler;
+                RecordAbilityBattle(battler, ABILITY_SLUMBER_SIPHON);
+                gSpecialStatuses[battler].abilityRedirected = TRUE;
+                return TRUE;
+            }
+        }
     }
 
     enum Type moveType = GetBattleMoveType(cv->move);
@@ -4836,7 +4881,8 @@ static enum MoveEndResult MoveEndMultihitMoveBlock(struct BattleCalcValues *cv)
             if (!gMultiHitCounter
              || !IsBattlerAlive(cv->battlerAtk)
              || !IsBattlerAlive(cv->battlerDef)
-             || (!IsUsableWhileAsleepEffect(GetMoveEffect(gChosenMove)) && (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP))
+             || (!IsUsableWhileAsleepEffect(GetMoveEffect(gChosenMove)) && (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP)
+                 && cv->abilities[cv->battlerAtk] != ABILITY_LUCID_DREAMER)
              || (gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE))
             {
                 gMultiHitCounter = 0;
@@ -5580,6 +5626,27 @@ static enum MoveEndResult MoveEndLifeOrbShellBell(struct BattleCalcValues *cv)
     return result;
 }
 
+// Pokémon Dreamwake: Overclocked costs 1/16 max HP for each attack that lands.
+static enum MoveEndResult MoveEndOverclocked(struct BattleCalcValues *cv)
+{
+    enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+
+    if (cv->abilities[cv->battlerAtk] == ABILITY_OVERCLOCKED
+     && IsBattlerAlive(cv->battlerAtk)
+     && !gBattleStruct->unableToUseMove
+     && !IsBattleMoveStatus(cv->move)
+     && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES))
+    {
+        gBattlerAttacker = gBattlerAbility = cv->battlerAtk;
+        SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 16);
+        BattleScriptCall(BattleScript_OverclockedRecoil);
+        result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
+
+    gBattleScripting.moveendState++;
+    return result;
+}
+
 static enum MoveEndResult MoveEndEmergencyExit(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
@@ -5736,6 +5803,12 @@ static enum MoveEndResult MoveEndMoveSwitchUser(struct BattleCalcValues *cv)
     }
 
     gBattleStruct->allowPartingShot = FALSE;
+    // Pokémon Dreamwake: U-turn, Baton Pass and friends count as leaving voluntarily.
+    if (result == MOVEEND_RESULT_RUN_SCRIPT
+     && cv->abilities[cv->battlerAtk] == ABILITY_SHIFT_HANDOFF
+     && IsBattlerAlive(cv->battlerAtk))
+        gBattleStruct->shiftHandoff |= 1u << cv->battlerAtk;
+
     gBattleScripting.moveendState++;
     return result;
 }
@@ -6279,6 +6352,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_CARD_BUTTON] = MoveEndCardButton,
     [MOVEEND_FORM_CHANGE] = MoveEndFormChange,
     [MOVEEND_LIFE_ORB_SHELL_BELL] = MoveEndLifeOrbShellBell,
+    [MOVEEND_OVERCLOCKED] = MoveEndOverclocked,
     [MOVEEND_EMERGENCY_EXIT] = MoveEndEmergencyExit,
     [MOVEEND_MOVE_SWITCH_USER] = MoveEndMoveSwitchUser,
     [MOVEEND_PICKPOCKET] = MoveEndPickpocket,

@@ -212,7 +212,11 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
     // Setup turn
-    if (effect == EFFECT_SNORE
+    if (move == MOVE_WAKE_UP_CALL) // Pokémon Dreamwake: the partner needs something to be roused from
+    {
+        TURN { MOVE(attacker, MOVE_CONFUSE_RAY, target: ignore1); }
+    }
+    else if (effect == EFFECT_SNORE
      || effect == EFFECT_SLEEP_TALK)
     {  // Player needs to be asleep
         TURN { MOVE(attacker, MOVE_REST); }
@@ -235,7 +239,8 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
         TURN { MOVE(attacker, MOVE_STUFF_CHEEKS); }
     }
     else if (effect == EFFECT_REFRESH
-          || effect == EFFECT_PSYCHO_SHIFT)
+          || effect == EFFECT_PSYCHO_SHIFT
+          || effect == EFFECT_DREAM_SWAP) // Pokémon Dreamwake
     { // Player needs to be paralyzed
         TURN { MOVE(target, MOVE_THUNDER_WAVE, target: attacker); }
     }
@@ -411,7 +416,8 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
         TURN { MOVE(attacker, move, target: target); }
         TURN { MOVE(attacker, MOVE_LAST_RESORT, target: attacker); }
     }
-    else if (gMovesInfo[move].effect == EFFECT_REFRESH || gMovesInfo[move].effect == EFFECT_PSYCHO_SHIFT)
+    else if (gMovesInfo[move].effect == EFFECT_REFRESH || gMovesInfo[move].effect == EFFECT_PSYCHO_SHIFT
+          || gMovesInfo[move].effect == EFFECT_DREAM_SWAP) // Pokémon Dreamwake
     {
         TURN { MOVE(attacker, move, target: target, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     }
@@ -467,7 +473,8 @@ static void WhenSingles(enum Move move, struct BattlePokemon *attacker, struct B
         TURN { MOVE(attacker, MOVE_STUFF_CHEEKS); }
     }
     else if (effect == EFFECT_REFRESH
-          || effect == EFFECT_PSYCHO_SHIFT)
+          || effect == EFFECT_PSYCHO_SHIFT
+          || effect == EFFECT_DREAM_SWAP) // Pokémon Dreamwake
     { // attacker needs to be paralyzed
         TURN { MOVE(defender, MOVE_THUNDER_WAVE); }
     }

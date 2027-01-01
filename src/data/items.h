@@ -13165,77 +13165,98 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM51] =
+    [ITEM_TM_CAFFEINATE] =
     {
         .name = ITEM_NAME("TM51"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Sharply raises\n"
+            "Speed and wards\n"
+            "off sleep."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM52] =
+    [ITEM_TM_REM_CYCLE] =
     {
         .name = ITEM_NAME("TM52"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Heals half the\n"
+            "HP, then naps\n"
+            "for 1 turn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM53] =
+    [ITEM_TM_LULLABY_PULSE] =
     {
         .name = ITEM_NAME("TM53"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Doubled on a\n"
+            "sleepy or\n"
+            "drowsy foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM54] =
+    [ITEM_TM_RUDE_AWAKENING] =
     {
         .name = ITEM_NAME("TM54"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "A quick blow\n"
+            "that punishes\n"
+            "sleepers."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM55] =
+    [ITEM_TM_MIDNIGHT_TOLL] =
     {
         .name = ITEM_NAME("TM55"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Tolls at both\n"
+            "foes. Stronger\n"
+            "tricks at night."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM56] =
+    [ITEM_TM_SOLAR_SURGE] =
     {
         .name = ITEM_NAME("TM56"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "A charged blow,\n"
+            "stronger in\n"
+            "daylight."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM57] =
+    [ITEM_TM_WAKE_UP_CALL] =
     {
         .name = ITEM_NAME("TM57"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Rouses an ally\n"
+            "and fires it\n"
+            "up."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14616,6 +14637,74 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_DawnChime,
         .iconPalette = gItemIconPalette_DawnChime,
+    },
+
+    [ITEM_ESPRESSO_SHOT] =
+    {
+        .name = ITEM_NAME("Espresso Shot"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ESPRESSO_SHOT,
+        .description = COMPOUND_STRING(
+            "One use a battle.\n"
+            "Stops sleep or a\n"
+            "Speed drop: +Speed."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Lemonade,
+        .iconPalette = gItemIconPalette_Lemonade,
+    },
+
+    [ITEM_WEIGHTED_BLANKET] =
+    {
+        .name = ITEM_NAME("Weighted Blanket"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_WEIGHTED_BLANKET,
+        .description = COMPOUND_STRING(
+            "A held item. While\n"
+            "asleep: less harm,\n"
+            "and restores HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SilkScarf,
+        .iconPalette = gItemIconPalette_SilkScarf,
+    },
+
+    [ITEM_POCKET_SUNDIAL] =
+    {
+        .name = ITEM_NAME("Pocket Sundial"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_POCKET_SUNDIAL,
+        .description = COMPOUND_STRING(
+            "Day: powers Fire,\n"
+            "Electric, Grass.\n"
+            "Night: Dark etc."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GnomonShard,
+        .iconPalette = gItemIconPalette_GnomonShard,
+    },
+
+    [ITEM_ALARM_CHARM] =
+    {
+        .name = ITEM_NAME("Alarm Charm"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ALARM_CHARM,
+        .description = COMPOUND_STRING(
+            "Wakes the holder\n"
+            "a turn early and\n"
+            "fires it up."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_CleanseTag,
+        .iconPalette = gItemIconPalette_CleanseTag,
     },
 
     [ITEM_BASEMENT_KEY] =

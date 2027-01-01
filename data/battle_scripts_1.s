@@ -536,6 +536,110 @@ BattleScript_WaitMessage::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ Pokémon Dreamwake v2 moves
+BattleScript_Caffeinate::
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_WakeUpCallBoost::
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_EFFECT_BATTLER
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_DreamSwap::
+	call BattleScript_MoveEffectPsychoShift
+	callnative BS_TryDreamSwapHeal
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_IGNORE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_DreamSwapNoHeal::
+	return
+
+@ Pokémon Dreamwake v2 abilities
+BattleScript_SlumberSiphon::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	callnative BS_TrySlumberSiphon
+	.4byte BattleScript_SlumberSiphonNoHeal
+	updatestatusicon BS_EFFECT_BATTLER
+	printstring STRINGID_DREAMWAKESIPHON
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_EFFECT_BATTLER
+	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE
+	return
+BattleScript_SlumberSiphonNoHeal::
+	updatestatusicon BS_EFFECT_BATTLER
+	printstring STRINGID_DREAMWAKESIPHON
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_SnoozeButton::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_PKMNWASMADEDROWSY
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_WakeStreakLost::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_DREAMWAKESTREAKLOST
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OverclockedRecoil::
+	call BattleScript_AbilityPopUp
+	call BattleScript_HurtAttackerNoMsg
+	tryfaintmon BS_ATTACKER
+	return
+
+BattleScript_SharedDreamHeals::
+	callnative BS_StartSharedDreamHeal
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_IGNORE
+	printstring STRINGID_DREAMWAKESHAREDDREAM
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_EndSharedDreamHeal
+	return
+
+BattleScript_ShiftHandoff::
+	printstring STRINGID_DREAMWAKEHANDOFF
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_ShiftHandoffWoreOff::
+	printstring STRINGID_DREAMWAKEHANDOFFOVER
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ Pokémon Dreamwake v2 held items
+BattleScript_EspressoShot::
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_DREAMWAKEESPRESSO
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_SCRIPTING
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	removeitem BS_SCRIPTING
+	return
+
+BattleScript_MoveUsedWokeUpAlarmCharm::
+	printfromtable gWokeUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	printstring STRINGID_DREAMWAKEALARMCHARM
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_NightmareTetherTurnDmg::
+	printstring STRINGID_DREAMWAKETETHERHURT
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_HurtAttackerNoMsg
+	tryfaintmon BS_ATTACKER
+	return
+
 BattleScript_PrintSavedMessage::
 	printsavedstring
 	waitmessage B_WAIT_TIME_LONG
@@ -1775,6 +1879,7 @@ BattleScript_DoSwitchOut::
 	waitstate
 	returnatktoball
 	waitstate
+	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	drawpartystatussummary BS_ATTACKER
 	switchhandleorder BS_ATTACKER, 1

@@ -411,6 +411,7 @@ extern const u8 Debug_EventScript_Dreamwake_DreamNetworkTest[];
 extern const u8 Debug_EventScript_Dreamwake_DifficultyNuzlocke[];
 extern const u8 Debug_EventScript_Dreamwake_MegaEvolutionTest[];
 extern const u8 Debug_EventScript_Dreamwake_DoublesTest[];
+extern const u8 Debug_EventScript_Dreamwake_MechanicsKit[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -736,6 +737,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Difficulty & Nuzlocke"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DifficultyNuzlocke },
     { COMPOUND_STRING("Mega Evolution test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MegaEvolutionTest },
     { COMPOUND_STRING("Doubles engine test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DoublesTest },
+    { COMPOUND_STRING("Mechanics kit"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MechanicsKit },
     { NULL }
 };
 // Dreamwake: fails the build if Scripts… outgrows the debug menu list buffers.

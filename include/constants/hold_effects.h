@@ -139,6 +139,10 @@ enum HoldEffect
     // Pokémon Dreamwake: boosts moves that share a type with the legendary
     // whose species is the item's secondaryId (Dream Pearl, Dawn Ember)
     HOLD_EFFECT_DREAMWAKE_RELIC,
+    HOLD_EFFECT_ESPRESSO_SHOT,     // Pokémon Dreamwake
+    HOLD_EFFECT_WEIGHTED_BLANKET,  // Pokémon Dreamwake
+    HOLD_EFFECT_POCKET_SUNDIAL,    // Pokémon Dreamwake
+    HOLD_EFFECT_ALARM_CHARM,       // Pokémon Dreamwake
     HOLD_EFFECT_COUNT
 };
 

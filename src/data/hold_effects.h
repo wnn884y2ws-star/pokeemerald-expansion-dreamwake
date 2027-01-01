@@ -4,6 +4,19 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
     },
 
+    // Pokémon Dreamwake
+    [HOLD_EFFECT_ESPRESSO_SHOT] =
+    {
+        .onSwitchIn = TRUE,
+        .onStatusChange = TRUE,
+        .whiteHerb = TRUE, // Same timing, for lowered Speed
+    },
+
+    [HOLD_EFFECT_WEIGHTED_BLANKET] =
+    {
+        .leftovers = TRUE,
+    },
+
     [HOLD_EFFECT_RESTORE_HP] =
     {
         .onSwitchIn = TRUE,

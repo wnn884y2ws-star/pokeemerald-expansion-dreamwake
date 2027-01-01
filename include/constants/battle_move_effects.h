@@ -289,6 +289,10 @@ enum  BattleMoveEffects
     EFFECT_LANDSLIDE_SLUMBER,  // Usable while asleep, like Snore
     EFFECT_LIFELINE_FLARE,     // Cures the user's side of sleep, burn and poison and patches up an ally
     EFFECT_BLANKET_SNUGGLE,    // Clears the user's or ally's status and protects it this turn
+    EFFECT_LULLABY_PULSE,      // Double power if the target is asleep or drowsy
+    EFFECT_RUDE_AWAKENING,     // 1.5x power on sleepers (wakes them) or if the user woke up this turn
+    EFFECT_DREAM_SWAP,         // Usable while asleep
+    EFFECT_SOLAR_SURGE,        // +20% power in daylight, sun or Electric Terrain
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

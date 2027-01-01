@@ -23028,6 +23028,244 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_IcicleCrash,
     },
 
+    [MOVE_CAFFEINATE] =
+    {
+        .name = COMPOUND_STRING("Caffeinate"),
+        .description = COMPOUND_STRING(
+            "Sharply raises Speed and\n"
+            "staves off sleep 3 turns."),
+        .effect = EFFECT_HIT,
+        .power = 0,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 15,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CAFFEINATE,
+            .self = TRUE,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Charge,
+    },
+
+    [MOVE_REM_CYCLE] =
+    {
+        .name = COMPOUND_STRING("REM Cycle"),
+        .description = COMPOUND_STRING(
+            "Restores half the HP, then\n"
+            "the user naps for 1 turn."),
+        .effect = EFFECT_REST,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .healingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_REM_CYCLE,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Rest,
+    },
+
+    [MOVE_LULLABY_PULSE] =
+    {
+        .name = COMPOUND_STRING("Lullaby Pulse"),
+        .description = COMPOUND_STRING(
+            "Double power on a foe that\n"
+            "is asleep or drowsy."),
+        .effect = EFFECT_LULLABY_PULSE,
+        .power = 65,
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .pulseMove = TRUE,
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_DazzlingGleam,
+    },
+
+    [MOVE_RUDE_AWAKENING] =
+    {
+        .name = COMPOUND_STRING("Rude Awakening"),
+        .description = COMPOUND_STRING(
+            "Strikes first. Hits hard on\n"
+            "sleepers, and wakes them."),
+        .effect = EFFECT_RUDE_AWAKENING,
+        .power = 75,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .argument = { .status = STATUS1_SLEEP },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_REMOVE_STATUS,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_WakeUpSlap,
+    },
+
+    [MOVE_NIGHTMARE_TETHER] =
+    {
+        .name = COMPOUND_STRING("Nightmare Tether"),
+        .description = COMPOUND_STRING(
+            "Traps the foe. Hurts it while\n"
+            "anyone on the field sleeps."),
+        .effect = EFFECT_HIT,
+        .power = 0,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .magicCoatAffected = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_NIGHTMARE_TETHER,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_SpiritShackle,
+    },
+
+    [MOVE_DREAM_SWAP] =
+    {
+        .name = COMPOUND_STRING("Dream Swap"),
+        .description = COMPOUND_STRING(
+            "Passes the user's status to\n"
+            "the foe and heals the user."),
+        .effect = EFFECT_DREAM_SWAP,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_DREAM_SWAP,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_PsychoShift,
+    },
+
+    [MOVE_MIDNIGHT_TOLL] =
+    {
+        .name = COMPOUND_STRING("Midnight Toll"),
+        .description = COMPOUND_STRING(
+            "Hits the foes. At night it may\n"
+            "lower their Sp. Def."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spDef = 1,
+            .chance = 30,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_NightDaze,
+    },
+
+    [MOVE_SOLAR_SURGE] =
+    {
+        .name = COMPOUND_STRING("Solar Surge"),
+        .description = COMPOUND_STRING(
+            "Stronger in daylight, sun or\n"
+            "on Electric Terrain."),
+        .effect = EFFECT_SOLAR_SURGE,
+        .power = 85,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 10,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_ZingZap,
+    },
+
+    [MOVE_WAKE_UP_CALL] =
+    {
+        .name = COMPOUND_STRING("Wake-Up Call"),
+        .description = COMPOUND_STRING(
+            "Rouses an ally. A woken ally\n"
+            "gains Attack and Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 15,
+        .target = TARGET_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .ignoresSubstitute = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_WAKE_UP_CALL,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Uproar,
+    },
+
+    [MOVE_DROWSY_MIST] =
+    {
+        .name = COMPOUND_STRING("Drowsy Mist"),
+        .description = COMPOUND_STRING(
+            "A hazy mist that makes both\n"
+            "foes drowsy."),
+        .effect = EFFECT_YAWN,
+        .power = 0,
+        .type = TYPE_FAIRY,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_SLEEP },
+        .magicCoatAffected = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_YAWN,
+        }),
+        .metronomeBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_MistyTerrain,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

@@ -96,6 +96,10 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability);
 bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain);
 bool32 TryDreamFogDrowsy(enum BattlerId battler);
+bool32 IsSleepBlockedByDreamwake(enum BattlerId battler);
+bool32 IsBattleDaytime(void);
+bool32 IsMidnightTollEmpowered(void);
+bool32 IsSleepInducingMove(enum Move move);
 const u8 *TryLifelineFlare(enum BattlerId battlerAtk);
 bool32 IsPowderMoveBlocked(struct DamageContext *ctx);
 bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority);

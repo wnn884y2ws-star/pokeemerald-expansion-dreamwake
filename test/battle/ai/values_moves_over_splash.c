@@ -620,6 +620,12 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
     {
         effect = GetMoveEffect(j);
 
+        // Pokémon Dreamwake: these don't fit this setup (self-only moves tie with Splash on the
+        // partner slot, Wake-Up Call has nobody to wake, Drowsy Mist has a poisoned target).
+        // Caffeinate and Drowsy Mist have AI tests in test/dreamwake_v2_mechanics.c.
+        if (j == MOVE_CAFFEINATE || j == MOVE_REM_CYCLE || j == MOVE_WAKE_UP_CALL || j == MOVE_DROWSY_MIST)
+            continue;
+
         switch (effect)
         {
         //TODO: AI HANDLING

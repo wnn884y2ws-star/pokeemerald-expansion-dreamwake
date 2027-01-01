@@ -1065,6 +1065,11 @@ enum __attribute__((packed)) Item
     ITEM_DUSK_FOSSIL = 881,
     ITEM_DAWN_FOSSIL = 882,
 
+    // Pokémon Dreamwake v2 held items
+    ITEM_ESPRESSO_SHOT = 883,
+    ITEM_WEIGHTED_BLANKET = 884,
+    ITEM_POCKET_SUNDIAL = 885,
+    ITEM_ALARM_CHARM = 886,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

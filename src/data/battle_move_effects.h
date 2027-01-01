@@ -1611,6 +1611,26 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 2,
     },
 
+    [EFFECT_LULLABY_PULSE] =
+    {
+        .battleTvScore = 2,
+    },
+
+    [EFFECT_RUDE_AWAKENING] =
+    {
+        .battleTvScore = 2,
+    },
+
+    [EFFECT_DREAM_SWAP] =
+    {
+        .battleTvScore = 3,
+    },
+
+    [EFFECT_SOLAR_SURGE] =
+    {
+        .battleTvScore = 2,
+    },
+
     [EFFECT_LIFELINE_FLARE] =
     {
         .battleTvScore = 2,
