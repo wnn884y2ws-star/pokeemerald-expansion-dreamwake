@@ -16,20 +16,27 @@
 #include "constants/songs.h"
 #include "constants/rgb.h"
 #include "constants/event_objects.h"
+#include "constants/species.h"
+#include "trig.h"
+#include "util.h"
 #include "random.h"
 
 /*
-    This file handles the cutscene showing Rayquaza arriving to settle the Groudon/Kyogre fight
+    This file handles the cutscene where Circadra arrives to settle the Somnyx/Vigilion fight
+    (Pokemon Dreamwake's version of Emerald's Rayquaza scene; the file and function names are unchanged).
     It consists of 5 separate scenes:
-    - Groudon and Kyogre facing one another in a thunderstorm             (RAY_ANIM_DUO_FIGHT)
-    - Over-the-shoulder of Rayquaza flying                                (RAY_ANIM_TAKES_FLIGHT)
-    - Rayquaza emerging from a spotlight down through the clouds          (RAY_ANIM_DESCENDS)
-    - A close-up of Rayquaza flying down                                  (RAY_ANIM_CHARGES)
-    - Rayquaza floating above Groudon/Kyogre as they back away offscreen  (RAY_ANIM_CHASES_AWAY)
+    - Vigilion and Somnyx facing off under a sky torn between day and night (RAY_ANIM_DUO_FIGHT)
+    - Circadra taking flight                                                (RAY_ANIM_TAKES_FLIGHT)
+    - Circadra emerging from a spotlight down through the clouds            (RAY_ANIM_DESCENDS)
+    - Circadra diving                                                       (RAY_ANIM_CHARGES)
+    - Circadra floating above Somnyx/Vigilion as they back away offscreen   (RAY_ANIM_CHASES_AWAY)
 
     A shortened version of the first scene is used when the player first arrives
-    in Sootopolis during the Groudon/Kyogre conflict, before awakening Rayquaza (RAY_ANIM_DUO_FIGHT_PRE)
+    in Sootopolis during the conflict, before awakening Circadra (RAY_ANIM_DUO_FIGHT_PRE)
     This is indicated with the first two arguments to DoRayquazaScene
+
+    All three legendaries are 64x64 sprites (graphics/rayquaza_scene/dreamwake/), enlarged
+    with affine scaling and facing left unless flipped.
 */
 
 enum
@@ -43,23 +50,16 @@ enum
     RAY_ANIM_END
 };
 
-#define TAG_DUOFIGHT_GROUDON             30505
-#define TAG_DUOFIGHT_GROUDON_SHOULDER    30506
-#define TAG_DUOFIGHT_GROUDON_CLAW        30507
-#define TAG_DUOFIGHT_KYOGRE              30508
-#define TAG_DUOFIGHT_KYOGRE_PECTORAL_FIN 30509
-#define TAG_DUOFIGHT_KYOGRE_DORSAL_FIN   30510
-#define TAG_FLIGHT_SMOKE                 30555
-#define TAG_DESCENDS_RAYQUAZA            30556
-#define TAG_DESCENDS_RAYQUAZA_TAIL       30557
-#define TAG_CHASE_GROUDON                30565
-#define TAG_CHASE_GROUDON_TAIL           30566
-#define TAG_CHASE_KYOGRE                 30568
-#define TAG_CHASE_RAYQUAZA               30569
-#define TAG_CHASE_RAYQUAZA_TAIL          30570
-#define TAG_CHASE_SPLASH                 30571
+#define TAG_SOMNYX        30505
+#define TAG_VIGILION      30506
+#define TAG_CIRCADRA      30507
+#define TAG_FLIGHT_SMOKE  30555
 
 #define MAX_SMOKE 10
+
+// The two halves of the clash
+#define CLASH_DAY_COLOR   RGB(31, 28, 13) // bleached, blinding gold
+#define CLASH_NIGHT_COLOR RGB(4, 3, 15)   // deep twilight indigo
 
 typedef u8 ALIGNED(4) TilemapBuffer[BG_SCREEN_SIZE];
 
@@ -88,20 +88,6 @@ static void Task_DuoFightEnd(u8);
 static void DuoFightEnd(u8, s8);
 static void Task_DuoFight_AnimateClouds(u8);
 static void DuoFight_PanOffScene(u8);
-static void DuoFight_AnimateRain(void);
-static void DuoFight_Lightning1(void);
-static void DuoFight_Lightning2(void);
-static void DuoFight_LightningLong(void);
-static u8 DuoFightPre_CreateGroudonSprites(void);
-static u8 DuoFightPre_CreateKyogreSprites(void);
-static u8 DuoFight_CreateGroudonSprites(void);
-static u8 DuoFight_CreateKyogreSprites(void);
-static void SpriteCB_DuoFightPre_Groudon(struct Sprite *);
-static void SpriteCB_DuoFightPre_Kyogre(struct Sprite *);
-static void SpriteCB_DuoFight_Groudon(struct Sprite *);
-static void SpriteCB_DuoFight_Kyogre(struct Sprite *);
-static void DuoFight_SlideGroudonDown(struct Sprite *);
-static void DuoFight_SlideKyogreDown(struct Sprite *);
 
 // RAY_ANIM_TAKES_FLIGHT
 static void Task_RayTakesFlightAnim(u8);
@@ -114,14 +100,14 @@ static void SpriteCB_TakesFlight_Smoke(struct Sprite *);
 static void Task_RayDescendsAnim(u8);
 static void Task_HandleRayDescends(u8);
 static void Task_RayDescendsEnd(u8);
-static u8 CreateDescendsRayquazaSprite(void);
-static void SpriteCB_Descends_Rayquaza(struct Sprite *);
+static void CreateDescendsCircadraSprite(void);
+static void SpriteCB_Descends_Circadra(struct Sprite *);
 
 // RAY_ANIM_CHARGES
 static void Task_RayChargesAnim(u8);
 static void Task_HandleRayCharges(u8);
 static void Task_RayChargesEnd(u8);
-static void Task_RayCharges_ShakeRayquaza(u8);
+static void Task_RayCharges_ShakeCircadra(u8);
 static void Task_RayCharges_FlyOffscreen(u8);
 static void RayCharges_AnimateBg(void);
 
@@ -130,16 +116,14 @@ static void Task_RayChasesAwayAnim(u8);
 static void Task_HandleRayChasesAway(u8);
 static void Task_RayChasesAwayEnd(u8);
 static void Task_ChasesAway_AnimateBg(u8);
-static void ChasesAway_KyogreStartLeave(u8);
-static void ChasesAway_GroudonStartLeave(u8);
 static void ChasesAway_CreateTrioSprites(u8);
+static void ChasesAway_DuoStartLeave(u8);
 static void Task_ChasesAway_AnimateRing(u8);
-static void SpriteCB_ChasesAway_GroudonLeave(struct Sprite *);
-static void SpriteCB_ChasesAway_KyogreLeave(struct Sprite *);
-static void SpriteCB_ChasesAway_RayquazaFloat(struct Sprite *);
-static void SpriteCB_ChasesAway_Rayquaza(struct Sprite *);
+static void SpriteCB_ChasesAway_SomnyxLeave(struct Sprite *);
+static void SpriteCB_ChasesAway_VigilionLeave(struct Sprite *);
+static void SpriteCB_ChasesAway_CircadraFloat(struct Sprite *);
+static void SpriteCB_ChasesAway_Circadra(struct Sprite *);
 static void SpriteCB_ChasesAway_DuoRingPush(struct Sprite *);
-static void ChasesAway_SetRayquazaAnim(struct Sprite *, u8, s16, s16);
 
 static const TaskFunc sTasksForAnimations[] =
 {
@@ -152,55 +136,13 @@ static const TaskFunc sTasksForAnimations[] =
     [RAY_ANIM_END]           = Task_EndAfterFadeScreen,
 };
 
-static const struct OamData sOam_64x64 =
+static const struct OamData sOam_Legend =
 {
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
     .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const struct OamData sOam_32x32 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const struct OamData sOam_64x32 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x32),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
+    .priority = 1,
 };
 
 static const struct OamData sOam_32x16 =
@@ -220,258 +162,147 @@ static const struct OamData sOam_32x16 =
     .affineParam = 0
 };
 
-static const struct OamData sOam_16x8 =
+// Frames of the legendary sheets. Somnyx and Vigilion: calm, roar, roar harder.
+enum
 {
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x8),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
+    DUO_CALM,
+    DUO_CHARGE,
+    DUO_ROAR,
 };
 
-static const struct OamData sOam_16x32 =
+enum
 {
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x32),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
+    CIRCADRA_COILED,
+    CIRCADRA_REARED,
+    CIRCADRA_DIVE,
 };
 
-static const struct OamData sOam_16x16 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x16),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x16),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const struct OamData sOam_32x8 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x8),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const union AnimCmd sAnim_DuoFightPre_Groudon_Head[] =
-{
-    ANIMCMD_FRAME(0, 30),
-    ANIMCMD_FRAME(64, 30),
-    ANIMCMD_FRAME(128, 30),
-    ANIMCMD_FRAME(64, 30),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_DuoFightPre_Groudon_Body[] =
-{
-    ANIMCMD_FRAME(192, 30),
-    ANIMCMD_FRAME(256, 30),
-    ANIMCMD_FRAME(320, 30),
-    ANIMCMD_FRAME(256, 30),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_DuoFightPre_Groudon[] =
-{
-    sAnim_DuoFightPre_Groudon_Head,
-    sAnim_DuoFightPre_Groudon_Body
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_Groudon =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_64x64,
-    .anims = sAnims_DuoFightPre_Groudon,
-};
-
-static const union AnimCmd sAnim_DuoFightPre_GroudonShoulderKyogreDorsalFin[] =
+static const union AnimCmd sAnim_Legend_Frame0[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_DuoFightPre_GroudonShoulderKyogreDorsalFin[] =
+static const union AnimCmd sAnim_Legend_Frame1[] =
 {
-    sAnim_DuoFightPre_GroudonShoulderKyogreDorsalFin
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_GroudonShoulder =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON_SHOULDER,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_32x32,
-    .anims = sAnims_DuoFightPre_GroudonShoulderKyogreDorsalFin,
-};
-
-static const union AnimCmd sAnim_DuoFightPre_GroudonClaw[] =
-{
-    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_FRAME(64, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_DuoFightPre_GroudonClaw[] =
+static const union AnimCmd sAnim_Legend_Frame2[] =
 {
-    sAnim_DuoFightPre_GroudonClaw
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_GroudonClaw =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON_CLAW,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_64x32,
-    .anims = sAnims_DuoFightPre_GroudonClaw,
-};
-
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_TopLeft[] =
-{
-    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_FRAME(128, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_TopRight[] =
+static const union AnimCmd *const sAnims_Legend[] =
 {
-    ANIMCMD_FRAME(8, 1),
-    ANIMCMD_END
+    sAnim_Legend_Frame0,
+    sAnim_Legend_Frame1,
+    sAnim_Legend_Frame2,
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_FaceLeft[] =
+// Affine scales are 8.8 fixed point (256 = normal size); a negative x scale mirrors the sprite
+enum
 {
-    ANIMCMD_FRAME(16, 1),
-    ANIMCMD_END
+    SCALE_DUO,           // facing off
+    SCALE_DUO_FLIPPED,
+    SCALE_SMALL,         // backing away
+    SCALE_SMALL_FLIPPED,
+    SCALE_BIG,
+    SCALE_LOOM,          // Circadra over the other two
+    SCALE_ZOOM_IN,
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_FaceRight[] =
+#define AFFINE_SCALE(name, x, y)                 \
+static const union AffineAnimCmd name[] =        \
+{                                                \
+    AFFINEANIMCMD_FRAME(x, y, 0, 0),             \
+    AFFINEANIMCMD_END                            \
+}
+
+AFFINE_SCALE(sAffineAnim_Duo, 448, 448);
+AFFINE_SCALE(sAffineAnim_DuoFlipped, -448, 448);
+AFFINE_SCALE(sAffineAnim_Small, 256, 256);
+AFFINE_SCALE(sAffineAnim_SmallFlipped, -256, 256);
+AFFINE_SCALE(sAffineAnim_Big, 512, 512);
+AFFINE_SCALE(sAffineAnim_Loom, 384, 384);
+
+static const union AffineAnimCmd sAffineAnim_ZoomIn[] =
 {
-    ANIMCMD_FRAME(24, 1),
-    ANIMCMD_END
+    AFFINEANIMCMD_FRAME(64, 64, 0, 0),
+    AFFINEANIMCMD_FRAME(16, 16, 0, 28), // 64 + 16 * 28 = 512
+    AFFINEANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_ChinLeft[] =
+static const union AffineAnimCmd *const sAffineAnims_Legend[] =
 {
-    ANIMCMD_FRAME(32, 1),
-    ANIMCMD_END
+    [SCALE_DUO]           = sAffineAnim_Duo,
+    [SCALE_DUO_FLIPPED]   = sAffineAnim_DuoFlipped,
+    [SCALE_SMALL]         = sAffineAnim_Small,
+    [SCALE_SMALL_FLIPPED] = sAffineAnim_SmallFlipped,
+    [SCALE_BIG]           = sAffineAnim_Big,
+    [SCALE_LOOM]          = sAffineAnim_Loom,
+    [SCALE_ZOOM_IN]       = sAffineAnim_ZoomIn,
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_ChinRight[] =
+static const struct CompressedSpriteSheet sSpriteSheet_Somnyx =
 {
-    ANIMCMD_FRAME(40, 1),
-    ANIMCMD_END
+    gRaySceneDreamwake_Somnyx_Gfx, 0x1800, TAG_SOMNYX
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_LeftPectoralFin[] =
+static const struct CompressedSpriteSheet sSpriteSheet_Vigilion =
 {
-    ANIMCMD_FRAME(48, 36),
-    ANIMCMD_FRAME(64, 36),
-    ANIMCMD_FRAME(80, 36),
-    ANIMCMD_FRAME(64, 36),
-    ANIMCMD_JUMP(0),
+    gRaySceneDreamwake_Vigilion_Gfx, 0x1800, TAG_VIGILION
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_LeftShoulder[] =
+static const struct CompressedSpriteSheet sSpriteSheet_Circadra =
 {
-    ANIMCMD_FRAME(56, 36),
-    ANIMCMD_FRAME(72, 36),
-    ANIMCMD_FRAME(88, 36),
-    ANIMCMD_FRAME(72, 36),
-    ANIMCMD_JUMP(0),
+    gRaySceneDreamwake_Circadra_Gfx, 0x2000, TAG_CIRCADRA
 };
 
-static const union AnimCmd sAnim_DuoFightPre_Kyogre_RightShoulder[] =
+static const struct SpritePalette sSpritePal_Somnyx =
 {
-    ANIMCMD_FRAME(96, 36),
-    ANIMCMD_FRAME(104, 36),
-    ANIMCMD_FRAME(112, 36),
-    ANIMCMD_FRAME(104, 36),
-    ANIMCMD_JUMP(0),
+    gRaySceneDreamwake_Somnyx_Pal, TAG_SOMNYX
 };
 
-// Edge of the right pectoral fin is its own sprite (see KyogrePectoralFin)
-static const union AnimCmd *const sAnims_DuoFightPre_Kyogre[] =
+static const struct SpritePalette sSpritePal_Vigilion =
 {
-    sAnim_DuoFightPre_Kyogre_TopLeft,
-    sAnim_DuoFightPre_Kyogre_TopRight,
-    sAnim_DuoFightPre_Kyogre_FaceLeft,
-    sAnim_DuoFightPre_Kyogre_FaceRight,
-    sAnim_DuoFightPre_Kyogre_ChinLeft,
-    sAnim_DuoFightPre_Kyogre_ChinRight,
-    sAnim_DuoFightPre_Kyogre_LeftPectoralFin,
-    sAnim_DuoFightPre_Kyogre_LeftShoulder,
-    sAnim_DuoFightPre_Kyogre_RightShoulder
+    gRaySceneDreamwake_Vigilion_Pal, TAG_VIGILION
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_Kyogre =
+static const struct SpritePalette sSpritePal_Circadra =
 {
-    .tileTag = TAG_DUOFIGHT_KYOGRE,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_32x16,
-    .anims = sAnims_DuoFightPre_Kyogre,
+    gRaySceneDreamwake_Circadra_Pal, TAG_CIRCADRA
 };
 
-static const union AnimCmd sAnim_DuoFightPre_KyogrePectoralFin[] =
-{
-    ANIMCMD_FRAME(0, 36),
-    ANIMCMD_FRAME(2, 36),
-    ANIMCMD_FRAME(4, 36),
-    ANIMCMD_FRAME(2, 36),
-    ANIMCMD_JUMP(0),
-};
+#define LEGEND_TEMPLATE(tag)              \
+{                                         \
+    .tileTag = tag,                       \
+    .paletteTag = tag,                    \
+    .oam = &sOam_Legend,                  \
+    .anims = sAnims_Legend,               \
+    .affineAnims = sAffineAnims_Legend,   \
+}
 
-static const union AnimCmd *const sAnims_DuoFightPre_KyogrePectoralFin[] =
-{
-    sAnim_DuoFightPre_KyogrePectoralFin
-};
+static const struct SpriteTemplate sSpriteTemplate_Somnyx = LEGEND_TEMPLATE(TAG_SOMNYX);
+static const struct SpriteTemplate sSpriteTemplate_Vigilion = LEGEND_TEMPLATE(TAG_VIGILION);
+static const struct SpriteTemplate sSpriteTemplate_Circadra = LEGEND_TEMPLATE(TAG_CIRCADRA);
 
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_KyogrePectoralFin =
+static u8 CreateLegendSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 frame, u8 scale)
 {
-    .tileTag = TAG_DUOFIGHT_KYOGRE_PECTORAL_FIN,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_16x8,
-    .anims = sAnims_DuoFightPre_KyogrePectoralFin,
-};
+    u8 spriteId = CreateSprite(template, x, y, 0);
 
-static const struct SpriteTemplate sSpriteTemplate_DuoFightPre_KyogreDorsalFin =
+    StartSpriteAnim(&gSprites[spriteId], frame);
+    StartSpriteAffineAnim(&gSprites[spriteId], scale);
+    return spriteId;
+}
+
+static void LoadCircadraSprite(void)
 {
-    .tileTag = TAG_DUOFIGHT_KYOGRE_DORSAL_FIN,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_32x32,
-    .anims = sAnims_DuoFightPre_GroudonShoulderKyogreDorsalFin,
-};
+    LoadCompressedSpriteSheet(&sSpriteSheet_Circadra);
+    LoadSpritePalette(&sSpritePal_Circadra);
+}
 
 static const struct ScanlineEffectParams sScanlineParams_DuoFight_Clouds =
 {
@@ -509,230 +340,6 @@ static const struct BgTemplate sBgTemplates_DuoFight[] =
         .priority = 1,
         .baseTile = 0
     },
-};
-
-static const union AnimCmd sAnim_DuoFight_Groudon_Head[] =
-{
-    ANIMCMD_FRAME(0, 20),
-    ANIMCMD_FRAME(64, 20),
-    ANIMCMD_FRAME(128, 20),
-    ANIMCMD_FRAME(64, 20),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_DuoFight_Groudon_Body[] =
-{
-    ANIMCMD_FRAME(192, 20),
-    ANIMCMD_FRAME(256, 20),
-    ANIMCMD_FRAME(320, 20),
-    ANIMCMD_FRAME(256, 20),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_DuoFight_Groudon[] =
-{
-    sAnim_DuoFight_Groudon_Head,
-    sAnim_DuoFight_Groudon_Body
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_Groudon =
-{
-    gRaySceneDuoFight_Groudon_Gfx, 0x3000, TAG_DUOFIGHT_GROUDON
-};
-
-static const struct SpritePalette sSpritePal_DuoFight_Groudon =
-{
-    gRaySceneDuoFight_Groudon_Pal, TAG_DUOFIGHT_GROUDON
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_Groudon =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_64x64,
-    .anims = sAnims_DuoFight_Groudon,
-};
-
-static const union AnimCmd sAnim_DuoFight_GroudonShoulderKyogreDorsalFin[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_DuoFight_GroudonShoulderKyogreDorsalFin[] =
-{
-    sAnim_DuoFight_GroudonShoulderKyogreDorsalFin
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_GroudonShoulder =
-{
-    gRaySceneDuoFight_GroudonShoulder_Gfx, 0x200, TAG_DUOFIGHT_GROUDON_SHOULDER
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_GroudonShoulder =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON_SHOULDER,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_32x32,
-    .anims = sAnims_DuoFight_GroudonShoulderKyogreDorsalFin,
-};
-
-static const union AnimCmd sAnim_DuoFight_GroudonClaw[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_DuoFight_GroudonClaw[] =
-{
-    sAnim_DuoFight_GroudonClaw
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_GroudonClaw =
-{
-    gRaySceneDuoFight_GroudonClaw_Gfx, 0x400, TAG_DUOFIGHT_GROUDON_CLAW
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_GroudonClaw =
-{
-    .tileTag = TAG_DUOFIGHT_GROUDON_CLAW,
-    .paletteTag = TAG_DUOFIGHT_GROUDON,
-    .oam = &sOam_64x32,
-    .anims = sAnims_DuoFight_GroudonClaw,
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_TopLeft[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_TopRight[] =
-{
-    ANIMCMD_FRAME(8, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_FaceLeft[] =
-{
-    ANIMCMD_FRAME(16, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_FaceRight[] =
-{
-    ANIMCMD_FRAME(24, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_ChinLeft[] =
-{
-    ANIMCMD_FRAME(32, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_ChinRight[] =
-{
-    ANIMCMD_FRAME(40, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_LeftPectoralFin[] =
-{
-    ANIMCMD_FRAME(48, 24),
-    ANIMCMD_FRAME(64, 24),
-    ANIMCMD_FRAME(80, 24),
-    ANIMCMD_FRAME(64, 24),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_LeftShoulder[] =
-{
-    ANIMCMD_FRAME(56, 24),
-    ANIMCMD_FRAME(72, 24),
-    ANIMCMD_FRAME(88, 24),
-    ANIMCMD_FRAME(72, 24),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_DuoFight_Kyogre_RightShoulder[] =
-{
-    ANIMCMD_FRAME(96, 24),
-    ANIMCMD_FRAME(104, 24),
-    ANIMCMD_FRAME(112, 24),
-    ANIMCMD_FRAME(104, 24),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_DuoFight_Kyogre[] =
-{
-    sAnim_DuoFight_Kyogre_TopLeft,
-    sAnim_DuoFight_Kyogre_TopRight,
-    sAnim_DuoFight_Kyogre_FaceLeft,
-    sAnim_DuoFight_Kyogre_FaceRight,
-    sAnim_DuoFight_Kyogre_ChinLeft,
-    sAnim_DuoFight_Kyogre_ChinRight,
-    sAnim_DuoFight_Kyogre_LeftPectoralFin,
-    sAnim_DuoFight_Kyogre_LeftShoulder,
-    sAnim_DuoFight_Kyogre_RightShoulder
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_Kyogre =
-{
-    gRaySceneDuoFight_Kyogre_Gfx, 0xF00, TAG_DUOFIGHT_KYOGRE
-};
-
-static const struct SpritePalette sSpritePal_DuoFight_Kyogre =
-{
-    gRaySceneDuoFight_Kyogre_Pal, TAG_DUOFIGHT_KYOGRE
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_Kyogre =
-{
-    .tileTag = TAG_DUOFIGHT_KYOGRE,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_32x16,
-    .anims = sAnims_DuoFight_Kyogre,
-};
-
-static const union AnimCmd sAnim_DuoFight_KyogrePectoralFin[] =
-{
-    ANIMCMD_FRAME(0, 24),
-    ANIMCMD_FRAME(2, 24),
-    ANIMCMD_FRAME(4, 24),
-    ANIMCMD_FRAME(2, 24),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_DuoFight_KyogrePectoralFin[] =
-{
-    sAnim_DuoFight_KyogrePectoralFin
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_KyogrePectoralFin =
-{
-    gRaySceneDuoFight_KyogrePectoralFin_Gfx, 0xC0, TAG_DUOFIGHT_KYOGRE_PECTORAL_FIN
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_KyogrePectoralFin =
-{
-    .tileTag = TAG_DUOFIGHT_KYOGRE_PECTORAL_FIN,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_16x8,
-    .anims = sAnims_DuoFight_KyogrePectoralFin,
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DuoFight_KyogreDorsalFin =
-{
-    gRaySceneDuoFight_KyogreDorsalFin_Gfx, 0x200, TAG_DUOFIGHT_KYOGRE_DORSAL_FIN
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DuoFight_KyogreDorsalFin =
-{
-    .tileTag = TAG_DUOFIGHT_KYOGRE_DORSAL_FIN,
-    .paletteTag = TAG_DUOFIGHT_KYOGRE,
-    .oam = &sOam_32x32,
-    .anims = sAnims_DuoFight_GroudonShoulderKyogreDorsalFin,
 };
 
 static const struct BgTemplate sBgTemplates_TakesFlight[] =
@@ -864,61 +471,6 @@ static const struct BgTemplate sBgTemplates_Descends[] =
     }
 };
 
-static const union AnimCmd sAnim_Descends_Rayquaza[] =
-{
-    ANIMCMD_FRAME(0, 32),
-    ANIMCMD_FRAME(64, 32),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_Descends_Rayquaza[] =
-{
-    sAnim_Descends_Rayquaza
-};
-
-static const union AnimCmd sAnim_Descends_RayquazaTail[] =
-{
-    ANIMCMD_FRAME(0, 32),
-    ANIMCMD_FRAME(8, 32),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnims_Descends_RayquazaTail[] =
-{
-    sAnim_Descends_RayquazaTail
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_Descends_Rayquaza =
-{
-    gRaySceneDescends_Rayquaza_Gfx, 0x1000, TAG_DESCENDS_RAYQUAZA
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_Descends_RayquazaTail =
-{
-    gRaySceneDescends_RayquazaTail_Gfx, 0x200, TAG_DESCENDS_RAYQUAZA_TAIL
-};
-
-static const struct SpritePalette sSpritePal_Descends_Rayquaza =
-{
-    gRaySceneTakesFlight_Rayquaza_Pal, TAG_DESCENDS_RAYQUAZA // "Takes flight" palette re-used here
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Descends_Rayquaza =
-{
-    .tileTag = TAG_DESCENDS_RAYQUAZA,
-    .paletteTag = TAG_DESCENDS_RAYQUAZA,
-    .oam = &sOam_64x64,
-    .anims = sAnims_Descends_Rayquaza,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Descends_RayquazaTail =
-{
-    .tileTag = TAG_DESCENDS_RAYQUAZA_TAIL,
-    .paletteTag = TAG_DESCENDS_RAYQUAZA,
-    .oam = &sOam_16x32,
-    .anims = sAnims_Descends_RayquazaTail,
-};
-
 static const struct BgTemplate sBgTemplates_Charges[] =
 {
     {
@@ -957,242 +509,6 @@ static const struct BgTemplate sBgTemplates_Charges[] =
         .priority = 3,
         .baseTile = 0
     }
-};
-
-static const union AnimCmd sAnim_ChasesAway_Groudon_Still[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Groudon_Moving[] =
-{
-    ANIMCMD_FRAME(0, 48),
-    ANIMCMD_FRAME(64, 32),
-    ANIMCMD_FRAME(0, 48),
-    ANIMCMD_FRAME(128, 32),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_Groudon[] =
-{
-    sAnim_ChasesAway_Groudon_Still,
-    sAnim_ChasesAway_Groudon_Moving
-};
-
-static const union AnimCmd sAnim_ChasesAway_GroudonTail[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_GroudonTail[] =
-{
-    sAnim_ChasesAway_GroudonTail,
-};
-
-static const union AnimCmd sAnim_ChasesAway_Kyogre_Front[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Kyogre_Back[] =
-{
-    ANIMCMD_FRAME(16, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Kyogre_Tail[] =
-{
-    ANIMCMD_FRAME(32, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_Kyogre[] =
-{
-    sAnim_ChasesAway_Kyogre_Front,
-    sAnim_ChasesAway_Kyogre_Back,
-    sAnim_ChasesAway_Kyogre_Tail
-};
-
-static const union AnimCmd sAnim_ChasesAway_Rayquaza_FlyingDown[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Rayquaza_Arriving[] =
-{
-    ANIMCMD_FRAME(64, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Rayquaza_Floating[] =
-{
-    ANIMCMD_FRAME(128, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_Rayquaza_Shouting[] =
-{
-    ANIMCMD_FRAME(192, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_Rayquaza[] =
-{
-    sAnim_ChasesAway_Rayquaza_FlyingDown,
-    sAnim_ChasesAway_Rayquaza_Arriving,
-    sAnim_ChasesAway_Rayquaza_Floating,
-    sAnim_ChasesAway_Rayquaza_Shouting
-};
-
-static const union AnimCmd sAnim_ChasesAway_RayquazaTail_FlyingDown[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_RayquazaTail_Arriving[] =
-{
-    ANIMCMD_FRAME(16, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_RayquazaTail_Floating[] =
-{
-    ANIMCMD_FRAME(32, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChasesAway_RayquazaTail_Shouting[] =
-{
-    ANIMCMD_FRAME(48, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_RayquazaTail[] =
-{
-    sAnim_ChasesAway_RayquazaTail_FlyingDown,
-    sAnim_ChasesAway_RayquazaTail_Arriving,
-    sAnim_ChasesAway_RayquazaTail_Floating,
-    sAnim_ChasesAway_RayquazaTail_Shouting
-};
-
-static const union AnimCmd sAnim_ChasesAway_KyogreSplash[] =
-{
-    ANIMCMD_FRAME(0, 8),
-    ANIMCMD_FRAME(4, 8),
-    ANIMCMD_FRAME(8, 8),
-    ANIMCMD_FRAME(12, 8),
-    ANIMCMD_FRAME(16, 8),
-    ANIMCMD_FRAME(20, 8),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd *const sAnims_ChasesAway_KyogreSplash[] =
-{
-    sAnim_ChasesAway_KyogreSplash
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_Groudon =
-{
-    gRaySceneChasesAway_Groudon_Gfx, 0x1800, TAG_CHASE_GROUDON
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_GroudonTail =
-{
-    gRaySceneChasesAway_GroudonTail_Gfx, 0x80, TAG_CHASE_GROUDON_TAIL
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_Kyogre =
-{
-    gRaySceneChasesAway_Kyogre_Gfx, 0x600, TAG_CHASE_KYOGRE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_Rayquaza =
-{
-    gRaySceneChasesAway_Rayquaza_Gfx, 0x2000, TAG_CHASE_RAYQUAZA
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_RayquazaTail =
-{
-    gRaySceneChasesAway_RayquazaTail_Gfx, 0x800, TAG_CHASE_RAYQUAZA_TAIL
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_ChasesAway_KyogreSplash =
-{
-    gRaySceneChasesAway_KyogreSplash_Gfx, 0x300, TAG_CHASE_SPLASH
-};
-
-static const struct SpritePalette sSpritePal_ChasesAway_Groudon =
-{
-    gRaySceneChasesAway_Groudon_Pal, TAG_CHASE_GROUDON
-};
-
-static const struct SpritePalette sSpritePal_ChasesAway_Kyogre =
-{
-    gRaySceneChasesAway_Kyogre_Pal, TAG_CHASE_KYOGRE
-};
-
-static const struct SpritePalette sSpritePal_ChasesAway_Rayquaza =
-{
-    gRaySceneChasesAway_Rayquaza_Pal, TAG_CHASE_RAYQUAZA
-};
-
-static const struct SpritePalette sSpritePal_ChasesAway_KyogreSplash =
-{
-    gRaySceneChasesAway_KyogreSplash_Pal, TAG_CHASE_SPLASH
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_Groudon =
-{
-    .tileTag = TAG_CHASE_GROUDON,
-    .paletteTag = TAG_CHASE_GROUDON,
-    .oam = &sOam_64x64,
-    .anims = sAnims_ChasesAway_Groudon,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_GroudonTail =
-{
-    .tileTag = TAG_CHASE_GROUDON_TAIL,
-    .paletteTag = TAG_CHASE_GROUDON,
-    .oam = &sOam_16x16,
-    .anims = sAnims_ChasesAway_GroudonTail,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_Kyogre =
-{
-    .tileTag = TAG_CHASE_KYOGRE,
-    .paletteTag = TAG_CHASE_KYOGRE,
-    .oam = &sOam_32x32,
-    .anims = sAnims_ChasesAway_Kyogre,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_Rayquaza =
-{
-    .tileTag = TAG_CHASE_RAYQUAZA,
-    .paletteTag = TAG_CHASE_RAYQUAZA,
-    .oam = &sOam_64x64,
-    .anims = sAnims_ChasesAway_Rayquaza,
-    .callback = SpriteCB_ChasesAway_Rayquaza,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_RayquazaTail =
-{
-    .tileTag = TAG_CHASE_RAYQUAZA_TAIL,
-    .paletteTag = TAG_CHASE_RAYQUAZA,
-    .oam = &sOam_32x32,
-    .anims = sAnims_ChasesAway_RayquazaTail,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ChasesAway_KyogreSplash =
-{
-    .tileTag = TAG_CHASE_SPLASH,
-    .paletteTag = TAG_CHASE_SPLASH,
-    .oam = &sOam_32x8,
-    .anims = sAnims_ChasesAway_KyogreSplash,
 };
 
 static const struct BgTemplate sBgTemplates_ChasesAway[] =
@@ -1321,191 +637,14 @@ static void ResetWindowDimensions(void)
 
 // RAY_ANIM_DUO_FIGHT / RAY_ANIM_DUO_FIGHT_PRE
 
-#define tTimer           data[0]
-#define tHelperTaskId    data[1]
-#define tGroudonSpriteId data[2]
-#define tKyogreSpriteId  data[3]
+#define tTimer            data[0]
+#define tHelperTaskId     data[1]
+#define tVigilionSpriteId data[2]
+#define tSomnyxSpriteId   data[3]
+#define tSurgeTimer       data[4]
+#define tSurgeIsDay       data[5]
 
-#define sGroudonBodySpriteId     data[0]
-#define sGroudonShoulderSpriteId data[1]
-#define sGroudonClawSpriteId     data[2]
-
-static void Task_HandleDuoFightPre(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    DuoFight_AnimateRain();
-    if (!gPaletteFade.active)
-    {
-        s16 frame = tTimer;
-        if (frame == 64)
-        {
-            DuoFight_Lightning1();
-        }
-        else if (frame == 144)
-        {
-            DuoFight_Lightning2();
-        }
-        else
-        {
-            switch (frame)
-            {
-            case 328:
-                DuoFightEnd(taskId, 0);
-                return;
-            case 148:
-                DuoFight_LightningLong();
-                break;
-            }
-        }
-
-        tTimer++;
-    }
-}
-
-static u8 DuoFightPre_CreateGroudonSprites(void)
-{
-    u8 spriteId;
-    s16 *data;
-
-    spriteId = CreateSprite(&sSpriteTemplate_DuoFightPre_Groudon, 88, 72, 3);
-    gSprites[spriteId].callback = SpriteCB_DuoFightPre_Groudon;
-    data = gSprites[spriteId].data;
-    sGroudonBodySpriteId = CreateSprite(&sSpriteTemplate_DuoFightPre_Groudon, 56, 104, 3);
-    sGroudonShoulderSpriteId = CreateSprite(&sSpriteTemplate_DuoFightPre_GroudonShoulder, 75, 101, 0);
-    sGroudonClawSpriteId = CreateSprite(&sSpriteTemplate_DuoFightPre_GroudonClaw, 109, 114, 1);
-    StartSpriteAnim(&gSprites[sGroudonBodySpriteId], 1);
-    return spriteId;
-}
-
-static void SpriteCB_DuoFightPre_Groudon(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    data[5]++;
-    data[5] &= 0x1F;
-    if (data[5] == 0 && sprite->x != 72)
-    {
-        sprite->x--;
-        gSprites[sprite->sGroudonBodySpriteId].x--;
-        gSprites[sGroudonShoulderSpriteId].x--;
-        gSprites[sGroudonClawSpriteId].x--;
-    }
-
-    switch (sprite->animCmdIndex)
-    {
-    case 0:
-        gSprites[sGroudonShoulderSpriteId].x2 = 0;
-        gSprites[sGroudonShoulderSpriteId].y2 = 0;
-        gSprites[sGroudonClawSpriteId].x2 = 0;
-        gSprites[sGroudonClawSpriteId].y2 = 0;
-        break;
-    case 1:
-    case 3:
-        gSprites[sGroudonShoulderSpriteId].x2 = -1;
-        gSprites[sGroudonShoulderSpriteId].y2 = 0;
-        gSprites[sGroudonClawSpriteId].x2 = -1;
-        gSprites[sGroudonClawSpriteId].y2 = 0;
-        break;
-    case 2:
-        gSprites[sGroudonShoulderSpriteId].x2 = -1;
-        gSprites[sGroudonShoulderSpriteId].y2 = 1;
-        gSprites[sGroudonClawSpriteId].x2 = -2;
-        gSprites[sGroudonClawSpriteId].y2 = 1;
-        break;
-    }
-}
-
-static u8 DuoFightPre_CreateKyogreSprites(void)
-{
-    u8 spriteId;
-    s16 *data;
-
-    spriteId = CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 136, 96, 1);
-    gSprites[spriteId].callback = SpriteCB_DuoFightPre_Kyogre;
-    data = gSprites[spriteId].data;
-
-    data[0]  = CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 168,  96, 1) << 8;
-    data[0] |= CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 136, 112, 1);
-    data[1]  = CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 168, 112, 1) << 8;
-    data[1] |= CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 136, 128, 1);
-    data[2]  = CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 168, 128, 1) << 8;
-    data[2] |= CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 104, 128, 2);
-    data[3]  = CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 136, 128, 2) << 8;
-    data[3] |= CreateSprite(&sSpriteTemplate_DuoFightPre_Kyogre, 184, 128, 0);
-    data[4]  = CreateSprite(&sSpriteTemplate_DuoFightPre_KyogrePectoralFin, 208, 132, 0) << 8;
-    data[4] |= CreateSprite(&sSpriteTemplate_DuoFightPre_KyogreDorsalFin, 200, 120, 1);
-
-    StartSpriteAnim(&gSprites[data[0] >> 8], 1);
-    StartSpriteAnim(&gSprites[data[0] & 0xFF], 2);
-    StartSpriteAnim(&gSprites[data[1] >> 8], 3);
-    StartSpriteAnim(&gSprites[data[1] & 0xFF], 4);
-    StartSpriteAnim(&gSprites[data[2] >> 8], 5);
-    StartSpriteAnim(&gSprites[data[2] & 0xFF], 6);
-    StartSpriteAnim(&gSprites[data[3] >> 8], 7);
-    StartSpriteAnim(&gSprites[data[3] & 0xFF], 8);
-
-    return spriteId;
-}
-
-static void SpriteCB_DuoFightPre_Kyogre(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    data[5]++;
-    data[5] &= 0x1F;
-    if (data[5] == 0 && sprite->x != 152)
-    {
-        sprite->x++;
-        gSprites[sprite->data[0] >> 8].x++;
-        gSprites[sprite->data[0] & 0xFF].x++;
-        gSprites[data[1] >> 8].x++;
-        gSprites[data[1] & 0xFF].x++;
-        gSprites[data[2] >> 8].x++;
-        gSprites[data[2] & 0xFF].x++;
-        gSprites[data[3] >> 8].x++;
-        gSprites[data[3] & 0xFF].x++;
-        gSprites[data[4] >> 8].x++;
-        gSprites[data[4] & 0xFF].x++;
-    }
-
-    switch (gSprites[data[2] & 0xFF].animCmdIndex)
-    {
-    case 0:
-        sprite->y2 = 0;
-        gSprites[data[0] >> 8].y2 = 0;
-        gSprites[data[0] & 0xFF].y2 = 0;
-        gSprites[data[1] >> 8].y2 = 0;
-        gSprites[data[1] & 0xFF].y2 = 0;
-        gSprites[data[2] >> 8].y2 = 0;
-        gSprites[data[2] & 0xFF].y2 = 0;
-        gSprites[data[3] >> 8].y2 = 0;
-        gSprites[data[3] & 0xFF].y2 = 0;
-        gSprites[data[4] >> 8].y2 = 0;
-        gSprites[data[4] & 0xFF].y2 = 0;
-        break;
-    case 1:
-    case 3:
-        sprite->y2 = 1;
-        gSprites[data[0] >> 8].y2 = 1;
-        gSprites[data[0] & 0xFF].y2 = 1;
-        gSprites[data[1] >> 8].y2 = 1;
-        gSprites[data[1] & 0xFF].y2 = 1;
-        gSprites[data[2] >> 8].y2 = 1;
-        gSprites[data[2] & 0xFF].y2 = 1;
-        gSprites[data[3] >> 8].y2 = 1;
-        gSprites[data[3] & 0xFF].y2 = 1;
-        gSprites[data[4] >> 8].y2 = 1;
-        gSprites[data[4] & 0xFF].y2 = 1;
-        break;
-    case 2:
-        sprite->y2 = 2;
-        gSprites[data[0] >> 8].y2 = 2;
-        gSprites[data[0] & 0xFF].y2 = 2;
-        gSprites[data[1] >> 8].y2 = 2;
-        gSprites[data[1] & 0xFF].y2 = 2;
-        gSprites[data[2] >> 8].y2 = 2;
-        gSprites[data[4] & 0xFF].y2 = 2;
-        break;
-    }
-}
+#define SURGE_FRAMES 32
 
 static void VBlankCB_DuoFight(void)
 {
@@ -1520,15 +659,12 @@ static void InitDuoFightSceneBgs(void)
     InitBgsFromTemplates(0, sBgTemplates_DuoFight, ARRAY_COUNT(sBgTemplates_DuoFight));
     SetBgTilemapBuffer(0, sRayScene->tilemapBuffers[0]);
     SetBgTilemapBuffer(1, sRayScene->tilemapBuffers[1]);
-    SetBgTilemapBuffer(2, sRayScene->tilemapBuffers[2]);
     ResetAllBgsCoordinates();
     ScheduleBgCopyTilemapToVram(0);
     ScheduleBgCopyTilemapToVram(1);
-    ScheduleBgCopyTilemapToVram(2);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
     ShowBg(1);
-    ShowBg(2);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
 }
 
@@ -1540,16 +676,11 @@ static void LoadDuoFightSceneGfx(void)
         ;
     DecompressDataWithHeaderWram(gRaySceneDuoFight_Clouds2_Tilemap, sRayScene->tilemapBuffers[0]);
     DecompressDataWithHeaderWram(gRaySceneDuoFight_Clouds1_Tilemap, sRayScene->tilemapBuffers[1]);
-    DecompressDataWithHeaderWram(gRaySceneDuoFight_Clouds3_Tilemap, sRayScene->tilemapBuffers[2]);
     LoadPalette(gRaySceneDuoFight_Clouds_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_Groudon);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_GroudonShoulder);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_GroudonClaw);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_Kyogre);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_KyogrePectoralFin);
-    LoadCompressedSpriteSheet(&sSpriteSheet_DuoFight_KyogreDorsalFin);
-    LoadSpritePalette(&sSpritePal_DuoFight_Groudon);
-    LoadSpritePalette(&sSpritePal_DuoFight_Kyogre);
+    LoadCompressedSpriteSheet(&sSpriteSheet_Somnyx);
+    LoadCompressedSpriteSheet(&sSpriteSheet_Vigilion);
+    LoadSpritePalette(&sSpritePal_Somnyx);
+    LoadSpritePalette(&sSpritePal_Vigilion);
 }
 
 static void Task_DuoFightAnim(u8 taskId)
@@ -1561,25 +692,17 @@ static void Task_DuoFightAnim(u8 taskId)
     CpuFastFill16(0, gScanlineEffectRegBuffers, sizeof(gScanlineEffectRegBuffers));
     ScanlineEffect_SetParams(sScanlineParams_DuoFight_Clouds);
     tTimer = 0;
+    tSurgeTimer = 0;
     tHelperTaskId = CreateTask(Task_DuoFight_AnimateClouds, 0);
-    if (sRayScene->animId == RAY_ANIM_DUO_FIGHT_PRE)
-    {
-        tGroudonSpriteId = DuoFightPre_CreateGroudonSprites();
-        tKyogreSpriteId = DuoFightPre_CreateKyogreSprites();
-        gTasks[taskId].func = Task_HandleDuoFightPre;
-    }
-    else
-    {
-        tGroudonSpriteId = DuoFight_CreateGroudonSprites();
-        tKyogreSpriteId = DuoFight_CreateKyogreSprites();
-        gTasks[taskId].func = Task_HandleDuoFight;
+    tVigilionSpriteId = CreateLegendSprite(&sSpriteTemplate_Vigilion, 52, 92, DUO_CALM, SCALE_DUO_FLIPPED);
+    tSomnyxSpriteId = CreateLegendSprite(&sSpriteTemplate_Somnyx, 188, 92, DUO_CALM, SCALE_DUO);
+    gTasks[taskId].func = Task_HandleDuoFight;
+    if (sRayScene->animId != RAY_ANIM_DUO_FIGHT_PRE)
         StopMapMusic();
-    }
 
     BlendPalettes(PALETTES_ALL, 0x10, RGB_BLACK);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_DuoFight);
-    PlaySE(SE_DOWNPOUR);
 }
 
 static void Task_DuoFight_AnimateClouds(u8 taskId)
@@ -1641,73 +764,123 @@ static void Task_DuoFight_AnimateClouds(u8 taskId)
     }
 }
 
+// The sky swings between twilight and blinding day. A surge (one legendary roaring)
+// floods the whole sky with its colour and washes out the other one.
+static void DuoFight_AnimateSky(s16 *data)
+{
+    u32 phase = tTimer % 128;
+    u32 swing = phase % 64;
+    u32 color = (phase < 64) ? CLASH_DAY_COLOR : CLASH_NIGHT_COLOR;
+    u32 coeff = 4 + (swing < 32 ? swing : 63 - swing) / 4;
+    u32 washout = 0;
+    u32 palIndex;
+
+    if (tSurgeTimer != 0)
+    {
+        tSurgeTimer--;
+        color = tSurgeIsDay ? CLASH_DAY_COLOR : CLASH_NIGHT_COLOR;
+        coeff = 4 + (tSurgeTimer * 12) / SURGE_FRAMES;
+        washout = (tSurgeTimer * 10) / SURGE_FRAMES;
+    }
+
+    // Ease in after the fade from black
+    if (coeff > (u32)tTimer / 2)
+        coeff = tTimer / 2;
+
+    BlendPalette(BG_PLTT_ID(0), 32, coeff, color);
+
+    palIndex = IndexOfSpritePaletteTag(tSurgeIsDay ? TAG_SOMNYX : TAG_VIGILION);
+    if (palIndex != 0xFF)
+        BlendPalette(OBJ_PLTT_ID(palIndex), 16, washout, color);
+}
+
+static void DuoFight_Roar(s16 *data, bool32 isDay, u32 frame)
+{
+    tSurgeTimer = SURGE_FRAMES;
+    tSurgeIsDay = isDay;
+    PlaySE(isDay ? SE_M_MORNING_SUN : SE_M_MOONLIGHT);
+    StartSpriteAnim(&gSprites[isDay ? tVigilionSpriteId : tSomnyxSpriteId], frame);
+    StartSpriteAnim(&gSprites[isDay ? tSomnyxSpriteId : tVigilionSpriteId], DUO_CALM);
+}
+
+static void DuoFight_MoveDuo(s16 *data)
+{
+    struct Sprite *vigilion = &gSprites[tVigilionSpriteId];
+    struct Sprite *somnyx = &gSprites[tSomnyxSpriteId];
+    s32 approach = min(tTimer / 16, 12);
+    s32 shake = (tSurgeTimer != 0 && (tSurgeTimer & 2)) ? 2 : 0;
+
+    vigilion->x2 = approach + (tSurgeIsDay ? shake : 0);
+    somnyx->x2 = -approach - (tSurgeIsDay ? 0 : shake);
+    vigilion->y2 = (tTimer / 24) % 2;
+    somnyx->y2 = ((tTimer + 24) / 24) % 2 * 2; // floats a little deeper than Vigilion bobs
+}
+
 static void Task_HandleDuoFight(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    DuoFight_AnimateRain();
-    if (!gPaletteFade.active)
+    bool32 pre = (sRayScene->animId == RAY_ANIM_DUO_FIGHT_PRE);
+
+    if (gPaletteFade.active)
+        return;
+
+    if (pre)
     {
-        s16 frame = tTimer;
-        if (frame == 32 || frame == 112)
+        switch (tTimer)
         {
-            DuoFight_Lightning1();
+        case 64:
+            DuoFight_Roar(data, TRUE, DUO_CHARGE);
+            break;
+        case 144:
+            DuoFight_Roar(data, FALSE, DUO_CHARGE);
+            break;
+        case 232:
+            DuoFight_Roar(data, TRUE, DUO_ROAR);
+            StartSpriteAnim(&gSprites[tSomnyxSpriteId], DUO_ROAR);
+            PlaySE(SE_THUNDER);
+            break;
+        case 328:
+            DuoFightEnd(taskId, 0);
+            return;
         }
-        else if (frame == 216)
-        {
-            DuoFight_Lightning2();
-        }
-        else if (frame == 220)
-        {
-            DuoFight_LightningLong();
-        }
-        else
-        {
-            switch (frame)
-            {
-            case 412:
-                DuoFightEnd(taskId, 2);
-                return;
-            case 380:
-                SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_TGT2_BG1 | BLDCNT_EFFECT_BLEND);
-                gTasks[tHelperTaskId].func = DuoFight_PanOffScene;
-                gTasks[tHelperTaskId].data[0] = 0;
-                gTasks[tHelperTaskId].data[2] = data[2];
-                gTasks[tHelperTaskId].data[3] = data[3];
-                ScanlineEffect_Stop();
-                break;
-            }
-        }
-
-        tTimer++;
     }
-}
+    else
+    {
+        switch (tTimer)
+        {
+        case 32:
+            DuoFight_Roar(data, TRUE, DUO_CHARGE);
+            break;
+        case 112:
+            DuoFight_Roar(data, FALSE, DUO_CHARGE);
+            break;
+        case 216:
+        case 280:
+        case 344:
+            DuoFight_Roar(data, TRUE, DUO_ROAR);
+            StartSpriteAnim(&gSprites[tSomnyxSpriteId], DUO_ROAR);
+            PlaySE(SE_THUNDER);
+            break;
+        case 248:
+        case 312:
+            DuoFight_Roar(data, FALSE, DUO_ROAR);
+            StartSpriteAnim(&gSprites[tVigilionSpriteId], DUO_ROAR);
+            break;
+        case 380:
+            gTasks[tHelperTaskId].func = DuoFight_PanOffScene;
+            gTasks[tHelperTaskId].data[2] = tVigilionSpriteId;
+            gTasks[tHelperTaskId].data[3] = tSomnyxSpriteId;
+            ScanlineEffect_Stop();
+            break;
+        case 412:
+            DuoFightEnd(taskId, 2);
+            return;
+        }
+    }
 
-// In the below functions, BlendPalettesGradually flashes the bg white and the duo black
-// and gradually fades them back to original color to simulate lightning
-static void DuoFight_Lightning1(void)
-{
-    PlaySE(SE_THUNDER);
-    BlendPalettesGradually(PALETTES_BG & ~(0x8000), 0, 16, 0, RGB_WHITEALPHA, 0, 0);
-    BlendPalettesGradually(PALETTES_OBJECTS, 0, 16, 0, RGB_BLACK,      0, 1);
-}
-
-static void DuoFight_Lightning2(void)
-{
-    PlaySE(SE_THUNDER);
-    BlendPalettesGradually(PALETTES_BG & ~(0x8000), 0, 16, 16, RGB_WHITEALPHA, 0, 0);
-    BlendPalettesGradually(PALETTES_OBJECTS, 0, 16, 16, RGB_BLACK,      0, 1);
-}
-
-static void DuoFight_LightningLong(void)
-{
-    BlendPalettesGradually(PALETTES_BG & ~(0x8000), 4, 16, 0, RGB_WHITEALPHA, 0, 0);
-    BlendPalettesGradually(PALETTES_OBJECTS, 4, 16, 0, RGB_BLACK,      0, 1);
-}
-
-static void DuoFight_AnimateRain(void)
-{
-    ChangeBgX(2, 0x400, BG_COORD_ADD);
-    ChangeBgY(2, 0x800, BG_COORD_SUB);
+    DuoFight_MoveDuo(data);
+    DuoFight_AnimateSky(data);
+    tTimer++;
 }
 
 // Only used by the full version, which pans up at the end (so scene objects move down)
@@ -1716,23 +889,22 @@ static void DuoFight_PanOffScene(u8 taskId)
 {
     u16 bgY;
     s16 *data = gTasks[taskId].data;
-    DuoFight_SlideGroudonDown(&gSprites[tGroudonSpriteId]);
-    DuoFight_SlideKyogreDown(&gSprites[tKyogreSpriteId]);
+
+    if (gSprites[tVigilionSpriteId].y <= DISPLAY_HEIGHT + 64)
+    {
+        gSprites[tVigilionSpriteId].y += 8;
+        gSprites[tSomnyxSpriteId].y += 8;
+    }
 
     bgY = GetBgY(1);
     if (GetBgY(1) == 0 || bgY > 0x8000)
         ChangeBgY(1, 0x400, BG_COORD_SUB);
-
-    if (tTimer != 16)
-    {
-        tTimer++;
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16 - tTimer, tTimer));
-    }
 }
 
 static void DuoFightEnd(u8 taskId, s8 palDelay)
 {
-    PlaySE(SE_DOWNPOUR_STOP);
+    // Keep the current sky tint while fading out
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(0)], &gPlttBufferUnfaded[BG_PLTT_ID(0)], 2 * PLTT_SIZE_4BPP);
     BeginNormalPaletteFade(PALETTES_ALL, palDelay, 0, 0x10, RGB_BLACK);
     gTasks[taskId].func = Task_DuoFightEnd;
 }
@@ -1740,7 +912,6 @@ static void DuoFightEnd(u8 taskId, s8 palDelay)
 static void Task_DuoFightEnd(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    DuoFight_AnimateRain();
     if (!gPaletteFade.active)
     {
         DestroyTask(tHelperTaskId);
@@ -1754,202 +925,19 @@ static void Task_DuoFightEnd(u8 taskId)
     }
 }
 
-static u8 DuoFight_CreateGroudonSprites(void)
-{
-    u8 spriteId;
-    s16 *data;
-
-    spriteId = CreateSprite(&sSpriteTemplate_DuoFight_Groudon, 98, 72, 3);
-    gSprites[spriteId].callback = SpriteCB_DuoFight_Groudon;
-    data = gSprites[spriteId].data;
-    sGroudonBodySpriteId = CreateSprite(&sSpriteTemplate_DuoFight_Groudon, 66, 104, 3);
-    sGroudonShoulderSpriteId = CreateSprite(&sSpriteTemplate_DuoFight_GroudonShoulder, 85, 101, 0);
-    sGroudonClawSpriteId = CreateSprite(&sSpriteTemplate_DuoFight_GroudonClaw, 119, 114, 1);
-    StartSpriteAnim(&gSprites[sGroudonBodySpriteId], 1);
-    return spriteId;
-}
-
-static void SpriteCB_DuoFight_Groudon(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    data[5]++;
-    data[5] &= 0xF;
-    if (!(data[5] & 7) && sprite->x != 72)
-    {
-        sprite->x--;
-        gSprites[sprite->sGroudonBodySpriteId].x--;
-        gSprites[sGroudonShoulderSpriteId].x--;
-        gSprites[sGroudonClawSpriteId].x--;
-    }
-
-    switch (sprite->animCmdIndex)
-    {
-    case 0:
-        gSprites[sGroudonShoulderSpriteId].x2 = 0;
-        gSprites[sGroudonShoulderSpriteId].y2 = 0;
-        gSprites[sGroudonClawSpriteId].x2 = 0;
-        gSprites[sGroudonClawSpriteId].y2 = 0;
-        break;
-    case 1:
-    case 3:
-        gSprites[sGroudonShoulderSpriteId].x2 = -1;
-        gSprites[sGroudonShoulderSpriteId].y2 = 0;
-        gSprites[sGroudonClawSpriteId].x2 = -1;
-        gSprites[sGroudonClawSpriteId].y2 = 0;
-        break;
-    case 2:
-        gSprites[sGroudonShoulderSpriteId].x2 = -1;
-        gSprites[sGroudonShoulderSpriteId].y2 = 1;
-        gSprites[sGroudonClawSpriteId].x2 = -2;
-        gSprites[sGroudonClawSpriteId].y2 = 1;
-        break;
-    }
-}
-
-static void DuoFight_SlideGroudonDown(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    if (sprite->y <= DISPLAY_HEIGHT)
-    {
-        sprite->y += 8;
-        gSprites[sprite->sGroudonBodySpriteId].y += 8;
-        gSprites[sGroudonShoulderSpriteId].y += 8;
-        gSprites[sGroudonClawSpriteId].y += 8;
-    }
-}
-
-static u8 DuoFight_CreateKyogreSprites(void)
-{
-    u8 spriteId;
-    s16 *data;
-
-    spriteId = CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 126, 96, 1);
-    gSprites[spriteId].callback = SpriteCB_DuoFight_Kyogre;
-    data = gSprites[spriteId].data;
-
-    data[0] = CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 158, 96, 1) << 8;
-    data[0] |= CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 126, 112, 1);
-    data[1] = CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 158, 112, 1) << 8;
-    data[1] |= CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 126, 128, 1);
-    data[2] = CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 158, 128, 1) << 8;
-    data[2] |= CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 94, 128, 2);
-    data[3] = CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 126, 128, 2) << 8;
-    data[3] |= CreateSprite(&sSpriteTemplate_DuoFight_Kyogre, 174, 128, 0);
-    data[4] = CreateSprite(&sSpriteTemplate_DuoFight_KyogrePectoralFin, 198, 132, 0) << 8;
-    data[4] |= CreateSprite(&sSpriteTemplate_DuoFight_KyogreDorsalFin, 190, 120, 1);
-
-    StartSpriteAnim(&gSprites[data[0] >> 8], 1);
-    StartSpriteAnim(&gSprites[data[0] & 0xFF], 2);
-    StartSpriteAnim(&gSprites[data[1] >> 8], 3);
-    StartSpriteAnim(&gSprites[data[1] & 0xFF], 4);
-    StartSpriteAnim(&gSprites[data[2] >> 8], 5);
-    StartSpriteAnim(&gSprites[data[2] & 0xFF], 6);
-    StartSpriteAnim(&gSprites[data[3] >> 8], 7);
-    StartSpriteAnim(&gSprites[data[3] & 0xFF], 8);
-
-    return spriteId;
-}
-
-static void SpriteCB_DuoFight_Kyogre(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    data[5]++;
-    data[5] &= 0xF;
-    if (!(data[5] & 7) && sprite->x != 152)
-    {
-        sprite->x++;
-        gSprites[sprite->data[0] >> 8].x++;
-        gSprites[sprite->data[0] & 0xFF].x++;
-        gSprites[data[1] >> 8].x++;
-        gSprites[data[1] & 0xFF].x++;
-        gSprites[data[2] >> 8].x++;
-        gSprites[data[2] & 0xFF].x++;
-        gSprites[data[3] >> 8].x++;
-        gSprites[data[3] & 0xFF].x++;
-        gSprites[data[4] >> 8].x++;
-        gSprites[data[4] & 0xFF].x++;
-    }
-
-    switch (gSprites[data[2] & 0xFF].animCmdIndex)
-    {
-    case 0:
-        sprite->y2 = 0;
-        gSprites[data[0] >> 8].y2 = 0;
-        gSprites[data[0] & 0xFF].y2 = 0;
-        gSprites[data[1] >> 8].y2 = 0;
-        gSprites[data[1] & 0xFF].y2 = 0;
-        gSprites[data[2] >> 8].y2 = 0;
-        gSprites[data[2] & 0xFF].y2 = 0;
-        gSprites[data[3] >> 8].y2 = 0;
-        gSprites[data[3] & 0xFF].y2 = 0;
-        gSprites[data[4] >> 8].y2 = 0;
-        gSprites[data[4] & 0xFF].y2 = 0;
-        break;
-    case 1:
-    case 3:
-        sprite->y2 = 1;
-        gSprites[data[0] >> 8].y2 = 1;
-        gSprites[data[0] & 0xFF].y2 = 1;
-        gSprites[data[1] >> 8].y2 = 1;
-        gSprites[data[1] & 0xFF].y2 = 1;
-        gSprites[data[2] >> 8].y2 = 1;
-        gSprites[data[2] & 0xFF].y2 = 1;
-        gSprites[data[3] >> 8].y2 = 1;
-        gSprites[data[3] & 0xFF].y2 = 1;
-        gSprites[data[4] >> 8].y2 = 1;
-        gSprites[data[4] & 0xFF].y2 = 1;
-        break;
-    case 2:
-        sprite->y2 = 2;
-        gSprites[data[0] >> 8].y2 = 2;
-        gSprites[data[0] & 0xFF].y2 = 2;
-        gSprites[data[1] >> 8].y2 = 2;
-        gSprites[data[1] & 0xFF].y2 = 2;
-        gSprites[data[2] >> 8].y2 = 2;
-        gSprites[data[4] & 0xFF].y2 = 2;
-        break;
-    }
-}
-
-static void DuoFight_SlideKyogreDown(struct Sprite *sprite)
-{
-    s16 *data = sprite->data;
-    if (sprite->y <= DISPLAY_HEIGHT)
-    {
-        sprite->y += 8;
-        gSprites[sprite->data[0] >> 8].y += 8;
-        gSprites[sprite->data[0] & 0xFF].y += 8;
-        gSprites[data[1] >> 8].y += 8;
-        gSprites[data[1] & 0xFF].y += 8;
-        gSprites[data[2] >> 8].y += 8;
-        gSprites[data[2] & 0xFF].y += 8;
-        gSprites[data[3] >> 8].y += 8;
-        gSprites[data[3] & 0xFF].y += 8;
-        gSprites[data[4] >> 8].y += 8;
-        gSprites[data[4] & 0xFF].y += 8;
-    }
-}
-
 #undef tTimer
 #undef tHelperTaskId
-#undef tGroudonSpriteId
-#undef tKyogreSpriteId
-
-#undef sGroudonBodySpriteId
-#undef sGroudonShoulderSpriteId
-#undef sGroudonClawSpriteId
+#undef tVigilionSpriteId
+#undef tSomnyxSpriteId
+#undef tSurgeTimer
+#undef tSurgeIsDay
 
 
 // RAY_ANIM_TAKES_FLIGHT
 
-#define tState      data[0]
-#define tTimer      data[1]
-#define tScale      data[2]
-#define tScaleSpeed data[3]
-#define tYCoord     data[4]
-#define tYSpeed     data[5]
-#define tYOffset    data[6]
-#define tYOffsetDir data[7]
+#define tState    data[0]
+#define tTimer    data[1]
+#define tSpriteId data[2]
 
 static void InitTakesFlightSceneBgs(void)
 {
@@ -1966,7 +954,6 @@ static void InitTakesFlightSceneBgs(void)
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
     ShowBg(1);
-    ShowBg(2);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
 }
 
@@ -1975,15 +962,14 @@ static void LoadTakesFlightSceneGfx(void)
     ResetTempTileDataBuffers();
     DecompressAndCopyTileDataToVram(0, gRaySceneDuoFight_Clouds_Gfx, 0, 0, 0); // Re-uses clouds from previous scene
     DecompressAndCopyTileDataToVram(1, gRaySceneTakesFlight_Bg_Gfx, 0, 0, 0);
-    DecompressAndCopyTileDataToVram(2, gRaySceneTakesFlight_Rayquaza_Gfx, 0, 0, 0);
     while (FreeTempTileDataBuffersIfPossible())
         ;
     DecompressDataWithHeaderWram(gRaySceneDuoFight_Clouds2_Tilemap, sRayScene->tilemapBuffers[0]);
     DecompressDataWithHeaderWram(gRaySceneTakesFlight_Bg_Tilemap, sRayScene->tilemapBuffers[1]);
-    DecompressDataWithHeaderWram(gRaySceneTakesFlight_Rayquaza_Tilemap, sRayScene->tilemapBuffers[2]);
-    LoadPalette(gRaySceneTakesFlight_Rayquaza_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+    LoadPalette(gRaySceneTakesFlight_Rayquaza_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP); // The bg's palette
     LoadCompressedSpriteSheet(&sSpriteSheet_TakesFlight_Smoke);
     LoadSpritePalette(&sSpritePal_TakesFlight_Smoke);
+    LoadCircadraSprite();
 }
 
 static void Task_RayTakesFlightAnim(u8 taskId)
@@ -1992,7 +978,8 @@ static void Task_RayTakesFlightAnim(u8 taskId)
     PlayNewMapMusic(MUS_RAYQUAZA_APPEARS);
     InitTakesFlightSceneBgs();
     LoadTakesFlightSceneGfx();
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_OBJ | BLDCNT_TGT2_BG1 | BLDCNT_EFFECT_BLEND);
+    // Only the smoke (semi-transparent objects) blends; Circadra stays solid
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_EFFECT_BLEND);
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 8));
     BlendPalettes(PALETTES_ALL, 16, 0);
     SetVBlankCallback(VBlankCB_RayquazaScene);
@@ -2002,8 +989,7 @@ static void Task_RayTakesFlightAnim(u8 taskId)
     gTasks[taskId].func = Task_HandleRayTakesFlight;
 }
 
-// Animate Rayquaza (flying up and down, and changing size as it gets further from the screen)
-// In this scene Rayquaza is a bg tilemap on bg 2, not a sprite
+// Circadra swoops in from far away, hovers, then rushes past the screen
 static void Task_HandleRayTakesFlight(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -2014,10 +1000,7 @@ static void Task_HandleRayTakesFlight(u8 taskId)
         if (tTimer == 8)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
-            tScale = 0;
-            tScaleSpeed = 30;
-            tYCoord = 0;
-            tYSpeed = 7;
+            tSpriteId = CreateLegendSprite(&sSpriteTemplate_Circadra, 120, 80, CIRCADRA_REARED, SCALE_ZOOM_IN);
             tTimer = 0;
             tState++;
         }
@@ -2028,45 +1011,26 @@ static void Task_HandleRayTakesFlight(u8 taskId)
         break;
     case 1:
         // Fly in
-        tScale += tScaleSpeed;
-        tYCoord += tYSpeed;
-
-        if (tScaleSpeed > 3)
-            tScaleSpeed -= 3;
-
-        if (tYSpeed != 0)
-            tYSpeed--;
-
-        if (tScale > 255)
+        gSprites[tSpriteId].y2 = tTimer - 28;
+        if (++tTimer > 28)
         {
-            tScale = 256;
-            tScaleSpeed = 0;
-            tYOffset = 12;
-            tYOffsetDir = -1;
             tTimer = 0;
             tState++;
         }
-        SetBgAffine(2, 0x7800, 0x1800, 120, tYCoord + 32, tScale, tScale, 0);
         break;
     case 2:
         // Float up and down
         tTimer++;
-        SetBgAffine(2, 0x7800, 0x1800, 120, tYCoord + 32 + (tYOffset >> 2), tScale, tScale, 0);
-        tYOffset += tYOffsetDir;
-        if (tYOffset == 12 || tYOffset == -12)
+        gSprites[tSpriteId].y2 = Sin((tTimer * 3) & 0xFF, 5);
+        if (tTimer > 300)
         {
-            tYOffsetDir *= -1;
-            if (tTimer > 295)
-            {
-                tState++;
-                BeginNormalPaletteFade(PALETTES_ALL, 6, 0, 0x10, RGB_BLACK);
-            }
+            tState++;
+            BeginNormalPaletteFade(PALETTES_ALL, 6, 0, 0x10, RGB_BLACK);
         }
         break;
     case 3:
-        // Fly away, fade out
-        tScale += 16;
-        SetBgAffine(2, 0x7800, 0x1800, 120, tYCoord + 32, tScale, tScale, 0);
+        // Fly away upward, fade out. (Growing past 2x would clip against the sprite's box.)
+        gSprites[tSpriteId].y2 -= 5;
         Task_RayTakesFlightEnd(taskId);
         break;
     }
@@ -2074,12 +1038,7 @@ static void Task_HandleRayTakesFlight(u8 taskId)
 
 #undef tState
 #undef tTimer
-#undef tScale
-#undef tScaleSpeed
-#undef tYCoord
-#undef tYSpeed
-#undef tYOffset
-#undef tYOffsetDir
+#undef tSpriteId
 
 static void Task_RayTakesFlightEnd(u8 taskId)
 {
@@ -2190,9 +1149,7 @@ static void LoadDescendsSceneGfx(void)
     LoadPalette(gRaySceneDescends_Bg_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     gPlttBufferUnfaded[0] = RGB_WHITE;
     gPlttBufferFaded[0] = RGB_WHITE;
-    LoadCompressedSpriteSheet(&sSpriteSheet_Descends_Rayquaza);
-    LoadCompressedSpriteSheet(&sSpriteSheet_Descends_RayquazaTail);
-    LoadSpritePalette(&sSpritePal_Descends_Rayquaza);
+    LoadCircadraSprite();
 }
 
 // Draw ray of light emerging from the clouds
@@ -2286,7 +1243,7 @@ static void Task_HandleRayDescends(u8 taskId)
         {
             tTimer = 0;
             tState++;
-            CreateDescendsRayquazaSprite();
+            CreateDescendsCircadraSprite();
         }
         else
         {
@@ -2321,80 +1278,51 @@ static void Task_RayDescendsEnd(u8 taskId)
     }
 }
 
-#define sTailSpriteId data[0]
-#define sTimer        data[2]
-#define sXMovePeriod  data[3]
-#define sYMovePeriod  data[4]
+#define sTimer       data[2]
+#define sXMovePeriod data[3]
+#define sYMovePeriod data[4]
 
-static u8 CreateDescendsRayquazaSprite(void)
+static void CreateDescendsCircadraSprite(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_Descends_Rayquaza, 160, 0, 0);
-    s16 *data = gSprites[spriteId].data;
-    sTailSpriteId = CreateSprite(&sSpriteTemplate_Descends_RayquazaTail, 184, -48, 0);
-    gSprites[spriteId].callback = SpriteCB_Descends_Rayquaza;
+    u8 spriteId = CreateLegendSprite(&sSpriteTemplate_Circadra, 164, 12, CIRCADRA_DIVE, SCALE_DUO);
+
+    gSprites[spriteId].callback = SpriteCB_Descends_Circadra;
     gSprites[spriteId].oam.priority = 3;
-    gSprites[sTailSpriteId].oam.priority = 3;
-    return spriteId;
 }
 
-static void SpriteCB_Descends_Rayquaza(struct Sprite *sprite)
+// Circadra speeds up as it emerges
+static void SpriteCB_Descends_Circadra(struct Sprite *sprite)
 {
     s16 *data = sprite->data;
-    s16 frame = sTimer;
 
-    // Updates to Rayquaza's coords occur more frequently
-    // as time goes on (it accelerates as it emerges)
-    if (frame == 0)
+    switch (sTimer)
     {
+    case 0:
         sXMovePeriod = 12;
         sYMovePeriod = 8;
-    }
-    else if (frame == 256)
-    {
-        sXMovePeriod = 9;
-        sYMovePeriod = 7;
-    }
-    else if (frame == 268)
-    {
+        break;
+    case 256:
         sXMovePeriod = 8;
         sYMovePeriod = 6;
-    }
-    else if (frame == 280)
-    {
-        sXMovePeriod = 7;
-        sYMovePeriod = 5;
-    }
-    else if (frame == 292)
-    {
+        break;
+    case 288:
         sXMovePeriod = 6;
         sYMovePeriod = 4;
-    }
-    else if (frame == 304)
-    {
-        sXMovePeriod = 5;
-        sYMovePeriod = 3;
-    }
-    else if (frame == 320)
-    {
+        break;
+    case 320:
         sXMovePeriod = 4;
         sYMovePeriod = 2;
+        break;
     }
 
     if (sTimer % sXMovePeriod == 0)
-    {
         sprite->x2--;
-        gSprites[sTailSpriteId].x2--;
-    }
     if (sTimer % sYMovePeriod == 0)
-    {
         sprite->y2++;
-        gSprites[sTailSpriteId].y2++;
-    }
 
     sTimer++;
 }
 
-#undef sTailSpriteId
 #undef sTimer
 #undef sXMovePeriod
 #undef sYMovePeriod
@@ -2427,34 +1355,38 @@ static void InitChargesSceneBgs(void)
 static void LoadChargesSceneGfx(void)
 {
     ResetTempTileDataBuffers();
-    DecompressAndCopyTileDataToVram(1, gRaySceneCharges_Rayquaza_Gfx, 0, 0, 0);
     DecompressAndCopyTileDataToVram(2, gRaySceneCharges_Streaks_Gfx, 0, 0, 0);
     DecompressAndCopyTileDataToVram(3, gRaySceneCharges_Bg_Gfx, 0, 0, 0);
     while (FreeTempTileDataBuffersIfPossible())
         ;
     DecompressDataWithHeaderWram(gRaySceneCharges_Orbs_Tilemap, sRayScene->tilemapBuffers[0]);
-    DecompressDataWithHeaderWram(gRaySceneCharges_Rayquaza_Tilemap, sRayScene->tilemapBuffers[1]);
+    CpuFastFill16(0, sRayScene->tilemapBuffers[1], BG_SCREEN_SIZE);
     DecompressDataWithHeaderWram(gRaySceneCharges_Streaks_Tilemap, sRayScene->tilemapBuffers[2]);
     DecompressDataWithHeaderWram(gRaySceneCharges_Bg_Tilemap, sRayScene->tilemapBuffers[3]);
     LoadPalette(gRaySceneCharges_Bg_Pal, BG_PLTT_ID(0), 4 * PLTT_SIZE_4BPP);
+    LoadCircadraSprite();
 }
 
 #define tState          data[0]
 #define tTimer          data[1]
-#define tRayquazaTaskId data[2]
+#define tHelperTaskId   data[2]
 #define tSoundTimer     data[3]
+#define tSpriteId       data[4]
 
 static void Task_RayChargesAnim(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     InitChargesSceneBgs();
     LoadChargesSceneGfx();
+    HideBg(1); // Circadra is a sprite here, not a background
     SetWindowsHideVertBorders();
     BlendPalettes(PALETTES_ALL, 0x10, RGB_BLACK);
     SetVBlankCallback(VBlankCB_RayquazaScene);
     tState = 0;
     tTimer = 0;
-    tRayquazaTaskId = CreateTask(Task_RayCharges_ShakeRayquaza, 0);
+    tSpriteId = CreateLegendSprite(&sSpriteTemplate_Circadra, 128, 76, CIRCADRA_DIVE, SCALE_BIG);
+    tHelperTaskId = CreateTask(Task_RayCharges_ShakeCircadra, 0);
+    gTasks[tHelperTaskId].data[3] = tSpriteId;
     gTasks[taskId].func = Task_HandleRayCharges;
 }
 
@@ -2482,12 +1414,12 @@ static void Task_HandleRayCharges(u8 taskId)
         }
         break;
     case 1:
-        // Delay while Rayquaza shakes, then start Rayquaza moving offscreen
+        // Delay while Circadra shakes, then start it moving offscreen
         if (tTimer == 127)
         {
             tTimer = 0;
             tState++;
-            gTasks[tRayquazaTaskId].func = Task_RayCharges_FlyOffscreen;
+            gTasks[tHelperTaskId].func = Task_RayCharges_FlyOffscreen;
         }
         else
         {
@@ -2495,8 +1427,8 @@ static void Task_HandleRayCharges(u8 taskId)
         }
         break;
     case 2:
-        // Delay for Rayquaza's flying animation
-        if (tTimer == 12)
+        // Delay for Circadra's flying animation
+        if (tTimer == 24)
         {
             tTimer = 0;
             tState++;
@@ -2517,49 +1449,52 @@ static void Task_HandleRayCharges(u8 taskId)
 #undef tState
 #undef tTimer
 #undef tSoundTimer
+#undef tSpriteId
 
 #define tState    data[0]
 #define tOffset   data[1]
 #define tShakeDir data[2]
+#define tSpriteId data[3]
 #define tTimer    data[15]
 
-static void Task_RayCharges_ShakeRayquaza(u8 taskId)
+static void Task_RayCharges_ShakeCircadra(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     if ((tTimer & 3) == 0)
     {
-        ChangeBgX(1, (Random() % 8 - 4) << 8, BG_COORD_SET);
-        ChangeBgY(1, (Random() % 8 - 4) << 8, BG_COORD_SET);
+        gSprites[tSpriteId].x2 = Random() % 8 - 4;
+        gSprites[tSpriteId].y2 = Random() % 8 - 4;
     }
 
     tTimer++;
 }
 
-// Rayquaza backs up then launches forward
+// Circadra backs up then launches forward
 static void Task_RayCharges_FlyOffscreen(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     if (tState == 0)
     {
-        ChangeBgX(1, 0, BG_COORD_SET);
-        ChangeBgY(1, 0, BG_COORD_SET);
+        gSprites[tSpriteId].x2 = 0;
+        gSprites[tSpriteId].y2 = 0;
         tState++;
-        tOffset = 10;
+        tOffset = 8;
         tShakeDir = -1;
     }
     else if (tState == 1)
     {
-        ChangeBgX(1, tOffset << 8, BG_COORD_SUB);
-        ChangeBgY(1, tOffset << 8, BG_COORD_ADD);
+        gSprites[tSpriteId].x2 += tOffset;
+        gSprites[tSpriteId].y2 -= tOffset;
         tOffset += tShakeDir;
-        if (tOffset == -10)
-            tShakeDir *= -1;
+        if (tOffset == -20)
+            tState++;
     }
 }
 
 #undef tState
 #undef tOffset
 #undef tShakeDir
+#undef tSpriteId
 #undef tTimer
 
 static void RayCharges_AnimateBg(void)
@@ -2581,12 +1516,14 @@ static void Task_RayChargesEnd(u8 taskId)
     {
         SetVBlankCallback(NULL);
         ResetWindowDimensions();
-        DestroyTask(tRayquazaTaskId);
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        DestroyTask(tHelperTaskId);
         gTasks[taskId].func = Task_SetNextAnim;
     }
 }
 
-#undef tRayquazaTaskId
+#undef tHelperTaskId
 
 
 // RAY_ANIM_CHASES_AWAY
@@ -2621,22 +1558,20 @@ static void LoadChasesAwaySceneGfx(void)
     DecompressDataWithHeaderWram(gRaySceneChasesAway_Light_Tilemap, sRayScene->tilemapBuffers[0]);
     DecompressDataWithHeaderWram(gRaySceneChasesAway_Ring_Tilemap, sRayScene->tilemapBuffers[2]);
     LoadPalette(gRaySceneChasesAway_Bg_Pal, BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_Groudon);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_GroudonTail);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_Kyogre);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_Rayquaza);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_RayquazaTail);
-    LoadCompressedSpriteSheet(&sSpriteSheet_ChasesAway_KyogreSplash);
-    LoadSpritePalette(&sSpritePal_ChasesAway_Groudon);
-    LoadSpritePalette(&sSpritePal_ChasesAway_Kyogre);
-    LoadSpritePalette(&sSpritePal_ChasesAway_Rayquaza);
-    LoadSpritePalette(&sSpritePal_ChasesAway_KyogreSplash);
+    LoadCompressedSpriteSheet(&sSpriteSheet_Somnyx);
+    LoadCompressedSpriteSheet(&sSpriteSheet_Vigilion);
+    LoadSpritePalette(&sSpritePal_Somnyx);
+    LoadSpritePalette(&sSpritePal_Vigilion);
+    LoadCircadraSprite();
 }
 
 #define tState    data[0]
 #define tTimer    data[1]
 #define tBgTaskId data[2]
 
+#define tVigilionSpriteId taskData[3]
+#define tSomnyxSpriteId   taskData[4]
+#define tCircadraSpriteId taskData[5]
 static void Task_RayChasesAwayAnim(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -2679,14 +1614,13 @@ static void Task_HandleRayChasesAway(u8 taskId)
         }
         break;
     case 1:
-        // Wait for Rayquaza to enter and finish shout anim
-        if (gSprites[data[5]].callback == SpriteCB_ChasesAway_RayquazaFloat)
+        // Wait for Circadra to enter and finish shout anim
+        if (gSprites[data[5]].callback == SpriteCB_ChasesAway_CircadraFloat)
         {
-            // Delay, then start Groudon/Kyogre leaving
+            // Delay, then start Somnyx/Vigilion leaving
             if (tTimer == 64)
             {
-                ChasesAway_KyogreStartLeave(taskId);
-                ChasesAway_GroudonStartLeave(taskId);
+                ChasesAway_DuoStartLeave(taskId);
                 tTimer = 0;
                 tState++;
             }
@@ -2697,7 +1631,7 @@ static void Task_HandleRayChasesAway(u8 taskId)
         }
         break;
     case 2:
-        // Wait for Groudon/Kyogre to leave
+        // Wait for Somnyx/Vigilion to leave
         if (tTimer == 448)
         {
             tTimer = 0;
@@ -2705,11 +1639,11 @@ static void Task_HandleRayChasesAway(u8 taskId)
         }
         else
         {
-            // Flash bg white and trio black a few times
+            // The sky flashes day and night as they retreat
             tTimer++;
             if (tTimer % 144 == 0)
             {
-                BlendPalettesGradually(PALETTES_BG & ~1, 0, 16, 0, RGB_WHITEALPHA, 0, 0);
+                BlendPalettesGradually(PALETTES_BG & ~1, 0, 16, 0, (tTimer % 288 == 0) ? CLASH_NIGHT_COLOR : CLASH_DAY_COLOR, 0, 0);
                 BlendPalettesGradually(PALETTES_OBJECTS, 0, 16, 0, RGB_BLACK,      0, 1);
             }
         }
@@ -2787,80 +1721,57 @@ static void Task_RayChasesAwayEnd(u8 taskId)
 #undef tTimer
 #undef tBgTaskId
 
-#define tGroudonSpriteId  taskData[3]
-#define tKyogreSpriteId   taskData[4]
-#define tRayquazaSpriteId taskData[5]
+static void ChasesAway_DuoStartLeave(u8 taskId)
+{
+    s16 *taskData = gTasks[taskId].data;
+
+    // Both turn tail
+    StartSpriteAffineAnim(&gSprites[tVigilionSpriteId], SCALE_SMALL);
+    StartSpriteAnim(&gSprites[tVigilionSpriteId], DUO_CALM);
+    gSprites[tVigilionSpriteId].data[0] = 0;
+    gSprites[tVigilionSpriteId].callback = SpriteCB_ChasesAway_VigilionLeave;
+
+    StartSpriteAffineAnim(&gSprites[tSomnyxSpriteId], SCALE_SMALL_FLIPPED);
+    StartSpriteAnim(&gSprites[tSomnyxSpriteId], DUO_CALM);
+    gSprites[tSomnyxSpriteId].data[0] = 0;
+    gSprites[tSomnyxSpriteId].callback = SpriteCB_ChasesAway_SomnyxLeave;
+}
 
 static void ChasesAway_CreateTrioSprites(u8 taskId)
 {
-    s16 *taskData, *spriteData;
+    s16 *taskData = gTasks[taskId].data;
 
-    taskData = gTasks[taskId].data;
-
-    tGroudonSpriteId = CreateSprite(&sSpriteTemplate_ChasesAway_Groudon, 64, 120, 0);
-    spriteData = gSprites[tGroudonSpriteId].data;
-    spriteData[0] = CreateSprite(&sSpriteTemplate_ChasesAway_GroudonTail, 16, 130, 0);
-    gSprites[tGroudonSpriteId].oam.priority = 1;
-    gSprites[spriteData[0]].oam.priority = 1;
-
-    tKyogreSpriteId = CreateSprite(&sSpriteTemplate_ChasesAway_Kyogre, 160, 128, 1);
-    spriteData = gSprites[tKyogreSpriteId].data;
-    spriteData[0] = CreateSprite(&sSpriteTemplate_ChasesAway_Kyogre, 192, 128, 1);
-    spriteData[1] = CreateSprite(&sSpriteTemplate_ChasesAway_Kyogre, 224, 128, 1);
-    gSprites[tKyogreSpriteId].oam.priority = 1;
-    gSprites[spriteData[0]].oam.priority = 1;
-    gSprites[spriteData[1]].oam.priority = 1;
-    StartSpriteAnim(&gSprites[spriteData[0]], 1);
-    StartSpriteAnim(&gSprites[spriteData[1]], 2);
-
-    tRayquazaSpriteId = CreateSprite(&sSpriteTemplate_ChasesAway_Rayquaza, 120, -65, 0);
-    spriteData = gSprites[tRayquazaSpriteId].data;
-    spriteData[0] = CreateSprite(&sSpriteTemplate_ChasesAway_RayquazaTail, 120, -113, 0);
-    gSprites[tRayquazaSpriteId].oam.priority = 1;
-    gSprites[spriteData[0]].oam.priority = 1;
+    tVigilionSpriteId = CreateLegendSprite(&sSpriteTemplate_Vigilion, 52, 108, DUO_CHARGE, SCALE_SMALL_FLIPPED);
+    tSomnyxSpriteId = CreateLegendSprite(&sSpriteTemplate_Somnyx, 188, 108, DUO_CHARGE, SCALE_SMALL);
+    tCircadraSpriteId = CreateLegendSprite(&sSpriteTemplate_Circadra, 120, -72, CIRCADRA_COILED, SCALE_LOOM);
+    gSprites[tCircadraSpriteId].callback = SpriteCB_ChasesAway_Circadra;
 }
 
-#define sBodyPartSpriteId1 data[0]
-#define sBodyPartSpriteId2 data[1]
-#define sTimer             data[4]
-#define sDecel             data[5]
-#define sSpeed             data[6]
-#define sIsKyogre          data[7]
+#define sTimer  data[4]
+#define sDecel  data[5]
+#define sSpeed  data[6]
+#define sPushDir data[7]
 
 static void ChasesAway_PushDuoBack(u8 taskId)
 {
     s16 *taskData = gTasks[taskId].data;
+    struct Sprite *vigilion = &gSprites[tVigilionSpriteId];
+    struct Sprite *somnyx = &gSprites[tSomnyxSpriteId];
 
-    gSprites[tGroudonSpriteId].callback = SpriteCB_ChasesAway_DuoRingPush;
-    gSprites[tGroudonSpriteId].sTimer = 0;
-    gSprites[tGroudonSpriteId].sDecel = 0;
-    gSprites[tGroudonSpriteId].sSpeed = 4;
-    gSprites[tGroudonSpriteId].sIsKyogre = FALSE;
-
-    gSprites[tKyogreSpriteId].callback = SpriteCB_ChasesAway_DuoRingPush;
-    gSprites[tKyogreSpriteId].sTimer = 0;
-    gSprites[tKyogreSpriteId].sDecel = 0;
-    gSprites[tKyogreSpriteId].sSpeed = 4;
-    gSprites[tKyogreSpriteId].sIsKyogre = TRUE;
+    vigilion->sTimer = somnyx->sTimer = 0;
+    vigilion->sDecel = somnyx->sDecel = 0;
+    vigilion->sSpeed = somnyx->sSpeed = 4;
+    vigilion->sPushDir = -1;
+    somnyx->sPushDir = 1;
+    vigilion->callback = somnyx->callback = SpriteCB_ChasesAway_DuoRingPush;
 }
 
-// Pushes Groudon/Kyogre back slightly, for when Rayquaza's hyper voice ring comes out
+// Pushes Somnyx/Vigilion back slightly, for when Circadra's ring comes out
 static void SpriteCB_ChasesAway_DuoRingPush(struct Sprite *sprite)
 {
     if ((sprite->sTimer & 7) == 0)
     {
-        if (!sprite->sIsKyogre)
-        {
-            sprite->x -= sprite->sSpeed;
-            gSprites[sprite->sBodyPartSpriteId1].x -= sprite->sSpeed;
-        }
-        else
-        {
-            sprite->x += sprite->sSpeed;
-            gSprites[sprite->sBodyPartSpriteId1].x += sprite->sSpeed;
-            gSprites[sprite->sBodyPartSpriteId2].x += sprite->sSpeed;
-        }
-
+        sprite->x += sprite->sPushDir * sprite->sSpeed;
         sprite->sDecel++;
         sprite->sSpeed -= sprite->sDecel;
         if (sprite->sDecel == 3)
@@ -2876,215 +1787,103 @@ static void SpriteCB_ChasesAway_DuoRingPush(struct Sprite *sprite)
     sprite->sTimer++;
 }
 
-#undef sBodyPartSpriteId1
-#undef sBodyPartSpriteId2
 #undef sTimer
 #undef sDecel
 #undef sSpeed
-#undef sIsKyogre
+#undef sPushDir
 
-static void ChasesAway_GroudonStartLeave(u8 taskId)
+// Vigilion bounds away to the left
+static void SpriteCB_ChasesAway_VigilionLeave(struct Sprite *sprite)
 {
-    s16 *taskData = gTasks[taskId].data;
-    gSprites[tGroudonSpriteId].callback = SpriteCB_ChasesAway_GroudonLeave;
-    StartSpriteAnim(&gSprites[tGroudonSpriteId], 1);
+    s16 timer = sprite->data[0]++;
+
+    if (timer % 3 == 0)
+        sprite->x2--;
+    sprite->y2 = -((timer / 12) % 2) * 2;
 }
 
-static void SpriteCB_ChasesAway_GroudonLeave(struct Sprite *sprite)
+// Somnyx swims off to the right, sinking back into the water
+static void SpriteCB_ChasesAway_SomnyxLeave(struct Sprite *sprite)
 {
-    switch (sprite->animCmdIndex)
-    {
-    case 0:
-    case 2:
-        if (sprite->animDelayCounter % 12 == 0)
-        {
-            sprite->x -= 2;
-            gSprites[sprite->data[0]].x -=2;
-        }
-        gSprites[sprite->data[0]].y2 = 0;
-        break;
-    case 1:
-    case 3:
-        gSprites[sprite->data[0]].y2 = -2;
-        if ((sprite->animDelayCounter & 15) == 0)
-        {
-            sprite->y++;
-            gSprites[sprite->data[0]].y++;
-        }
-        break;
-    }
-}
+    s16 timer = sprite->data[0]++;
 
-static void ChasesAway_KyogreStartLeave(u8 taskId)
-{
-    s16 *taskData, *spriteData;
-
-    taskData = gTasks[taskId].data;
-    spriteData = gSprites[tKyogreSpriteId].data;
-
-    gSprites[tKyogreSpriteId].callback = SpriteCB_ChasesAway_KyogreLeave;
-    gSprites[spriteData[0]].callback = SpriteCB_ChasesAway_KyogreLeave;
-    gSprites[spriteData[1]].callback = SpriteCB_ChasesAway_KyogreLeave;
-}
-
-static void SpriteCB_ChasesAway_KyogreLeave(struct Sprite *sprite)
-{
-    if ((sprite->data[4] & 3) == 0)
-    {
-        if (sprite->x2 == 1)
-            sprite->x2 = -1;
-        else
-            sprite->x2 = 1;
-    }
-    if (sprite->data[5] == 128)
-    {
-        sprite->data[7] = CreateSprite(&sSpriteTemplate_ChasesAway_KyogreSplash, 152, 132, 0);
-        gSprites[sprite->data[7]].oam.priority = 1;
-        sprite->data[7] = CreateSprite(&sSpriteTemplate_ChasesAway_KyogreSplash, 224, 132, 0);
-        gSprites[sprite->data[7]].oam.priority = 1;
-        gSprites[sprite->data[7]].hFlip = 1;
-        sprite->data[5]++;
-    }
-    if (sprite->data[5] > 127)
-    {
-        if (sprite->y2 != 32)
-        {
-            sprite->data[6]++;
-            sprite->y2 = sprite->data[6] >> 4;
-        }
-    }
-    else
-    {
-        sprite->data[5]++;
-    }
-
-    if (sprite->data[4] % 64 == 0)
+    if (timer % 4 == 0)
+        sprite->x2++;
+    if (timer % 12 == 0)
+        sprite->y2++;
+    if (timer % 64 == 0)
         PlaySE(SE_M_WHIRLPOOL);
-
-    sprite->data[4]++;
 }
 
-#define sTailSpriteId data[0]
-#define sYOffset      data[4]
-#define sYOffsetDir   data[5]
-#define sFloatTimer   data[6]
-#define sTimer        data[7]
+#define sYOffset    data[4]
+#define sYOffsetDir data[5]
+#define sFloatTimer data[6]
+#define sTimer      data[7]
 
-#define sTailFloatDelay  data[4]
-#define sTailFloatPeak   data[5]
-
-static void SpriteCB_ChasesAway_Rayquaza(struct Sprite *sprite)
+static void SpriteCB_ChasesAway_Circadra(struct Sprite *sprite)
 {
     s16 frame = sprite->sTimer;
+
     if (frame <= 64)
     {
         sprite->y2 += 2;
-        gSprites[sprite->sTailSpriteId].y2 += 2;
-        if (sprite->sTimer == 64)
+        if (frame == 64)
         {
-            ChasesAway_SetRayquazaAnim(sprite, 1, 0, -48);
-            sprite->sYOffset = 5;
+            StartSpriteAnim(sprite, CIRCADRA_REARED);
+            sprite->sYOffset = 3;
             sprite->sYOffsetDir = -1;
-            gSprites[sprite->sTailSpriteId].sTailFloatDelay = 3;
-            gSprites[sprite->sTailSpriteId].sTailFloatPeak = 5;
         }
-    }
-    else if (frame <= 111)
-    {
-        SpriteCB_ChasesAway_RayquazaFloat(sprite);
-        if (sprite->sYOffset == 0)
-            PlaySE(SE_MUGSHOT);
-        if (sprite->sYOffset == -3)
-            ChasesAway_SetRayquazaAnim(sprite, 2, 48, 16);
-    }
-    else if (frame == 112)
-    {
-        gSprites[sprite->sTailSpriteId].sTailFloatDelay = 7;
-        gSprites[sprite->sTailSpriteId].sTailFloatPeak = 3;
-        SpriteCB_ChasesAway_RayquazaFloat(sprite);
-    }
-    else if (frame <= 327)
-    {
-        SpriteCB_ChasesAway_RayquazaFloat(sprite);
-    }
-    else if (frame == 328)
-    {
-        SpriteCB_ChasesAway_RayquazaFloat(sprite);
-        ChasesAway_SetRayquazaAnim(sprite, 3, 48, 16);
-        sprite->x2 = 1;
-        gSprites[sprite->sTailSpriteId].x2 = 1;
-        PlayCry_Normal(SPECIES_RAYQUAZA, 0);
-        CreateTask(Task_ChasesAway_AnimateRing, 0);
     }
     else
     {
+        SpriteCB_ChasesAway_CircadraFloat(sprite);
         switch (frame)
         {
-        case 376:
-            sprite->x2 = 0;
-            gSprites[sprite->sTailSpriteId].x2 = 0;
-            SpriteCB_ChasesAway_RayquazaFloat(sprite);
-            ChasesAway_SetRayquazaAnim(sprite, 2, 48, 16);
-            sprite->callback = SpriteCB_ChasesAway_RayquazaFloat;
-            return;
+        case 112:
+            PlaySE(SE_MUGSHOT);
+            StartSpriteAnim(sprite, CIRCADRA_COILED);
+            break;
+        case 328:
+            StartSpriteAnim(sprite, CIRCADRA_DIVE);
+            sprite->x2 = 1;
+            PlayCry_Normal(SPECIES_CIRCADRA, 0);
+            CreateTask(Task_ChasesAway_AnimateRing, 0);
+            break;
         case 352:
             ChasesAway_PushDuoBack(FindTaskIdByFunc(Task_HandleRayChasesAway));
             break;
+        case 376:
+            sprite->x2 = 0;
+            StartSpriteAnim(sprite, CIRCADRA_COILED);
+            sprite->callback = SpriteCB_ChasesAway_CircadraFloat;
+            return;
         }
     }
 
-    if (sprite->sTimer > 328 && (sprite->sTimer & 1) == 0)
-    {
+    // Shake while crying
+    if (frame > 328 && (frame & 1) == 0)
         sprite->x2 *= -1;
-        gSprites[sprite->sTailSpriteId].x2 = sprite->x2;
-    }
 
     sprite->sTimer++;
 }
 
-static void SpriteCB_ChasesAway_RayquazaFloat(struct Sprite *body)
+static void SpriteCB_ChasesAway_CircadraFloat(struct Sprite *sprite)
 {
-    struct Sprite *tail = &gSprites[body->sTailSpriteId];
-    if (!(body->sFloatTimer & tail->sTailFloatDelay))
+    if (!(sprite->sFloatTimer & 7))
     {
-        body->y2 += body->sYOffset;
-        gSprites[body->sTailSpriteId].y2 += body->sYOffset; // why access gSprites again? tail->y2 would be sufficient
-        body->sYOffset += body->sYOffsetDir;
-        if (body->sYOffset >= tail->sTailFloatPeak || body->sYOffset <= -tail->sTailFloatPeak)
-        {
-            if (body->sYOffset > tail->sTailFloatPeak)
-                body->sYOffset = tail->sTailFloatPeak;
-            else if (body->sYOffset < -tail->sTailFloatPeak)
-                body->sYOffset = -tail->sTailFloatPeak;
-
-            body->sYOffsetDir *= -1;
-        }
+        sprite->y2 += sprite->sYOffset;
+        sprite->sYOffset += sprite->sYOffsetDir;
+        if (sprite->sYOffset >= 3 || sprite->sYOffset <= -3)
+            sprite->sYOffsetDir *= -1;
     }
 
-    body->sFloatTimer++;
+    sprite->sFloatTimer++;
 }
 
-static void ChasesAway_SetRayquazaAnim(struct Sprite *body, u8 animNum, s16 x, s16 y)
-{
-    struct Sprite *tail = &gSprites[body->sTailSpriteId];
-
-    tail->x = body->x + x;
-    tail->y = body->y + y;
-
-    tail->x2 = body->x2;
-    tail->y2 = body->y2;
-
-    StartSpriteAnim(body, animNum);
-    StartSpriteAnim(tail, animNum);
-}
-
-#undef sTailSpriteId
 #undef sYOffset
 #undef sYOffsetDir
 #undef sFloatTimer
 #undef sTimer
-#undef sTailFloatDelay
-#undef sTailFloatPeak
 
 #define tState      data[0]
 #define tScale      data[1]
