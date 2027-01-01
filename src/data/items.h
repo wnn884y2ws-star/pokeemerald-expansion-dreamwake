@@ -16532,8 +16532,8 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dawn Fossil"),
         .description = COMPOUND_STRING(
-            "A fossil of an\n"
-            "ancient sun-crested\n"
+            "A fossil of an old\n"
+            "sun-crested\n"
             "Noctara Pokémon."),
     #if I_KEY_FOSSILS >= GEN_4
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,

@@ -2705,7 +2705,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EQUINOX_SOUL] =
     {
         .name = _("Equinox Soul"),
-        .description = COMPOUND_STRING("No Sleep/Confuse; +20% Drg/Fry in Terrain."),
+        .description = COMPOUND_STRING("No Sleep/Confuse; Terrain boost."),
         .aiRating = 7,
     },
 };
