@@ -393,23 +393,31 @@ Route111_EventScript_Hiker::
 	goto_if_eq VAR_MIRAGE_TOWER_STATE, 2, Route111_EventScript_HikerMirageTowerDisintegrated
 	goto_if_set FLAG_MIRAGE_TOWER_VISIBLE, Route111_EventScript_HikerMirageTowerVisible
 	msgbox Route111_Text_ShouldBeMirageTowerAroundHere, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_SUNDIAL_KEY, Route111_EventScript_HikerGnomonShardHint
 	release
 	end
 
 Route111_EventScript_HikerMirageTowerGone::
 	msgbox Route111_Text_MirageTowerHasntBeenSeenSince, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_SUNDIAL_KEY, Route111_EventScript_HikerGnomonShardHint
 	release
 	end
 
 Route111_EventScript_HikerMirageTowerDisintegrated::
 	msgbox Route111_Text_ThatWasShockingSandRainedDown, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_SUNDIAL_KEY, Route111_EventScript_HikerGnomonShardHint
 	release
 	end
 
 Route111_EventScript_HikerMirageTowerVisible::
 	msgbox Route111_Text_MirageTowerClearlyVisible, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_SUNDIAL_KEY, Route111_EventScript_HikerGnomonShardHint
 	release
 	end
+
+Route111_EventScript_HikerGnomonShardHint::
+	msgbox Route111_Text_HikerGnomonShardHint, MSGBOX_DEFAULT
+	return
 
 Route111_EventScript_RockSmashTipFatMan::
 	lockall
@@ -691,6 +699,15 @@ Route111_Text_MirageTowerHasntBeenSeenSince:
 	.string "hasn't been seen.\p"
 	.string "Perhaps it really was\n"
 	.string "the MIRAGE TOWER…$"
+
+Route111_Text_HikerGnomonShardHint:
+	.string "By the way, have you spotted any\n"
+	.string "carved sandstone shards out here?\p"
+	.string "PROF. COZMO in FALLARBOR says three\n"
+	.string "GNOMON SHARDS are hidden in this\l"
+	.string "desert and its ruins.\p"
+	.string "If you find them, you should bring\n"
+	.string "them to him!$"
 
 Route111_Text_ClawFossilDisappeared:
 	.string "The CLAW FOSSIL disappeared into\n"

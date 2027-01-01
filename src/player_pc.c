@@ -165,6 +165,7 @@ static void ItemStorage_PrintMenuItem(u8, u32, u8);
 
 static EWRAM_DATA const u8 *sTopMenuOptionOrder = NULL;
 static EWRAM_DATA u8 sTopMenuNumOptions = 0;
+static EWRAM_DATA bool8 sPortableItemStorage = FALSE;
 EWRAM_DATA struct PlayerPCItemPageStruct gPlayerPCItemPageInfo = {};
 static EWRAM_DATA struct ItemStorageMenu *sItemStorageMenu = NULL;
 
@@ -370,6 +371,7 @@ void NewGameInitPCItems(void)
 
 void BedroomPC(void)
 {
+    sPortableItemStorage = FALSE;
     sTopMenuOptionOrder = sBedroomPC_OptionOrder;
     sTopMenuNumOptions = NUM_BEDROOM_PC_OPTIONS;
     DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu);
@@ -377,9 +379,16 @@ void BedroomPC(void)
 
 void PlayerPC(void)
 {
+    sPortableItemStorage = FALSE;
     sTopMenuOptionOrder = sPlayerPC_OptionOrder;
     sTopMenuNumOptions = NUM_PLAYER_PC_OPTIONS;
     DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu);
+}
+
+void PortableItemStoragePC(void)
+{
+    sPortableItemStorage = TRUE;
+    InitItemStorageMenu(CreateTask(ItemStorageMenuProcessInput, 0), MENU_WITHDRAW);
 }
 
 #define tUsedSlots  data[1]
@@ -644,7 +653,17 @@ static void ItemStorage_Enter(u8 taskId, bool8 toss)
 static void ItemStorage_Exit(u8 taskId)
 {
     ItemStorage_EraseMainMenu(taskId);
-    ReshowPlayerPC(taskId);
+    if (sPortableItemStorage)
+    {
+        sPortableItemStorage = FALSE;
+        ClearDialogWindowAndFrame(0, TRUE);
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+    else
+    {
+        ReshowPlayerPC(taskId);
+    }
 }
 
 // Used by Item Storage and the Mailbox

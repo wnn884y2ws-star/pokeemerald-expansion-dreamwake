@@ -65,11 +65,13 @@ TEST("Dreamwake starters have their designed types, stats, abilities and evoluti
 static const struct {
     u16 starterMon; // VAR_STARTER_MON: 0 = Embrit, 1 = Rivetter, 2 = Twiggit
     enum Species rescue1;
+    enum Move rescue1EvoMove;
     enum Species rescue2;
+    enum Move rescue2EvoMove;
 } sDreamwakeRescues[] = {
-    { 0, SPECIES_BOKKENBARK, SPECIES_TORQUOTTER },
-    { 1, SPECIES_FAEXEN,     SPECIES_BOKKENBARK },
-    { 2, SPECIES_FAEXEN,     SPECIES_TORQUOTTER },
+    { 0, SPECIES_BOKKENBARK, MOVE_TROP_KICK,    SPECIES_TORQUOTTER, MOVE_RAZOR_SHELL },
+    { 1, SPECIES_FAEXEN,     MOVE_MYSTICAL_FIRE, SPECIES_BOKKENBARK, MOVE_TROP_KICK   },
+    { 2, SPECIES_FAEXEN,     MOVE_MYSTICAL_FIRE, SPECIES_TORQUOTTER, MOVE_RAZOR_SHELL },
 };
 
 TEST("Dreamwake rescued starters are the two the player didn't pick, with hidden abilities")
@@ -83,15 +85,23 @@ TEST("Dreamwake rescued starters are the two the player didn't pick, with hidden
 
     RUN_OVERWORLD_SCRIPT(
         call Dreamwake_EventScript_SetRescue1SpeciesAndLevel;
-        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2;
+        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2, move1=VAR_0x800A;
         call Dreamwake_EventScript_SetRescue2SpeciesAndLevel;
-        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2;
+        givemon VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8009, abilityNum=2, move1=VAR_0x800A;
     );
 
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), sDreamwakeRescues[j].rescue1);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), 18);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1), sDreamwakeRescues[j].rescue1EvoMove);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_NONE);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_NONE);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE4), MOVE_NONE);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), sDreamwakeRescues[j].rescue2);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_LEVEL), 30);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE1), sDreamwakeRescues[j].rescue2EvoMove);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE2), MOVE_NONE);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE3), MOVE_NONE);
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE4), MOVE_NONE);
     EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), gSpeciesInfo[sDreamwakeRescues[j].rescue1].abilities[2]);
     EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][1]), gSpeciesInfo[sDreamwakeRescues[j].rescue2].abilities[2]);
     EXPECT_NE(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), ABILITY_NONE);

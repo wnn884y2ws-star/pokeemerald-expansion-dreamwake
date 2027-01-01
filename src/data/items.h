@@ -7356,9 +7356,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gnomon Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Carved sandstone\n"
-            "shed by a Gnomon.\n"
-            "It tells a legend."),
+            "Carved desert\n"
+            "sandstone. Bring 3\n"
+            "to Prof. Cozmo."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -7408,7 +7408,7 @@ const struct ItemInfo gItemsInfo[] =
             "Its ring wakes the\n"
             "holder once if it\n"
             "falls asleep."),
-        .importance = 1,
+        .importance = 0,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,

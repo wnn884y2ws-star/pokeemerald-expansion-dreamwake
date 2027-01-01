@@ -360,7 +360,7 @@ DreamRealm_Text_WillaTooDeep:
 	.string "The rest of the LONG SLEEP is\l"
 	.string "weighing it down.\p"
 	.string "Maybe once every other sleeper in\n"
-	.string "HOENN has found peace…$"
+	.string "NOCTARA has found peace…$"
 
 DreamRealm_Text_RiftObject:
 	.string "The rift you came through hums softly.\n"

@@ -73,5 +73,6 @@ Always double-check with `grep` before using one. Last checked against `master` 
 Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postgame Circadra, Dream Realm test,
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
-Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, Dream network test. Add one entry per new
+Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
+Dream network test. Add one entry per new
 feature so it can be tested without replaying the game.
