@@ -264,7 +264,7 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "SOLARIS: Because of you and your\n"
 	.string "POKéMON, the Long Sleep ended and\l"
 	.string "NOCTARA's cycle turns once more.\p"
-	.string "Morning, Day, Evening, and Night—\n"
+	.string "Morning, Day, Evening, and Night--\n"
 	.string "my team embodies every turning hour\l"
 	.string "of this restored world.\p"
 	.string "As NOCTARA's Time-of-Day CHAMPION,\n"

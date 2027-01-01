@@ -67,7 +67,7 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
 	.string "Welcome to the NOCTARA LEAGUE,\n"
 	.string "challenger! I'm VERA of the ELITE FOUR.\p"
-	.string "Poison isn't just about venom—it's\n"
+	.string "Poison isn't just about venom--it's\n"
 	.string "about controlling every breath of a\l"
 	.string "Double Battle.\p"
 	.string "Survive my toxins and my MEGA GENGAR,\n"
@@ -80,6 +80,6 @@ EverGrandeCity_SidneysRoom_Text_Defeat:
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
 	.string "You kept your composure even with\n"
 	.string "status swirling across the field.\p"
-	.string "Step onward—BOREAS awaits in the\n"
+	.string "Step onward--BOREAS awaits in the\n"
 	.string "next hall, and his frost bites deep!$"
 

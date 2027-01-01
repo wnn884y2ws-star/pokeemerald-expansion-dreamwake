@@ -64,7 +64,7 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
 	.string "I am GARRICK, final guardian of\n"
 	.string "NOCTARA's ELITE FOUR!\p"
-	.string "No tricks, no stalling—my FIGHTING\n"
+	.string "No tricks, no stalling--my FIGHTING\n"
 	.string "team hits like a Rude Awakening at\l"
 	.string "full tilt from the opening bell!\p"
 	.string "If you want to face CHAMPION SOLARIS,\n"

@@ -203,7 +203,7 @@ EverGrandeCity_PokemonLeague_1F_Text_EchoKarenDefeat:
 EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeIntro:
 	.string "Warm lantern light flickers softly…\p"
 	.string "DREAM ECHO PHOEBE: Ahahaha! The bond\n"
-	.string "you share with your POKéMON—let's see\l"
+	.string "you share with your POKéMON--let's see\l"
 	.string "if it can outshine my spirits!$"
 
 EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeDefeat:

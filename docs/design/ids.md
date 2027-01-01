@@ -109,5 +109,5 @@ Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily even
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
 Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
-5-stage line test. Add one entry per new
+5-stage line test, Noctara E4 & Rematch. Add one entry per new
 feature so it can be tested without replaying the game.
