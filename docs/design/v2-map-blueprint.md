@@ -92,3 +92,10 @@ Every Noctara Gym Leader's type is explicitly grounded in the surrounding routes
 3. **Custom Hideout Tiles (from Wave 4E / PR #81):** Lit/unlit lantern pillar (16×32), wall switch (16×16), slumber beds + privacy curtain (16×32), abbey stone walls & arched moonlit window, 2-frame electric barrier + gate posts (16×16), breaker panel (16×16), steel catwalk/hazard stripes/Daybreak Engine core (64×64), sleeping acolyte overworld sprite, crate for Strength boulders.
 4. **Custom Mega Stone Icons (optional, from Wave 3H / PR #82):** 10 unique 24×24 icons (`Kyuurionite` through `Sundialithite`).
 5. **Noctara Sundial Region Map Graphic:** Custom circular Sundial Town Map graphic centered on Mount Gnomon.
+6. **Mount Gnomon Ascent & Summit (optional; the climb currently reuses stock tiles):**
+   - Carved **sundial marker stone** (16×16, on cave floor, plus a 16×32 tall version) to replace the stock town signpost.
+   - **Exterior alpine ledge tileset** (cliff edge, distant twilight sky, tiny town lights below) for lookout maps on the climb.
+   - **Sundial gate** arch (48×32, sealed and open) for the summit exit.
+   - **8-Badge Seal** doorway carving (64×32) for the head of the waterfall.
+   - **Summit sundial floor emblem** (64×64) for the High Apex plateau.
+   - **Summit shuttle** flyer overworld sprite and pilot (own palette tag).
