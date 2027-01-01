@@ -382,7 +382,7 @@ MossdeepCity_Gym_EventScript_RedFloorSwitch::
 MossdeepCity_Gym_Text_GymGuideAdvice:
 	.string "Yo, how's it going, CHAMPION-bound\n"
 	.string "{PLAYER}?\p"
-	.string "MOSSDEEP's GYM LEADER VESPERA keeps\n"
+	.string "STARGAZE's GYM LEADER VESPERA keeps\n"
 	.string "the twilight observatory with\l"
 	.string "GHOST-type POKéMON.\p"
 	.string "Watch out for TRICK ROOM, WILL-O-WISP,\n"
@@ -559,7 +559,7 @@ MossdeepCity_Gym_Text_NicholasPostBattle:
 
 MossdeepCity_Gym_Text_TateAndLizaIntro:
 	.string "VESPERA: Welcome to the twilight\n"
-	.string "observatory of MOSSDEEP GYM.\p"
+	.string "observatory of STARGAZE GYM.\p"
 	.string "When the sky dims, my GHOST-type\n"
 	.string "POKéMON twist time with TRICK ROOM\l"
 	.string "and awaken MEGA BANETTE.\p"
@@ -595,7 +595,8 @@ MossdeepCity_Gym_Text_RegisteredTateAndLiza:
 MossdeepCity_Gym_Text_TateAndLizaPostBattle:
 	.string "VESPERA: Even spirits respect a\n"
 	.string "TRAINER who refuses to blink in the\l"
-	.string "dark. Carry that light to SOOTOPOLIS.$"
+	.string "dark. Carry that light to CALDERA\l"
+	.string "MIRROR.$"
 
 MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
 	.string "VESPERA: The twilight observatory\n"
@@ -604,10 +605,10 @@ MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
 	.string "POKéMON when you are ready.$"
 
 MossdeepCity_Gym_Text_GymStatue:
-	.string "MOSSDEEP CITY POKéMON GYM$"
+	.string "STARGAZE CITY POKéMON GYM$"
 
 MossdeepCity_Gym_Text_GymStatueCertified:
-	.string "MOSSDEEP CITY POKéMON GYM\p"
+	.string "STARGAZE CITY POKéMON GYM\p"
 	.string "VESPERA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

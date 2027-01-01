@@ -66,7 +66,7 @@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep:
 	.string "You'd fit right in with the\n"
 	.string "DAWNWATCH, never sleeping a wink!\p"
 	.string "Speaking of the DAWNWATCH, I hear\n"
-	.string "they were spotted near MOSSDEEP.\p"
+	.string "they were spotted near STARGAZE.\p"
 	.string "All that noise… they'll scare the\n"
 	.string "WAILMER.$"
 
@@ -77,7 +77,7 @@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort:
 	.string "You'd fit right in with the\n"
 	.string "DAWNWATCH, never sleeping a wink!\p"
 	.string "Speaking of the DAWNWATCH, I hear\n"
-	.string "they were spotted near MOSSDEEP.\p"
+	.string "they were spotted near STARGAZE.\p"
 	.string "All that noise… they'll scare the\n"
 	.string "WAILMER.$"
 

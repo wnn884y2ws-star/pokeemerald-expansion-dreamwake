@@ -101,7 +101,7 @@ Dreamwake_Text_DawnChorusMorning:
 	.string "what I found this morning!$"
 
 Dreamwake_Text_DawnChorusThanks:
-	.string "Nothing wakes up FORTREE and\n"
+	.string "Nothing wakes up CANOPY REST and\n"
 	.string "ROUTE 119 like a morning song.$"
 
 Dreamwake_Text_DawnChorusAlreadyGiven:
@@ -111,7 +111,7 @@ Dreamwake_Text_DawnChorusAlreadyGiven:
 
 Dreamwake_Text_DawnChorusWrongTime:
 	.string "A flock of REVEILLARK sings over\n"
-	.string "ROUTE 119 and FORTREE every morning.\p"
+	.string "ROUTE 119 and CANOPY REST every morning.\p"
 	.string "Come back after sunrise if you want\n"
 	.string "to hear the dawn chorus!$"
 
@@ -358,7 +358,7 @@ Dreamwake_EventScript_StargazerRaid::
 	end
 
 Dreamwake_Text_StargazerStardust:
-	.string "The night sky over MOSSDEEP is\n"
+	.string "The night sky over STARGAZE is\n"
 	.string "crystal clear tonight!\p"
 	.string "A tiny meteor shower left this\n"
 	.string "STARDUST on the observation deck.\l"
@@ -536,7 +536,7 @@ Dreamwake_Text_SlateportLullabyPatrol:
 	.string "Evening, Champion. Don't worry, we\n"
 	.string "aren't causing trouble anymore.\p"
 	.string "The LULLABY walks a quiet night\n"
-	.string "patrol in SLATEPORT now, making\l"
+	.string "patrol in EQUINOX now, making\l"
 	.string "sure folks get home to rest.\p"
 	.string "No battles on duty! If you want a\n"
 	.string "match, LETHE and the others still\l"
@@ -595,14 +595,14 @@ Dreamwake_Text_EveningTideTip:
 	.string "Feel that breeze? That's the\n"
 	.string "evening tide turning!\p"
 	.string "Around dusk, the fast currents\n"
-	.string "between PACIFIDLOG and ROUTE 132\l"
+	.string "between DRIFTWAKE and ROUTE 132\l"
 	.string "settle down just enough for rare\l"
 	.string "POKéMON to rise near the surface.\p"
 	.string "Old anglers swear it's the finest\n"
 	.string "time to cast a line out west.$"
 
 Dreamwake_Text_EveningTideWrongTime:
-	.string "The currents between PACIFIDLOG and\n"
+	.string "The currents between DRIFTWAKE and\n"
 	.string "ROUTE 132 run wild most of the day.\p"
 	.string "Come stand on this dock between\n"
 	.string "6 and 10 in the evening to see\l"

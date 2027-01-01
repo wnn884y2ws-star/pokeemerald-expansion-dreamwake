@@ -389,7 +389,7 @@ AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "Shh! Patients are sleeping. What do\n"
 	.string "you want with the LULLABY?\p"
 	.string "The MATRON isn't here. She's on her\n"
-	.string "way to SLATEPORT CITY.\p"
+	.string "way to EQUINOX HARBOR.\p"
 	.string "… … Why did she go?\p"
 	.string "Hehe… Do you really think I'd\n"
 	.string "whisper something that important?$"

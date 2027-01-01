@@ -430,7 +430,7 @@ Route120_Text_StevenGiveDawnChime:
 	.string "Have you met the little one sleeping\n"
 	.string "on the path? That's DOZECUB.\p"
 	.string "He's napped on this spot for longer\n"
-	.string "than anyone in FORTREE can remember.\p"
+	.string "than anyone in CANOPY REST can remember.\p"
 	.string "People gave up on getting past him\n"
 	.string "long ago. They go around by boat.\p"
 	.string "Now the LULLABY pray at his feet,\n"
@@ -447,7 +447,7 @@ Route120_Text_StevenRingItWhenReady:
 	.string "POKéMON are ready.\p"
 	.string "Once he's awake, he'll battle.\n"
 	.string "If you can catch him, the road to\l"
-	.string "LILYCOVE CITY opens up again.$"
+	.string "MOONWELL CITY opens up again.$"
 
 Route120_Text_DozecubFastAsleep:
 	.string "A DOZECUB is curled up asleep right\n"
@@ -523,19 +523,19 @@ Route120_Text_DozecubNappingAgain:
 	.string "DOZECUB lumbered off the path and\n"
 	.string "curled up in the grass nearby.\p"
 	.string "It's already fast asleep again…\p"
-	.string "At least the road to LILYCOVE CITY\n"
+	.string "At least the road to MOONWELL CITY\n"
 	.string "is open now.$"
 
 Route120_Text_RoadToLilycoveOpen:
 	.string "The path where DOZECUB slept is\n"
-	.string "clear. The road to LILYCOVE CITY is\l"
+	.string "clear. The road to MOONWELL CITY is\l"
 	.string "open again!$"
 
 Route120_Text_AcolyteShrine:
 	.string "LULLABY ACOLYTE: Hush…\n"
 	.string "The saint is sleeping.\p"
 	.string "He has dreamed here, untroubled,\n"
-	.string "since before FORTREE was built.\p"
+	.string "since before CANOPY REST was built.\p"
 	.string "He is proof that sleep need never\n"
 	.string "end. We of the LULLABY keep his\l"
 	.string "shrine. Do not disturb him.$"
@@ -553,7 +553,7 @@ Route120_Text_ShrineKeeperLore:
 	.string "path since before my grandmother\l"
 	.string "was born.\p"
 	.string "We stopped trying to get past him\n"
-	.string "long ago. FORTREE folk take the long\l"
+	.string "long ago. CANOPY REST folk take the long\l"
 	.string "way round by boat now.\p"
 	.string "We leave him berries and flowers.\n"
 	.string "Children are told never to wake him.\p"
@@ -583,7 +583,7 @@ Kecleon_Text_UseDevonScopeMonAttacked:
 
 Route120_Text_RouteSignFortree:
 	.string "ROUTE 120\n"
-	.string "{LEFT_ARROW} FORTREE CITY$"
+	.string "{LEFT_ARROW} CANOPY REST$"
 
 Route120_Text_RouteSign121:
 	.string "{RIGHT_ARROW} ROUTE 121\n"

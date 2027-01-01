@@ -109,7 +109,7 @@ AquaHideout_B2F_Text_MattPostBattle:
 	.string "dreams sleep.\p"
 	.string "… … …\p"
 	.string "Search the wide sea beyond\n"
-	.string "LILYCOVE, if you must. You won't\l"
+	.string "MOONWELL, if you must. You won't\l"
 	.string "find it in time.$"
 
 AquaHideout_B2F_Text_Grunt4Intro:

@@ -1168,7 +1168,7 @@ PetalburgCity_Gym_Text_DadOhYoureWallyRight:
 
 PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 	.string "WALLY: I'm going to go stay with my\n"
-	.string "relatives in VERDANTURF TOWN.\p"
+	.string "relatives in HUSHMEADOW TOWN.\p"
 	.string "I thought I would be lonely by myself,\n"
 	.string "so I wanted to take a POKéMON along.\p"
 	.string "But I've never caught a POKéMON before.\n"
@@ -1222,7 +1222,7 @@ PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "DAD: Now…\p"
 	.string "{PLAYER}, if you want to become a\n"
 	.string "strong TRAINER, here's my advice.\p"
-	.string "Head for RUSTBORO CITY beyond this\n"
+	.string "Head for LOOMSPIRE CITY beyond this\n"
 	.string "town.\p"
 	.string "There, you should challenge\n"
 	.string "the GYM LEADER, ROXANNE.\p"
@@ -1237,7 +1237,7 @@ PetalburgCity_Gym_Text_DadGoCollectBadges:
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
 	.string "DAD: Hm? Aren't you going to the\n"
-	.string "POKéMON GYM in RUSTBORO CITY?\p"
+	.string "POKéMON GYM in LOOMSPIRE CITY?\p"
 	.string "There's no challenge for me to\n"
 	.string "battle a greenhorn TRAINER.\p"
 	.string "{PLAYER}, I want you to challenge me\n"
@@ -1247,10 +1247,10 @@ PetalburgCity_Gym_Text_NormanGoToRustboro:
 
 PetalburgCity_Gym_Text_NormanGoToDewford:
 	.string "DAD: I see… So, you've beaten\n"
-	.string "the GYM LEADER in RUSTBORO CITY.\p"
+	.string "the GYM LEADER in LOOMSPIRE CITY.\p"
 	.string "But there are many more TRAINERS\n"
 	.string "who are stronger than you, {PLAYER}.\p"
-	.string "Across the sea in DEWFORD TOWN is a\n"
+	.string "Across the sea in TIDEHUSH COVE is a\n"
 	.string "GYM LEADER named BRAWLY.\p"
 	.string "You should go challenge him.$"
 
@@ -1261,11 +1261,12 @@ PetalburgCity_Gym_Text_YouHaveGottenStronger:
 	.string "that you've earned.$"
 
 PetalburgCity_Gym_Text_NormanIntro:
-	.string "LYRA: Welcome back to PETALBURG GYM,\n"
-	.string "{PLAYER}.\p"
+	.string "SERAPHINA: Welcome back to STILLBROOK\n"
+	.string "GYM, {PLAYER}.\p"
 	.string "While your father tends to the Long\n"
-	.string "Sleep's aftermath, I keep this sanctuary\l"
-	.string "as NOCTARA's FAIRY-type GYM LEADER.\p"
+	.string "Sleep's aftermath, I keep this\l"
+	.string "sanctuary as NOCTARA's FAIRY-type GYM\l"
+	.string "LEADER.\p"
 	.string "WALLY and I have watched how dreams\n"
 	.string "shape a TRAINER's heart.\p"
 	.string "Now show me the dream you and your\n"
@@ -1279,7 +1280,7 @@ PetalburgCity_Gym_Text_NormanDefeat:
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "{PLAYER} received the BALANCE BADGE\n"
-	.string "from LYRA!$"
+	.string "from SERAPHINA!$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "DAD: With that BADGE, the DEFENSE\n"
@@ -1330,7 +1331,7 @@ PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "PETALBURG's GYM LEADER LYRA is a\n"
+	.string "STILLBROOK's GYM LEADER SERAPHINA is a\n"
 	.string "dream-weaver of FAIRY-type POKéMON.\p"
 	.string "POISON- and STEEL-type moves cut\n"
 	.string "through her shimmering FAIRY team!\p"
@@ -1338,7 +1339,7 @@ PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "go for it!$"
 
 PetalburgCity_Gym_Text_GymGuidePostVictory:
-	.string "{PLAYER}! Whoa! You bested LYRA's\n"
+	.string "{PLAYER}! Whoa! You bested SERAPHINA's\n"
 	.string "dream-weaving FAIRY team!\p"
 	.string "What a stunning victory!$"
 
@@ -1427,7 +1428,7 @@ PetalburgCity_Gym_Text_BerkePostBattle:
 
 PetalburgCity_Gym_Text_BerkePostBadge:
 	.string "Since your dad became the LEADER,\n"
-	.string "the TRAINERS of PETALBURG CITY have\l"
+	.string "the TRAINERS of STILLBROOK CITY have\l"
 	.string "become a lot tougher.$"
 
 PetalburgCity_Gym_Text_MaryIntro:
@@ -1539,11 +1540,11 @@ PetalburgCity_Gym_Text_EnterGymLeadersRoom:
 	.string "Do you want to go through?$"
 
 PetalburgCity_Gym_Text_GymStatue:
-	.string "PETALBURG CITY POKéMON GYM$"
+	.string "STILLBROOK CITY POKéMON GYM$"
 
 PetalburgCity_Gym_Text_GymStatueCertified:
-	.string "PETALBURG CITY POKéMON GYM\p"
-	.string "LYRA'S CERTIFIED TRAINERS:\n"
+	.string "STILLBROOK CITY POKéMON GYM\p"
+	.string "SERAPHINA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 PetalburgCity_Gym_Text_NormanPreRematch:

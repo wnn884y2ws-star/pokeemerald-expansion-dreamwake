@@ -393,7 +393,7 @@
         .weight = 150,
         .description = COMPOUND_STRING(
             "It tightens loose bolts it finds with its\n"
-            "wrench-shaped tail. Fishermen in Dewford\n"
+            "wrench-shaped tail. Fishermen in Tidehush\n"
             "say a Rivetter living under the pier\n"
             "keeps the boats from falling apart."),
         .pokemonScale = 491,

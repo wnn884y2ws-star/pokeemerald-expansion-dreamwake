@@ -176,7 +176,7 @@ CaveOfOrigin_B1F_Text_WallaceStory:
 	.string "heard tales of your exploits.\p"
 	.string "My name is WALLACE.\p"
 	.string "I was once the GYM LEADER of\n"
-	.string "SOOTOPOLIS, but something came up.\p"
+	.string "CALDERA MIRROR, but something came up.\p"
 	.string "So now, I've entrusted my mentor\n"
 	.string "JUAN with the GYM's operation.\p"
 	.string "… … … … … … … … … … … …\p"

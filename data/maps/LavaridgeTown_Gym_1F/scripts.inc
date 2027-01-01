@@ -192,7 +192,7 @@ LavaridgeTown_Gym_1F_EventScript_GymStatue::
 LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "LAVARIDGE's GYM LEADER TERRA\n"
+	.string "EMBERSPRING's GYM LEADER TERRA\n"
 	.string "uses GROUND-type POKéMON.\p"
 	.string "She commands sandstorms and geothermal\n"
 	.string "quakes across the whole field.\p"
@@ -308,7 +308,7 @@ LavaridgeTown_Gym_B1F_Text_EliPostBattle:
 
 LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Welcome to the geothermal basin.\n"
-	.string "I am TERRA, warden of LAVARIDGE GYM.\p"
+	.string "I am TERRA, warden of EMBERSPRING GYM.\p"
 	.string "Beneath these hot springs, sand and\n"
 	.string "stone shift in an endless pulse.\p"
 	.string "My GROUND-type POKéMON will shake\n"
@@ -348,15 +348,16 @@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
 	.string "in the POKéNAV.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
-	.string "Next, head back to PETALBURG GYM.\p"
-	.string "Dream-weaver LYRA's FAIRY-type team\n"
-	.string "waits for challengers with four BADGES.$"
+	.string "Next, head back to STILLBROOK GYM.\p"
+	.string "Dream-weaver SERAPHINA's FAIRY-type\n"
+	.string "team waits for challengers with four\l"
+	.string "BADGES.$"
 
 LavaridgeTown_Gym_1F_Text_GymStatue:
-	.string "LAVARIDGE TOWN POKéMON GYM$"
+	.string "EMBERSPRING TOWN POKéMON GYM$"
 
 LavaridgeTown_Gym_1F_Text_GymStatueCertified:
-	.string "LAVARIDGE TOWN POKéMON GYM\p"
+	.string "EMBERSPRING TOWN POKéMON GYM\p"
 	.string "TERRA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

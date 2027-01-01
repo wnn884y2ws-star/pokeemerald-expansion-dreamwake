@@ -463,7 +463,7 @@ DreamRealm_Text_Cancel:
 	.string "Cancel$"
 
 DreamRealm_Text_DestWoods:
-	.string "Whispering Woods (Petalburg)$"
+	.string "Whispering Woods (Stillbrook)$"
 
 DreamRealm_Text_DestSundial:
 	.string "First Sundial (Route 111)$"
@@ -478,4 +478,4 @@ DreamRealm_Text_DestFields:
 	.string "Fields of Rest (Mt. Pyre)$"
 
 DreamRealm_Text_DestMatron:
-	.string "Matron's Daughter (Lilycove)$"
+	.string "Matron's Daughter (Moonwell)$"

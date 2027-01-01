@@ -320,7 +320,7 @@ DreamGymGauntlet_Text_MortyDefeat:
 
 DreamGymGauntlet_Text_FlanneryIntro:
 	.string "ECHO OF FLANNERY: Feel the blazing\n"
-	.string "heat of LAVARIDGE's old flame!$"
+	.string "heat of EMBERSPRING's old flame!$"
 
 DreamGymGauntlet_Text_FlanneryDefeat:
 	.string "Whew! You cooled us down completely!$"

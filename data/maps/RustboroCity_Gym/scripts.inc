@@ -221,7 +221,7 @@ RustboroCity_Gym_Text_MarcPostBattle:
 
 RustboroCity_Gym_Text_RoxanneIntro:
 	.string "Hello, challenger. I am SILKA, the\n"
-	.string "RUSTBORO POKéMON GYM LEADER.\p"
+	.string "LOOMSPIRE POKéMON GYM LEADER.\p"
 	.string "Under the Long Sleep, I study silk\n"
 	.string "and lantern-lit BUG-type POKéMON.\p"
 	.string "In NOCTARA, true GYM BATTLES are\n"
@@ -265,10 +265,10 @@ RustboroCity_Gym_Text_RoxannePostBattle:
 	.string "learn many things.$"
 
 RustboroCity_Gym_Text_GymStatue:
-	.string "RUSTBORO CITY POKéMON GYM$"
+	.string "LOOMSPIRE CITY POKéMON GYM$"
 
 RustboroCity_Gym_Text_GymStatueCertified:
-	.string "RUSTBORO CITY POKéMON GYM\p"
+	.string "LOOMSPIRE CITY POKéMON GYM\p"
 	.string "SILKA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
@@ -276,7 +276,7 @@ RustboroCity_Gym_Text_RoxanneRegisterCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
 	.string "SILKA: Oh, hello, {PLAYER}?\n"
-	.string "This is SILKA of RUSTBORO CITY.\p"
+	.string "This is SILKA of LOOMSPIRE CITY.\p"
 	.string "I heard from UMBRA that you're\n"
 	.string "moving up through the ranks of\l"
 	.string "TRAINERS at an incredible clip.\p"

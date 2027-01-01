@@ -82,7 +82,7 @@ Dreamwake_Text_HowToMegaEvolve:
 	.string "In battle, press START while\l"
 	.string "choosing a move to Mega Evolve.”\p"
 	.string "“More stones are sold on the roof\n"
-	.string "of LILYCOVE's DEPARTMENT STORE.”$"
+	.string "of MOONWELL's DEPARTMENT STORE.”$"
 
 Dreamwake_Text_Gardevoirite:
 	.string "GARDEVOIRITE$"

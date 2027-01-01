@@ -525,7 +525,7 @@ BattleFrontier_BattleTowerBattleRoom_Text_ReceivedAbilitySymbol:
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_UntilNextTime:
-	.string "You know, back in PETALBURG,\n"
+	.string "You know, back in STILLBROOK,\n"
 	.string "I never dreamed I'd stand here.\p"
 	.string "Keep climbing and keep winning,\n"
 	.string "{PLAYER}!\p"

@@ -207,8 +207,8 @@ SlateportCity_ContestHall_Text_JudgeWouldntDoToMissContest:
 	.string "I see that you're a TRAINER!\p"
 	.string "Then, it just wouldn't do for you\n"
 	.string "to miss a POKéMON CONTEST!\p"
-	.string "Get a CONTEST PASS in VERDANTURF\n"
-	.string "CITY and enter anytime!$"
+	.string "Get a CONTEST PASS in HUSHMEADOW TOWN\n"
+	.string "and enter anytime!$"
 
 @ Unused
 SlateportCity_ContestHall_Text_ItsAppealTime:
