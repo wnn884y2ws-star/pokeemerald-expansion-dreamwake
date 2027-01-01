@@ -51,6 +51,7 @@ const u16 gBadgeFlags[NUM_BADGES] =
 void InitEventData(void)
 {
     memset(gSaveBlock1Ptr->flags, 0, sizeof(gSaveBlock1Ptr->flags));
+    memset(gSaveBlock1Ptr->extTrainerFlags, 0, sizeof(gSaveBlock1Ptr->extTrainerFlags));
     memset(gSaveBlock1Ptr->vars, 0, sizeof(gSaveBlock1Ptr->vars));
     memset(sSpecialFlags, 0, sizeof(sSpecialFlags));
 }
@@ -210,6 +211,10 @@ u8 *GetFlagPointer(u16 id)
         return NULL;
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
+#if !IS_FRLG
+    else if (id >= EXT_TRAINER_BITSET_FLAGS_START && id <= EXT_TRAINER_BITSET_FLAGS_END)
+        return &gSaveBlock1Ptr->extTrainerFlags[(id - EXT_TRAINER_BITSET_FLAGS_START) / 8];
+#endif
 #if TESTING
     else if (id >= TESTING_FLAGS_START)
         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];

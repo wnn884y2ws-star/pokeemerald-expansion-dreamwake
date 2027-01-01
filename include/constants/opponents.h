@@ -889,18 +889,24 @@
 #define TRAINER_DREAMER_GARETH              873
 
 // NOTE: MAX_TRAINERS_COUNT_EMERALD stays 864 so TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860)
-//       do not shift. Trainers in [MAX_TRAINERS_COUNT_EMERALD, TRAINERS_COUNT_EMERALD) use
-//       FLAG_EXT_TRAINER_FLAGS_START (0x8E5..0x8EE).
+//       do not shift. Extended trainers in [MAX_TRAINERS_COUNT_EMERALD, MAX_EXT_TRAINERS_COUNT_EMERALD)
+//       are mapped transparently by GetTrainerFlagId():
+//         - 864..873  (10 slots):  FLAG_EXT_TRAINER_FLAGS_START (0x8E5..0x8EE) — preserves v1 saves
+//         - 874..1001 (128 slots): EXT_TRAINER_BITSET_FLAGS_START (0x4800..0x487F -> SaveBlock1.extTrainerFlags[16])
+//       Bump TRAINERS_COUNT_EMERALD as new trainer entries are added to gTrainers (up to 1002).
 
-#define TRAINERS_COUNT_EMERALD     874
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINERS_COUNT_EMERALD         874
+#define MAX_TRAINERS_COUNT_EMERALD     864
+#define MAX_EXT_TRAINERS_COUNT_EMERALD 1002
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
+#define MAX_EXT_TRAINERS_COUNT              MAX_TRAINERS_COUNT_FRLG
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
+#define MAX_EXT_TRAINERS_COUNT              MAX_EXT_TRAINERS_COUNT_EMERALD
 #endif
 #define TRAINER_PARTNER(partner)           (TRAINERS_COUNT + partner)
 

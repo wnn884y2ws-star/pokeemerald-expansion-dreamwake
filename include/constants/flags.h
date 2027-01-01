@@ -1519,6 +1519,7 @@
 #define FLAG_EXT_TRAINER_0x8EC                      (SYSTEM_FLAGS + 0x8C)
 #define FLAG_EXT_TRAINER_0x8ED                      (SYSTEM_FLAGS + 0x8D)
 #define FLAG_EXT_TRAINER_0x8EE                      (SYSTEM_FLAGS + 0x8E)
+#define NUM_LEGACY_EXT_TRAINER_FLAGS                10 // 0x8E5..0x8EE (trainers 864..873)
 #define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
 #define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
 #define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
@@ -1655,6 +1656,14 @@
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 #define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
+
+// Dreamwake: dedicated extended trainer flag bitset stored in SaveBlock1.extTrainerFlags[16]
+// (128 bits, mapped to trainer slots 874..1001 via GetTrainerFlagId()).
+// Byte-aligned virtual flag IDs routed by GetFlagPointer() in src/event_data.c.
+#define EXT_TRAINER_BITSET_FLAGS_START          0x4800
+#define NUM_EXT_TRAINER_BITSET_FLAGS            128
+#define EXT_TRAINER_BITSET_FLAGS_END            (EXT_TRAINER_BITSET_FLAGS_START + NUM_EXT_TRAINER_BITSET_FLAGS - 1) // 0x487F
+#define NUM_EXT_TRAINER_FLAGS                   (NUM_LEGACY_EXT_TRAINER_FLAGS + NUM_EXT_TRAINER_BITSET_FLAGS) // 138 (slots 864..1001)
 
 // Temp flag aliases
 #define FLAG_TEMP_SKIP_GABBY_INTERVIEW          FLAG_TEMP_1

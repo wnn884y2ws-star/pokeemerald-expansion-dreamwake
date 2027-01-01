@@ -1063,10 +1063,17 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
 u16 GetTrainerFlagId(u16 trainerId)
 {
 #if !IS_FRLG
-    // Dreamwake: keep vanilla trainer flags 0..863 in place and map extra trainers
-    // into unused system flags so existing save files remain compatible.
-    if (trainerId >= MAX_TRAINERS_COUNT && trainerId < TRAINERS_COUNT)
-        return FLAG_EXT_TRAINER_FLAGS_START + (trainerId - MAX_TRAINERS_COUNT);
+    // Dreamwake: keep vanilla trainer flags 0..863 in place (0x500..0x85F) so
+    // TRAINER_FLAGS_END (0x85F) and SYSTEM_FLAGS (0x860) never shift.
+    //   - 864..873  (10 slots):  FLAG_EXT_TRAINER_FLAGS_START (0x8E5..0x8EE) — preserves v1 saves
+    //   - 874..1001 (128 slots): EXT_TRAINER_BITSET_FLAGS_START (0x4800..0x487F -> SaveBlock1.extTrainerFlags[16])
+    if (trainerId >= MAX_TRAINERS_COUNT && trainerId < MAX_EXT_TRAINERS_COUNT)
+    {
+        u16 extIndex = trainerId - MAX_TRAINERS_COUNT;
+        if (extIndex < NUM_LEGACY_EXT_TRAINER_FLAGS)
+            return FLAG_EXT_TRAINER_FLAGS_START + extIndex;
+        return EXT_TRAINER_BITSET_FLAGS_START + (extIndex - NUM_LEGACY_EXT_TRAINER_FLAGS);
+    }
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }
