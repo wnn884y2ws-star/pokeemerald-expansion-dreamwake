@@ -369,6 +369,7 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry::
 	end
 
 PetalburgCity_Gym_EventScript_NormanBattle::
+	goto_if_unset FLAG_DREAM_GAUNTLET_GYM5_CLEARED, PetalburgCity_Gym_EventScript_GauntletGate
 	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
 	message PetalburgCity_Gym_Text_ReceivedBalanceBadge
@@ -1102,11 +1103,18 @@ PetalburgCity_Gym_EventScript_UnlockRoomDoors::
 	special PetalburgGymUnlockRoomDoors
 	return
 
+PetalburgCity_Gym_EventScript_GauntletGate::
+	msgbox DreamGymGauntlet_Text_LeaderGate, MSGBOX_DEFAULT
+	call DreamGymGauntlet_EventScript_Gym5
+	release
+	end
+
 PetalburgCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, PetalburgCity_Gym_EventScript_GymGuidePostVictory
 	msgbox PetalburgCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	call_if_unset FLAG_DREAM_GAUNTLET_GYM5_CLEARED, DreamGymGauntlet_EventScript_Gym5
 	release
 	end
 

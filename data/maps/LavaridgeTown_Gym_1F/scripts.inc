@@ -44,6 +44,7 @@ LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers::
 	return
 
 LavaridgeTown_Gym_1F_EventScript_Flannery::
+	goto_if_unset FLAG_DREAM_GAUNTLET_GYM4_CLEARED, LavaridgeTown_Gym_1F_EventScript_GauntletGate
 	trainerbattle_single TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_FlanneryIntro, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
@@ -144,11 +145,20 @@ LavaridgeTown_Gym_B1F_EventScript_Eli::
 	msgbox LavaridgeTown_Gym_B1F_Text_EliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+LavaridgeTown_Gym_1F_EventScript_GauntletGate::
+	lock
+	faceplayer
+	msgbox DreamGymGauntlet_Text_LeaderGate, MSGBOX_DEFAULT
+	call DreamGymGauntlet_EventScript_Gym4
+	release
+	end
+
 LavaridgeTown_Gym_1F_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, LavaridgeTown_Gym_1F_EventScript_GymGuidePostVictory
 	msgbox LavaridgeTown_Gym_1F_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	call_if_unset FLAG_DREAM_GAUNTLET_GYM4_CLEARED, DreamGymGauntlet_EventScript_Gym4
 	release
 	end
 

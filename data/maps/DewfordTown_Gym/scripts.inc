@@ -133,6 +133,7 @@ DewfordTown_Gym_EventScript_StopCountingTrainers::
 	return
 
 DewfordTown_Gym_EventScript_Brawly::
+	goto_if_unset FLAG_DREAM_GAUNTLET_GYM2_CLEARED, DewfordTown_Gym_EventScript_GauntletGate
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
@@ -247,11 +248,20 @@ DewfordTown_Gym_EventScript_LilithBrightenRoom::
 	release
 	end
 
+DewfordTown_Gym_EventScript_GauntletGate::
+	lock
+	faceplayer
+	msgbox DreamGymGauntlet_Text_LeaderGate, MSGBOX_DEFAULT
+	call DreamGymGauntlet_EventScript_Gym2
+	release
+	end
+
 DewfordTown_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, DewfordTown_Gym_EventScript_GymGuidePostVictory
 	msgbox DewfordTown_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	call_if_unset FLAG_DREAM_GAUNTLET_GYM2_CLEARED, DreamGymGauntlet_EventScript_Gym2
 	release
 	end
 

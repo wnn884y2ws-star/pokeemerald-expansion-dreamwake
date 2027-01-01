@@ -26,6 +26,7 @@ RustboroCity_Gym_EventScript_ExplainDoublesRule:
 	end
 
 RustboroCity_Gym_EventScript_Roxanne::
+	goto_if_unset FLAG_DREAM_GAUNTLET_GYM1_CLEARED, RustboroCity_Gym_EventScript_GauntletGate
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRematch
@@ -77,6 +78,14 @@ RustboroCity_Gym_EventScript_Marc::
 	msgbox RustboroCity_Gym_Text_MarcPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+RustboroCity_Gym_EventScript_GauntletGate::
+	lock
+	faceplayer
+	msgbox DreamGymGauntlet_Text_LeaderGate, MSGBOX_DEFAULT
+	call DreamGymGauntlet_EventScript_Gym1
+	release
+	end
+
 RustboroCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
@@ -84,6 +93,7 @@ RustboroCity_Gym_EventScript_GymGuide::
 	msgbox RustboroCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
 	msgbox RustboroCity_Gym_Text_DoublesRule, MSGBOX_DEFAULT
 	setflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	call_if_unset FLAG_DREAM_GAUNTLET_GYM1_CLEARED, DreamGymGauntlet_EventScript_Gym1
 	release
 	end
 
