@@ -618,3 +618,11 @@ AI_DOUBLE_BATTLE_TEST("Dreamwake v2: AI uses Drowsy Mist on two awake, healthy f
         TURN { EXPECT_MOVE(opponentLeft, MOVE_DROWSY_MIST); }
     }
 }
+
+TEST("Dreamwake TMs are reusable")
+{
+    EXPECT_EQ(I_REUSABLE_TMS, TRUE);
+    // Every TM, including Dreamwake's custom ones, is kept after use and can't be sold.
+    for (u32 i = 1; i <= NUM_TECHNICAL_MACHINES; i++)
+        EXPECT(GetItemImportance(GetTMHMItemId(i)));
+}
