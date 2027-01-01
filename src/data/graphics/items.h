@@ -400,6 +400,8 @@ const u32 gItemIcon_RootFossil[] = INCGFX_U32("graphics/items/icons/root_fossil.
 const u16 gItemIconPalette_HoennFossil[] = INCGFX_U16("graphics/items/icon_palettes/hoenn_fossil.pal", ".gbapal");
 
 const u32 gItemIcon_ClawFossil[] = INCGFX_U32("graphics/items/icons/claw_fossil.png", ".4bpp.smol");
+const u16 gItemIconPalette_DuskFossil[] = INCGFX_U16("graphics/items/icon_palettes/dusk_fossil.pal", ".gbapal");
+const u16 gItemIconPalette_DawnFossil[] = INCGFX_U16("graphics/items/icon_palettes/dawn_fossil.pal", ".gbapal");
 
 const u32 gItemIcon_ArmorFossil[] = INCGFX_U32("graphics/items/icons/armor_fossil.png", ".4bpp.smol");
 const u16 gItemIconPalette_ArmorFossil[] = INCGFX_U16("graphics/items/icon_palettes/armor_fossil.pal", ".gbapal");

@@ -1760,6 +1760,11 @@ enum __attribute__((packed)) Species
     // Pokémon Dreamwake guest designs (Beau's Mewzette line)
     SPECIES_MEWZETTE,
     SPECIES_BLANKOPAWS,
+    // Pokémon Dreamwake v2 Noctara fossils
+    SPECIES_NOCTILITH,
+    SPECIES_UMBRADON,
+    SPECIES_HELIODON,
+    SPECIES_SOLARATOPS,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

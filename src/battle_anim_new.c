@@ -4214,6 +4214,15 @@ const struct SpriteTemplate gSpriteTemplate_BitterMaliceRing =
     .callback = AnimParticleInVortex,
 };
 
+// Pokemon Dreamwake: Circadra's golden sun ring (Twilight Coil)
+const struct SpriteTemplate gSpriteTemplate_TwilightCoilSunRing =
+{
+    .tileTag = ANIM_TAG_GOLD_RING,
+    .paletteTag = ANIM_TAG_GOLD_RING,
+    .oam = &gOamData_AffineOff_ObjNormal_16x32,
+    .callback = AnimParticleInVortex,
+};
+
 // Ultra Burst
 const struct SpriteTemplate gUltraBurstSymbolSpriteTemplate =
 {

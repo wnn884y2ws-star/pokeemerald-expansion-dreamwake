@@ -1092,12 +1092,17 @@ enum NationalDexOrder
     // Pokémon Dreamwake guest designs (Beau's Mewzette line)
     NATIONAL_DEX_MEWZETTE,
     NATIONAL_DEX_BLANKOPAWS,
+    // Pokémon Dreamwake v2 Noctara fossils
+    NATIONAL_DEX_NOCTILITH,
+    NATIONAL_DEX_UMBRADON,
+    NATIONAL_DEX_HELIODON,
+    NATIONAL_DEX_SOLARATOPS,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_BLANKOPAWS
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_SOLARATOPS
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1308,6 +1313,10 @@ enum NationalDexOrder
     F(CRADILY) \
     F(ANORITH) \
     F(ARMALDO) \
+    F(NOCTILITH) \
+    F(UMBRADON) \
+    F(HELIODON) \
+    F(SOLARATOPS) \
     F(IGGLYBUFF) \
     F(JIGGLYPUFF) \
     F(WIGGLYTUFF) \

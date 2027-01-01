@@ -1094,10 +1094,10 @@
         .height = 3,
         .weight = 5,
         .description = COMPOUND_STRING(
-            "Born from the dreams of patients who\n"
-            "could not wake. At night it drifts from\n"
-            "bed to bed, and a small blue flame\n"
-            "glows through the gaps in its wraps."),
+            "Born from dreams in Noctara's Long\n"
+            "Sleep wards, it drifts from bed to bed\n"
+            "at night. A gentle blue flame flickers\n"
+            "through the gaps in its gauze wraps."),
         .pokemonScale = 491,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -1155,10 +1155,10 @@
         .height = 17,
         .weight = 120,
         .description = COMPOUND_STRING(
-            "It walks the wards all night with a\n"
-            "lantern of blue flame, tucking in those\n"
-            "who sleep. People who see its light say\n"
-            "they wake up rested the next morning."),
+            "It tends Noctara's Long Sleep wards all\n"
+            "night with a lantern of blue flame.\n"
+            "Both clinic nurses and the Lullaby\n"
+            "revere its calm, restorative vigil."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 290,
