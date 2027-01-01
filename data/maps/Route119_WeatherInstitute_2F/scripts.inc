@@ -625,7 +625,7 @@ Route119_WeatherInstitute_2F_Text_SorrelCapstone:
 
 Route119_WeatherInstitute_2F_Text_SorrelWardHint:
 	.string "DR. SORREL: That LUCID LENS…\n"
-	.string "DEVON made it for my research!\p"
+	.string "MERIDIAN made it for my research!\p"
 	.string "The LONG SLEEP ward is on the first\n"
 	.string "floor. Every patient's chart notes\l"
 	.string "the same dream: a nurse with a\l"

@@ -379,10 +379,12 @@ DreamRealm_Text_RealRiftUseLens:
 	.string "Look through the LUCID LENS?$"
 
 DreamRealm_Text_RealRiftNoLens:
-	.string "The air here shimmers, like heat over\n"
-	.string "a road at night.\p"
-	.string "Something is on the other side, but\n"
-	.string "you can't quite see it.$"
+	.string "The air here shimmers, like heat\n"
+	.string "over a road at night.\p"
+	.string "It's a DREAM RIFT. Something is on\n"
+	.string "the other side, but you can't quite\l"
+	.string "see it.\p"
+	.string "Maybe the right lens would help…$"
 
 @ Dreamwake: the first time you enter each dream, a few Dream Balls drift out of the rift,
 @ so you have some before you start exploring. The Whispering Woods (first dream) gives more.

@@ -77,21 +77,14 @@ Route105_EventScript_AndresRematch::
 	end
 
 Route104_Text_DadPokenavCall:
-	.string "… … … … … …\n"
+	.string "… … … … … …\p"
 	.string "… … … … … Beep!\p"
-	.string "DAD: Oh, {PLAYER}?\p"
-	.string "… … … … … …\n"
-	.string "Where are you now?\l"
-	.string "It sounds windy wherever you are.\p"
-	.string "I just heard from DEVON's MR. STONE\n"
-	.string "about your POKéNAV, so I decided\l"
-	.string "to give you a call.\p"
-	.string "It sounds like you're doing fine,\n"
-	.string "so that's fine with me.\p"
-	.string "You take care now.\p"
-	.string "… … … … … …\n"
+	.string "MOM: {PLAYER}? It's Mom!\p"
+	.string "I hear wind. Are you out at sea?\p"
+	.string "MERIDIAN's MR. STONE told me you\n"
+	.string "have a POKéNAV now.\p"
+	.string "I sat with your father today. I told\n"
+	.string "him you're doing fine.\p"
+	.string "You take care now, honey.\p"
+	.string "… … … … … …\p"
 	.string "… … … … … Click!$"
-
-Route104_Text_RegisteredDadInPokenav:
-	.string "Registered DAD NORMAN\n"
-	.string "in the POKéNAV.$"

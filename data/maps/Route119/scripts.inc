@@ -612,3 +612,14 @@ Route119_Text_TrainerTipsDecoration:
 	.string "Pick your favorite items and create\n"
 	.string "your very own SECRET BASE exactly the\l"
 	.string "way you want.$"
+
+Route119_EventScript_TrailHerbalist::
+	msgbox Route119_Text_TrailHerbalist, MSGBOX_NPC
+	end
+
+Route119_Text_TrailHerbalist:
+	.string "The river trail skirts the tall grass\n"
+	.string "all the way to CANOPY REST, if you\l"
+	.string "follow the worn ground.\p"
+	.string "I gather herbs along it. They grow\n"
+	.string "best near the old moss shrines.$"

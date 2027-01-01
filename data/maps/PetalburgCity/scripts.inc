@@ -225,6 +225,18 @@ PetalburgCity_EventScript_CitySign::
 	msgbox PetalburgCity_Text_CitySign, MSGBOX_SIGN
 	end
 
+PetalburgCity_EventScript_ShrineSign::
+	msgbox PetalburgCity_Text_ShrineSign, MSGBOX_SIGN
+	end
+
+PetalburgCity_EventScript_ShrineKeeper::
+	msgbox PetalburgCity_Text_ShrineKeeper, MSGBOX_NPC
+	end
+
+PetalburgCity_EventScript_ShrineDevotee::
+	msgbox PetalburgCity_Text_ShrineDevotee, MSGBOX_NPC
+	end
+
 PetalburgCity_EventScript_Gentleman::
 	msgbox PetalburgCity_Text_FullPartyExplanation, MSGBOX_NPC
 	end
@@ -719,25 +731,28 @@ PetalburgCity_Text_ThisIsGymSign:
 
 PetalburgCity_Text_WaterReflection:
 	.string "My face is reflected in the water.\p"
-	.string "It's a shining grin full of hope…\p"
-	.string "Or it could be a look of somber silence\n"
-	.string "struggling with fear…\p"
-	.string "What do you see reflected in your face?$"
+	.string "People come to this pond to think\n"
+	.string "before they visit the DREAM RIFT\l"
+	.string "SHRINE.\p"
+	.string "What do you see reflected in your\n"
+	.string "face?$"
 
 PetalburgCity_Text_FullPartyExplanation:
-	.string "Let's say you have six POKéMON.\n"
-	.string "If you catch another one…\p"
-	.string "It is automatically sent to a STORAGE\n"
-	.string "BOX over a PC connection.$"
+	.string "Let's say you have six POKéMON. If\n"
+	.string "you catch another one…\p"
+	.string "It is automatically sent to a\n"
+	.string "STORAGE BOX over a PC connection.\p"
+	.string "I asked at the SHRINE for a seventh\n"
+	.string "partner. The FAIRIES only giggled.$"
 
 PetalburgCity_Text_GymSign:
-	.string "STILLBROOK CITY POKéMON GYM\n"
-	.string "LEADER: NORMAN\l"
-	.string "“A man in pursuit of power!”$"
+	.string "STILLBROOK CITY POKéMON GYM\p"
+	.string "LEADER: SERAPHINA\p"
+	.string "“The dream-weaver of FAIRY types.”$"
 
 PetalburgCity_Text_CitySign:
-	.string "STILLBROOK CITY\n"
-	.string "“Where people mingle with nature.”$"
+	.string "STILLBROOK CITY\p"
+	.string "“Where dreams are tended with care.”$"
 
 PetalburgCity_Text_WallyHouseSign:
 	.string "WALLY'S HOUSE$"
@@ -758,3 +773,26 @@ PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "I'm roaming the land in search of\n"
 	.string "talented TRAINERS.\p"
 	.string "I'm sorry to have taken your time.$"
+
+PetalburgCity_Text_ShrineSign:
+	.string "DREAM RIFT SHRINE\p"
+	.string "“Rest, that you may rise.”\p"
+	.string "Leave a ribbon for those who sleep.$"
+
+PetalburgCity_Text_ShrineKeeper:
+	.string "SHRINE KEEPER: We light these\n"
+	.string "lanterns for the FAIRY POKéMON that\l"
+	.string "watch over dreams.\p"
+	.string "A good dream mends a tired heart.\n"
+	.string "But a dream is a place to visit, not\l"
+	.string "to stay.\p"
+	.string "The LULLABY forget that part. Even\n"
+	.string "our little WALLY knows he must wake\l"
+	.string "to get well.$"
+
+PetalburgCity_Text_ShrineDevotee:
+	.string "My brother has the LONG SLEEP. I tie\n"
+	.string "a ribbon here every morning.\p"
+	.string "SERAPHINA says dreams can be kind to\n"
+	.string "him… while we work to bring him\l"
+	.string "home.$"

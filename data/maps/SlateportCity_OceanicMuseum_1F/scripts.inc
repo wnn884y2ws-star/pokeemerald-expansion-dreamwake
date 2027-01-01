@@ -223,9 +223,10 @@ SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth:
 	step_end
 
 SlateportCity_OceanicMuseum_1F_Text_WouldYouLikeToEnter:
-	.string "Welcome to the OCEANIC MUSEUM.\p"
-	.string "The entrance fee is ¥50.\n"
-	.string "Would you like to enter?$"
+	.string "Welcome to the ONEIRIC MUSEUM, the\n"
+	.string "museum of the dream cycle.\p"
+	.string "The entrance fee is ¥50. Would you\n"
+	.string "like to enter?$"
 
 SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself:
 	.string "Please enjoy yourself.$"
@@ -268,30 +269,30 @@ SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney:
 	.string "time getting by the receptionist.$"
 
 SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling:
-	.string "I want to learn about the sea and\n"
-	.string "use that knowledge for battling.$"
+	.string "I want to learn about the DREAM SEA\n"
+	.string "and use that knowledge for battling.$"
 
 SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
-	.string "I get all giddy and gooey when\n"
-	.string "I see the sea!\p"
+	.string "I get all giddy and gooey when I\n"
+	.string "think of diving into dreams!\p"
 	.string "For me, CAPT. STERN is the number\n"
 	.string "one role model!$"
 
 SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow:
-	.string "The sea is vast without end, and\n"
-	.string "infinitely deep…\p"
-	.string "There must be many POKéMON that\n"
-	.string "we don't know about.$"
+	.string "The DREAM SEA is vast without end,\n"
+	.string "and infinitely deep…\p"
+	.string "There must be many POKéMON that we\n"
+	.string "don't know about.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
-	.string "I want a sea POKéMON.\p"
-	.string "I think it would feel cool and nice\n"
+	.string "I want a dreaming POKéMON.\p"
+	.string "I think it would feel soft and nice\n"
 	.string "to hug.$"
 
 SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis:
 	.string "Aiyeeeh! Don't wake me up like that!\p"
 	.string "Me? I'm the LULLABY acolyte you\n"
-	.string "beat in RUSTURF TUNNEL, remember?\p"
+	.string "beat in QUIETPASS TUNNEL, remember?\p"
 	.string "Here, take this! Please let me go\n"
 	.string "back to sleep!$"
 
@@ -306,73 +307,63 @@ SlateportCity_OceanicMuseum_1F_Text_YouHaveToTakeThis:
 	.string "You have to take this and let me go!$"
 
 SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment:
-	.string "A blue fluid is spiraling inside\n"
-	.string "a glass vessel.\p"
-	.string "“This is an experiment to create a\n"
-	.string "WHIRLPOOL artificially using wind.”$"
+	.string "A violet fluid is spiraling inside a\n"
+	.string "glass vessel.\p"
+	.string "“A model of a DREAM RIFT. Sleepers'\n"
+	.string "thoughts pull things gently inward.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment:
-	.string "A red ball is bobbing up and down\n"
+	.string "A silver ball is bobbing up and down\n"
 	.string "inside a glass vessel.\p"
-	.string "“This is an experiment simulating a\n"
-	.string "WATERFALL using the ball's buoyancy.”$"
+	.string "“This models a dreamer rising toward\n"
+	.string "morning, then sinking back into\l"
+	.string "sleep.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay:
-	.string "It's a sample of soil from the ocean\n"
-	.string "floor.\p"
-	.string "“Over many years, the remains of\n"
-	.string "life-forms settle at the bottom of\l"
-	.string "the sea, making sedimentary layers.\p"
-	.string "“By analyzing these layers, the\n"
-	.string "ancient past is revealed.”$"
+	.string "It's a sample of sand from the floor\n"
+	.string "of the DREAM SEA, caught on a\l"
+	.string "lantern line.\p"
+	.string "“It glows faintly. Layer by layer,\n"
+	.string "it holds old dreams.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay:
-	.string "It's a sample of beach sand.\p"
-	.string "“Stones from mountains are washed\n"
-	.string "down by rivers where they are\l"
-	.string "chipped and ground down.\p"
-	.string "“They are reduced to grains and end\n"
-	.string "up as sand on beaches.”$"
+	.string "It's a sample of sleep sand.\p"
+	.string "“Folk tales say it gathers in the\n"
+	.string "eyes of sleepers at dawn.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact1:
-	.string "“OCEANIC MINIFACT 1\n"
-	.string "Why is seawater blue?\p"
-	.string "“Light is composed of many colors.\p"
-	.string "“When light passes through water,\n"
-	.string "most kinds of light lose color.\p"
-	.string "“However, blue light retains its\n"
-	.string "color, making the sea appear blue.”$"
+	.string "“DREAM MINIFACT 1 What is the DREAM\n"
+	.string "CYCLE?\p"
+	.string "“Day wakes the body. Night lets the\n"
+	.string "heart sort what it has seen.\p"
+	.string "“NOCTARA's sundial marks both halves\n"
+	.string "with equal care.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2:
-	.string "“OCEANIC MINIFACT 2\n"
-	.string "Why is the sea salty?\p"
-	.string "“Seawater contains dissolved salt in\n"
-	.string "the form of sodium and chlorine ions.\p"
-	.string "“These ions leech out of rocks\n"
-	.string "and are carried out to sea by rain.\p"
-	.string "“The concentration of dissolved salt\n"
-	.string "makes the sea salty.”$"
+	.string "“DREAM MINIFACT 2 What is the LONG\n"
+	.string "SLEEP?\p"
+	.string "“Ten years ago, hundreds fell asleep\n"
+	.string "and could not wake.\p"
+	.string "“Their dreams seem to drift together\n"
+	.string "into one DREAM SEA.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3:
-	.string "“OCEANIC MINIFACT 3\n"
-	.string "Which is bigger? The sea or land?\p"
-	.string "“The sea covers about 70% of\n"
-	.string "the planet, and the rest is land.\p"
-	.string "“The sea is therefore more than twice\n"
-	.string "the size of land.”$"
+	.string "“DREAM MINIFACT 3 Can we visit a\n"
+	.string "sleeper?\p"
+	.string "“A DREAM RIFT lets one person in. To\n"
+	.string "reach many sleepers at once, we need\l"
+	.string "a vessel.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_FossilDisplay:
-	.string "It's a fossil with wavy ridges on it.\p"
-	.string "“Soil on the ocean floor gets scoured\n"
-	.string "by the tide.\p"
-	.string "“The flowing seawater marks the soil\n"
-	.string "with small ridges and valleys.\p"
-	.string "“If this soil becomes fossilized, it is\n"
-	.string "called a ripple mark.”$"
+	.string "It's a fossil with wavy ridges on\n"
+	.string "it.\p"
+	.string "“An ancient tide marked this stone.\n"
+	.string "POKéMON have slept beside the sea\l"
+	.string "for ages.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine:
 	.string "A strange machine is rotating under\n"
 	.string "a glass dome.\p"
-	.string "Maybe it's for measuring the depth\n"
-	.string "of something…$"
+	.string "“DREAM DEPTH GAUGE. The needle\n"
+	.string "swings lowest just before dawn.”$"
 

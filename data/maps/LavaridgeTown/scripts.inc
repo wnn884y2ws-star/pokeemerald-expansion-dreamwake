@@ -319,9 +319,9 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "studying three carved GNOMON SHARDS\l"
 	.string "hidden in the desert sand and ruins.\p"
 	.string "If you spot any, bring them to him.\p"
-	.string "As for me…\n"
-	.string "I'm considering challenging NORMAN,\l"
-	.string "the GYM LEADER of STILLBROOK.\p"
+	.string "As for me… I'm considering\n"
+	.string "challenging SERAPHINA, the GYM\l"
+	.string "LEADER of STILLBROOK.\p"
 	.string "Unlike you, {PLAYER}, your dad looks like\n"
 	.string "he really is tough.\p"
 	.string "See you around!$"
@@ -363,11 +363,10 @@ LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare:
 LavaridgeTown_Text_HotSpringsNeverRunDry:
 	.string "We draw as much hot water as we need,\n"
 	.string "and yet the hot springs never run dry.\p"
-	.string "Isn't it magical?\p"
-	.string "These hot springs appear near active\n"
-	.string "volcanoes. Veins of water under the\l"
-	.string "ground are heated by magma to well up\l"
-	.string "as hot springs.$"
+	.string "It's MT. GNOMON's heat, welling up\n"
+	.string "right under EMBERSPRING.\p"
+	.string "Even GYM LEADER TERRA says this\n"
+	.string "ground is the best in NOCTARA.$"
 
 LavaridgeTown_Text_PokemonNippedBackside:
 	.string "Being buried in this hot sand is…\n"
@@ -383,8 +382,8 @@ LavaridgeTown_Text_OhYouLikeHotSprings:
 
 LavaridgeTown_Text_BatheInHotSpringsEveryDay:
 	.string "I bathe in the hot springs every day.\p"
-	.string "I want to become a beautiful and strong\n"
-	.string "GYM LEADER like FLANNERY.$"
+	.string "I want to become a steady and strong\n"
+	.string "GYM LEADER like TERRA.$"
 
 LavaridgeTown_Text_IfPokemonInHotSprings:
 	.string "If people put POKéMON in hot springs,\n"
@@ -393,23 +392,35 @@ LavaridgeTown_Text_IfPokemonInHotSprings:
 	.string "a bubble bath, or even a lava bath…$"
 
 LavaridgeTown_Text_HotSpringsClaims:
-	.string "They're claiming that these hot springs\n"
-	.string "are good for calming nervous tension,\l"
-	.string "relieving aching muscles, solving\l"
-	.string "romantic problems, and attracting\l"
-	.string "money…$"
+	.string "Families bring their Long Sleepers\n"
+	.string "here from all over NOCTARA.\p"
+	.string "The warm sand and water won't wake\n"
+	.string "them. But they breathe easier,\l"
+	.string "and sometimes they smile.$"
 
 LavaridgeTown_Text_TownSign:
 	.string "EMBERSPRING TOWN\p"
-	.string "“POKéMON CENTER HOT SPRINGS\n"
-	.string "An excellent place for relaxing!”$"
+	.string "“Warm waters for the Long Sleep.\n"
+	.string "ONSENBARA on duty. Please bathe\l"
+	.string "quietly.”$"
 
 LavaridgeTown_Text_GymSign:
 	.string "EMBERSPRING TOWN POKéMON GYM\n"
-	.string "LEADER: FLANNERY\l"
-	.string "“One with a fiery passion that burns!”$"
+	.string "LEADER: TERRA\l"
+	.string "“Steady as the ground under you!”$"
 
 LavaridgeTown_Text_HerbShopSign:
 	.string "POKéMON HERB SHOP\n"
 	.string "“Bitter taste--better cure!”$"
 
+
+LavaridgeTown_EventScript_SpringTherapist::
+	msgbox LavaridgeTown_Text_SpringTherapist, MSGBOX_NPC
+	end
+
+LavaridgeTown_Text_SpringTherapist:
+	.string "I'm a Long Sleep therapist.\p"
+	.string "The ONSENBARA soak beside our\n"
+	.string "sleepers and keep them warm.\p"
+	.string "Their humming steadies a dreamer's\n"
+	.string "breathing better than any machine.$"

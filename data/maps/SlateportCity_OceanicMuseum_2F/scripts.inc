@@ -283,10 +283,13 @@ SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3::
 SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:
 	.string "Yes? If you're looking for STERN,\n"
 	.string "that would be me.\p"
-	.string "Ah! Those must be the parts I ordered\n"
-	.string "from MR. STONE of DEVON.\p"
-	.string "Thank you! That's great!\n"
-	.string "We can prepare for our expedition now.$"
+	.string "Ah! Those must be the parts I\n"
+	.string "ordered from MR. STONE of MERIDIAN.\p"
+	.string "Thank you! With these, our DREAM\n"
+	.string "SUBMARINE is nearly ready to dive.\p"
+	.string "A whole group can ride her into the\n"
+	.string "DREAM SEA and visit the Long\l"
+	.string "Sleepers.$"
 
 SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:
 	.string "Shh… Please hold still. We'll be\n"
@@ -298,8 +301,9 @@ SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
 
 SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua:
 	.string "We are the LULLABY.\p"
-	.string "Your submarine can carry us down to\n"
-	.string "where the deepest dreams sleep.\l"
+	.string "Your DREAM SUBMARINE can carry us\n"
+	.string "down to where the deepest dreams\l"
+	.string "sleep.\p"
 	.string "Please hand over the parts quietly.$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:
@@ -365,17 +369,19 @@ SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 	.string "Anyway, that was a tense situation!\n"
 	.string "Thank you for saving us!\p"
 	.string "Oh, yes, I almost forgot that you\n"
-	.string "even brought the parts from DEVON!$"
+	.string "even brought the parts from\l"
+	.string "MERIDIAN!$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
-	.string "CAPT. STERN: Whoops!\n"
-	.string "There's no time to lose!\p"
-	.string "We have to set out on our ocean-floor\n"
-	.string "expedition really soon.\p"
-	.string "Thanks again, but now I've got\n"
-	.string "to go!\p"
+	.string "CAPT. STERN: Whoops! There's no time\n"
+	.string "to lose!\p"
+	.string "The DREAM SUBMARINE must be ready\n"
+	.string "for her first dive into the DREAM\l"
+	.string "SEA.\p"
+	.string "Thanks again, but now I've got to\n"
+	.string "go!\p"
 	.string "Feel free to wander around and check\n"
-	.string "out our facilities, though.$"
+	.string "out our exhibits, though.$"
 
 SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip:
 	.string "I saw a model of a ship here.\p"
@@ -387,31 +393,28 @@ SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum:
 	.string "the MUSEUM!$"
 
 SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine:
-	.string "Wow, the submarine's awesome!\n"
-	.string "I want to go for a ride!$"
+	.string "Wow, the DREAM SUBMARINE's awesome!\n"
+	.string "I want to visit my grandma in her\l"
+	.string "dreams!$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1:
-	.string "“WATER QUALITY SAMPLE 1,” the\n"
-	.string "label says.\p"
-	.string "The sea is all connected, but the\n"
-	.string "water seems to differ by region.$"
+	.string "“DREAM SEA SAMPLE 1,” the label\n"
+	.string "says.\p"
+	.string "It ripples even though no one is\n"
+	.string "touching the jar.$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2:
-	.string "“WATER QUALITY SAMPLE 2,” the\n"
-	.string "label says.\p"
-	.string "Does the saltiness of seawater differ\n"
-	.string "by region, too?$"
+	.string "“DREAM SEA SAMPLE 2,” the label\n"
+	.string "says.\p"
+	.string "This one smells faintly like\n"
+	.string "someone's childhood home.$"
 
 SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "A rubber ball is expanding and\n"
 	.string "shrinking.\p"
-	.string "“In the sea, the weight of water itself\n"
-	.string "exerts pressure.\p"
-	.string "“In shallow water, the pressure is not\n"
-	.string "very heavy.\p"
-	.string "“However, in extremely deep water,\n"
-	.string "the pressure can reach even tens of\l"
-	.string "thousands of tons on a small area.”$"
+	.string "“Deep in a dream, feelings press\n"
+	.string "hard. A vessel must be strong and\l"
+	.string "gentle.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel:
 	.string "“MODEL OF NOCTARA REGION”\p"
@@ -420,15 +423,14 @@ SlateportCity_OceanicMuseum_2F_Text_HoennModel:
 	.string "Where is DAWNBREAK VILLAGE on this?$"
 
 SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:
-	.string "It's a display on the flow of seawater.\p"
-	.string "“Near the bottom of the sea, water\n"
-	.string "flows due to differences in such\l"
-	.string "factors as temperature and salinity.”$"
+	.string "It's a display on the dream tides.\p"
+	.string "“Deep dreams flow slowly, and carry\n"
+	.string "old memories.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay:
-	.string "It's a display on the flow of seawater.\p"
-	.string "“Toward the surface, seawater flows\n"
-	.string "as currents driven by the winds.”$"
+	.string "It's a display on the dream tides.\p"
+	.string "“Light dreams drift like foam, and\n"
+	.string "are forgotten by breakfast.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica:
 	.string "“THE FERRY S.S. TIDAL\p"
@@ -436,14 +438,14 @@ SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica:
 	.string "construction at STERN'S SHIPYARD.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica:
-	.string "“DREAM SUBMARINE\p"
-	.string "“A replica of the high-performance\n"
-	.string "ocean floor exploration submarine.”$"
+	.string "“DREAM SUBMARINE 1\p"
+	.string "“A replica of the group vessel built\n"
+	.string "to dive into the DREAM SEA Abyss.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica:
-	.string "“SUBMERSIBLE POD\p"
-	.string "“A replica of a compact, unmanned\n"
-	.string "pod for seafloor exploration.”$"
+	.string "“LANTERN POD\p"
+	.string "“A replica of a small unmanned pod\n"
+	.string "that scouts ahead in deep dreams.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica:
 	.string "“S.S. ANNE\p"

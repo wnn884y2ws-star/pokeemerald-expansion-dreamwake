@@ -148,9 +148,9 @@ JaggedPass_EventScript_Autumn::
 	end
 
 JaggedPass_Text_EricIntro:
-	.string "MT. CHIMNEY's JAGGED PASS…\p"
-	.string "Now this is what I've always wanted\n"
-	.string "in a mountain.\p"
+	.string "MT. GNOMON's JAGGED PASS…\p"
+	.string "Warm rock underfoot and steam in every\n"
+	.string "crack. The mountain's alive!\p"
 	.string "This jagged bumpiness…\n"
 	.string "It rocks my soul!$"
 
@@ -265,3 +265,18 @@ JaggedPass_Text_AutumnPostBattle:
 	.string "What is that odd rock protrusion\n"
 	.string "a little up the hill from here?$"
 
+
+JaggedPass_EventScript_GeoEngineer::
+	msgbox JaggedPass_Text_GeoEngineer, MSGBOX_NPC
+	end
+
+JaggedPass_Text_GeoEngineer:
+	.string "DAWNWATCH LINEMAN: You're standing on\n"
+	.string "MT. GNOMON's north-east flank.\p"
+	.string "See the steam? Pipes under this pass\n"
+	.string "carry that heat up to the DAYBREAK\l"
+	.string "ENGINE.\p"
+	.string "And on to the VAULT, where there's an\n"
+	.string "open-air SOLAR REACTOR TERRACE at the\l"
+	.string "very top. VIGILION sleeps there, so\l"
+	.string "they say. Not for long.$"

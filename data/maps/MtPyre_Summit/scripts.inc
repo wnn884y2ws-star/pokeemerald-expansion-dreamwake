@@ -477,7 +477,7 @@ MtPyre_Summit_Text_Grunt2PostBattle:
 	.string "why are you meddling with us?$"
 
 MtPyre_Summit_Text_Grunt3Intro:
-	.string "You… We saw you at MT. CHIMNEY.\p"
+	.string "You… We saw you at MT. GNOMON.\p"
 	.string "You don't belong to either side, so\n"
 	.string "why are you here?$"
 

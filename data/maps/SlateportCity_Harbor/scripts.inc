@@ -442,8 +442,9 @@ SlateportCity_Harbor_Text_SubTooSmallForMe:
 
 SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum:
 	.string "CAPT. STERN: Those thugs…\p"
-	.string "They're the same lot who tried to rob\n"
-	.string "the DEVON GOODS at the MUSEUM.$"
+	.string "They're the same lot who tried to\n"
+	.string "rob the MERIDIAN GOODS at the\l"
+	.string "MUSEUM.$"
 
 SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 	.string "LETHE: Oh? You again, little one…\p"
@@ -457,8 +458,8 @@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
 	.string "CAPT. STERN: Why…\p"
-	.string "Why would the LULLABY steal my DREAM\n"
-	.string "SUBMARINE?\p"
+	.string "Why would the LULLABY steal my\n"
+	.string "DREAM SUBMARINE?\p"
 	.string "They can't be after the slumbering\n"
 	.string "POKéMON at the bottom of the sea…\p"
 	.string "But even if I were to chase them, I\n"
