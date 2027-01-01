@@ -200,7 +200,7 @@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "cool her canyon team down! Go for it!$"
 
 LavaridgeTown_Gym_1F_Text_GymGuidePostVictory:
-	.string "Yow! That was a scorching-hot battle!$"
+	.string "Yow! That was an earth-shaking battle!$"
 
 LavaridgeTown_Gym_1F_Text_ColeIntro:
 	.string "Owowowowow!\n"
@@ -236,7 +236,7 @@ LavaridgeTown_Gym_B1F_Text_KeeganIntro:
 	.string "for all TRAINERS.$"
 
 LavaridgeTown_Gym_B1F_Text_KeeganDefeat:
-	.string "Play with fire, and be burned…$"
+	.string "My footing gave way…$"
 
 LavaridgeTown_Gym_B1F_Text_KeeganPostBattle:
 	.string "Your skill is real…\n"
@@ -245,17 +245,17 @@ LavaridgeTown_Gym_B1F_Text_KeeganPostBattle:
 	.string "buried in no time.$"
 
 LavaridgeTown_Gym_1F_Text_GeraldIntro:
-	.string "Can your POKéMON withstand\n"
-	.string "392-degree heat?$"
+	.string "Can your POKéMON stand firm when\n"
+	.string "the very ground heaves?$"
 
 LavaridgeTown_Gym_1F_Text_GeraldDefeat:
-	.string "It didn't burn hotly enough…$"
+	.string "I couldn't hold my ground…$"
 
 LavaridgeTown_Gym_1F_Text_GeraldPostBattle:
-	.string "The temperature of magma is\n"
-	.string "392 degrees.\p"
-	.string "Your POKéMON beat me, so they should\n"
-	.string "easily survive in magma.$"
+	.string "The rocks under these hot springs\n"
+	.string "stay warm all year round.\p"
+	.string "Your POKéMON beat me, so their\n"
+	.string "footing must be rock solid.$"
 
 LavaridgeTown_Gym_1F_Text_DanielleIntro:
 	.string "Um…\n"
@@ -282,20 +282,20 @@ LavaridgeTown_Gym_B1F_Text_JacePostBattle:
 	.string "against our LEADER.$"
 
 LavaridgeTown_Gym_B1F_Text_JeffIntro:
-	.string "See how the flames blaze wildly?\n"
-	.string "They flare in anticipation of my win!$"
+	.string "Feel the earth rumble under your feet?\n"
+	.string "It's cheering for my win!$"
 
 LavaridgeTown_Gym_B1F_Text_JeffDefeat:
 	.string "Something didn't go right.$"
 
 LavaridgeTown_Gym_B1F_Text_JeffPostBattle:
 	.string "Well, so what? I say so what?\n"
-	.string "I can walk on hot coals barefoot!\p"
+	.string "I can walk on hot stones barefoot!\p"
 	.string "…Don't even think about trying it!$"
 
 LavaridgeTown_Gym_B1F_Text_EliIntro:
 	.string "As much as I love mountains,\n"
-	.string "I especially love volcanoes.$"
+	.string "I especially love what's under them.$"
 
 LavaridgeTown_Gym_B1F_Text_EliDefeat:
 	.string "Well, it seems to me I lost without\n"

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "data.h"
+#include "pokemon.h"
 #include "dreamwake_doubles.h"
 #include "dreamwake_modes.h"
 #include "event_data.h"
@@ -97,5 +99,40 @@ TEST("Dream Gym Gauntlet clear flags are independent and contiguous")
                 EXPECT(!FlagGet(sGauntletFlags[j]));
         }
         FlagClear(sGauntletFlags[i]);
+    }
+}
+
+TEST("Noctara Gym floor trainers only use their Gym Leader's type")
+{
+    static const struct {
+        u8 type;
+        u16 trainers[12];
+    } sGymFloors[] = {
+        { TYPE_BUG, { TRAINER_JOSH, TRAINER_TOMMY, TRAINER_MARC } },
+        { TYPE_DARK, { TRAINER_TAKAO, TRAINER_JOCELYN, TRAINER_LAURA, TRAINER_BRENDEN, TRAINER_CRISTIAN, TRAINER_LILITH } },
+        { TYPE_STEEL, { TRAINER_KIRK, TRAINER_SHAWN, TRAINER_BEN, TRAINER_VIVIAN, TRAINER_ANGELO } },
+        { TYPE_GROUND, { TRAINER_COLE, TRAINER_AXLE, TRAINER_KEEGAN, TRAINER_GERALD, TRAINER_DANIELLE, TRAINER_JACE, TRAINER_JEFF, TRAINER_ELI } },
+        { TYPE_FAIRY, { TRAINER_RANDALL, TRAINER_MARY, TRAINER_PARKER, TRAINER_ALEXIA, TRAINER_GEORGE, TRAINER_JODY, TRAINER_BERKE } },
+        { TYPE_GRASS, { TRAINER_JARED, TRAINER_EDWARDO, TRAINER_FLINT, TRAINER_ASHLEY, TRAINER_HUMBERTO, TRAINER_DARIUS } },
+        { TYPE_GHOST, { TRAINER_PRESTON, TRAINER_VIRGIL, TRAINER_BLAKE, TRAINER_HANNAH, TRAINER_SAMANTHA, TRAINER_MAURA, TRAINER_SYLVIA, TRAINER_NATE, TRAINER_KATHLEEN, TRAINER_CLIFFORD, TRAINER_MACEY, TRAINER_NICHOLAS } },
+        { TYPE_DRAGON, { TRAINER_ANDREA, TRAINER_CRISSY, TRAINER_BRIANNA, TRAINER_CONNIE, TRAINER_BRIDGET, TRAINER_OLIVIA, TRAINER_TIFFANY, TRAINER_BETHANY, TRAINER_ANNIKA, TRAINER_DAPHNE } },
+    };
+
+    for (u32 gym = 0; gym < ARRAY_COUNT(sGymFloors); gym++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sGymFloors[gym].trainers); i++)
+        {
+            u16 trainerId = sGymFloors[gym].trainers[i];
+            if (trainerId == TRAINER_NONE)
+                continue;
+
+            const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+            for (u32 j = 0; j < trainer->partySize; j++)
+            {
+                enum Species species = trainer->party[j].species;
+                EXPECT(gSpeciesInfo[species].types[0] == sGymFloors[gym].type
+                    || gSpeciesInfo[species].types[1] == sGymFloors[gym].type);
+            }
+        }
     }
 }

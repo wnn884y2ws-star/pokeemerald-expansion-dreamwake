@@ -291,27 +291,27 @@ MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "doors all over his GYM! Go for it!$"
 
 MauvilleCity_Gym_Text_GymGuidePostVictory:
-	.string "Whoa, you're electrifying!\n"
-	.string "You've powered the door open!$"
+	.string "Whoa, what a hard-hitting battle!\n"
+	.string "You've forged your way through!$"
 
 MauvilleCity_Gym_Text_KirkIntro:
-	.string "My electric soul, it'll shatter your\n"
+	.string "My steel soul, it'll shatter your\n"
 	.string "dreams whole, whoa-yeahah!$"
 
 MauvilleCity_Gym_Text_KirkDefeat:
-	.string "That was plugged in, amped up,\n"
-	.string "over-driven electric, man!$"
+	.string "That was heavy-duty, full-tilt\n"
+	.string "metal, man!$"
 
 MauvilleCity_Gym_Text_KirkPostBattle:
-	.string "POKéMON and rock, it's all about heart,\n"
-	.string "whoa-yeah!$"
+	.string "POKéMON and metal, it's all about\n"
+	.string "heart, whoa-yeah!$"
 
 MauvilleCity_Gym_Text_ShawnIntro:
 	.string "I trained under FERRO!\n"
-	.string "There ain't no way I'll lose easily!$"
+	.string "My STEEL armor won't dent easily!$"
 
 MauvilleCity_Gym_Text_ShawnDefeat:
-	.string "Unplugged and turned off…$"
+	.string "Dented and scrapped…$"
 
 MauvilleCity_Gym_Text_ShawnPostBattle:
 	.string "FERRO, our GYM LEADER, has kept this\n"
@@ -331,11 +331,11 @@ MauvilleCity_Gym_Text_BenPostBattle:
 	.string "little traps with switches.$"
 
 MauvilleCity_Gym_Text_VivianIntro:
-	.string "With my charm and my POKéMON's moves,\n"
-	.string "you'll be shocked!$"
+	.string "My POKéMON were tempered in the\n"
+	.string "VOLTWORKS forge. Try to break them!$"
 
 MauvilleCity_Gym_Text_VivianDefeat:
-	.string "I'm shocked by your power!$"
+	.string "You broke right through our armor!$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
 	.string "I've heard that VOLTWORKS' power\n"
