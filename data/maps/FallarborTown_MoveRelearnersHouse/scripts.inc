@@ -163,7 +163,7 @@ FallarborTown_MoveRelearnersHouse_Text_SleeperUseLens:
 
 FallarborTown_MoveRelearnersHouse_Text_SleeperWakes:
 	.string "…Oh! I'm awake! How long have I been\n"
-	.string "asleep in FALLARBOR?\p"
+	.string "asleep in ASHCLOCK?\p"
 	.string "Thank you for finding me in that\n"
 	.string "dream. Please take this DREAM BALL!$"
 

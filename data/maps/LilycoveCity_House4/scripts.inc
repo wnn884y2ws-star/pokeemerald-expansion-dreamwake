@@ -25,7 +25,7 @@ LilycoveCity_House4_Text_MysteriesAtBottomOfSea:
 
 LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis:
 	.string "There's a deep underwater trench\n"
-	.string "between MOSSDEEP and SOOTOPOLIS.\p"
+	.string "between STARGAZE and CALDERA MIRROR.\p"
 	.string "That's what someone told me, anyway.$"
 
 @ Pokémon Dreamwake: extra postgame Long Sleep sleeper (D4 default), woken at night with the Lucid Lens.
@@ -86,7 +86,7 @@ LilycoveCity_House4_Text_SleeperUseLens:
 
 LilycoveCity_House4_Text_SleeperWakes:
 	.string "Oh! The harbor bells! I can hear\n"
-	.string "the real LILYCOVE ships again!\p"
+	.string "the real MOONWELL ships again!\p"
 	.string "Thank you for pulling me out of that\n"
 	.string "dream. Please take this POKé BALL!$"
 

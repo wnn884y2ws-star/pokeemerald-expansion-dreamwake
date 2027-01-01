@@ -269,7 +269,7 @@ MauvilleCity_Gym_EventScript_GymStatue::
 MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "FERRO, the LEADER of MAUVILLE\n"
+	.string "FERRO, the LEADER of VOLTWORKS\n"
 	.string "GYM, uses STEEL-type POKéMON.\p"
 	.string "His clockwork grid team is built like\n"
 	.string "a fortress--bring FIRE-, FIGHTING-, or\l"
@@ -325,7 +325,7 @@ MauvilleCity_Gym_Text_VivianDefeat:
 	.string "I'm shocked by your power!$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
-	.string "I've heard that MAUVILLE was founded\n"
+	.string "I've heard that VOLTWORKS was founded\n"
 	.string "by WATTSON.\p"
 	.string "He was a TRAINER long before we\n"
 	.string "became TRAINERS.\l"
@@ -339,14 +339,14 @@ MauvilleCity_Gym_Text_AngeloDefeat:
 	.string "My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "MAUVILLE GYM's WATTSON has a shiny\n"
+	.string "VOLTWORKS GYM's WATTSON has a shiny\n"
 	.string "forehead. It makes me happy!$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "Every gear in MAUVILLE turns on\n"
+	.string "Every gear in VOLTWORKS turns on\n"
 	.string "precision--and so do my STEEL POKéMON.\p"
 	.string "I am FERRO, chief grid engineer and\n"
-	.string "LEADER of MAUVILLE GYM.\p"
+	.string "LEADER of VOLTWORKS GYM.\p"
 	.string "You navigated my circuit gates.\n"
 	.string "Now let's test your mettle in DOUBLES!$"
 
@@ -386,10 +386,10 @@ MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
 	.string "Keep the gears turning, challenger!$"
 
 MauvilleCity_Gym_Text_GymStatue:
-	.string "MAUVILLE CITY POKéMON GYM$"
+	.string "VOLTWORKS CITY POKéMON GYM$"
 
 MauvilleCity_Gym_Text_GymStatueCertified:
-	.string "MAUVILLE CITY POKéMON GYM\p"
+	.string "VOLTWORKS CITY POKéMON GYM\p"
 	.string "FERRO'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

@@ -90,7 +90,7 @@ PacifidlogTown_House1_Text_SleeperUseLens:
 
 PacifidlogTown_House1_Text_SleeperWakes:
 	.string "…Huh? Am I back on the logs of\n"
-	.string "PACIFIDLOG?\p"
+	.string "DRIFTWAKE?\p"
 	.string "I dreamed I was adrift on a glassy\n"
 	.string "sea for years! Thank you, kid.\l"
 	.string "Here, take this berry from my pack!$"

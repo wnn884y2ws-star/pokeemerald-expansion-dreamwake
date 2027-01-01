@@ -404,7 +404,7 @@ SlateportCity_Harbor_Text_SailAnotherTime:
 	.string "Please sail with us another time!$"
 
 SlateportCity_Harbor_Text_LilycoveItIs:
-	.string "LILYCOVE CITY it is, then!$"
+	.string "MOONWELL CITY it is, then!$"
 
 SlateportCity_Harbor_Text_BattleFrontierItIs:
 	.string "DREAMWAKE FRONTIER it is, then!$"
@@ -452,7 +452,7 @@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 	.string "But now… no one can stop the\n"
 	.string "LULLABY. No one.\p"
 	.string "Or will you follow us home to our\n"
-	.string "SANCTUM in LILYCOVE CITY?\p"
+	.string "SANCTUM in MOONWELL CITY?\p"
 	.string "Shh… Sleep well.$"
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
@@ -475,7 +475,7 @@ SlateportCity_Harbor_Text_TeamAquaLeftNeedDive:
 	.string "You would need a POKéMON that\n"
 	.string "knows how to DIVE…\p"
 	.string "Perhaps if you went out to\n"
-	.string "MOSSDEEP CITY…\p"
+	.string "STARGAZE CITY…\p"
 	.string "A lot of divers live out there, so\n"
 	.string "someone might teach you…$"
 
@@ -485,7 +485,7 @@ SlateportCity_Harbor_Text_NeedDiveToCatchSub:
 	.string "You would need a POKéMON that knows\n"
 	.string "how to DIVE…\p"
 	.string "Perhaps if you went out to\n"
-	.string "MOSSDEEP CITY…\p"
+	.string "STARGAZE CITY…\p"
 	.string "A lot of divers live out there, so\n"
 	.string "someone might teach you…$"
 

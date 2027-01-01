@@ -337,7 +337,7 @@ SkyPillar_Outside_Text_DoorIsClosed:
 SkyPillar_Outside_Text_NeedSundialKey:
 	.string "The door is sealed. There's a\n"
 	.string "keyhole shaped like a tiny sundial.\p"
-	.string "PROFESSOR COZMO in FALLARBOR TOWN\n"
+	.string "PROFESSOR COZMO in ASHCLOCK TOWN\n"
 	.string "studies the sundial legend. He might\l"
 	.string "know how to make a key.$"
 
@@ -451,7 +451,7 @@ SkyPillar_Outside_Text_GotToGoBackForSootopolis:
 	.string "{PLAYER}{KUN}.\p"
 	.string "CIRCADRA should be at the very top\n"
 	.string "of the SPIRE.\p"
-	.string "I'm worried about SOOTOPOLIS.\n"
+	.string "I'm worried about CALDERA MIRROR.\n"
 	.string "I've got to go back.\p"
 	.string "Everything is in your hands now.\n"
 	.string "Don't fail us!$"

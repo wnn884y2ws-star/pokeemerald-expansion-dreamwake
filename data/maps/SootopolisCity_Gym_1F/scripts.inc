@@ -188,8 +188,8 @@ SootopolisCity_Gym_1F_EventScript_GymStatue::
 SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Yo! How's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "SOOTOPOLIS's GYM LEADER AURELIUS is\n"
-	.string "an ancient Sundial guardian of\l"
+	.string "CALDERA MIRROR's GYM LEADER AURELIUS\n"
+	.string "is an ancient Sundial guardian of\l"
 	.string "DRAGON-type POKéMON!\p"
 	.string "ICE-, FAIRY-, and DRAGON-type moves\n"
 	.string "are your best bet--watch out for his\l"
@@ -204,7 +204,7 @@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 
 SootopolisCity_Gym_1F_Text_JuanIntro:
 	.string "I am AURELIUS, guardian of the ancient\n"
-	.string "Sundial and LEADER of SOOTOPOLIS GYM.\p"
+	.string "Sundial and LEADER of CALDERA GYM.\p"
 	.string "For ages, my DRAGON-type POKéMON have\n"
 	.string "stood watch over NOCTARA's final trial.\p"
 	.string "With TAILWIND, tempest, and MEGA\n"
@@ -249,7 +249,7 @@ SootopolisCity_Gym_1F_Text_JuanPostBattle:
 	.string "way to the ultimate destination.\p"
 	.string "The POKéMON LEAGUE.\p"
 	.string "Travel to the easternmost reaches\n"
-	.string "of NOCTARA, to the island EVER GRANDE.\p"
+	.string "of NOCTARA, to the island GNOMON SUMMIT.\p"
 	.string "There, you shall find the POKéMON\n"
 	.string "LEAGUE.$"
 
@@ -258,13 +258,13 @@ SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "obtain in NOCTARA.\p"
 	.string "If you wish to challenge the POKéMON\n"
 	.string "LEAGUE, you must obtain the last\l"
-	.string "BADGE from the GYM in FORTREE.$"
+	.string "BADGE from the GYM in CANOPY REST.$"
 
 SootopolisCity_Gym_1F_Text_GymStatue:
-	.string "SOOTOPOLIS CITY POKéMON GYM$"
+	.string "CALDERA MIRROR POKéMON GYM$"
 
 SootopolisCity_Gym_1F_Text_GymStatueCertified:
-	.string "SOOTOPOLIS CITY POKéMON GYM\p"
+	.string "CALDERA MIRROR POKéMON GYM\p"
 	.string "AURELIUS'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

@@ -259,7 +259,7 @@ MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
 
 MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
 	.string "LETHE: Haven't we met? At\n"
-	.string "SLATEPORT's MUSEUM?\p"
+	.string "EQUINOX's MUSEUM?\p"
 	.string "Ah, so your name is {PLAYER}.\p"
 	.string "Back then, I wondered if you were\n"
 	.string "one of DAWSON's linemen.\p"

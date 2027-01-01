@@ -279,7 +279,7 @@ SkyPillar_Top_Text_CircadraStillWaiting:
 
 SkyPillar_Top_Text_RayquazaFlewOff:
 	.string "CIRCADRA flew off toward\n"
-	.string "SOOTOPOLIS CITY…\p"
+	.string "CALDERA MIRROR…\p"
 	.string "As it climbed, the ring loosened.\n"
 	.string "Its golden half and its blue half\l"
 	.string "began to pull apart…$"

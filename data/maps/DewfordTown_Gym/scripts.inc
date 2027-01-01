@@ -295,7 +295,7 @@ DewfordTown_Gym_EventScript_GymStatue::
 DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "DEWFORD's GYM LEADER UMBRA commands\n"
+	.string "TIDEHUSH's GYM LEADER UMBRA commands\n"
 	.string "DARK-type POKéMON.\p"
 	.string "Going against him with PSYCHIC- or\n"
 	.string "GHOST-type POKéMON is asking for\l"
@@ -385,7 +385,7 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "Go after that BADGE!$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "I am UMBRA, sentinel of DEWFORD's\n"
+	.string "I am UMBRA, sentinel of TIDEHUSH's\n"
 	.string "moonlit GYM.\p"
 	.string "My DARK-type POKéMON and I read the\n"
 	.string "shadows where others see only night.\p"
@@ -426,10 +426,10 @@ DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "bond shines like a lighthouse.$"
 
 DewfordTown_Gym_Text_GymStatue:
-	.string "DEWFORD TOWN POKéMON GYM$"
+	.string "TIDEHUSH COVE POKéMON GYM$"
 
 DewfordTown_Gym_Text_GymStatueCertified:
-	.string "DEWFORD TOWN POKéMON GYM\p"
+	.string "TIDEHUSH COVE POKéMON GYM\p"
 	.string "UMBRA'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

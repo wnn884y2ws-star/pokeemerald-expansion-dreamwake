@@ -147,8 +147,9 @@ FortreeCity_Gym_EventScript_GymStatue::
 FortreeCity_Gym_Text_GymGuideAdvice:
 	.string "Yo, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "FORTREE GYM LEADER SYLVAN is a\n"
-	.string "canopy herbalist of GRASS-type POKéMON.\p"
+	.string "CANOPY REST GYM LEADER SYLVAN is a\n"
+	.string "canopy herbalist of GRASS-type\l"
+	.string "POKéMON.\p"
 	.string "He weaves TAILWIND, sleep flora, and\n"
 	.string "even MEGA EVOLUTION in DOUBLES!\p"
 	.string "FIRE-, ICE-, POISON-, and FLYING-type\n"
@@ -175,7 +176,7 @@ FortreeCity_Gym_Text_JaredPostBattle:
 FortreeCity_Gym_Text_EdwardoIntro:
 	.string "The lovers of BIRD POKéMON aspire\n"
 	.string "to join this GYM.\p"
-	.string "As a member of the FORTREE GYM,\n"
+	.string "As a member of the CANOPY REST GYM,\n"
 	.string "I'm not allowed to lose!$"
 
 FortreeCity_Gym_Text_EdwardoDefeat:
@@ -211,7 +212,7 @@ FortreeCity_Gym_Text_AshleyDefeat:
 
 FortreeCity_Gym_Text_AshleyPostBattle:
 	.string "Thanks to WINONA, the people of\n"
-	.string "FORTREE can live without fear.$"
+	.string "CANOPY REST can live without fear.$"
 
 FortreeCity_Gym_Text_HumbertoIntro:
 	.string "When WINONA takes to battle, her face\n"
@@ -243,7 +244,7 @@ FortreeCity_Gym_Text_DariusPostBattle:
 
 FortreeCity_Gym_Text_WinonaIntro:
 	.string "I am SYLVAN, canopy herbalist and\n"
-	.string "LEADER of the FORTREE POKéMON GYM.\p"
+	.string "LEADER of the CANOPY REST POKéMON GYM.\p"
 	.string "My GRASS-type POKéMON soothe the Long\n"
 	.string "Sleep with fragrant pollen and breeze.\p"
 	.string "When our MEGA SCEPTILE blooms under\n"
@@ -285,10 +286,10 @@ FortreeCity_Gym_Text_WinonaPostBattle:
 	.string "your team grows stronger every day.$"
 
 FortreeCity_Gym_Text_GymStatue:
-	.string "FORTREE CITY POKéMON GYM$"
+	.string "CANOPY REST POKéMON GYM$"
 
 FortreeCity_Gym_Text_GymStatueCertified:
-	.string "FORTREE CITY POKéMON GYM\p"
+	.string "CANOPY REST POKéMON GYM\p"
 	.string "SYLVAN'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

@@ -371,7 +371,7 @@ PetalburgWoods_Text_HaveYouSeenShroomish:
 
 PetalburgWoods_Text_IWasGoingToAmbushYou:
 	.string "I was going to ambush you, but you\n"
-	.string "had to dawdle in PETALBURG WOODS\l"
+	.string "had to dawdle in STILLBROOK WOODS\l"
 	.string "forever, didn't you?\p"
 	.string "I got sick of waiting, so here I am!$"
 
@@ -403,7 +403,7 @@ PetalburgWoods_Text_YouveGotSomeNerve:
 	.string "I'd sing you to sleep and try again,\n"
 	.string "but my POKéMON are all worn out…\p"
 	.string "Never mind. The LULLABY has other\n"
-	.string "business in RUSTBORO.\p"
+	.string "business in LOOMSPIRE.\p"
 	.string "Rest well, little one.$"
 
 PetalburgWoods_Text_ThatWasAwfullyClose:
@@ -416,7 +416,7 @@ PetalburgWoods_Text_ThatWasAwfullyClose:
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
 	.string "Did that LULLABY acolyte say they\n"
-	.string "had business in RUSTBORO, too?$"
+	.string "had business in LOOMSPIRE, too?$"
 
 PetalburgWoods_Text_ICantBeWastingTime:
 	.string "Uh-oh! It's a crisis!\n"
@@ -487,7 +487,7 @@ PetalburgWoods_Text_HiddenItemsExplanation:
 
 PetalburgWoods_Text_TryUsingThisItem:
 	.string "Oh, neat!\n"
-	.string "That's the BADGE from RUSTBORO GYM!\p"
+	.string "That's the BADGE from LOOMSPIRE GYM!\p"
 	.string "You must be a TRAINER.\n"
 	.string "You should try using this item.$"
 

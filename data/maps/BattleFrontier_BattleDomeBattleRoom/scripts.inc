@@ -1054,7 +1054,7 @@ BattleFrontier_BattleDomeBattleRoom_Text_FeelGlowOfTrueMaster:
 BattleFrontier_BattleDomeBattleRoom_Text_MakeWayForDomeAceTucker:
 	.string "And now… The TRAINER standing in\n"
 	.string "{PLAYER}'s record-setting path…\p"
-	.string "Yes! The astronomer of FALLARBOR!\n"
+	.string "Yes! The astronomer of ASHCLOCK!\n"
 	.string "The SUNDIAL DOME COMMISSIONER!\l"
 	.string "Our very own DOME ACE!\l"
 	.string "Make way for PROF. COZMO!$"
