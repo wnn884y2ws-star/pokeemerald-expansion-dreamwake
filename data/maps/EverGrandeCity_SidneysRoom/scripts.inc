@@ -65,23 +65,21 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Welcome, challenger!\n"
-	.string "I'm SIDNEY of the ELITE FOUR.\p"
-	.string "I like that look you're giving me.\n"
-	.string "I guess you'll give me a good match.\l"
-	.string "That's good! Looking real good!\p"
-	.string "All right! You and me, let's enjoy\n"
-	.string "a battle that can only be staged\l"
-	.string "here in the POKéMON LEAGUE!$"
+	.string "Welcome to the NOCTARA LEAGUE,\n"
+	.string "challenger! I'm VERA of the ELITE FOUR.\p"
+	.string "Poison isn't just about venom--it's\n"
+	.string "about controlling every breath of a\l"
+	.string "Double Battle.\p"
+	.string "Survive my toxins and my MEGA GENGAR,\n"
+	.string "and the next hall is yours!$"
 
 EverGrandeCity_SidneysRoom_Text_Defeat:
-	.string "Well, how do you like that? I lost!\n"
-	.string "Eh, it was fun, so it doesn't matter.$"
+	.string "Hah! You cut clean through my venom.\n"
+	.string "Not a bad antidote at all!$"
 
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	.string "Well, listen to what this loser has\n"
-	.string "to say.\p"
-	.string "You've got what it takes to go far.\n"
-	.string "Now, go on to the next room and enjoy\l"
-	.string "your next battle!$"
+	.string "You kept your composure even with\n"
+	.string "status swirling across the field.\p"
+	.string "Step onward--BOREAS awaits in the\n"
+	.string "next hall, and his frost bites deep!$"
 

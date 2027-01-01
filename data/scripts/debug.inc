@@ -2243,3 +2243,78 @@ Debug_Text_GauntletFlagsCleared:
 Debug_Text_GauntletFlagsSet:
 	.string "All 8 Dream Gym Gauntlet flags\n"
 	.string "were set.$"
+
+Debug_EventScript_Dreamwake_NoctaraE4Rematch::
+	lockall
+	msgbox Debug_Text_Dreamwake_E4RematchPrompt, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_E4LobbyGauntlet, Debug_Text_Dreamwake_E4Room1, Debug_Text_Dreamwake_E4Champion, Debug_Text_Dreamwake_TowerRematch, Debug_Text_Dreamwake_DiffClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_WarpLeagueLobby
+	case 1, Debug_EventScript_Dreamwake_WarpNoctaraE4
+	case 2, Debug_EventScript_Dreamwake_WarpChampion
+	case 3, Debug_EventScript_Dreamwake_WarpTowerLobby
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpLeagueLobby::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	clearflag FLAG_ENTERED_ELITE_FOUR
+	clearflag FLAG_CLASSIC_E4_GAUNTLET_CLEARED
+	cleartrainerflag TRAINER_DREAM_E4_AGATHA
+	cleartrainerflag TRAINER_DREAM_E4_KAREN
+	cleartrainerflag TRAINER_DREAM_E4_PHOEBE
+	cleartrainerflag TRAINER_DREAM_E4_LANCE
+	warp MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F, 9, 6
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpNoctaraE4::
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_CLASSIC_E4_GAUNTLET_CLEARED
+	setflag FLAG_ENTERED_ELITE_FOUR
+	clearflag FLAG_DEFEATED_ELITE_4_SIDNEY
+	clearflag FLAG_DEFEATED_ELITE_4_PHOEBE
+	clearflag FLAG_DEFEATED_ELITE_4_GLACIA
+	clearflag FLAG_DEFEATED_ELITE_4_DRAKE
+	setvar VAR_ELITE_4_STATE, 0
+	warp MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM, 6, 12
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpChampion::
+	warp MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM, 6, 12
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_WarpTowerLobby::
+	setflag FLAG_SYS_GAME_CLEAR
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 8, 9
+	waitstate
+	releaseall
+	end
+
+Debug_Text_Dreamwake_E4RematchPrompt:
+	.string "Noctara E4 & Dream Rematch test.\n"
+	.string "Where would you like to warp?$"
+
+Debug_Text_Dreamwake_E4LobbyGauntlet:
+	.string "League Lobby (E4 Gauntlet)$"
+
+Debug_Text_Dreamwake_E4Room1:
+	.string "Noctara E4 1 (Vera)$"
+
+Debug_Text_Dreamwake_E4Champion:
+	.string "Champion Room (Solaris)$"
+
+Debug_Text_Dreamwake_TowerRematch:
+	.string "Twilight Tower Rematches$"

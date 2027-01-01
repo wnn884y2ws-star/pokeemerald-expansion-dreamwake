@@ -708,7 +708,7 @@
 #define FLAG_DREAM_GAUNTLET_GYM6_CLEARED 0x28D // Dreamwake v2: Badge 6 Dream Gym Gauntlet cleared
 #define FLAG_DREAM_GAUNTLET_GYM7_CLEARED 0x28E // Dreamwake v2: Badge 7 Dream Gym Gauntlet cleared
 #define FLAG_DREAM_GAUNTLET_GYM8_CLEARED 0x28F // Dreamwake v2: Badge 8 Dream Gym Gauntlet cleared
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
+#define FLAG_CLASSIC_E4_GAUNTLET_CLEARED 0x290 // Dreamwake v2: Classic E4 Dream Gauntlet cleared in Pokemon League Lobby
 #define FLAG_UNUSED_0x291  0x291 // Unused Flag
 #define FLAG_UNUSED_0x292  0x292 // Unused Flag
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag

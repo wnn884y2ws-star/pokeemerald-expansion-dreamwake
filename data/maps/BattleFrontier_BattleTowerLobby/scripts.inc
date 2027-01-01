@@ -1393,3 +1393,247 @@ BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules:
 	.string "from those of your friend.\p"
 	.string "You may not interrupt this challenge\n"
 	.string "in the middle, unlike other modes.$"
+
+BattleFrontier_BattleTowerLobby_EventScript_DreamRematchAttendant::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, BattleFrontier_BattleTowerLobby_EventScript_DreamRematchNotCleared
+	msgbox BattleFrontier_BattleTowerLobby_Text_DreamRematchIntro, MSGBOX_DEFAULT
+BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_CatKanto, BattleFrontier_BattleTowerLobby_Text_CatJohto, BattleFrontier_BattleTowerLobby_Text_CatHoenn, BattleFrontier_BattleTowerLobby_Text_CatNoctara, BattleFrontier_BattleTowerLobby_Text_CatExit
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_MenuKanto
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_MenuJohto
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_MenuHoenn
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_MenuNoctara
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchExit
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuKanto::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderBrock, BattleFrontier_BattleTowerLobby_Text_LeaderMisty, BattleFrontier_BattleTowerLobby_Text_LeaderSabrina, BattleFrontier_BattleTowerLobby_Text_LeaderBlue, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightBrock
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightMisty
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightSabrina
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightBlue
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuJohto::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderWhitney, BattleFrontier_BattleTowerLobby_Text_LeaderMorty, BattleFrontier_BattleTowerLobby_Text_LeaderJasmine, BattleFrontier_BattleTowerLobby_Text_LeaderClair, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightWhitney
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightMorty
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightJasmine
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightClair
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuHoenn::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderRoxanne, BattleFrontier_BattleTowerLobby_Text_LeaderFlannery, BattleFrontier_BattleTowerLobby_Text_LeaderWinona, BattleFrontier_BattleTowerLobby_Text_LeaderTateLiza, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightRoxanne
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightFlannery
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightWinona
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightTateLiza
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuNoctara::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderSilas, BattleFrontier_BattleTowerLobby_Text_LeaderNyx, BattleFrontier_BattleTowerLobby_Text_LeaderVespera, BattleFrontier_BattleTowerLobby_Text_LeaderAurelius, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightSilas
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightNyx
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightVespera
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightAurelius
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+
+BattleFrontier_BattleTowerLobby_EventScript_FightBrock::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_BROCK, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightMisty::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_MISTY, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightSabrina::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_SABRINA, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightBlue::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_BLUE, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightWhitney::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_WHITNEY, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightMorty::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_MORTY, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightJasmine::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_JASMINE, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightClair::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_CLAIR, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightRoxanne::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_ROXANNE, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightFlannery::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_FLANNERY, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightWinona::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_WINONA, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightTateLiza::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_DREAM_TATE_LIZA, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightSilas::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_BUG, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightNyx::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_DARK, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightVespera::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_GHOST, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightAurelius::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_DRAGON, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_RematchAfter::
+	special HealPlayerParty
+	msgbox BattleFrontier_BattleTowerLobby_Text_RematchVictory, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_BattleTowerLobby_EventScript_DreamRematchNotCleared::
+	msgbox BattleFrontier_BattleTowerLobby_Text_DreamRematchNotCleared, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_BattleTowerLobby_EventScript_DreamRematchExit::
+	msgbox BattleFrontier_BattleTowerLobby_Text_DreamRematchBye, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_BattleTowerLobby_Text_DreamRematchNotCleared:
+	.string "Welcome to the TWILIGHT TOWER Dream\n"
+	.string "Rematch desk!\p"
+	.string "Once you enter the NOCTARA HALL OF\n"
+	.string "FAME, I can summon Lv 85-100 Doubles\l"
+	.string "rematches against Dream GYM LEADERS!$"
+
+BattleFrontier_BattleTowerLobby_Text_DreamRematchIntro:
+	.string "Welcome, CHAMPION!\n"
+	.string "Here you can challenge maxed-strength\l"
+	.string "Lv 85-100 Doubles echoes with Megas.\p"
+	.string "Which region's Dream GYM LEADERS\n"
+	.string "would you like to battle?$"
+
+BattleFrontier_BattleTowerLobby_Text_SummoningEcho:
+	.string "Synchronizing the Lucid Lens…\n"
+	.string "Here comes your maxed-out opponent!$"
+
+BattleFrontier_BattleTowerLobby_Text_RematchDefeat:
+	.string "Unbelievable! Even at full strength,\n"
+	.string "your Doubles teamwork was unmatched!$"
+
+BattleFrontier_BattleTowerLobby_Text_RematchVictory:
+	.string "A dazzling victory! I've restored your\n"
+	.string "POKéMON to full health.\p"
+	.string "Speak to me anytime for another\n"
+	.string "Dream GYM LEADER rematch!$"
+
+BattleFrontier_BattleTowerLobby_Text_DreamRematchBye:
+	.string "Return anytime you wish to test your\n"
+	.string "team against our strongest echoes!$"
+
+BattleFrontier_BattleTowerLobby_Text_CatKanto:
+	.string "Kanto Legends (Lv 85-95)$"
+
+BattleFrontier_BattleTowerLobby_Text_CatJohto:
+	.string "Johto Legends (Lv 86-95)$"
+
+BattleFrontier_BattleTowerLobby_Text_CatHoenn:
+	.string "Hoenn Legends (Lv 88-96)$"
+
+BattleFrontier_BattleTowerLobby_Text_CatNoctara:
+	.string "Noctara Apex (Lv 93-100)$"
+
+BattleFrontier_BattleTowerLobby_Text_CatExit:
+	.string "Maybe later$"
+
+BattleFrontier_BattleTowerLobby_Text_CatBack:
+	.string "Back$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderBrock:
+	.string "Brock (Mega Aerodactyl)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderMisty:
+	.string "Misty (Mega Gyarados)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderSabrina:
+	.string "Sabrina (Mega Alakazam)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderBlue:
+	.string "Blue (Mega Charizard X)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderWhitney:
+	.string "Whitney (Mega Kangaskhan)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderMorty:
+	.string "Morty (Mega Gengar)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderJasmine:
+	.string "Jasmine (Mega Steelix)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderClair:
+	.string "Clair (Mega Ampharos)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderRoxanne:
+	.string "Roxanne (Mega Aggron)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderFlannery:
+	.string "Flannery (Mega Houndoom)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderWinona:
+	.string "Winona (Mega Altaria)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderTateLiza:
+	.string "Tate&Liza (Mega Gallade)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderSilas:
+	.string "Silas - Bug (Mega Scizor)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderNyx:
+	.string "Nyx - Dark (Mega Absol)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderVespera:
+	.string "Vespera - Ghost (M-Banette)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderAurelius:
+	.string "Aurelius - Dragon (M-Mence)$"

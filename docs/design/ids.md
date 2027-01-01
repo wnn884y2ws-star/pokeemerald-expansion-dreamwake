@@ -31,8 +31,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x1E1`: `FLAG_RECEIVED_BLANKIT_EGG` (Dewford Shrine Caretaker 5-stage Blankit Egg gift).
 - `0x1E2`-`0x1E3`: free (`0x1E4`-`0x1F3` are Mystery Gift flags, **not** free).
 - `0x288`-`0x28F`: `FLAG_DREAM_GAUNTLET_GYM1_CLEARED` through `FLAG_DREAM_GAUNTLET_GYM8_CLEARED` (Badge 1-8 Dream Gym Gauntlet clear flags).
+- `0x290`: `FLAG_CLASSIC_E4_GAUNTLET_CLEARED` (Ever Grande League lobby Classic E4 Dream Gauntlet gate).
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
-- **Next free normal flags: `0x1E2`-`0x1E3`, then `0x290` onward** (`FLAG_UNUSED_0x290`, ...). Rename the
+- **Next free normal flags: `0x1E2`-`0x1E3`, then `0x291` onward** (`FLAG_UNUSED_0x291`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`).
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -71,7 +72,7 @@ Always double-check with `grep` before using one. Last checked against `master` 
     `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
     `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
     `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
-    entries are added to `gTrainers` (currently `898`, max `1002`; next free slot: `898`):
+    entries are added to `gTrainers` (currently `922`, max `1002`; next free slot: `922`):
     - Badge 1-8 Dream Gym Gauntlets (`874`–`897`, 24 slots):
       `TRAINER_DREAM_GAUNTLET_BROCK` (`874`), `TRAINER_DREAM_GAUNTLET_FALKNER` (`875`),
       `TRAINER_DREAM_GAUNTLET_ROXANNE` (`876`), `TRAINER_DREAM_GAUNTLET_MISTY` (`877`),
@@ -85,6 +86,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
       `TRAINER_DREAM_GAUNTLET_BLAINE` (`892`), `TRAINER_DREAM_GAUNTLET_PRYCE` (`893`),
       `TRAINER_DREAM_GAUNTLET_TATE_AND_LIZA` (`894`), `TRAINER_DREAM_GAUNTLET_GIOVANNI` (`895`),
       `TRAINER_DREAM_GAUNTLET_CLAIR` (`896`), `TRAINER_DREAM_GAUNTLET_WALLACE` (`897`).
+    - Classic E4 Dream Gauntlet echoes (`898`–`905`, 8 slots):
+      `TRAINER_DREAM_E4_LORELEI`..`TRAINER_DREAM_E4_DRAKE`.
+    - Twilight Tower maxed-strength Dream Gym Leader rematches (`906`–`921`, 16 slots):
+      `TRAINER_REMATCH_DREAM_BROCK`..`TRAINER_REMATCH_NOCTARA_DRAGON`.
   - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
@@ -115,4 +120,5 @@ Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sle
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
 Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
 5-stage line test, Dream Gym Gauntlets. Add one entry per new
+5-stage line test, Noctara E4 & Rematch. Add one entry per new
 feature so it can be tested without replaying the game.

@@ -55,6 +55,8 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	waitmessage
 	delay 120
 	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_CLASSIC_E4_GAUNTLET_CLEARED, EverGrandeCity_PokemonLeague_1F_EventScript_ClassicE4Gauntlet
+EverGrandeCity_PokemonLeague_1F_EventScript_OpenLeagueDoor::
 	closemessage
 	applymovement LOCALID_LEAGUE_GUARD_1, EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay
 	applymovement LOCALID_LEAGUE_GUARD_2, EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay
@@ -68,6 +70,34 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	copyobjectxytoperm LOCALID_LEAGUE_GUARD_1
 	copyobjectxytoperm LOCALID_LEAGUE_GUARD_2
 	setflag FLAG_ENTERED_ELITE_FOUR
+	releaseall
+	end
+
+EverGrandeCity_PokemonLeague_1F_EventScript_ClassicE4Gauntlet::
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_GauntletIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EverGrandeCity_PokemonLeague_1F_EventScript_GauntletDeclined
+	goto_if_defeated TRAINER_DREAM_E4_AGATHA, EverGrandeCity_PokemonLeague_1F_EventScript_CheckKaren
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_EchoAgathaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DREAM_E4_AGATHA, EverGrandeCity_PokemonLeague_1F_Text_EchoAgathaDefeat
+EverGrandeCity_PokemonLeague_1F_EventScript_CheckKaren::
+	goto_if_defeated TRAINER_DREAM_E4_KAREN, EverGrandeCity_PokemonLeague_1F_EventScript_CheckPhoebe
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_EchoKarenIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DREAM_E4_KAREN, EverGrandeCity_PokemonLeague_1F_Text_EchoKarenDefeat
+EverGrandeCity_PokemonLeague_1F_EventScript_CheckPhoebe::
+	goto_if_defeated TRAINER_DREAM_E4_PHOEBE, EverGrandeCity_PokemonLeague_1F_EventScript_CheckLance
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DREAM_E4_PHOEBE, EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeDefeat
+EverGrandeCity_PokemonLeague_1F_EventScript_CheckLance::
+	goto_if_defeated TRAINER_DREAM_E4_LANCE, EverGrandeCity_PokemonLeague_1F_EventScript_GauntletCleared
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_EchoLanceIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DREAM_E4_LANCE, EverGrandeCity_PokemonLeague_1F_Text_EchoLanceDefeat
+EverGrandeCity_PokemonLeague_1F_EventScript_GauntletCleared::
+	setflag FLAG_CLASSIC_E4_GAUNTLET_CLEARED
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_GauntletCleared, MSGBOX_DEFAULT
+	goto EverGrandeCity_PokemonLeague_1F_EventScript_OpenLeagueDoor
+
+EverGrandeCity_PokemonLeague_1F_EventScript_GauntletDeclined::
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_GauntletDeclined, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -134,4 +164,65 @@ EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
 	.string "TRAINER! Believe in yourself and your\n"
 	.string "POKéMON, and go forth!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_GauntletIntro:
+	.string "You carry all eight NOCTARA BADGES!\n"
+	.string "However, lingering Dream Echoes of\l"
+	.string "classic ELITE FOUR legends still seal\l"
+	.string "the League Hall doors.\p"
+	.string "To unlock NOCTARA's ELITE FOUR,\n"
+	.string "you must calm four Doubles echoes:\l"
+	.string "AGATHA, KAREN, PHOEBE, and LANCE.\p"
+	.string "Are you ready to enter the Classic\n"
+	.string "ELITE FOUR Dream Gauntlet?$"
+
+EverGrandeCity_PokemonLeague_1F_Text_GauntletDeclined:
+	.string "Take your time to prepare at the\n"
+	.string "healing counter. We'll be waiting.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoAgathaIntro:
+	.string "A chill mist curls across the lobby…\p"
+	.string "DREAM ECHO AGATHA: Heheh… You think\n"
+	.string "you're ready for a LEAGUE? Show an old\l"
+	.string "master how you handle shadows!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoAgathaDefeat:
+	.string "AGATHA: Oh ho! You're something\n"
+	.string "special, child!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoKarenIntro:
+	.string "The mist shifts to moonlit indigo…\p"
+	.string "DREAM ECHO KAREN: Strong POKéMON.\n"
+	.string "Weak POKéMON. Truly skilled TRAINERS\l"
+	.string "win with their favorites. Show me!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoKarenDefeat:
+	.string "KAREN: Well, aren't you good.\n"
+	.string "I like your style!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeIntro:
+	.string "Warm lantern light flickers softly…\p"
+	.string "DREAM ECHO PHOEBE: Ahahaha! The bond\n"
+	.string "you share with your POKéMON--let's see\l"
+	.string "if it can outshine my spirits!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoPhoebeDefeat:
+	.string "PHOEBE: Oh, wow! Your bond really is\n"
+	.string "the real deal!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoLanceIntro:
+	.string "A roaring wind shakes the grand hall…\p"
+	.string "DREAM ECHO LANCE: One final trial\n"
+	.string "before NOCTARA's ELITE FOUR. Face my\l"
+	.string "dragons with everything you have!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_EchoLanceDefeat:
+	.string "LANCE: Magnificent! Your POKéMON\n"
+	.string "fought with true champion spirit.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_GauntletCleared:
+	.string "The Dream Echoes fade into calm light!\p"
+	.string "You have cleared the Classic ELITE\n"
+	.string "FOUR Dream Gauntlet! The doors to the\l"
+	.string "NOCTARA POKéMON LEAGUE are now open!$"
 

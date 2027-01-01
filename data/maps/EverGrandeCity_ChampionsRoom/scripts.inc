@@ -39,10 +39,31 @@ EverGrandeCity_ChampionsRoom_Movement_PlayerApproachWallace:
 
 EverGrandeCity_ChampionsRoom_EventScript_Wallace::
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	gettimeofday
+	call_if_eq VAR_0x8000, TIME_MORNING, EverGrandeCity_ChampionsRoom_EventScript_SolarisMorning
+	call_if_eq VAR_0x8000, TIME_DAY, EverGrandeCity_ChampionsRoom_EventScript_SolarisDay
+	call_if_eq VAR_0x8000, TIME_EVENING, EverGrandeCity_ChampionsRoom_EventScript_SolarisEvening
+	call_if_eq VAR_0x8000, TIME_NIGHT, EverGrandeCity_ChampionsRoom_EventScript_SolarisNight
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
 	end
+
+EverGrandeCity_ChampionsRoom_EventScript_SolarisMorning::
+	msgbox EverGrandeCity_ChampionsRoom_Text_SolarisMorning, MSGBOX_DEFAULT
+	return
+
+EverGrandeCity_ChampionsRoom_EventScript_SolarisDay::
+	msgbox EverGrandeCity_ChampionsRoom_Text_SolarisDay, MSGBOX_DEFAULT
+	return
+
+EverGrandeCity_ChampionsRoom_EventScript_SolarisEvening::
+	msgbox EverGrandeCity_ChampionsRoom_Text_SolarisEvening, MSGBOX_DEFAULT
+	return
+
+EverGrandeCity_ChampionsRoom_EventScript_SolarisNight::
+	msgbox EverGrandeCity_ChampionsRoom_Text_SolarisNight, MSGBOX_DEFAULT
+	return
 
 EverGrandeCity_ChampionsRoom_EventScript_Defeated::
 	playse SE_DOOR
@@ -219,50 +240,53 @@ EverGrandeCity_ChampionsRoom_Movement_BirchArrives:
 	walk_in_place_faster_left
 	step_end
 
+EverGrandeCity_ChampionsRoom_Text_SolarisMorning:
+	.string "SOLARIS: Welcome, {PLAYER}{KUN}.\n"
+	.string "First light is breaking over NOCTARA…\l"
+	.string "A fresh morning we thought we'd lost.$"
+
+EverGrandeCity_ChampionsRoom_Text_SolarisDay:
+	.string "SOLARIS: Welcome, {PLAYER}{KUN}.\n"
+	.string "High noon blazes over NOCTARA…\l"
+	.string "Warm, bright, and fiercely awake.$"
+
+EverGrandeCity_ChampionsRoom_Text_SolarisEvening:
+	.string "SOLARIS: Welcome, {PLAYER}{KUN}.\n"
+	.string "Golden twilight settles over NOCTARA…\l"
+	.string "The gentle hinge between sun and moon.$"
+
+EverGrandeCity_ChampionsRoom_Text_SolarisNight:
+	.string "SOLARIS: Welcome, {PLAYER}{KUN}.\n"
+	.string "Starlight crowns NOCTARA tonight…\l"
+	.string "Peaceful rest, no longer a prison.$"
+
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
-	.string "WALLACE: Welcome, {PLAYER}{KUN}.\p"
-	.string "That incident in SOOTOPOLIS CITY…\n"
-	.string "That was superb work, putting an end\l"
-	.string "to that crisis all by yourself.\p"
-	.string "Oops!\p"
-	.string "It wouldn't be fair to say that you\n"
-	.string "alone ended the crisis.\p"
-	.string "You overcame that difficult situation\n"
-	.string "by working as one with your POKéMON.\p"
-	.string "We TRAINERS raise POKéMON by giving\n"
-	.string "them items and by teaching them new\l"
-	.string "techniques for battle.\p"
-	.string "But we ourselves also learn many\n"
-	.string "things from POKéMON.\p"
-	.string "And this is where your achievements\n"
-	.string "are put to the test against what\l"
-	.string "others like you have achieved.\p"
-	.string "Now!\p"
-	.string "Who can most elegantly dance with\n"
-	.string "their POKéMON in NOCTARA?\p"
-	.string "Show me right here and now!$"
+	.string "SOLARIS: Because of you and your\n"
+	.string "POKéMON, the Long Sleep ended and\l"
+	.string "NOCTARA's cycle turns once more.\p"
+	.string "Morning, Day, Evening, and Night--\n"
+	.string "my team embodies every turning hour\l"
+	.string "of this restored world.\p"
+	.string "As NOCTARA's Time-of-Day CHAMPION,\n"
+	.string "I will test your bond with Dawn,\l"
+	.string "Dusk, Equinox, and MEGA CHARIZARD Y!\p"
+	.string "Show me the strength that woke\n"
+	.string "an entire region!$"
 
 EverGrandeCity_ChampionsRoom_Text_Defeat:
-	.string "I, the CHAMPION, fall in defeat…\p"
-	.string "That was wonderful work.\n"
-	.string "You were elegant, infuriatingly so.\l"
-	.string "And yet it was utterly glorious!\p"
-	.string "Kudos to you, {PLAYER}{KUN}!\p"
-	.string "You are a truly noble POKéMON\n"
-	.string "TRAINER!$"
+	.string "Brilliant… Truly brilliant!\n"
+	.string "Through dawn and midnight alike,\l"
+	.string "your POKéMON shone brighter than mine!\p"
+	.string "Kudos to you, {PLAYER}{KUN}!\n"
+	.string "You are a truly noble CHAMPION!$"
 
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
-	.string "WALLACE: The POKéMON you sent into\n"
-	.string "battle…\p"
-	.string "At times they danced like a spring\n"
-	.string "breeze, and at times they struck\l"
-	.string "like lightning.\p"
-	.string "It was with light, yet surefooted,\n"
-	.string "elegance that you led your POKéMON.\p"
-	.string "Even I felt bedazzled by your\n"
-	.string "masterful performance!\p"
+	.string "SOLARIS: The harmony between you\n"
+	.string "and your POKéMON…\p"
+	.string "Like the turning of the sundial,\n"
+	.string "every move flowed into the next.\p"
 	.string "You now stand at the glorious peak\n"
-	.string "of the POKéMON LEAGUE.\p"
+	.string "of the NOCTARA POKéMON LEAGUE.\p"
 	.string "I now proclaim you to be the new\n"
 	.string "NOCTARA region…$"
 
@@ -310,13 +334,13 @@ EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "Now, go proudly into the final room!$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe:
-	.string "WALLACE: {PLAYER}{KUN}…\p"
+	.string "SOLARIS: {PLAYER}{KUN}…\p"
 	.string "No, let me rephrase that properly.\p"
-	.string "The new CHAMPION!\p"
+	.string "The new NOCTARA CHAMPION!\p"
 	.string "Come with me.$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
-	.string "WALLACE: I'm sorry, but…\p"
+	.string "SOLARIS: I'm sorry, but…\p"
 	.string "From here on, only those TRAINERS who\n"
 	.string "have become CHAMPIONS may enter.\p"
 	.string "You'll have to wait outside with\n"

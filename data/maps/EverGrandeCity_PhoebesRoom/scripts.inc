@@ -59,26 +59,23 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
-	.string "I'm PHOEBE of the ELITE FOUR.\n"
-	.string "I did my training on MT. PYRE.\p"
-	.string "While I trained, I gained the ability\n"
-	.string "to commune with GHOST-type POKéMON.\p"
-	.string "Yes, the bond I developed with POKéMON\n"
-	.string "is extremely tight.\p"
-	.string "So, come on, just try and see if you can\n"
-	.string "even inflict damage on my POKéMON!$"
+	.string "You've made it past VERA's toxins.\n"
+	.string "I am BOREAS, second of NOCTARA's\l"
+	.string "ELITE FOUR.\p"
+	.string "During the Long Sleep, the frost never\n"
+	.string "thawed on the high ridges. My ICE\l"
+	.string "POKéMON learned to move as one in snow.\p"
+	.string "Let us see if your team can endure\n"
+	.string "my blizzard and MEGA ABOMASNOW!$"
 
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	.string "Oh, darn.\n"
-	.string "I've gone and lost.$"
+	.string "A warmth bright enough to melt\n"
+	.string "even an eternal winter… Well done.$"
 
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "There's a definite bond between you\n"
-	.string "and your POKéMON, too.\p"
-	.string "I didn't recognize it, so it's only\n"
-	.string "natural that I lost.\p"
-	.string "Yup, I'd like to see how far your bond\n"
-	.string "will carry you.\p"
-	.string "Go ahead, move on to the next room.$"
+	.string "Snow and ice yield only to steady\n"
+	.string "resolve and sharp teamwork.\p"
+	.string "Proceed to the third hall.\n"
+	.string "LYRA will bend space and dreams\l"
+	.string "itself to test your mind.$"
 

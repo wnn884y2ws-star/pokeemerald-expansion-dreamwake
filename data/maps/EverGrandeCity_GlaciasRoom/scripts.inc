@@ -59,25 +59,23 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
-	.string "Welcome, my name is GLACIA\n"
-	.string "of the ELITE FOUR.\p"
-	.string "I've traveled from afar to NOCTARA\n"
-	.string "so that I may hone my ice skills.\p"
-	.string "But all I have seen are challenges by\n"
-	.string "weak TRAINERS and their POKéMON.\p"
-	.string "What about you?\p"
-	.string "It would please me to no end if I could\n"
-	.string "go all out against you!$"
+	.string "Welcome, dreamer. I am LYRA,\n"
+	.string "third of NOCTARA's ELITE FOUR.\p"
+	.string "Through Psychic Terrain, Trick Room,\n"
+	.string "and Dream Swap, my PSYCHIC partners\l"
+	.string "rewrite the tempo of every turn.\p"
+	.string "Can you stay lucid against my mind\n"
+	.string "and MEGA GARDEVOIR?$"
 
 EverGrandeCity_GlaciasRoom_Text_Defeat:
-	.string "You and your POKéMON…\n"
-	.string "How hot your spirits burn!\p"
-	.string "The all-consuming heat overwhelms.\p"
-	.string "It's no surprise that my icy skills\n"
-	.string "failed to harm you.$"
+	.string "Your focus never wavered…\n"
+	.string "Even my clearest vision couldn't\l"
+	.string "predict that finish.$"
 
 EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
-	.string "Advance to the next room.\p"
-	.string "And there, confirm the truly fearsome\n"
-	.string "side of the POKéMON LEAGUE.$"
+	.string "You read every shift of tempo and\n"
+	.string "answered with conviction.\p"
+	.string "Advance to the fourth hall.\n"
+	.string "GARRICK's relentless fighting spirit\l"
+	.string "stands between you and our CHAMPION.$"
 
