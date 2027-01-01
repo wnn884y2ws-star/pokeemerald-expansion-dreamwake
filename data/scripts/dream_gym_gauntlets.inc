@@ -340,11 +340,14 @@ DreamGymGauntlet_Text_ChuckDefeat:
 	.string "Wha--?! I'm beat! You've got real grit!$"
 
 DreamGymGauntlet_Text_NormanIntro:
-	.string "ECHO OF NORMAN: Show me how far you've\n"
-	.string "grown--give this echo everything!$"
+	.string "ECHO OF NORMAN: …{PLAYER}? Is that\n"
+	.string "really you?\p"
+	.string "I've been dreaming of this GYM. Come\n"
+	.string "on. Show me how far you've grown!$"
 
 DreamGymGauntlet_Text_NormanDefeat:
-	.string "Proud of you, challenger. Keep going!$"
+	.string "I'm so proud of you. Tell your\n"
+	.string "mother I'm still trying to wake up.$"
 
 DreamGymGauntlet_Text_SabrinaIntro:
 	.string "ECHO OF SABRINA: I foresaw your\n"

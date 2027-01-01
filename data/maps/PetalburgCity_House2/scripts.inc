@@ -10,10 +10,10 @@ PetalburgCity_House2_EventScript_SchoolKid::
 	end
 
 PetalburgCity_House2_Text_NormanBecameGymLeader:
-	.string "NORMAN became our town's new\n"
-	.string "GYM LEADER.\p"
-	.string "I think he called his family over from\n"
-	.string "somewhere far away.$"
+	.string "NORMAN was our town's GYM LEADER,\n"
+	.string "until the LONG SLEEP took him.\p"
+	.string "His family moved to DAWNBREAK, and\n"
+	.string "SERAPHINA leads the GYM now.$"
 
 PetalburgCity_House2_Text_BattledNormanOnce:
 	.string "I battled NORMAN once, but, whew,\n"

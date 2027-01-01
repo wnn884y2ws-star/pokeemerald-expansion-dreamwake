@@ -2023,14 +2023,11 @@ MatchCall_Text_Mom1::
 	.string "my everyday chores.$"
 
 MatchCall_Text_Mom2::
-	.string "MOM: Hi, {PLAYER}!\n"
-	.string "Your father keeps himself locked\l"
-	.string "away in the STILLBROOK GYM.\p"
-	.string "He comes home every so often.\n"
-	.string "But he goes back to the GYM when\l"
-	.string "he's eaten everything he can.\p"
-	.string "I'm guessing that losing to you\n"
-	.string "was a big blow to his pride!$"
+	.string "MOM: Hi, {PLAYER}!\p"
+	.string "I told your father about your BADGE\n"
+	.string "from STILLBROOK.\p"
+	.string "His fingers twitched! The doctors\n"
+	.string "say it's the best sign in weeks.$"
 
 MatchCall_Text_Mom3::
 	.string "MOM: {PLAYER}…\n"
