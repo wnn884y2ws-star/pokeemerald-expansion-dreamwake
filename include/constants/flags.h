@@ -263,7 +263,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_RECEIVED_MEGA_RING              0xE9 // Dreamwake: got the Mega Ring and first Mega Stone
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -468,8 +468,8 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_ITEM_ROUTE_111_GARCHOMPITE      0x1AA // Dreamwake: Mega Stone item ball
+#define FLAG_ITEM_ROUTE_119_LUCARIONITE      0x1AB // Dreamwake: Mega Stone item ball
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
@@ -524,9 +524,9 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+#define FLAG_ITEM_ROUTE_121_BANETTITE        0x1DE // Dreamwake: Mega Stone item ball
+#define FLAG_ITEM_ROUTE_123_HOUNDOOMINITE    0x1DF // Dreamwake: Mega Stone item ball
+#define FLAG_NOCTARA_DOUBLES_EXPLAINED       0x1E0 // Dreamwake: Gym 1 has explained that Double Battles are the Noctara standard
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
@@ -1519,6 +1519,7 @@
 #define FLAG_EXT_TRAINER_0x8EC                      (SYSTEM_FLAGS + 0x8C)
 #define FLAG_EXT_TRAINER_0x8ED                      (SYSTEM_FLAGS + 0x8D)
 #define FLAG_EXT_TRAINER_0x8EE                      (SYSTEM_FLAGS + 0x8E)
+#define NUM_LEGACY_EXT_TRAINER_FLAGS                10 // 0x8E5..0x8EE (trainers 864..873)
 #define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
 #define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
 #define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
@@ -1655,6 +1656,14 @@
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 #define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
+
+// Dreamwake: dedicated extended trainer flag bitset stored in SaveBlock1.extTrainerFlags[16]
+// (128 bits, mapped to trainer slots 874..1001 via GetTrainerFlagId()).
+// Byte-aligned virtual flag IDs routed by GetFlagPointer() in src/event_data.c.
+#define EXT_TRAINER_BITSET_FLAGS_START          0x4800
+#define NUM_EXT_TRAINER_BITSET_FLAGS            128
+#define EXT_TRAINER_BITSET_FLAGS_END            (EXT_TRAINER_BITSET_FLAGS_START + NUM_EXT_TRAINER_BITSET_FLAGS - 1) // 0x487F
+#define NUM_EXT_TRAINER_FLAGS                   (NUM_LEGACY_EXT_TRAINER_FLAGS + NUM_EXT_TRAINER_BITSET_FLAGS) // 138 (slots 864..1001)
 
 // Temp flag aliases
 #define FLAG_TEMP_SKIP_GABBY_INTERVIEW          FLAG_TEMP_1

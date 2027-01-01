@@ -32,6 +32,7 @@ PetalburgCity_WallysHouse_EventScript_GiveHMSurf::
 	setflag FLAG_RECEIVED_HM_SURF
 	msgbox PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces, MSGBOX_DEFAULT
 	call PetalburgCity_WallysHouse_EventScript_GiveWakingBell
+	call Dreamwake_EventScript_GiveMegaRing
 	setvar VAR_PETALBURG_CITY_STATE, 5
 	releaseall
 	end
@@ -39,12 +40,20 @@ PetalburgCity_WallysHouse_EventScript_GiveHMSurf::
 PetalburgCity_WallysHouse_EventScript_WallysDad::
 	lock
 	faceplayer
+	goto_if_unset FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_DadChecks
+	goto_if_unset FLAG_RECEIVED_MEGA_RING, PetalburgCity_WallysHouse_EventScript_DadMegaRing
+PetalburgCity_WallysHouse_EventScript_DadChecks::
 	goto_if_set FLAG_DEFEATED_RAYQUAZA, PetalburgCity_WallysHouse_EventScript_DadWallyCured
 	goto_if_set FLAG_DEFEATED_WALLY_VICTORY_ROAD, PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad
 	goto_if_set FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf
 	goto_if_set FLAG_THANKED_FOR_PLAYING_WITH_WALLY, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
 	msgbox PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally, MSGBOX_DEFAULT
 	setflag FLAG_THANKED_FOR_PLAYING_WITH_WALLY
+	release
+	end
+
+PetalburgCity_WallysHouse_EventScript_DadMegaRing::
+	call Dreamwake_EventScript_GiveMegaRing
 	release
 	end
 

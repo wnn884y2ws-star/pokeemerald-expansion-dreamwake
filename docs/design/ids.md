@@ -24,7 +24,12 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - `0x4D`: dream item ball (`FLAG_ITEM_DREAM_MATRON_DREAM_BALLS`).
 - `0x4E`-`0x4F`: Dreamwake difficulty toggles (`FLAG_LEVEL_CAP_ON`, `FLAG_BOSS_ITEM_LIMIT_ON`).
 - `0x68`: Dreamwake Nuzlocke Mode (`FLAG_NUZLOCKE_MODE`).
-- **Next free normal flags: `0xE9` onward** (`FLAG_UNUSED_0x0E9`, `FLAG_UNUSED_0x1AA`, ...). Rename the
+- `0xE9`: `FLAG_RECEIVED_MEGA_RING` (Mega Ring + first Mega Stone, Wally's house after Badge 5).
+- `0x1AA`-`0x1AB`, `0x1DE`-`0x1DF`: Mega Stone item balls (`FLAG_ITEM_ROUTE_111_GARCHOMPITE`,
+  `FLAG_ITEM_ROUTE_119_LUCARIONITE`, `FLAG_ITEM_ROUTE_121_BANETTITE`, `FLAG_ITEM_ROUTE_123_HOUNDOOMINITE`).
+- `0x1E0`: `FLAG_NOCTARA_DOUBLES_EXPLAINED` (Gym 1 explained the Doubles rule).
+- `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
+- **Next free normal flags: `0x1E1` onward** (`FLAG_UNUSED_0x1E1`-`0x1E3`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`); next free `0x288`.
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -45,18 +50,26 @@ Always double-check with `grep` before using one. Last checked against `master` 
 ## Trainers
 
 - Vanilla trainer flag slots `0`–`863` are all used (`MAX_TRAINERS_COUNT_EMERALD` stays `864` so
-  `SYSTEM_FLAGS` never shifts). Three vanilla slots are still free: Cindy_2 `117`, Amy&Liv_3 `485`,
-  Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462` (dreamers); RED, LEAF,
-  BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
-- Extended trainer slots `864`–`873` (`TRAINERS_COUNT_EMERALD` = `874`) map to unused system flags
-  `FLAG_EXT_TRAINER_FLAGS_START`–`FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) via `GetTrainerFlagId()`
-  in `src/battle_setup.c`:
-  - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
-  - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
-  - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
-  - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
-  - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
-  Unused system flags `0x8EF`–`0x917` remain free.
+  `TRAINER_FLAGS_END` (`0x85F`) and `SYSTEM_FLAGS` (`0x860`) never shift). Three vanilla slots are still
+  free: Cindy_2 `117`, Amy&Liv_3 `485`, Gina&Mia_2 `486`. Already reused: `568`, `173`, `581`, `462`
+  (dreamers); RED, LEAF, BRENDAN_PLACEHOLDER, MAY_PLACEHOLDER, LUCAS_2, MIKE_1 (faction rematches).
+- **Extended trainer slots `864`–`1001` (`MAX_EXT_TRAINERS_COUNT_EMERALD` = `1002`, 138 total extended
+  slots)** are mapped transparently by `GetTrainerFlagId()` in `src/battle_setup.c` and
+  `GetFlagPointer()` in `src/event_data.c` (100% transparent to scripts, `trainerbattle`,
+  `HasTrainerBeenFought()`, `SetTrainerFlag()`, and `ClearTrainerFlag()`):
+  - **Legacy extended range `864`–`873` (10 slots, in use):** maps to `FLAG_EXT_TRAINER_FLAGS_START`–
+    `FLAG_EXT_TRAINER_0x8EE` (`0x8E5`–`0x8EE`) so v1 saves stay compatible:
+    - First Sundial: `TRAINER_DREAMER_SOLEN` (`864`), `TRAINER_DREAMER_AMARA` (`865`)
+    - Lantern Ward: `TRAINER_DREAMER_MARA` (`866`), `TRAINER_DREAMER_THEO` (`867`)
+    - Saint's Dream: `TRAINER_DREAMER_ALDEN` (`868`), `TRAINER_DREAMER_IRENE` (`869`)
+    - Fields of Rest: `TRAINER_DREAMER_LINDA` (`870`), `TRAINER_DREAMER_ELIAS` (`871`)
+    - Matron's Daughter: `TRAINER_DREAMER_SELENE` (`872`), `TRAINER_DREAMER_GARETH` (`873`)
+  - **Expanded bitset range `874`–`1001` (128 free slots for Wave 4+):** maps to virtual flag IDs
+    `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
+    `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
+    `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
+    entries are added to `gTrainers` (currently `874`, max `1002`).
+  - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
 ## Moves, abilities, items (v2 mechanics pack)
@@ -64,7 +77,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken; **next free TM: TM58**
   (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
 - Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
-- Items `881`-`884` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). **Next free item: `885`.**
+- Items `881`-`882`: Noctara fossils (`ITEM_DUSK_FOSSIL`, `ITEM_DAWN_FOSSIL`).
+- Items `883`-`886` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). **Next free item: `887`.**
 
 ## Object event palette tags (`include/constants/event_objects.h`)
 
@@ -83,5 +97,5 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test, Difficulty & Nuzlocke, Mechanics kit. Add one entry per new
+Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit. Add one entry per new
 feature so it can be tested without replaying the game.

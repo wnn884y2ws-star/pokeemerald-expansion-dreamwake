@@ -409,6 +409,8 @@ extern const u8 Debug_EventScript_Dreamwake_HmUnlockTest[];
 extern const u8 Debug_EventScript_Dreamwake_PortablePCTest[];
 extern const u8 Debug_EventScript_Dreamwake_DreamNetworkTest[];
 extern const u8 Debug_EventScript_Dreamwake_DifficultyNuzlocke[];
+extern const u8 Debug_EventScript_Dreamwake_MegaEvolutionTest[];
+extern const u8 Debug_EventScript_Dreamwake_DoublesTest[];
 extern const u8 Debug_EventScript_Dreamwake_MechanicsKit[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -733,6 +735,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("PC & overflow test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_PortablePCTest },
     { COMPOUND_STRING("Dream network test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DreamNetworkTest },
     { COMPOUND_STRING("Difficulty & Nuzlocke"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DifficultyNuzlocke },
+    { COMPOUND_STRING("Mega Evolution test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MegaEvolutionTest },
+    { COMPOUND_STRING("Doubles engine test"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_DoublesTest },
     { COMPOUND_STRING("Mechanics kit"), DebugAction_ExecuteScript, Debug_EventScript_Dreamwake_MechanicsKit },
     { NULL }
 };
@@ -2615,7 +2619,7 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
 
         if (!HasTrainerBeenFought(gRematchTable[rematchId].trainerIds[i]))
         {
-            FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+            FlagToggle(GetTrainerFlagId(gRematchTable[rematchId].trainerIds[i]));
             return;
         }
     }
@@ -2625,7 +2629,7 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
         if (gRematchTable[rematchId].trainerIds[i] == 0)
             break;
 
-        FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+        FlagToggle(GetTrainerFlagId(gRematchTable[rematchId].trainerIds[i]));
     }
 }
 
