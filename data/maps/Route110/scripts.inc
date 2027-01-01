@@ -91,6 +91,10 @@ Route110_EventScript_Boy2::
 	msgbox Route110_Text_WhichShouldIChoose, MSGBOX_NPC
 	end
 
+Route110_EventScript_GridLineman::
+	msgbox Route110_Text_GridLineman, MSGBOX_NPC
+	end
+
 Route110_EventScript_SlateportCitySign::
 	msgbox Route110_Text_SlateportCitySign, MSGBOX_SIGN
 	end
@@ -834,13 +838,17 @@ Route110_Text_YouGotBikeFromRydel:
 	.string "the place--it's good advertising!$"
 
 Route110_Text_TwoRoads:
-	.string "The two roads, one above, one below…\p"
-	.string "A road each for people and POKéMON.\n"
-	.string "Perhaps that is right and fair.$"
+	.string "See the power lines? They all start\n"
+	.string "at VOLTWORKS and fan out over NOCTARA.\p"
+	.string "One road above, one below, and the\n"
+	.string "current running over both.$"
 
 Route110_Text_WalkOnTheLowRoad:
-	.string "I don't have a BIKE, so I'll take\n"
-	.string "a leisurely walk on the low road.$"
+	.string "I don't have a BIKE, so I'm walking\n"
+	.string "the low road.\p"
+	.string "There's a worn trail around the tall\n"
+	.string "grass, if you keep to the west.\p"
+	.string "Just listen to those wires hum!$"
 
 Route110_Text_BikeTechniques:
 	.string "Learning techniques will make BIKE\n"
@@ -851,8 +859,8 @@ Route110_Text_BikeTechniques:
 Route110_Text_WhichShouldIChoose:
 	.string "Which should I choose?\p"
 	.string "Make a beeline for VOLTWORKS on\n"
-	.string "CYCLING ROAD, or take the low road\l"
-	.string "and look for POKéMON?$"
+	.string "CYCLING ROAD, or follow the pylons\l"
+	.string "along the low road?$"
 
 Route110_Text_CyclingChallengeResultSummary:
 	.string "Number of collisions:\n"
@@ -934,7 +942,9 @@ Route110_Text_SeasideParkingSign:
 
 Route110_Text_MauvilleCitySign:
 	.string "ROUTE 110\n"
-	.string "{UP_ARROW} VOLTWORKS CITY$"
+	.string "{UP_ARROW} VOLTWORKS CITY\p"
+	.string "“High-voltage lines overhead.\n"
+	.string "DAWNWATCH GRID - KEEP CLEAR.”$"
 
 Route110_Text_TrainerTipsPrlzSleep:
 	.string "TRAINER TIPS\p"
@@ -990,3 +1000,11 @@ Route110_Text_KeepAnEyeOutForRival:
 	.string "Well, I had better get going.\n"
 	.string "See you again, {PLAYER}{KUN}!$"
 
+
+Route110_Text_GridLineman:
+	.string "DAWNWATCH LINEMAN: Every line on this\n"
+	.string "route runs out of VOLTWORKS.\p"
+	.string "Floodlights, clinics, night kitchens…\n"
+	.string "Half of NOCTARA stays up on this grid.\p"
+	.string "Lately it's been surging. If the lamps\n"
+	.string "flicker, that's why.$"

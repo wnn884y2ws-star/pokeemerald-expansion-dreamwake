@@ -392,7 +392,7 @@ Route119_WeatherInstitute_1F_Text_Patient2Finale:
 
 Route119_WeatherInstitute_1F_Text_FinaleFern:
 	.string "FERN: My sister walked me all the\n"
-	.string "way here from STILLBROOK WOODS!\p"
+	.string "way here from SLUMBERGLADE!\p"
 	.string "I brought LUM BERRIES for everyone\n"
 	.string "in the new hospital wing!$"
 
@@ -404,8 +404,8 @@ Route119_WeatherInstitute_1F_Text_FinaleWilla:
 	.string "PALACE. Come challenge me!$"
 
 Route119_WeatherInstitute_1F_Text_FinaleMira:
-	.string "MIRA: Walking down MT. PYRE to see\n"
-	.string "all these bright faces…\p"
+	.string "MIRA: Walking down DUSK MEMORIAL to\n"
+	.string "see all these bright faces…\p"
 	.string "My husband would have loved today.\n"
 	.string "Thank you for bringing me back.$"
 

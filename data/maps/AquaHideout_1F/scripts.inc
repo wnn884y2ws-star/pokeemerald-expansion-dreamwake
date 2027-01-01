@@ -371,8 +371,8 @@ AquaHideout_1F_Text_BossWentToJackASubmarine:
 AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "Shh! Patients are sleeping. What do\n"
 	.string "you want with the LULLABY?\p"
-	.string "The MATRON isn't here. She's on her\n"
-	.string "way to MT. PYRE on ROUTE 122.\p"
+	.string "The MATRON isn't here. She's on her way\n"
+	.string "to DUSK MEMORIAL on ROUTE 122.\p"
 	.string "… … Why did she go?\p"
 	.string "Hehe… Do you really think I'd\n"
 	.string "whisper something that important?$"
@@ -382,7 +382,7 @@ AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 	.string "lineworker? You're so loud.\p"
 	.string "I hear the DAWNWATCH are building\n"
 	.string "some kind of machine on MT.\l"
-	.string "CHIMNEY.\p"
+	.string "GNOMON.\p"
 	.string "What could they want with it?$"
 
 AquaHideout_1F_Text_BossIsInSlateportCity:

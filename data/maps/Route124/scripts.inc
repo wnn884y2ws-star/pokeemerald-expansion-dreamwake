@@ -3,6 +3,7 @@ Route124_MapScripts::
 	.byte 0
 
 Route124_OnTransition:
+	call Dreamwake_EventScript_TwilightStraitMist
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	end
 

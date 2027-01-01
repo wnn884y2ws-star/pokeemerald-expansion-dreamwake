@@ -319,7 +319,7 @@ DewfordTown_Gym_Text_TakaoPostBattle:
 	.string "Your technique is commendable!$"
 
 DewfordTown_Gym_Text_JocelynIntro:
-	.string "There's no need for BRAWLY to be\n"
+	.string "There's no need for UMBRA to be\n"
 	.string "involved!\p"
 	.string "I'll crush you!$"
 
@@ -345,8 +345,8 @@ DewfordTown_Gym_Text_LauraDefeat:
 DewfordTown_Gym_Text_LauraPostBattle:
 	.string "I battle in the dark to make my heart\n"
 	.string "stronger.\p"
-	.string "But because it's so dark, I can never\n"
-	.string "see BRAWLY's face…$"
+	.string "But because it's so dark, I can\n"
+	.string "never see UMBRA's face…$"
 
 DewfordTown_Gym_Text_LilithIntro:
 	.string "Ufufu…\n"

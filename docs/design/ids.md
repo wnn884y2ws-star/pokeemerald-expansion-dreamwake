@@ -29,11 +29,12 @@ Always double-check with `grep` before using one. Last checked against `master` 
   `FLAG_ITEM_ROUTE_119_LUCARIONITE`, `FLAG_ITEM_ROUTE_121_BANETTITE`, `FLAG_ITEM_ROUTE_123_HOUNDOOMINITE`).
 - `0x1E0`: `FLAG_NOCTARA_DOUBLES_EXPLAINED` (Gym 1 explained the Doubles rule).
 - `0x1E1`: `FLAG_RECEIVED_BLANKIT_EGG` (Dewford Shrine Caretaker 5-stage Blankit Egg gift).
-- `0x1E2`-`0x1E3`: free (`0x1E4`-`0x1F3` are Mystery Gift flags, **not** free).
+- `0x1E2`: `FLAG_RECEIVED_MOM_SAIL_CALL` (one-time PokeNav call on the first sail).
+- `0x1E3`: free (`0x1E4`-`0x1F3` are Mystery Gift flags, **not** free).
 - `0x288`-`0x28F`: `FLAG_DREAM_GAUNTLET_GYM1_CLEARED` through `FLAG_DREAM_GAUNTLET_GYM8_CLEARED` (Badge 1-8 Dream Gym Gauntlet clear flags).
 - `0x290`: `FLAG_CLASSIC_E4_GAUNTLET_CLEARED` (Ever Grande League lobby Classic E4 Dream Gauntlet gate).
 - `0xEA` onward is vanilla TM/item flags, **not** free. Check `flags.h` for `FLAG_UNUSED_` before claiming.
-- **Next free normal flags: `0x1E2`-`0x1E3`, then `0x291` onward** (`FLAG_UNUSED_0x291`, ...). Rename the
+- **Next free normal flags: `0x1E3`, then `0x291` onward** (`FLAG_UNUSED_0x291`, ...). Rename the
   `FLAG_UNUSED_...` line; don't add a new number.
 - Hidden item flags: used up to `0x287` (`FLAG_HIDDEN_ITEMS_START + ...`).
 - **Daily flags** (reset each real day): `0x93D`-`0x940` used by Task 05 daily events
@@ -102,6 +103,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
 - Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken; **next free TM: TM58**
   (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
 - Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
+- `ABILITY_HEAVY_EYELIDS` (Dozecub) and `ABILITY_GROGGY` (Lumbruin) sit after `ABILITY_EQUINOX_SOUL`, last before
+  `ABILITIES_COUNT`.
 - Items `881`-`882`: Noctara fossils (`ITEM_DUSK_FOSSIL`, `ITEM_DAWN_FOSSIL`).
 - Items `883`-`886` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). Next block:
 - Items `887`-`896`: custom Dreamwake Mega Stones (`ITEM_KYUURIONITE`, `ITEM_BUSHIDOAKITE`, `ITEM_DREADNAUTITE`,
@@ -127,5 +130,5 @@ Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sle
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
 Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
 5-stage line test, Dream Gym Gauntlets. Add one entry per new
-5-stage line test, Noctara E4 & Rematch, Lullaby Sanctuary, Dawnwatch Vault. Add one entry per new
+Sub-Station Zero, 5-stage line test, Noctara E4 & Rematch, Lullaby Sanctuary, Dawnwatch Vault. Add one entry per new
 feature so it can be tested without replaying the game.

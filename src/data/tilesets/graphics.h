@@ -543,6 +543,66 @@ const u16 gTilesetPalettes_CaveDawn[][16] =
     INCGFX_U16("data/tilesets/secondary/cave/dreamwake/dawn/15.pal", ".gbapal"),
 };
 
+const u16 gTilesetPalettes_DreamAbyss[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_DreamAbyssTide[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dream_abyss_tide/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_SleepShrine[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sleep_shrine/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_PokemonSchool[] = INCGFX_U32("data/tilesets/secondary/pokemon_school/tiles.png", ".4bpp.fastSmol", "-num_tiles 278 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PokemonSchool[][16] =

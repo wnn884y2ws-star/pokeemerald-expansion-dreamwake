@@ -93,10 +93,10 @@ The gym order is Emerald’s, unchanged. Team events sit in the same places, wit
 
 The player catches one rival legendary, the other runs wild, and Circadra’s test ends the crisis. The full branch table is in the [design doc](https://claude.ai/artifact/AnSu5urCbMoL74mUQRmRKp). \[Decided\]
 
-1. **The choice.** In the Dreaming Hollow you pick Somnyx or Vigilion to battle and catch at level 55. The other breaks free and floods Hoenn with endless twilight or endless daylight.
+1. **The choice.** In the Dreaming Hollow you pick Somnyx or Vigilion to battle and catch at level 45. The other breaks free and floods Hoenn with endless twilight or endless daylight.
 2. **The faction flip.** The leader whose legendary you caught sees their faction has gone too far and turns to help you. The other faction, with nothing left to lose, holds the Sundial Spire.
 3. **The Spire climb.** You fight through the desperate faction with the helpful leader as your tag partner.
-4. **Circadra’s test.** Circadra battles you at level 50 and can’t be caught. When you win, it restores night and day, and the wild legendary retreats to its lair.
+4. **Circadra’s test.** Circadra battles you at level 48 and can’t be caught. When you win, it restores night and day, and the wild legendary retreats to its lair.
 5. **The leaders’ endings.** After badge 8 the factions stand down: Lethe reopens the hospice as a real sleep clinic, and Dawson brings back night shifts.
 6. **Badge 8 and the Elite Four.** Juan’s gym reopens, then Victory Road and the harder Elite Four, with Wallace as Champion. Every E4 team carries answers to both Somnyx and Vigilion.
 

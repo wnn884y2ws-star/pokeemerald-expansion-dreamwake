@@ -1414,14 +1414,14 @@ SootopolisCity_Movement_DestroyTask::
 
 SootopolisCity_Text_GymSign:
 	.string "CALDERA MIRROR POKéMON GYM\n"
-	.string "LEADER: JUAN\p"
-	.string "“The GYM LEADER with the beauty\n"
-	.string "of pure water!”$"
+	.string "LEADER: AURELIUS\p"
+	.string "“Keeper of the DRAGON sanctuary in\n"
+	.string "CIRCADRA's crater.”$"
 
 SootopolisCity_Text_CitySign:
 	.string "CALDERA MIRROR\p"
-	.string "“The mystical city where history\n"
-	.string "slumbers.”$"
+	.string "“The crater CIRCADRA carved, where the\n"
+	.string "DRAGONS keep watch.”$"
 
 SootopolisCity_Text_DoorIsClosed:
 	.string "The door is closed.$"
@@ -1538,7 +1538,8 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Who might you be?\p"
 	.string "This is the CAVE OF ORIGIN.\p"
 	.string "The spirits of POKéMON, becalmed at\n"
-	.string "MT. PYRE, are said to be revived here.\p"
+	.string "DUSK MEMORIAL, are said to be revived\l"
+	.string "here.\p"
 	.string "Please leave.$"
 
 SootopolisCity_Text_LeadSuperiorTrainerToCave:
@@ -1690,7 +1691,7 @@ SootopolisCity_Text_MaxieArchieLeft:
 	.string "STEVEN: It looks like both DAWSON\n"
 	.string "and LETHE have gone away\l"
 	.string "somewhere.\p"
-	.string "Perhaps they've gone to MT. PYRE\n"
+	.string "Perhaps they've gone to DUSK MEMORIAL\n"
 	.string "to return those treasures…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar:
@@ -1789,3 +1790,24 @@ SootopolisCity_Text_DazzledByMentor:
 	.string "WALLACE: I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"
+
+SootopolisCity_EventScript_DragonStoneWest::
+	msgbox SootopolisCity_Text_DragonStoneWest, MSGBOX_SIGN
+	end
+
+SootopolisCity_Text_DragonStoneWest:
+	.string "“Before the first town was raised,\n"
+	.string "CIRCADRA coiled here to nest, and its\l"
+	.string "body carved this basin from the\l"
+	.string "mountain.”$"
+
+SootopolisCity_EventScript_DragonStoneEast::
+	msgbox SootopolisCity_Text_DragonStoneEast, MSGBOX_SIGN
+	end
+
+SootopolisCity_Text_DragonStoneEast:
+	.string "DRAGON SANCTUARY\p"
+	.string "“Step softly. The children of the sky\n"
+	.string "sleep beneath these arches, under the\l"
+	.string "shadow of MOUNT GNOMON and the\l"
+	.string "SUNDIAL SPIRE.”$"

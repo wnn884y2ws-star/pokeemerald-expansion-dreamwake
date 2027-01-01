@@ -3244,6 +3244,31 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_HEAVY_EYELIDS:
+            // Pokémon Dreamwake: the user yawns at itself, with the same guard as Yawn.
+            if (shouldAbilityTrigger
+             && !(gBattleMons[battler].status1 & STATUS1_ANY)
+             && !gBattleMons[battler].volatiles.yawn
+             && CanSetNonVolatileStatus(battler, battler, ABILITY_HEAVY_EYELIDS, ABILITY_HEAVY_EYELIDS, MOVE_EFFECT_SLEEP, CHECK_TRIGGER))
+            {
+                // Self-inflicted like Rest, so it doesn't use up Sleep Clause.
+                gBattleStruct->battlerState[battler].sleepClauseEffectExempt = TRUE;
+                gBattleMons[battler].volatiles.yawn = 2;
+                gEffectBattler = battler;
+                BattleScriptCall(BattleScript_HeavyEyelidsActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_GROGGY:
+            // Pokémon Dreamwake: a one-turn Slow Start that also leaves the user open to sleep.
+            if (shouldAbilityTrigger)
+            {
+                gBattleMons[battler].volatiles.groggyTimer = 1;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_GROGGY;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_CURIOUS_MEDICINE:
             if (shouldAbilityTrigger
              && IsDoubleBattle()
@@ -3913,6 +3938,14 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 if (gBattleMons[battler].volatiles.slowStartTimer > 0 && --gBattleMons[battler].volatiles.slowStartTimer == 0)
                 {
                     BattleScriptCall(BattleScript_SlowStartEnds);
+                    effect++;
+                }
+                break;
+            case ABILITY_GROGGY:
+                if (gBattleMons[battler].volatiles.groggyTimer > 0 && --gBattleMons[battler].volatiles.groggyTimer == 0)
+                {
+                    gBattleScripting.battler = gBattlerAbility = battler;
+                    BattleScriptCall(BattleScript_GroggyEnds);
                     effect++;
                 }
                 break;
@@ -7393,6 +7426,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         break;
     case ABILITY_SLOW_START:
         if (gBattleMons[battlerAtk].volatiles.slowStartTimer > 0 && IsBattleMovePhysical(move))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
+        break;
+    case ABILITY_GROGGY:
+        if (gBattleMons[battlerAtk].volatiles.groggyTimer > 0 && IsBattleMovePhysical(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
         break;
     case ABILITY_SOLAR_POWER:
@@ -11101,6 +11138,16 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     else if (GetMoveAccuracy(cv->move) == 0)
     {
         effect = TRUE;
+    }
+    // Pokémon Dreamwake: a Groggy target can't dodge anything that might put it to sleep.
+    else if (cv->abilities[battlerDef] == ABILITY_GROGGY
+          && gBattleMons[battlerDef].volatiles.groggyTimer > 0
+          && (IsSleepInducingMove(cv->move) || MoveHasAdditionalEffect(cv->move, MOVE_EFFECT_SLEEP))
+          && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
+    {
+        effect = TRUE;
+        ability = ABILITY_GROGGY;
+        abilityBattler = battlerDef;
     }
     // Pokémon Dreamwake: Dream Haze. In the Dream Realm and the Dream Palace, sleep moves
     // never miss (a target that is flying, digging and so on can still dodge them).

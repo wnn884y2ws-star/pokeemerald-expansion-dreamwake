@@ -186,11 +186,13 @@ SootopolisCity_Gym_1F_EventScript_GymStatue::
 	end
 
 SootopolisCity_Gym_1F_Text_GymGuideAdvice:
-	.string "Yo! How's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
+	.string "Yo! How's it going, CHAMPION-bound\n"
+	.string "{PLAYER}?\p"
+	.string "They say CIRCADRA carved this whole\n"
+	.string "crater, and left its DRAGON kin to guard\l"
+	.string "it.\p"
 	.string "CALDERA MIRROR's GYM LEADER AURELIUS\n"
-	.string "is an ancient Sundial guardian of\l"
-	.string "DRAGON-type POKéMON!\p"
+	.string "is the keeper of that sanctuary!\p"
 	.string "ICE-, FAIRY-, and DRAGON-type moves\n"
 	.string "are your best bet--watch out for his\l"
 	.string "MEGA SALAMENCE in DOUBLES! Go for it!$"
@@ -203,10 +205,13 @@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "set for the POKéMON LEAGUE challenge!$"
 
 SootopolisCity_Gym_1F_Text_JuanIntro:
-	.string "I am AURELIUS, guardian of the ancient\n"
-	.string "Sundial and LEADER of CALDERA GYM.\p"
+	.string "I am AURELIUS, LEADER of CALDERA GYM\n"
+	.string "and keeper of the DRAGON sanctuary.\p"
+	.string "CIRCADRA, guardian of the CYCLE,\n"
+	.string "carved this basin when it nested here.\p"
 	.string "For ages, my DRAGON-type POKéMON have\n"
-	.string "stood watch over NOCTARA's final trial.\p"
+	.string "stood watch over what it left behind,\l"
+	.string "and over NOCTARA's final trial.\p"
 	.string "With TAILWIND, tempest, and MEGA\n"
 	.string "SALAMENCE, we hold nothing back.\p"
 	.string "Come--prove you are worthy of the\n"

@@ -41,10 +41,11 @@ Underwater_SeafloorCavern_EventScript_CheckStolenSub::
 	end
 
 Underwater_SeafloorCavern_Text_SubExplorer1:
-	.string "“SUBMARINE EXPLORER 1” is\n"
-	.string "painted on the hull.\p"
-	.string "This is the submarine the LULLABY\n"
-	.string "stole in EQUINOX!\p"
-	.string "The LULLABY must have gone ashore\n"
-	.string "here.$"
+	.string "“DREAM SUBMARINE” is painted on the\n"
+	.string "hull.\p"
+	.string "This is the submarine the LULLABY stole\n"
+	.string "in EQUINOX!\p"
+	.string "Above you, pale lights rise through the\n"
+	.string "water. The LULLABY must have gone up\l"
+	.string "to the SLEEP SHRINE.$"
 

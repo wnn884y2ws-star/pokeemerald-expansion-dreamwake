@@ -798,7 +798,7 @@ Debug_Text_SleeperWren:
 	.string "Wren (Ward)$"
 
 Debug_Text_SleeperMira:
-	.string "Mira (Pyre)$"
+	.string "Mira (Memorial)$"
 
 Debug_Text_SleeperKeeper:
 	.string "Keeper (Desert)$"
@@ -1263,7 +1263,7 @@ Debug_Text_Dreamwake_GoWard:
 
 Debug_Text_Dreamwake_GoSaint:
 	.string "Go to The Saint's Dream rift\n"
-	.string "(Dozecub's shrine)? NO = Mt. Pyre.$"
+	.string "(Dozecub's shrine)? NO = Memorial.$"
 
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size
@@ -2122,6 +2122,27 @@ Debug_Text_Dreamwake_MegaReady:
 	.string "MEGA RING and holders added.\n"
 	.string "Press START on the move menu.$"
 
+
+@ Dreamwake: Badge 3, fresh Sub-Station Zero quest, warp beside the lift Lineman in Voltworks.
+Debug_EventScript_Dreamwake_SubStationZero::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	setflag FLAG_DREAM_GAUNTLET_GYM3_CLEARED
+	setflag FLAG_SYS_B_DASH
+	setvar VAR_NEW_MAUVILLE_STATE, 0
+	checkitem ITEM_BASEMENT_KEY
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveBasementKey
+	setflag FLAG_GOT_BASEMENT_KEY_FROM_WATTSON
+	warp MAP_MAUVILLE_CITY, 17, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveBasementKey::
+	additem ITEM_BASEMENT_KEY
+	return
 
 Debug_EventScript_Dreamwake_DreamGymGauntlets::
 	lockall

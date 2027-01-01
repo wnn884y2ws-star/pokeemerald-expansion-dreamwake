@@ -10,7 +10,7 @@
 #include "constants/opponents.h"
 
 // Checks for Pokémon Dreamwake's legendary choice and captures:
-// - Dreaming Hollow (data/maps/CaveOfOrigin_B1F/scripts.inc): catch Somnyx or Vigilion at Lv55.
+// - Dreaming Hollow (data/maps/CaveOfOrigin_B1F/scripts.inc): catch Somnyx or Vigilion at Lv45.
 // - Sundial Spire top (data/maps/SkyPillar_Top/scripts.inc): Circadra's no-catch test, then the Lv70 catch.
 // - The other legendary after the Elite Four: Somnyx in Seafloor Cavern Room 9 or
 //   Vigilion in the Dawnwatch Vault (Magma Hideout 4F).

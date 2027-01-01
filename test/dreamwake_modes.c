@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "dreamwake_modes.h"
 #include "event_data.h"
+#include "new_game.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "test/test.h"
@@ -61,11 +62,23 @@ TEST("Dreamwake Level Cap tracks next Gym Ace + 1 and clears after Hall of Fame"
     EXPECT_EQ(GetDreamwakeLevelCap(), 47); // Badge 8 ace 46 + 1
 
     FlagSet(FLAG_BADGE08_GET);
-    EXPECT_EQ(GetDreamwakeLevelCap(), 61); // Champion ace 60 + 1
+    EXPECT_EQ(GetDreamwakeLevelCap(), 60); // Champion ace 59 + 1
 
     FlagSet(FLAG_SYS_GAME_CLEAR);
     EXPECT(!IsDreamwakeLevelCapActive());
     EXPECT_EQ(GetDreamwakeLevelCap(), MAX_LEVEL);
+
+    ClearAllBadgeAndModeFlags();
+}
+
+TEST("Dreamwake New Game starts with the Level Cap on")
+{
+    ClearAllBadgeAndModeFlags();
+
+    NewGameInitData();
+    EXPECT(FlagGet(FLAG_LEVEL_CAP_ON));
+    EXPECT(IsDreamwakeLevelCapActive());
+    EXPECT_EQ(GetDreamwakeLevelCap(), 16);
 
     ClearAllBadgeAndModeFlags();
 }

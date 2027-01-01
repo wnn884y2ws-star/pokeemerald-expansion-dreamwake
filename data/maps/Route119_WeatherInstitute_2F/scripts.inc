@@ -281,15 +281,14 @@ Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
 	.string "A whole procession of LULLABY\n"
 	.string "acolytes just passed the\l"
 	.string "INSTITUTE, singing.\p"
-	.string "They're headed for MT. PYRE!$"
+	.string "They're headed for DUSK MEMORIAL!$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	.string "The LULLABY? Then they're after\n"
-	.string "the treasures on MT. PYRE.\p"
-	.string "Abort the transfer. All crews to MT.\n"
-	.string "PYRE. The DIRECTOR wants the\l"
-	.string "DAWN EMBER before they can touch\l"
-	.string "it.$"
+	.string "The LULLABY? Then they're after the\n"
+	.string "treasures on DUSK MEMORIAL.\p"
+	.string "Abort the transfer. All crews to DUSK\n"
+	.string "MEMORIAL. The DIRECTOR wants the DAWN\l"
+	.string "EMBER before they can touch it.$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
 	.string "DR. SORREL: Thank you! I'm SORREL,\n"
@@ -626,7 +625,7 @@ Route119_WeatherInstitute_2F_Text_SorrelCapstone:
 
 Route119_WeatherInstitute_2F_Text_SorrelWardHint:
 	.string "DR. SORREL: That LUCID LENS…\n"
-	.string "DEVON made it for my research!\p"
+	.string "MERIDIAN made it for my research!\p"
 	.string "The LONG SLEEP ward is on the first\n"
 	.string "floor. Every patient's chart notes\l"
 	.string "the same dream: a nurse with a\l"

@@ -479,12 +479,14 @@ Route109_EventScript_Elijah::
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
 	.string "MR. BRINEY: Ahoy!\n"
 	.string "We've made land in EQUINOX!\p"
-	.string "I suppose you're going to visit CAPT.\n"
-	.string "STERN and deliver the DEVON GOODS?$"
+	.string "I suppose you're going to visit\n"
+	.string "CAPT. STERN and deliver the MERIDIAN\l"
+	.string "GOODS?$"
 
 Route109_Text_BrineySailToDewfordQuestion:
-	.string "MR. BRINEY: I thought you're supposed\n"
-	.string "to deliver the DEVON GOODS.\p"
+	.string "MR. BRINEY: I thought you're\n"
+	.string "supposed to deliver the MERIDIAN\l"
+	.string "GOODS.\p"
 	.string "Would you like to sail back to\n"
 	.string "TIDEHUSH, then?$"
 
@@ -494,8 +496,9 @@ Route109_Text_BrineyDewfordItIs:
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route109_Text_BrineyDeliverDevonGoods:
-	.string "MR. BRINEY: Then you go on and deliver\n"
-	.string "the DEVON GOODS. I'll be waiting.$"
+	.string "MR. BRINEY: Then you go on and\n"
+	.string "deliver the MERIDIAN GOODS. I'll be\l"
+	.string "waiting.$"
 
 DewfordTown_Text_BrineyLandedInSlateport:
 	.string "MR. BRINEY: Ahoy! We've made land in\n"

@@ -92,7 +92,8 @@ Every Noctara Gym Leader's type is explicitly grounded in the surrounding routes
 3. **Custom Hideout Tiles (from Wave 4E / PR #81):** Lit/unlit lantern pillar (16×32), wall switch (16×16), slumber beds + privacy curtain (16×32), abbey stone walls & arched moonlit window, 2-frame electric barrier + gate posts (16×16), breaker panel (16×16), steel catwalk/hazard stripes/Daybreak Engine core (64×64), sleeping acolyte overworld sprite, crate for Strength boulders.
 4. **Custom Mega Stone Icons (optional, from Wave 3H / PR #82):** 10 unique 24×24 icons (`Kyuurionite` through `Sundialithite`).
 5. **Noctara Sundial Region Map Graphic:** Custom circular Sundial Town Map graphic centered on Mount Gnomon.
-6. **Mount Gnomon Ascent & Summit (optional; the climb currently reuses stock tiles):**
+6. **Arc 2 props (10:00 → 3:00):** sandstone sundial obelisk overworld sprite (16×32; the Route 111 obelisks use the Trick House statue for now), power pylons and overhead lines for Route 110 / Voltworks, transformer + floodlight tiles, maintenance-lift platform for Sub-Station Zero (Voltworks and the entrance room), geothermal pipe/steam-vent tiles for Mount Gnomon's flank and Jagged Pass, Onsenbara soaking in the Emberspring spring (overworld sprite), mossy Dozecub shrine props for Canopy Rest / Route 119, clock-carver workbench for Ashclock Town.
+7. **Mount Gnomon Ascent & Summit (optional; the climb currently reuses stock tiles):**
    - Carved **sundial marker stone** (16×16, on cave floor, plus a 16×32 tall version) to replace the stock town signpost.
    - **Exterior alpine ledge tileset** (cliff edge, distant twilight sky, tiny town lights below) for lookout maps on the climb.
    - **Sundial gate** arch (48×32, sealed and open) for the summit exit.

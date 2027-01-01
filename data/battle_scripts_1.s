@@ -2521,6 +2521,12 @@ BattleScript_SlowStartEnds::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_GroggyEnds::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_GROGGYENDS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_SelectingNotAllowedMoveGravity::
 	printselectionstring STRINGID_GRAVITYPREVENTSUSAGE
 	endselectionscript
@@ -3494,6 +3500,12 @@ BattleScript_IntimidateActivates::
 BattleScript_IntimidateWontDecrease:
 	printstring STRINGID_STATSWONTDECREASE
     return
+
+BattleScript_HeavyEyelidsActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_PKMNWASMADEDROWSY
+	waitmessage B_WAIT_TIME_LONG
+	return
 
 BattleScript_SupersweetSyrupActivates::
 	call BattleScript_AbilityPopUp
