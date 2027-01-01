@@ -18870,3 +18870,783 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
 - Air Slash
 - Protect
+
+=== TRAINER_REMATCH_DREAM_BROCK ===
+Name: BROCK
+Class: Leader
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Tyranitar
+Level: 85
+Ability: Sand Stream
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Crunch
+- Low Kick
+- Protect
+
+Excadrill
+Level: 86
+Ability: Sand Rush
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Rhyperior
+Level: 87
+Ability: Solid Rock
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- High Horsepower
+- Ice Punch
+- Protect
+
+Aerodactyl @ Aerodactylite
+Level: 90
+Ability: Unnerve
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+=== TRAINER_REMATCH_DREAM_MISTY ===
+Name: MISTY
+Class: Leader
+Pic: Swimmer F
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Pelipper
+Level: 85
+Ability: Drizzle
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Weather Ball
+- Tailwind
+- Wide Guard
+
+Ludicolo
+Level: 86
+Ability: Swift Swim
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Muddy Water
+- Energy Ball
+- Ice Beam
+
+Starmie
+Level: 87
+Ability: Natural Cure
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Psychic
+- Thunderbolt
+- Protect
+
+Gyarados @ Gyaradosite
+Level: 90
+Ability: Intimidate
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Protect
+
+=== TRAINER_REMATCH_DREAM_SABRINA ===
+Name: SABRINA
+Class: Leader
+Pic: Psychic F
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Indeedee-F
+Level: 88
+Ability: Psychic Surge
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Expanding Force
+- Follow Me
+- Helping Hand
+- Protect
+
+Espeon
+Level: 89
+Ability: Magic Bounce
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Expanding Force
+- Dazzling Gleam
+- Shadow Ball
+- Protect
+
+Slowking
+Level: 90
+Ability: Regenerator
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Trick Room
+- Protect
+
+Alakazam @ Alakazite
+Level: 92
+Ability: Magic Guard
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Expanding Force
+- Dazzling Gleam
+- Focus Blast
+- Protect
+
+=== TRAINER_REMATCH_DREAM_BLUE ===
+Name: BLUE
+Class: Leader
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Arcanine
+Level: 91
+Ability: Intimidate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Snarl
+- Protect
+
+Exeggutor
+Level: 92
+Ability: Chlorophyll
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Psychic
+- Sleep Powder
+- Protect
+
+Rhyperior
+Level: 93
+Ability: Solid Rock
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- High Horsepower
+- Ice Punch
+- Protect
+
+Charizard @ Charizardite X
+Level: 95
+Ability: Blaze
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Dragon Claw
+- Dragon Dance
+- Protect
+
+=== TRAINER_REMATCH_DREAM_WHITNEY ===
+Name: WHITNEY
+Class: Leader
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Clefable
+Level: 86
+Ability: Friend Guard
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Follow Me
+- Moonblast
+- Helping Hand
+- Protect
+
+Miltank
+Level: 87
+Ability: Thick Fat
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- High Horsepower
+- Milk Drink
+- Protect
+
+Porygon2
+Level: 88
+Ability: Download
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Ice Beam
+- Trick Room
+- Recover
+
+Kangaskhan @ Kangaskhanite
+Level: 90
+Ability: Scrappy
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Double Edge
+- Sucker Punch
+- Protect
+
+=== TRAINER_REMATCH_DREAM_MORTY ===
+Name: MORTY
+Class: Leader
+Pic: Psychic M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Mimikyu
+Level: 88
+Ability: Disguise
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Shadow Sneak
+- Trick Room
+- Protect
+
+Chandelure
+Level: 89
+Ability: Flash Fire
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Mismagius
+Level: 90
+Ability: Levitate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Icy Wind
+- Protect
+
+Gengar @ Gengarite
+Level: 92
+Ability: Cursed Body
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_REMATCH_DREAM_JASMINE ===
+Name: JASMINE
+Class: Leader
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Bronzong
+Level: 88
+Ability: Levitate
+Sassy Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Psychic
+- Trick Room
+- Protect
+
+Magnezone
+Level: 89
+Ability: Sturdy
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Protect
+
+Corviknight
+Level: 90
+Ability: Mirror Armor
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Tailwind
+- Roost
+
+Steelix @ Steelixite
+Level: 92
+Ability: Sturdy
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heavy Slam
+- High Horsepower
+- Rock Slide
+- Protect
+
+=== TRAINER_REMATCH_DREAM_CLAIR ===
+Name: CLAIR
+Class: Leader
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Kingdra
+Level: 91
+Ability: Sniper
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Draco Meteor
+- Ice Beam
+- Protect
+
+Dragonite
+Level: 92
+Ability: Multiscale
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Extreme Speed
+- Dragon Claw
+- Tailwind
+- Protect
+
+Garchomp
+Level: 93
+Ability: Rough Skin
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Ampharos @ Ampharosite
+Level: 95
+Ability: Static
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Dragon Pulse
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_REMATCH_DREAM_ROXANNE ===
+Name: ROXANNE
+Class: Leader
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Garganacl
+Level: 88
+Ability: Purifying Salt
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Salt Cure
+- Wide Guard
+- Recover
+- Protect
+
+Probopass
+Level: 89
+Ability: Sturdy
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Flash Cannon
+- Earth Power
+- Protect
+
+Cradily
+Level: 90
+Ability: Storm Drain
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Earth Power
+- Recover
+- Protect
+
+Aggron @ Aggronite
+Level: 92
+Ability: Sturdy
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heavy Slam
+- Rock Slide
+- Body Press
+- Protect
+
+=== TRAINER_REMATCH_DREAM_FLANNERY ===
+Name: FLANNERY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Torkoal
+Level: 90
+Ability: Drought
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Heat Wave
+- Earth Power
+- Protect
+
+Lilligant
+Level: 91
+Ability: Chlorophyll
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- After You
+- Leaf Storm
+- Sleep Powder
+- Protect
+
+Volcarona
+Level: 92
+Ability: Flame Body
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Bug Buzz
+- Rage Powder
+- Protect
+
+Houndoom @ Houndoominite
+Level: 94
+Ability: Flash Fire
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Dark Pulse
+- Solar Beam
+- Protect
+
+=== TRAINER_REMATCH_DREAM_WINONA ===
+Name: WINONA
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Pelipper
+Level: 90
+Ability: Drizzle
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Muddy Water
+- Tailwind
+- Wide Guard
+
+Kilowattrel
+Level: 91
+Ability: Competitive
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Air Slash
+- Tailwind
+- Protect
+
+Skarmory
+Level: 92
+Ability: Sturdy
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Iron Defense
+- Roost
+
+Altaria @ Altarianite
+Level: 94
+Ability: Natural Cure
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Flamethrower
+- Tailwind
+- Protect
+
+=== TRAINER_REMATCH_DREAM_TATE_LIZA ===
+Name: TATE&LIZA
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Lunatone
+Level: 92
+Ability: Levitate
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Psychic
+- Trick Room
+- Protect
+
+Solrock
+Level: 92
+Ability: Levitate
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Flare Blitz
+- Helping Hand
+- Protect
+
+Cresselia
+Level: 94
+Ability: Levitate
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Icy Wind
+- Lunar Blessing
+- Helping Hand
+
+Gallade @ Galladite
+Level: 96
+Ability: Sharpness
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sacred Sword
+- Psycho Cut
+- Wide Guard
+- Protect
+
+=== TRAINER_REMATCH_NOCTARA_BUG ===
+Name: SILAS
+Class: Leader
+Pic: Bug Maniac
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Volcarona
+Level: 93
+Ability: Flame Body
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Bug Buzz
+- Tailwind
+- Protect
+
+Somnimoth
+Level: 94
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Moonblast
+- Drowsy Mist
+- Protect
+
+Golisopod
+Level: 94
+Ability: Emergency Exit
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- First Impression
+- Liquidation
+- Wide Guard
+- Protect
+
+Scizor @ Scizorite
+Level: 96
+Ability: Technician
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- Bug Bite
+- Swords Dance
+- Protect
+
+=== TRAINER_REMATCH_NOCTARA_DARK ===
+Name: NYX
+Class: Leader
+Pic: Elite Four Sidney
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Grimmsnarl
+Level: 94
+Ability: Prankster
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Spirit Break
+- Reflect
+- Light Screen
+
+Kingambit
+Level: 95
+Ability: Defiant
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Umbradon
+Level: 95
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Midnight Toll
+- Dark Pulse
+- Dragon Pulse
+- Protect
+
+Absol @ Absolite
+Level: 97
+Ability: Super Luck
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Play Rough
+- Sucker Punch
+- Protect
+
+=== TRAINER_REMATCH_NOCTARA_GHOST ===
+Name: VESPERA
+Class: Leader
+Pic: Hex Maniac
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Nocturse
+Level: 95
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Moonblast
+- Nightmare Tether
+- Protect
+
+Flutter Mane
+Level: 96
+Ability: Protosynthesis
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dazzling Gleam
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Dragapult
+Level: 96
+Ability: Clear Body
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Darts
+- Phantom Force
+- U Turn
+- Protect
+
+Banette @ Banettite
+Level: 98
+Ability: Insomnia
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Sucker Punch
+- Will O Wisp
+- Protect
+
+=== TRAINER_REMATCH_NOCTARA_DRAGON ===
+Name: AURELIUS
+Class: Leader
+Pic: Dragon Tamer
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Garchomp
+Level: 97
+Ability: Rough Skin
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Baxcalibur
+Level: 98
+Ability: Thermal Exchange
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Glaive Rush
+- Icicle Crash
+- Ice Shard
+- Protect
+
+Eudaimos
+Level: 99
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Moonblast
+- Flamethrower
+- Protect
+
+Salamence @ Salamencite
+Level: 100
+Ability: Intimidate
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+- Protect

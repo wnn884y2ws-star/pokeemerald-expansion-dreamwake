@@ -77,6 +77,9 @@ Always double-check with `grep` before using one. Last checked against `master` 
       `TRAINER_DREAM_E4_AGATHA`, `TRAINER_DREAM_E4_KAREN`, `TRAINER_DREAM_E4_LANCE`,
       `TRAINER_DREAM_E4_BRUNO`, `TRAINER_DREAM_E4_WILL`, `TRAINER_DREAM_E4_PHOEBE`,
       `TRAINER_DREAM_E4_DRAKE`).
+    - `906`–`921` (16 slots): Twilight Tower maxed-strength Dream Gym Leader rematches
+      (`TRAINER_REMATCH_DREAM_BROCK`..`TRAINER_REMATCH_NOCTARA_DRAGON`). `TRAINERS_COUNT_EMERALD`
+      is now `922` (next free extended slot: `922`).
   - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
