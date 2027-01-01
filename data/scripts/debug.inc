@@ -2123,6 +2123,27 @@ Debug_Text_Dreamwake_MegaReady:
 	.string "Press START on the move menu.$"
 
 
+@ Dreamwake: Badge 3, fresh Sub-Station Zero quest, warp beside the lift Lineman in Voltworks.
+Debug_EventScript_Dreamwake_SubStationZero::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	setflag FLAG_DREAM_GAUNTLET_GYM3_CLEARED
+	setflag FLAG_SYS_B_DASH
+	setvar VAR_NEW_MAUVILLE_STATE, 0
+	checkitem ITEM_BASEMENT_KEY
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveBasementKey
+	setflag FLAG_GOT_BASEMENT_KEY_FROM_WATTSON
+	warp MAP_MAUVILLE_CITY, 17, 6
+	waitstate
+	release
+	end
+
+Debug_EventScript_Dreamwake_GiveBasementKey::
+	additem ITEM_BASEMENT_KEY
+	return
+
 Debug_EventScript_Dreamwake_DreamGymGauntlets::
 	lockall
 	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Gauntlet1, Debug_Text_Gauntlet2, Debug_Text_Gauntlet3, Debug_Text_Gauntlet4, Debug_Text_Gauntlet5, Debug_Text_Gauntlet6, Debug_Text_Gauntlet7, Debug_Text_Gauntlet8, Debug_Text_GauntletClearAll, Debug_Text_GauntletSetAll, Debug_Text_GauntletClose

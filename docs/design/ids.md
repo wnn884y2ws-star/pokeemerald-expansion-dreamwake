@@ -130,5 +130,5 @@ Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sle
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
 Dream network test, Difficulty & Nuzlocke, Mega Evolution test, Doubles engine test, Mechanics kit,
 5-stage line test, Dream Gym Gauntlets. Add one entry per new
-5-stage line test, Noctara E4 & Rematch, Lullaby Sanctuary, Dawnwatch Vault. Add one entry per new
+Sub-Station Zero, 5-stage line test, Noctara E4 & Rematch, Lullaby Sanctuary, Dawnwatch Vault. Add one entry per new
 feature so it can be tested without replaying the game.

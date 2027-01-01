@@ -234,7 +234,7 @@ MeteorFalls_1F_1R_EventScript_MetCozmo::
 MeteorFalls_1F_1R_Text_WithThisMeteorite:
 	.string "Hehehe!\p"
 	.string "With this METEORITE, that thing in\n"
-	.string "MT. CHIMNEY will…$"
+	.string "MT. GNOMON will…$"
 
 MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma:
 	.string "Heh?\p"
@@ -253,7 +253,7 @@ MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
 	.string "But we haven't got time for naps…\p"
 	.string "Heh, it doesn't matter!\p"
 	.string "We've got the METEORITE, so off to\n"
-	.string "MT. CHIMNEY we go!\p"
+	.string "MT. GNOMON we go!\p"
 	.string "Hahaha! Sweet dreams, you LULLABY\n"
 	.string "sleepyheads!$"
 
@@ -278,7 +278,7 @@ MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
 	.string "LETHE: Yes, dear. Quietly, but\n"
 	.string "quickly.\p"
 	.string "There's no telling what the\n"
-	.string "DAWNWATCH will do at MT. CHIMNEY.$"
+	.string "DAWNWATCH will do at MT. GNOMON.$"
 
 MeteorFalls_1F_1R_Text_ArchieFarewell:
 	.string "LETHE: {PLAYER}, keep away from\n"
@@ -299,10 +299,10 @@ MeteorFalls_1F_1R_Text_MeetProfCozmo:
 	.string "of it.\p"
 	.string "But that DAWNWATCH…\p"
 	.string "What are they going to do with that\n"
-	.string "METEORITE at MT. CHIMNEY?$"
+	.string "METEORITE at MT. GNOMON?$"
 
 MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney:
 	.string "PROF. COZMO: But that\n"
 	.string "DAWNWATCH…\p"
 	.string "What are they going to do with that\n"
-	.string "METEORITE at MT. CHIMNEY?$"
+	.string "METEORITE at MT. GNOMON?$"

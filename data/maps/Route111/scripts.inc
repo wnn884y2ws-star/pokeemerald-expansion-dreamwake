@@ -430,6 +430,19 @@ Route111_EventScript_RockSmashTipFatMan::
 	releaseall
 	end
 
+@ Dreamwake: sundial obelisks point to the Gnomon Shards and the First Sundial rift.
+Route111_EventScript_Obelisk1::
+	msgbox Route111_Text_Obelisk1, MSGBOX_SIGN
+	end
+
+Route111_EventScript_Obelisk2::
+	msgbox Route111_Text_Obelisk2, MSGBOX_SIGN
+	end
+
+Route111_EventScript_Obelisk3::
+	msgbox Route111_Text_Obelisk3, MSGBOX_SIGN
+	end
+
 Route111_EventScript_Drew::
 	trainerbattle_single TRAINER_DREW, Route111_Text_DrewIntro, Route111_Text_DrewDefeat
 	msgbox Route111_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
@@ -730,3 +743,27 @@ Route111_Text_TrainerHillSign:
 	.string "“Scale the heights, you hot-blooded\n"
 	.string "TRAINERS!”$"
 
+
+Route111_Text_Obelisk1:
+	.string "A sandstone sundial obelisk.\n"
+	.string "Carved arrows catch the light.\p"
+	.string "{LEFT_ARROW}{DOWN_ARROW} FIRST SHARD\n"
+	.string "{RIGHT_ARROW}{DOWN_ARROW} SECOND SHARD\p"
+	.string "{DOWN_ARROW} THIRD SHARD,\n"
+	.string "kept inside the First Sundial's dream$"
+
+Route111_Text_Obelisk2:
+	.string "A sandstone sundial obelisk.\n"
+	.string "Its shadow is carved in three lines.\p"
+	.string "{LEFT_ARROW}{UP_ARROW} FIRST SHARD, past the tower\n"
+	.string "{UP_ARROW} SECOND SHARD\p"
+	.string "{RIGHT_ARROW}{DOWN_ARROW} THE FIRST SUNDIAL sleeps\n"
+	.string "beneath a shimmering DREAM RIFT$"
+
+Route111_Text_Obelisk3:
+	.string "A sandstone sundial obelisk.\n"
+	.string "“Where the air shimmers, dream.”\p"
+	.string "{RIGHT_ARROW}{UP_ARROW} THE DREAM RIFT\p"
+	.string "The KEEPER of the First Sundial\n"
+	.string "holds the third GNOMON SHARD.\p"
+	.string "“A LUCID LENS sees the way in.”$"
