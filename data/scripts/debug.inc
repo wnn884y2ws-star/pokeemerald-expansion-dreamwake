@@ -2318,3 +2318,38 @@ Debug_Text_Dreamwake_E4Champion:
 
 Debug_Text_Dreamwake_TowerRematch:
 	.string "Twilight Tower Rematches$"
+
+@ Dreamwake: test the Slumber Ward lantern puzzle. Resets the three night
+@ watch, gives a team, and warps to the landing inside the Lullaby Sanctuary.
+Debug_EventScript_Dreamwake_LullabySanctuary::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE
+	setflag FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE
+	clearflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+	cleartrainerflag TRAINER_SANCTUARY_WATCH_1
+	cleartrainerflag TRAINER_SANCTUARY_WATCH_2
+	cleartrainerflag TRAINER_SANCTUARY_WATCH_3
+	givemon SPECIES_FAEXEN, 45
+	givemon SPECIES_BOKKENBARK, 45
+	warp MAP_AQUA_HIDEOUT_1F, 13, 24
+	waitstate
+	release
+	end
+
+@ Dreamwake: test the breaker puzzle and the Daybreak Engine. Puts Dawson and
+@ the Linemen back, gives a team, and warps to the top floor of the Vault.
+Debug_EventScript_Dreamwake_DawnwatchVault::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE05_GET
+	clearflag FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT
+	clearflag FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS
+	clearflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP
+	setflag FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON
+	cleartrainerflag TRAINER_MAXIE_MAGMA_HIDEOUT
+	givemon SPECIES_FAEXEN, 45
+	givemon SPECIES_BOKKENBARK, 45
+	warp MAP_MAGMA_HIDEOUT_4F, 46, 8
+	waitstate
+	release
+	end
