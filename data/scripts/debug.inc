@@ -1199,6 +1199,28 @@ Debug_EventScript_Dreamwake_StealOrbs::
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
 	return
 
+@ Dreamwake: test Dream Network fast-travel. Gives the Lucid Lens, clears 3 dreams
+@ (Whispering Woods, First Sundial, Fields of Rest), sets Badges 1-6 + Mt. Pyre state,
+@ and warps to The First Sundial rift on Route 111.
+Debug_EventScript_Dreamwake_DreamNetworkTest::
+	setflag FLAG_RECEIVED_LUCID_LENS
+	checkitem ITEM_LUCID_LENS
+	call_if_eq VAR_RESULT, FALSE, Debug_EventScript_Dreamwake_GiveLucidLens
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	call_if_lt VAR_MT_PYRE_STATE, 1, Debug_EventScript_Dreamwake_StealOrbs
+	setflag FLAG_DREAM_WOODS_COMPLETE
+	setflag FLAG_DREAM_SUNDIAL_COMPLETE
+	setflag FLAG_DREAM_FIELDS_COMPLETE
+	warp MAP_ROUTE111, 27, 89
+	waitstate
+	release
+	end
+
 Debug_EventScript_Dreamwake_GoSundial::
 	warp MAP_ROUTE111, 27, 89
 	waitstate

@@ -5,6 +5,8 @@
 @ VAR_0x8004 = the DREAM_RIFT_* you are standing on.
 DreamRealm_EventScript_LensAtRift::
 	lockall
+	callnative DreamRealm_CanFastTravelFromRift
+	goto_if_eq VAR_RESULT, TRUE, DreamRealm_EventScript_ClearedRiftNetwork
 	gettimeofday
 	goto_if_eq VAR_0x8000, TIME_NIGHT, DreamRealm_EventScript_RiftIsOpen
 	goto_if_eq VAR_0x8000, TIME_EVENING, DreamRealm_EventScript_RiftIsOpen
@@ -12,10 +14,36 @@ DreamRealm_EventScript_LensAtRift::
 	releaseall
 	end
 
+DreamRealm_EventScript_ClearedRiftNetwork::
+	playse SE_M_SING
+	gettimeofday
+	goto_if_eq VAR_0x8000, TIME_NIGHT, DreamRealm_EventScript_ClearedRiftNight
+	goto_if_eq VAR_0x8000, TIME_EVENING, DreamRealm_EventScript_ClearedRiftNight
+	@ Daytime: entering a dream still needs evening/night, but fast-travel works any time.
+	message DreamRealm_Text_DaylightNetwork
+	waitmessage
+	goto DreamRealm_EventScript_ChooseDestination
+
+DreamRealm_EventScript_ClearedRiftNight::
+	message DreamRealm_Text_RiftNetworkChoice
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, DreamRealm_Text_ChoiceEnterDream, DreamRealm_Text_ChoiceTravelDream, DreamRealm_Text_Cancel
+	switch VAR_RESULT
+	case 0, DreamRealm_EventScript_CloseAndEnterRift
+	case 1, DreamRealm_EventScript_PromptChooseDestination
+	closemessage
+	releaseall
+	end
+
+DreamRealm_EventScript_CloseAndEnterRift::
+	closemessage
+	goto DreamRealm_EventScript_EnterRiftByVar
+
 DreamRealm_EventScript_RiftIsOpen::
 	playse SE_M_SING
 	msgbox DreamRealm_Text_RiftShimmers, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
+DreamRealm_EventScript_EnterRiftByVar::
 	switch VAR_0x8004
 	case DREAM_RIFT_PETALBURG_WOODS, DreamRealm_EventScript_EnterWhisperingWoods
 	case DREAM_RIFT_DESERT_RUINS, DreamRealm_EventScript_EnterFirstSundial
@@ -108,12 +136,14 @@ DreamRealm_EventScript_RealRiftNoLens::
 	releaseall
 	end
 
-@ The rift you came in through. Touching it wakes you up.
+@ The rift you came in through. Touching it wakes you up (or fast-travels if cleared).
 DreamRealm_EventScript_RiftObject::
-	lock
+	lockall
+	callnative DreamRealm_CanFastTravelInDream
+	goto_if_eq VAR_RESULT, TRUE, DreamRealm_EventScript_InsideDreamNetwork
 	msgbox DreamRealm_Text_RiftObject, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DreamRealm_EventScript_WakeAtRift
-	release
+	releaseall
 	end
 
 @ Pillows, floating stones and clocks that drift through the dreams.
@@ -137,9 +167,120 @@ DreamRealm_EventScript_SleeperWoke::
 
 DreamRealm_EventScript_LensWakeUp::
 	lockall
+	callnative DreamRealm_CanFastTravelInDream
+	goto_if_eq VAR_RESULT, TRUE, DreamRealm_EventScript_InsideDreamNetwork
 	msgbox DreamRealm_Text_WakeUp, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, DreamRealm_EventScript_Release
 	goto DreamRealm_EventScript_WakeAtRift
+
+DreamRealm_EventScript_InsideDreamNetwork::
+	playse SE_M_SING
+	message DreamRealm_Text_InsideDreamNetwork
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, DreamRealm_Text_ChoiceWakeUp, DreamRealm_Text_ChoiceTravelDream, DreamRealm_Text_Cancel
+	switch VAR_RESULT
+	case 0, DreamRealm_EventScript_CloseAndWake
+	case 1, DreamRealm_EventScript_PromptChooseDestination
+	closemessage
+	releaseall
+	end
+
+DreamRealm_EventScript_CloseAndWake::
+	closemessage
+	goto DreamRealm_EventScript_WakeAtRift
+
+DreamRealm_EventScript_PromptChooseDestination::
+	message DreamRealm_Text_WhereToTravel
+	waitmessage
+@ VAR_0x8004 = current DREAM_RIFT_* to exclude from the destination list.
+DreamRealm_EventScript_ChooseDestination::
+	call_if_ne VAR_0x8004, DREAM_RIFT_PETALBURG_WOODS, DreamRealm_EventScript_PushDestWoods
+	call_if_ne VAR_0x8004, DREAM_RIFT_DESERT_RUINS, DreamRealm_EventScript_PushDestSundial
+	call_if_ne VAR_0x8004, DREAM_RIFT_SLEEP_INSTITUTE, DreamRealm_EventScript_PushDestWard
+	call_if_ne VAR_0x8004, DREAM_RIFT_DOZECUB_SHRINE, DreamRealm_EventScript_PushDestSaint
+	call_if_ne VAR_0x8004, DREAM_RIFT_MT_PYRE_SUMMIT, DreamRealm_EventScript_PushDestFields
+	call_if_ne VAR_0x8004, DREAM_RIFT_LETHE_CLINIC, DreamRealm_EventScript_PushDestMatron
+	dynmultipush DreamRealm_Text_Cancel, DREAM_RIFT_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	switch VAR_RESULT
+	case DREAM_RIFT_PETALBURG_WOODS, DreamRealm_EventScript_TravelToPetalburgWoods
+	case DREAM_RIFT_DESERT_RUINS, DreamRealm_EventScript_TravelToDesertRuins
+	case DREAM_RIFT_SLEEP_INSTITUTE, DreamRealm_EventScript_TravelToSleepInstitute
+	case DREAM_RIFT_DOZECUB_SHRINE, DreamRealm_EventScript_TravelToDozecubShrine
+	case DREAM_RIFT_MT_PYRE_SUMMIT, DreamRealm_EventScript_TravelToMtPyre
+	case DREAM_RIFT_LETHE_CLINIC, DreamRealm_EventScript_TravelToClinic
+	releaseall
+	end
+
+DreamRealm_EventScript_PushDestWoods::
+	goto_if_unset FLAG_DREAM_WOODS_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestWoods, DREAM_RIFT_PETALBURG_WOODS
+	return
+
+DreamRealm_EventScript_PushDestSundial::
+	goto_if_unset FLAG_DREAM_SUNDIAL_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestSundial, DREAM_RIFT_DESERT_RUINS
+	return
+
+DreamRealm_EventScript_PushDestWard::
+	goto_if_unset FLAG_DREAM_WARD_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestWard, DREAM_RIFT_SLEEP_INSTITUTE
+	return
+
+DreamRealm_EventScript_PushDestSaint::
+	goto_if_unset FLAG_DREAM_SAINT_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestSaint, DREAM_RIFT_DOZECUB_SHRINE
+	return
+
+DreamRealm_EventScript_PushDestFields::
+	goto_if_unset FLAG_DREAM_FIELDS_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestFields, DREAM_RIFT_MT_PYRE_SUMMIT
+	return
+
+DreamRealm_EventScript_PushDestMatron::
+	goto_if_unset FLAG_DREAM_MATRON_COMPLETE, DreamRealm_EventScript_Return
+	dynmultipush DreamRealm_Text_DestMatron, DREAM_RIFT_LETHE_CLINIC
+	return
+
+DreamRealm_EventScript_Return::
+	return
+
+DreamRealm_EventScript_TravelToPetalburgWoods::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_PETALBURG_WOODS, 34, 10
+	waitstate
+	end
+
+DreamRealm_EventScript_TravelToDesertRuins::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_ROUTE111, 27, 89
+	waitstate
+	end
+
+DreamRealm_EventScript_TravelToSleepInstitute::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_ROUTE119_WEATHER_INSTITUTE_2F, 6, 5
+	waitstate
+	end
+
+DreamRealm_EventScript_TravelToDozecubShrine::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_ROUTE120, 36, 87
+	waitstate
+	end
+
+DreamRealm_EventScript_TravelToMtPyre::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_MT_PYRE_SUMMIT, 25, 9
+	waitstate
+	end
+
+DreamRealm_EventScript_TravelToClinic::
+	setvar VAR_DREAM_RIFT, DREAM_RIFT_NONE
+	warpteleport MAP_AQUA_HIDEOUT_1F, 11, 10
+	waitstate
+	end
 
 @ Puts you back at the rift you came in through.
 DreamRealm_EventScript_WakeAtRift::
@@ -292,3 +433,49 @@ DreamRealm_Text_MemoriesTip:
 DreamRealm_Text_DreamBallsAgain:
 	.string "A few DREAM BALLS drift out of\n"
 	.string "the rift to meet you…$"
+
+DreamRealm_Text_DaylightNetwork:
+	.string "Daylight washes out this dream, but\n"
+	.string "cleared rifts still answer the LENS.$"
+
+DreamRealm_Text_RiftNetworkChoice:
+	.string "Through the LUCID LENS, this rift\n"
+	.string "hums with other cleared dreams.$"
+
+DreamRealm_Text_InsideDreamNetwork:
+	.string "The rift hums with other cleared\n"
+	.string "dreams. What will you do?$"
+
+DreamRealm_Text_WhereToTravel:
+	.string "Which cleared dream's rift will\n"
+	.string "you travel to?$"
+
+DreamRealm_Text_ChoiceEnterDream:
+	.string "Enter Dream$"
+
+DreamRealm_Text_ChoiceWakeUp:
+	.string "Wake up here$"
+
+DreamRealm_Text_ChoiceTravelDream:
+	.string "Travel to another Dream$"
+
+DreamRealm_Text_Cancel:
+	.string "Cancel$"
+
+DreamRealm_Text_DestWoods:
+	.string "Whispering Woods (Petalburg)$"
+
+DreamRealm_Text_DestSundial:
+	.string "First Sundial (Route 111)$"
+
+DreamRealm_Text_DestWard:
+	.string "Lantern Ward (Route 119)$"
+
+DreamRealm_Text_DestSaint:
+	.string "Saint's Dream (Route 120)$"
+
+DreamRealm_Text_DestFields:
+	.string "Fields of Rest (Mt. Pyre)$"
+
+DreamRealm_Text_DestMatron:
+	.string "Matron's Daughter (Lilycove)$"
