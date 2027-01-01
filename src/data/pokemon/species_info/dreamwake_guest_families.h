@@ -247,7 +247,7 @@
         .baseSpeed     = 85,
         .baseSpAttack  = 50,
         .baseSpDefense = 55,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_ICE, TYPE_FAIRY),
         .catchRate = 120,
         .expYield = 70,
         .evYield_Speed = 1,
@@ -265,10 +265,10 @@
         .height = 4,
         .weight = 52,
         .description = COMPOUND_STRING(
-            "Mewzette drapes a soft blanket over\n"
-            "its back and drifts off near warm\n"
-            "places. Small dream bubbles float\n"
-            "above its head as it sleeps."),
+            "Mewzette drapes a frost-knit blanket\n"
+            "over its back and curls up to nap.\n"
+            "Chilly dream bubbles drift above its\n"
+            "head, frosting the air around it."),
         .pokemonScale = 491,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -305,7 +305,7 @@
         .baseSpeed     = 45,
         .baseSpAttack  = 60,
         .baseSpDefense = 90,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_ICE, TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 175,
         .evYield_HP = 1,
@@ -324,10 +324,10 @@
         .height = 14,
         .weight = 860,
         .description = COMPOUND_STRING(
-            "It crawls in bursts around campfires\n"
-            "and nursing stations, then lets out a\n"
-            "surprisingly booming mew before it\n"
-            "curls up in its blanket mantle."),
+            "Wrapped in a thick, frost-quilted\n"
+            "blanket, it prowls snowy camps and\n"
+            "lets out a booming mew that chills\n"
+            "foes before it curls up to sleep."),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 256,

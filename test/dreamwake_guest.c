@@ -333,7 +333,7 @@ TEST("Mewzette line has its designed types, ability and evolution")
 
     enum Species species = j == 0 ? SPECIES_MEWZETTE : SPECIES_BLANKOPAWS;
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
-    EXPECT_EQ(info->types[0], TYPE_NORMAL);
+    EXPECT_EQ(info->types[0], TYPE_ICE);
     EXPECT_EQ(info->types[1], TYPE_FAIRY);
     EXPECT_EQ(info->abilities[0], ABILITY_SWEET_DREAMS);
     EXPECT_EQ(info->abilities[1], ABILITY_NONE);
@@ -512,5 +512,67 @@ AI_DOUBLE_BATTLE_TEST("AI uses Blanket Snuggle to cure its partner's status")
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); Status1(STATUS1_BURN); }
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_BLANKET_SNUGGLE, target: opponentRight); }
+    }
+}
+
+TEST("Mewzette learns Freeze Ray at level 15 and Blankopaws learns Ice Shatter on evolving")
+{
+    u32 i;
+    bool32 mewzetteFreezeRay = FALSE, blankopawsFreezeRay = FALSE, blankopawsIceShatter = FALSE;
+    for (i = 0; gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+        if (gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].move == MOVE_FREEZE_RAY)
+            mewzetteFreezeRay = gSpeciesInfo[SPECIES_MEWZETTE].levelUpLearnset[i].level == 15;
+    for (i = 0; gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move == MOVE_FREEZE_RAY)
+            blankopawsFreezeRay = TRUE;
+        if (gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].move == MOVE_ICE_SHATTER
+         && gSpeciesInfo[SPECIES_BLANKOPAWS].levelUpLearnset[i].level == 0)
+            blankopawsIceShatter = TRUE;
+    }
+    EXPECT(mewzetteFreezeRay);
+    EXPECT(blankopawsFreezeRay);
+    EXPECT(blankopawsIceShatter);
+}
+
+SINGLE_BATTLE_TEST("Freeze Ray has +1 priority and freezes the target")
+{
+    GIVEN {
+        ASSUME(GetMovePriority(MOVE_FREEZE_RAY) == 1);
+        ASSUME(GetMoveAccuracy(MOVE_FREEZE_RAY) == 60);
+        PLAYER(SPECIES_MEWZETTE) { Speed(10); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(300); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FREEZE_RAY); MOVE(opponent, MOVE_CELEBRATE, WITH_RNG(RNG_FROZEN, FALSE)); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FREEZE_RAY, player);
+        STATUS_ICON(opponent, freeze: TRUE);
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_FREEZE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ice Shatter doubles power against a frozen target and thaws it", s16 damage)
+{
+    u32 status1;
+    PARAMETRIZE { status1 = STATUS1_NONE; }
+    PARAMETRIZE { status1 = STATUS1_FREEZE; }
+
+    GIVEN {
+        ASSUME(GetMovePower(MOVE_ICE_SHATTER) == 70);
+        PLAYER(SPECIES_BLANKOPAWS);
+        OPPONENT(SPECIES_WOBBUFFET) { Status1(status1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ICE_SHATTER); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SHATTER, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+        if (status1 == STATUS1_FREEZE)
+            STATUS_ICON(opponent, freeze: FALSE);
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
     }
 }
