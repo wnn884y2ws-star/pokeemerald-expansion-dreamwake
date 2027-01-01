@@ -44,19 +44,6 @@ Route119_WeatherInstitute_1F_EventScript_LittleBoyTeamAquaHere::
 Route119_WeatherInstitute_1F_EventScript_InstituteWorker1::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_1F_EventScript_StudyingRain
-	setvar VAR_0x8004, 0
-	call_if_set FLAG_DEFEATED_KYOGRE, Route119_WeatherInstitute_1F_EventScript_LegendaryDefeated
-	call_if_set FLAG_DEFEATED_GROUDON, Route119_WeatherInstitute_1F_EventScript_LegendaryDefeated
-	goto_if_eq VAR_0x8004, 2, Route119_WeatherInstitute_1F_EventScript_StudyingRain  @ Both defeated
-	msgbox Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather, MSGBOX_DEFAULT
-	release
-	end
-
-Route119_WeatherInstitute_1F_EventScript_LegendaryDefeated::
-	addvar VAR_0x8004, 1
-	return
-
 Route119_WeatherInstitute_1F_EventScript_StudyingRain::
 	msgbox Route119_WeatherInstitute_1F_Text_ProfStudyingRain, MSGBOX_DEFAULT
 	release
@@ -151,14 +138,6 @@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
 	.string "families suffer. That's another fact.\p"
 	.string "And thus, DR. SORREL is studying\n"
 	.string "how sleep can heal instead of trap.$"
-
-Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
-	.string "On the 2nd floor of the INSTITUTE,\n"
-	.string "we chart how people sleep all over\l"
-	.string "the NOCTARA region.\p"
-	.string "Lately we've had odd reports. Whole\n"
-	.string "towns share one deep dream, or lie\l"
-	.string "awake all night under a hot glow…$"
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
 	.string "Hello! We've been saved by your\n"

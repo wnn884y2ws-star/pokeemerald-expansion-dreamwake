@@ -846,7 +846,7 @@ DewfordTown_Text_ShrineCaretakerNeedBadge:
 	.string "to you.$"
 
 DewfordTown_Text_ShrineCaretakerOfferEgg:
-	.string "CARETAKER: Ah… the Knuckle Badge!\n"
+	.string "CARETAKER: Ah… the ECLIPSE BADGE!\n"
 	.string "You have the patience this Egg seeks.\p"
 	.string "Old legends call what sleeps inside\n"
 	.string "a Formless Seeker, a creature that\l"

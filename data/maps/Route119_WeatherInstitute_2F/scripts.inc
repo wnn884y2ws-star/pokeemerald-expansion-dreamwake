@@ -135,7 +135,7 @@ Route119_WeatherInstitute_2F_EventScript_ExplainCastform::
 
 Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
 	call Route119_WeatherInstitute_2F_EventScript_SorrelDreamwake
-	goto_if_set FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_2F_EventScript_SorrelPostgame
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
 	call_if_set FLAG_RECEIVED_MEGA_RING, Route119_WeatherInstitute_2F_EventScript_SorrelMegaRing
 	release
@@ -145,36 +145,24 @@ Route119_WeatherInstitute_2F_EventScript_SorrelMegaRing::
 	msgbox Route119_WeatherInstitute_2F_Text_SorrelMegaRing, MSGBOX_DEFAULT
 	return
 
-Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather::
-	setvar VAR_0x8004, 0
-	call_if_set FLAG_DEFEATED_KYOGRE, Route119_WeatherInstitute_2F_EventScript_LegendaryDefeated
-	call_if_set FLAG_DEFEATED_GROUDON, Route119_WeatherInstitute_2F_EventScript_LegendaryDefeated
-	goto_if_eq VAR_0x8004, 2, Route119_WeatherInstitute_2F_EventScript_NoAbnormalWeather  @ Both defeated
-	call_if_unset FLAG_TEMP_2, Route119_WeatherInstitute_2F_EventScript_CreateAbnormalWeather
-	specialvar VAR_RESULT, GetAbnormalWeatherMapNameAndType
-	goto_if_eq VAR_RESULT, 1, Route119_WeatherInstitute_2F_EventScript_KyogreWeather
-	msgbox Route119_WeatherInstitute_2F_Text_GroudonWeather, MSGBOX_DEFAULT
+@ Dreamwake: after the Elite Four, DR. SORREL points you to the legendary you
+@ didn't pick, until you've caught it.
+Route119_WeatherInstitute_2F_EventScript_SorrelPostgame::
+	msgbox Route119_WeatherInstitute_2F_Text_SleepCycleRestored, MSGBOX_DEFAULT
+	goto_if_set FLAG_CAUGHT_OTHER_LEGENDARY, Route119_WeatherInstitute_2F_EventScript_SorrelPostgameDone
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_SOMNYX, Route119_WeatherInstitute_2F_EventScript_SorrelVigilionHint
+	call_if_eq VAR_DREAMWAKE_LEGEND_CHOICE, DREAMWAKE_CHOICE_VIGILION, Route119_WeatherInstitute_2F_EventScript_SorrelSomnyxHint
+Route119_WeatherInstitute_2F_EventScript_SorrelPostgameDone::
 	release
 	end
 
-Route119_WeatherInstitute_2F_EventScript_KyogreWeather::
-	msgbox Route119_WeatherInstitute_2F_Text_KyogreWeather, MSGBOX_DEFAULT
-	release
-	end
-
-Route119_WeatherInstitute_2F_EventScript_CreateAbnormalWeather::
-	special CreateAbnormalWeatherEvent
-	setflag FLAG_TEMP_2
+Route119_WeatherInstitute_2F_EventScript_SorrelVigilionHint::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelVigilionHint, MSGBOX_DEFAULT
 	return
 
-Route119_WeatherInstitute_2F_EventScript_LegendaryDefeated::
-	addvar VAR_0x8004, 1
+Route119_WeatherInstitute_2F_EventScript_SorrelSomnyxHint::
+	msgbox Route119_WeatherInstitute_2F_Text_SorrelSomnyxHint, MSGBOX_DEFAULT
 	return
-
-Route119_WeatherInstitute_2F_EventScript_NoAbnormalWeather::
-	msgbox Route119_WeatherInstitute_2F_Text_NoAbnormalWeather, MSGBOX_DEFAULT
-	release
-	end
 
 Route119_WeatherInstitute_2F_Movement_GruntApproachShelly:
 	walk_fast_left
@@ -346,29 +334,25 @@ Route119_WeatherInstitute_2F_Text_SorrelMegaRing:
 	.string "WALLY's family. That MEGA RING\l"
 	.string "suits you!$"
 
-Route119_WeatherInstitute_2F_Text_GroudonWeather:
-	.string "I chart how people sleep all over\n"
-	.string "the NOCTARA region.\p"
-	.string "Right now, nobody in {STR_VAR_1}\n"
-	.string "can sleep. The nights there are hot\l"
-	.string "and strangely bright.\p"
-	.string "Could that mean, somewhere near\n"
-	.string "{STR_VAR_1}…$"
-
-Route119_WeatherInstitute_2F_Text_KyogreWeather:
-	.string "I chart how people sleep all over\n"
-	.string "the NOCTARA region.\p"
-	.string "Right now, everyone in {STR_VAR_1}\n"
-	.string "keeps dozing off in the rain, all\l"
-	.string "dreaming the same dream.\p"
-	.string "Could that mean, somewhere near\n"
-	.string "{STR_VAR_1}…$"
-
-Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
-	.string "Strange sleep is no longer being\n"
-	.string "reported anywhere in NOCTARA.\p"
+Route119_WeatherInstitute_2F_Text_SleepCycleRestored:
+	.string "All across NOCTARA, people sleep at\n"
+	.string "night and wake in the morning.\p"
 	.string "A good night's rest and a bright\n"
 	.string "morning. That's a blessing, really.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelVigilionHint:
+	.string "One chart still puzzles me, though.\p"
+	.string "There's a hot, sleepless glow deep in\n"
+	.string "the DAWNWATCH VAULT, under\l"
+	.string "JAGGED PASS.\p"
+	.string "I think VIGILION is waiting there.$"
+
+Route119_WeatherInstitute_2F_Text_SorrelSomnyxHint:
+	.string "One chart still puzzles me, though.\p"
+	.string "There's a deep, drowsy song coming\n"
+	.string "from the bottom of the\l"
+	.string "DREAM SEA ABYSS.\p"
+	.string "I think SOMNYX is waiting there.$"
 
 @ Pokémon Dreamwake: DR. SORREL tracks woken sleepers, plays the finale when all
 @ sleepers are settled, points you to the Long Sleep ward and counts your dream echoes.

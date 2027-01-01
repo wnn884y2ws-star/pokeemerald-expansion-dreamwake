@@ -716,7 +716,7 @@
 #define FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT      0x295 // Dreamwake v2: Sleep Research Institute gave POCKET SUNDIAL and TM56
 #define FLAG_RECEIVED_TM_REM_CYCLE               0x296 // Dreamwake v2: Dusk Memorial gave TM52
 #define FLAG_RECEIVED_TM_MIDNIGHT_TOLL           0x297 // Dreamwake v2: Observatory gave TM55
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
+#define FLAG_RECEIVED_SECOND_RELIC               0x298 // Dreamwake v2: Dusk Memorial gave the other legendary's relic
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag
 #define FLAG_UNUSED_0x29A  0x29A // Unused Flag
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag

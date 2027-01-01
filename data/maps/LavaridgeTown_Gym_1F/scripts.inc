@@ -322,11 +322,11 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "You've earned this BADGE, challenger.$"
 
 LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
-	.string "{PLAYER} received the HEAT BADGE\n"
+	.string "{PLAYER} received the TREMOR BADGE\n"
 	.string "from TERRA.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "If you have a HEAT BADGE, all POKéMON\n"
+	.string "If you have a TREMOR BADGE, all POKéMON\n"
 	.string "up to Level 50, even those you get in\l"
 	.string "trades from other people, will obey\l"
 	.string "you completely.\p"

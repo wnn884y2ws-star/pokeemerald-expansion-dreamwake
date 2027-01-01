@@ -1288,10 +1288,10 @@ PetalburgCity_Gym_Text_NormanDefeat:
 	.string "…Such luminous resolve.\p"
 	.string "Neither illusion nor slumber could\n"
 	.string "shake your pair's harmony.\p"
-	.string "You've earned the BALANCE BADGE.$"
+	.string "You've earned the REVERIE BADGE.$"
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
-	.string "{PLAYER} received the BALANCE BADGE\n"
+	.string "{PLAYER} received the REVERIE BADGE\n"
 	.string "from SERAPHINA!$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
