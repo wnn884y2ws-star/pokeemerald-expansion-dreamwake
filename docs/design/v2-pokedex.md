@@ -156,6 +156,11 @@ Every existing v1 species gets a v2 review so its abilities, moves, and Pokédex
   Circadra.
 
 ### Custom Dreamwake Mega Evolutions
+**Built (starters, pseudo, guests, Awake faction):** stones on the Lilycove rooftop; your starter's stone
+also comes with the Mega Ring. Abilities used: Magic Bounce, Sharpness, Filter, Titan's Slumber, First
+Responder, Snow Warning, Gale Wings, Wake Streak, Sheer Force, Circadian Rhythm (the extra twists in the
+table below are not built). The Sleep faction Megas are still to do.
+
 | Category | Mega Pokémon | Mega Typing / Role & Ability Idea |
 |---|---|---|
 | **Starters (3)** | **Mega Kyuurion** | Fairy / Fire — Magic Bounce or Drought-lite Foxfire booster (+SpA, +Spe) |

@@ -1,8 +1,8 @@
 @ Dreamwake: Mega Evolution progression.
 @ - Mega Ring + one introductory Mega Stone, right after Badge 5 (Wally's house).
 @ - Mega Stone dealer and Mega egg breeder on the Lilycove Dept. Store rooftop.
-@ Wave 3 hook: add the custom Dreamwake Mega Stones (starters, Behemoss, guests, 3 Sleep
-@ and 3 Awake boss Megas) to Dreamwake_Mega_StoneStock below, or hand them out as boss rewards.
+@ The 10 custom Dreamwake Mega Stones are sold by the dealer; the one matching the player's
+@ starter also comes free with the Mega Ring. Still to add: the 3 Sleep boss Megas.
 
 	.set DREAMWAKE_MEGA_EGG_PRICE, 5000
 
@@ -39,9 +39,32 @@ Dreamwake_EventScript_GiveIntroStone::
 	giveitem VAR_0x8004
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	setflag FLAG_RECEIVED_MEGA_RING
+	call Dreamwake_EventScript_GiveStarterStone
 	msgbox Dreamwake_Text_HowToMegaEvolve, MSGBOX_DEFAULT
 Dreamwake_EventScript_GiveMegaRingEnd::
 	return
+
+@ VAR_STARTER_MON: 0 = Embrit (Kyuurion), 1 = Rivetter (Dreadnaut), 2 = Twiggit (Bushidoak).
+@ If the Bag is full the stone is skipped; the Lilycove dealer sells it too.
+Dreamwake_EventScript_GiveStarterStone::
+	setvar VAR_0x8004, ITEM_KYUURIONITE
+	call_if_eq VAR_STARTER_MON, 1, Dreamwake_EventScript_ChooseDreadnautite
+	call_if_eq VAR_STARTER_MON, 2, Dreamwake_EventScript_ChooseBushidoakite
+	msgbox Dreamwake_Text_StarterStone, MSGBOX_DEFAULT
+	giveitem VAR_0x8004
+	return
+
+Dreamwake_EventScript_ChooseDreadnautite::
+	setvar VAR_0x8004, ITEM_DREADNAUTITE
+	return
+
+Dreamwake_EventScript_ChooseBushidoakite::
+	setvar VAR_0x8004, ITEM_BUSHIDOAKITE
+	return
+
+Dreamwake_Text_StarterStone:
+	.string "“And one more, for the partner who\n"
+	.string "set out on this journey with you.”$"
 
 Dreamwake_Text_SorrelParcel:
 	.string "Oh! A parcel came for you, care of\n"
@@ -148,7 +171,17 @@ Dreamwake_Mega_StoneStock::
 	.2byte ITEM_LATIOSITE
 	.2byte ITEM_LINKING_CORD
 	.2byte ITEM_METAL_COAT
-	@ Wave 3 hook: custom Dreamwake Mega Stones go here.
+	@ Custom Dreamwake Mega Stones
+	.2byte ITEM_KYUURIONITE
+	.2byte ITEM_BUSHIDOAKITE
+	.2byte ITEM_DREADNAUTITE
+	.2byte ITEM_BEHEMOSSITE
+	.2byte ITEM_TURTFLARITE
+	.2byte ITEM_BLANKOPAWSITE
+	.2byte ITEM_CHERRIHOGITE
+	.2byte ITEM_VOLTEILLITE
+	.2byte ITEM_KILNFORGITE
+	.2byte ITEM_SUNDIALITHITE
 	pokemartlistend
 
 @ ---------------------------------------------------------------------------
