@@ -1771,6 +1771,16 @@ enum __attribute__((packed)) Species
     SPECIES_STRIVEX,
     SPECIES_AETHERON,
     SPECIES_EUDAIMOS,
+    // Pokémon Dreamwake v2 Sleep-Aligned Fakemon
+    SPECIES_BAKUUL,
+    SPECIES_MORPHELEPH,
+    SPECIES_TUCKTAIL,
+    SPECIES_QUILTOISE,
+    SPECIES_HUSHROOM,
+    SPECIES_SPOREVEIL,
+    SPECIES_DRIFTOT,
+    SPECIES_LULLAJEL,
+    SPECIES_ABYSSOMN,
     // Pokémon Dreamwake v2 Awake-Aligned lines
     SPECIES_JOLTICK,
     SPECIES_ROOSTARK,

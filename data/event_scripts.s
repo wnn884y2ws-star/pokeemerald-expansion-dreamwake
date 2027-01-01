@@ -1754,3 +1754,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/bxpy.inc" 
 	.include "data/scripts/dream_realm.inc"
 	.include "data/scripts/dreamwake_daily.inc"
+	.include "data/scripts/dream_gym_gauntlets.inc"
