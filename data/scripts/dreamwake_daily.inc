@@ -380,10 +380,10 @@ Dreamwake_Text_StargazerAlreadyGiven:
 	.string "Drop by again tomorrow night!$"
 
 Dreamwake_Text_StargazerDay:
-	.string "I love watching the stars from up\n"
-	.string "here at the SPACE CENTER.\p"
-	.string "Come back at night and we'll see\n"
-	.string "what falls from the sky!$"
+	.string "I love watching the stars from up here\n"
+	.string "at the OBSERVATORY.\p"
+	.string "Come back at night and we'll see what\n"
+	.string "falls from the sky!$"
 
 Dreamwake_Text_StargazerCycleBroken:
 	.string "The sky is frozen right now, so\n"
@@ -613,3 +613,18 @@ Dreamwake_Text_EveningTideCycleBroken:
 	.string "the sky won't turn.\p"
 	.string "There's no proper evening tide\n"
 	.string "until the sun and moon move again.$"
+
+@ =============================================================================
+@ Twilight mist on the strait (Stargaze City, Routes 124-125): evening and night.
+@ Call before the abnormal weather check so the legends' clash still wins.
+@ =============================================================================
+Dreamwake_EventScript_TwilightStraitMist::
+	dotimebasedevents
+	gettimeofday
+	goto_if_eq VAR_0x8000, TIME_EVENING, Dreamwake_EventScript_SetTwilightStraitMist
+	goto_if_eq VAR_0x8000, TIME_NIGHT, Dreamwake_EventScript_SetTwilightStraitMist
+	return
+
+Dreamwake_EventScript_SetTwilightStraitMist::
+	setweather WEATHER_FOG_HORIZONTAL
+	return

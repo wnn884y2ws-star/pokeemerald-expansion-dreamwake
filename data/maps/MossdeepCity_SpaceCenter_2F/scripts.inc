@@ -340,35 +340,35 @@ MossdeepCity_SpaceCenter_2F_EventScript_BrendanRayquazaCall::
 	return
 
 MossdeepCity_SpaceCenter_2F_Text_MossdeepIdealForRockets:
-	.string "STARGAZE has mainly sunny weather,\n"
-	.string "and its winds are stable.\p"
-	.string "It's an ideal location for launching\n"
-	.string "rockets.$"
+	.string "STARGAZE's skies are clear, and its\n"
+	.string "cliffs face the whole strait.\p"
+	.string "There's no better place to follow\n"
+	.string "CIRCADRA's orbit.$"
 
 MossdeepCity_SpaceCenter_2F_Text_WhyWouldMagmaStealRocketFuel:
-	.string "Why would the DAWNWATCH want to\n"
-	.string "steal our rocket fuel in the first\l"
-	.string "place?$"
+	.string "Why would the DAWNWATCH want to steal\n"
+	.string "our SUN CELLS in the first place?$"
 
 MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut:
 	.string "If only I was a little younger, I would\n"
-	.string "have liked being an astronaut…\p"
-	.string "No… It's not too late!\n"
-	.string "I can and will try!$"
+	.string "have climbed MOUNT GNOMON to see\l"
+	.string "CIRCADRA up close…\p"
+	.string "No… It's not too late! I can and will\n"
+	.string "try!$"
 
 MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis:
-	.string "If the DAWNWATCH takes the rocket\n"
-	.string "fuel, I won't be able to go to space!\p"
-	.string "They can't be allowed to get away\n"
-	.string "with such an outrage!$"
+	.string "Without the SUN CELLS, the great lens\n"
+	.string "goes dark, and we lose CIRCADRA!\p"
+	.string "They can't be allowed to get away with\n"
+	.string "such an outrage!$"
 
 MossdeepCity_SpaceCenter_2F_Text_WishOrdinaryPeopleCouldGoIntoSpace:
-	.string "I wish ordinary people could go into\n"
-	.string "space one day…$"
+	.string "I wish everyone could look through the\n"
+	.string "lens and see the orbit for themselves…$"
 
 MossdeepCity_SpaceCenter_2F_Text_DoesMagmaWantToGoToSpace:
-	.string "The DAWNWATCH… Do they want to\n"
-	.string "put a second sun in space?$"
+	.string "The DAWNWATCH… Do they want to hang a\n"
+	.string "second sun over NOCTARA?$"
 
 MossdeepCity_SpaceCenter_2F_Text_YoureOutnumberedTakeUsOn:
 	.string "What's wrong with you?\p"
@@ -417,8 +417,8 @@ MossdeepCity_SpaceCenter_2F_Text_Grunt5PostBattle:
 
 MossdeepCity_SpaceCenter_2F_Text_WellTakeCareOfYou:
 	.string "Hehehe!\p"
-	.string "We come all the way here to get some\n"
-	.string "fuel, and we're interfered with again!\p"
+	.string "We come all the way here for a few SUN\n"
+	.string "CELLS, and we're interfered with again!\p"
 	.string "If you're going to mess with us too,\n"
 	.string "we'll take care of you at the same time!$"
 
@@ -428,17 +428,17 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieDontInterfere:
 
 MossdeepCity_SpaceCenter_2F_Text_StevenWhyStealRocketFuel:
 	.string "STEVEN: The DAWNWATCH…\p"
-	.string "What's the point of stealing rocket\n"
-	.string "fuel?$"
+	.string "What's the point of stealing stored\n"
+	.string "sunlight?$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieUseFuelToEruptVolcano:
 	.string "DAWSON: Fufufu… Since you're so\n"
 	.string "curious, you deserve an explanation.\p"
-	.string "We're going to pour every drop into\n"
-	.string "the DAYBREAK ENGINE!\p"
-	.string "VIGILION is loose and the sun\n"
-	.string "barely sets inland already. With this\l"
-	.string "fuel, we'll light the coast too!\p"
+	.string "We're going to pour every cell into the\n"
+	.string "DAYBREAK ENGINE!\p"
+	.string "VIGILION is loose and the sun barely\n"
+	.string "sets inland already. With this light,\l"
+	.string "we'll brighten the coast too!\p"
 	.string "Not one more night, anywhere in\n"
 	.string "NOCTARA!\p"
 	.string "It will be glorious!$"
@@ -462,10 +462,9 @@ MossdeepCity_SpaceCenter_Text_TabithaDefeat:
 	.string "of the shift…$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided:
-	.string "DAWSON: We failed to fuel the\n"
-	.string "engine…\p"
-	.string "We failed to control VIGILION\n"
-	.string "after we woke it…\p"
+	.string "DAWSON: We failed to charge the engine…\p"
+	.string "We failed to control VIGILION after we\n"
+	.string "woke it…\p"
 	.string "Is our goal of a world without rest\n"
 	.string "misguided?\p"
 	.string "… … … … … … … … … … … …\p"
@@ -475,11 +474,11 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided:
 	.string "endless sleep be just as wrong?$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeWillGiveUp:
-	.string "DAWSON: All right… We will give up on\n"
-	.string "the fuel…\p"
+	.string "DAWSON: All right… We will give up on the\n"
+	.string "SUN CELLS…\p"
 	.string "There are more important matters I\n"
-	.string "must look into. And… perhaps I\l"
-	.string "should sit down for a moment.$"
+	.string "must look into. And… perhaps I should\l"
+	.string "sit down for a moment.$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome:
 	.string "STEVEN: Whew, that was too tense.\n"

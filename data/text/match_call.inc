@@ -2807,8 +2807,8 @@ MatchCall_Text_Steven3::
 MatchCall_Text_Steven4::
 	.string "STEVEN: Hello?\n"
 	.string "{PLAYER}{KUN}?\p"
-	.string "I'm involved in a spot of trouble\n"
-	.string "at the SPACE CENTER.\p"
+	.string "I'm involved in a spot of trouble at the\n"
+	.string "OBSERVATORY.\p"
 	.string "I'm sorry, but I can't talk now.\n"
 	.string "Bye!$"
 

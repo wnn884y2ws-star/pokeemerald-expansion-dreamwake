@@ -3,6 +3,7 @@ MossdeepCity_MapScripts::
 	.byte 0
 
 MossdeepCity_OnTransition:
+	call Dreamwake_EventScript_TwilightStraitMist
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3
@@ -331,25 +332,24 @@ MossdeepCity_Text_WailmerWatching:
 	.string "WAILMER watching!$"
 
 MossdeepCity_Text_SpaceCenterReceivedLetter:
-	.string "The island's SPACE CENTER has been\n"
-	.string "launching huge rockets.\p"
+	.string "NOCTARA OBSERVATORY up on the hill has\n"
+	.string "been watching CIRCADRA's broken orbit.\p"
 	.string "There's been some kind of an uproar\n"
 	.string "over a letter they received recently.$"
 
 MossdeepCity_Text_SpaceCenterLaunchingRockets:
-	.string "The island's SPACE CENTER has been\n"
-	.string "launching huge rockets.$"
+	.string "NOCTARA OBSERVATORY up on the hill\n"
+	.string "watches CIRCADRA's orbit every night.$"
 
 MossdeepCity_Text_MossdeepTargetedByMagma:
-	.string "I heard from a SAILOR buddy that\n"
-	.string "the LULLABY set up a hospice in\l"
-	.string "MOONWELL.\p"
+	.string "I heard from a SAILOR buddy that the\n"
+	.string "LULLABY set up a hospice in MOONWELL.\p"
 	.string "I also heard that someone came along\n"
 	.string "and woke the whole place up!\p"
-	.string "But STARGAZE here's been targeted\n"
-	.string "by the DAWNWATCH.\p"
-	.string "If you want to know what they're up\n"
-	.string "to, go visit the SPACE CENTER.$"
+	.string "But STARGAZE here's been targeted by\n"
+	.string "the DAWNWATCH.\p"
+	.string "If you want to know what they're up to,\n"
+	.string "go visit the OBSERVATORY.$"
 
 MossdeepCity_Text_FeelReliefOnLand:
 	.string "I'm a SAILOR, so the sea's obviously\n"
@@ -358,18 +358,20 @@ MossdeepCity_Text_FeelReliefOnLand:
 	.string "after a long voyage, I do feel relief!$"
 
 MossdeepCity_Text_NiceIfWorldCoveredByFlowers:
-	.string "Wouldn't it be nice?\p"
-	.string "If the whole world was covered in\n"
-	.string "plants and flowers like this island?$"
+	.string "When the evening mist comes in, I see\n"
+	.string "PILLOWISP and BANDWISP bobbing out\l"
+	.string "over the water.\p"
+	.string "They drift across from DUSK MEMORIAL.\n"
+	.string "VESPERA says they're only lonely.$"
 
 MossdeepCity_Text_LifeNeedsSeaToLive:
-	.string "All life needs the sea to live, even\n"
-	.string "though it makes its home on the land.\p"
-	.string "Life, having run its course, becomes\n"
-	.string "soil and returns to the land.\p"
-	.string "And the sea is always connected to\n"
-	.string "the land.\p"
-	.string "Yes, like the very shoreline here.$"
+	.string "STARGAZE sits on the rim of the DREAM\n"
+	.string "SEA ABYSS.\p"
+	.string "My grandma says the Long Sleepers'\n"
+	.string "dreams sink down there…\p"
+	.string "…and the restless ones float back up as\n"
+	.string "mist. That's why GHOST POKéMON love\l"
+	.string "this coast.$"
 
 MossdeepCity_Text_SurfExhilarating:
 	.string "A voyage on a ship is fine.\p"
@@ -379,43 +381,48 @@ MossdeepCity_Text_SurfExhilarating:
 	.string "Wouldn't you agree, youngster?$"
 
 MossdeepCity_Text_SpecialSpaceCenterRock:
-	.string "This rock has a special meaning to\n"
-	.string "the people at the SPACE CENTER.\p"
-	.string "They put it here as their wish for\n"
-	.string "their rockets to fly safely.\p"
-	.string "When you make a wish, what do you use?\n"
-	.string "Do you wish upon a star?\p"
-	.string "I use a wish tag to make it happen.\n"
-	.string "That's what I do.$"
+	.string "This is a lantern stone. We light one on\n"
+	.string "these cliffs for every sleeper we're\l"
+	.string "still waiting for.\p"
+	.string "At dusk, the mist rolls in from DUSK\n"
+	.string "MEMORIAL across the strait…\p"
+	.string "Some nights, little lights drift in with\n"
+	.string "it and circle the lanterns.\p"
+	.string "I like to think they're just finding\n"
+	.string "their way.$"
 
 MossdeepCity_Text_ItsAWhiteRock:
-	.string "It's a white rock.$"
+	.string "A white lantern stone, worn smooth.\p"
+	.string "“For the spirits still adrift between\n"
+	.string "DUSK MEMORIAL and the DREAM SEA.”$"
 
 MossdeepCity_Text_GymSign:
 	.string "STARGAZE CITY POKéMON GYM\n"
-	.string "LEADERS: LIZA & TATE\p"
-	.string "“The mystic combination!”$"
+	.string "LEADER: VESPERA\p"
+	.string "“Where restless spirits find an\n"
+	.string "answer.”$"
 
 MossdeepCity_Text_CitySign:
-	.string "STARGAZE CITY\n"
-	.string "“Our slogan: Cherish POKéMON!”$"
+	.string "STARGAZE CITY\p"
+	.string "“Watch the sky. Keep a lantern lit.”$"
 
 MossdeepCity_Text_SpaceCenterSign:
-	.string "STARGAZE SPACE CENTER\n"
-	.string "“The closest place to space.”$"
+	.string "NOCTARA OBSERVATORY\p"
+	.string "“Tracking the turning of day and\n"
+	.string "night.”$"
 
 MossdeepCity_Text_ScottSomethingWrongWithTown:
-	.string "SCOTT: {PLAYER}{KUN}, feeling good?\n"
-	.string "I'm doing great!\p"
+	.string "SCOTT: {PLAYER}{KUN}, feeling good? I'm doing\n"
+	.string "great!\p"
 	.string "I'd heard STARGAZE's GYM LEADER is\n"
 	.string "pretty strong, so I decided to come\l"
 	.string "take a look-see for myself.\p"
-	.string "But there's something wrong about\n"
-	.string "this town.\p"
+	.string "But there's something wrong about this\n"
+	.string "town.\p"
 	.string "People are going on about a warning\n"
-	.string "letter and the SPACE CENTER…\p"
-	.string "I don't think it concerns me in any\n"
-	.string "way, though.$"
+	.string "letter and the OBSERVATORY…\p"
+	.string "I don't think it concerns me in any way,\n"
+	.string "though.$"
 
 MossdeepCity_Text_SootopolisNewGymLeader:
 	.string "Ahh… It feels great letting the waves\n"
