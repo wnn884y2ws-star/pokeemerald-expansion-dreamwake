@@ -4,6 +4,8 @@
 #include "dreamwake_doubles.h"
 #include "event_data.h"
 #include "pokemon.h"
+#include "random.h"
+#include "safari_zone.h"
 #include "constants/battle_ai.h"
 #include "constants/trainers.h"
 
@@ -64,4 +66,17 @@ u64 GetDreamwakeBossDoublesAiFlags(u16 trainerId)
     default:
         return 0;
     }
+}
+
+bool32 IsDreamwakeWildDoubleAllowed(void)
+{
+    return FlagGet(FLAG_BADGE01_GET)
+        && !GetSafariZoneFlag()
+        && GetMonsStateToDoubles() == PLAYER_HAS_TWO_USABLE_MONS;
+}
+
+// Rolls for a Wild Double Battle on a standard grass, cave or water encounter.
+bool32 TryDoDreamwakeWildDouble(void)
+{
+    return IsDreamwakeWildDoubleAllowed() && RandomPercentage(RNG_NONE, DREAMWAKE_WILD_DOUBLE_CHANCE);
 }
