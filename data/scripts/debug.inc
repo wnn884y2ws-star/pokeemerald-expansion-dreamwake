@@ -1961,6 +1961,64 @@ Debug_Text_Dreamwake_NuzlockeDisabled:
 Debug_Text_Dreamwake_NuzlockeReset:
 	.string "Cleared Nuzlocke encountered areas\nand fallen flags.$"
 
+@ Dreamwake: test Doubles-first battles. Use a test save, as this changes story flags.
+Debug_EventScript_Dreamwake_DoublesTest::
+	lockall
+	getpartysize
+	call_if_lt VAR_RESULT, 2, Debug_EventScript_Dreamwake_DoublesGiveMons
+	special HealPlayerParty
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_DoublesGym, Debug_Text_Dreamwake_DoublesOn, Debug_Text_Dreamwake_DoublesOff, Debug_Text_Dreamwake_DiffClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_DoublesVisitGym
+	case 1, Debug_EventScript_Dreamwake_DoublesEnable
+	case 2, Debug_EventScript_Dreamwake_DoublesDisable
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesGiveMons:
+	givemon SPECIES_POOCHYENA, 12
+	givemon SPECIES_ZIGZAGOON, 12
+	return
+
+@ Replays the Gym 1 explanation.
+Debug_EventScript_Dreamwake_DoublesVisitGym::
+	clearflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	clearflag FLAG_BADGE01_GET
+	warp MAP_RUSTBORO_CITY_GYM, 5, 19
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesEnable::
+	setflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	setflag FLAG_BADGE01_GET
+	msgbox Debug_Text_Dreamwake_DoublesEnabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesDisable::
+	clearflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	clearflag FLAG_BADGE01_GET
+	msgbox Debug_Text_Dreamwake_DoublesDisabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_DoublesGym:
+	.string "Warp to Gym 1 (replay rule)$"
+
+Debug_Text_Dreamwake_DoublesOn:
+	.string "Doubles ON + Badge 1$"
+
+Debug_Text_Dreamwake_DoublesOff:
+	.string "Doubles OFF, no Badge 1$"
+
+Debug_Text_Dreamwake_DoublesEnabled:
+	.string "Trainers and wild grass can now\n"
+	.string "start Double Battles.$"
+
+Debug_Text_Dreamwake_DoublesDisabled:
+	.string "Back to Single Battles.$"
+
 @ Dreamwake: test Mega Evolution. "MEGA TEAM" gives the Mega Ring and three holders
 @ (press START on the move menu). "BADGE 5 GIFT" replays the story gift. "ROOFTOP"
 @ warps to the stone dealer and egg breeder with money to spend.

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "data.h"
+#include "dreamwake_doubles.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_frontier.h"
@@ -1525,6 +1526,7 @@ void BattleSetup_StartTrainerBattle(void)
     {
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
+    TryApplyDreamwakeTrainerDoubles();
 
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
     gNoOfApproachingTrainers = 0;
@@ -1712,6 +1714,7 @@ void BattleSetup_StartRematchBattle(void)
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    TryApplyDreamwakeTrainerDoubles();
 
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();
