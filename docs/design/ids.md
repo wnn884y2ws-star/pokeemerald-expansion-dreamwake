@@ -103,7 +103,10 @@ Always double-check with `grep` before using one. Last checked against `master` 
   (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
 - Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
 - Items `881`-`882`: Noctara fossils (`ITEM_DUSK_FOSSIL`, `ITEM_DAWN_FOSSIL`).
-- Items `883`-`886` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). **Next free item: `887`.**
+- Items `883`-`886` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). Next block:
+- Items `887`-`896`: custom Dreamwake Mega Stones (`ITEM_KYUURIONITE`, `ITEM_BUSHIDOAKITE`, `ITEM_DREADNAUTITE`,
+  `ITEM_BEHEMOSSITE`, `ITEM_TURTFLARITE`, `ITEM_BLANKOPAWSITE`, `ITEM_CHERRIHOGITE`, `ITEM_VOLTEILLITE`,
+  `ITEM_KILNFORGITE`, `ITEM_SUNDIALITHITE`). **Next free item: `897`.**
 
 ## Object event palette tags (`include/constants/event_objects.h`)
 

@@ -1036,6 +1036,16 @@ extern const u32 gItemIcon_Tatsugirinite[];
 extern const u16 gItemIconPalette_Tatsugirinite[];
 extern const u32 gItemIcon_Glimmoranite[];
 extern const u16 gItemIconPalette_Glimmoranite[];
+extern const u16 gItemIconPalette_Kyuurionite[];
+extern const u16 gItemIconPalette_Bushidoakite[];
+extern const u16 gItemIconPalette_Dreadnautite[];
+extern const u16 gItemIconPalette_Behemossite[];
+extern const u16 gItemIconPalette_Turtflarite[];
+extern const u16 gItemIconPalette_Blankopawsite[];
+extern const u16 gItemIconPalette_Cherrihogite[];
+extern const u16 gItemIconPalette_Volteillite[];
+extern const u16 gItemIconPalette_Kilnforgite[];
+extern const u16 gItemIconPalette_Sundialithite[];
 
 // Gems
 extern const u32 gItemIcon_TypeGem[];

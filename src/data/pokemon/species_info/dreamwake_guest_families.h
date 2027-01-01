@@ -175,6 +175,8 @@
         FOOTPRINT(Turtflare)
         .levelUpLearnset = sTurtflareLevelUpLearnset,
         .teachableLearnset = sTurtflareTeachableLearnset,
+        .formSpeciesIdTable = sTurtflareFormSpeciesIdTable,
+        .formChangeTable = sTurtflareFormChangeTable,
     },
 
     // Cherrihog was designed by the developer's wife. It lives only under Cheri Berry
@@ -237,6 +239,8 @@
         FOOTPRINT(Cherrihog)
         .levelUpLearnset = sCherrihogLevelUpLearnset,
         .teachableLearnset = sCherrihogTeachableLearnset,
+        .formSpeciesIdTable = sCherrihogFormSpeciesIdTable,
+        .formChangeTable = sCherrihogFormChangeTable,
     },
 
     [SPECIES_MEWZETTE] =
@@ -353,4 +357,6 @@
         FOOTPRINT(Blankopaws)
         .levelUpLearnset = sBlankopawsLevelUpLearnset,
         .teachableLearnset = sBlankopawsTeachableLearnset,
+        .formSpeciesIdTable = sBlankopawsFormSpeciesIdTable,
+        .formChangeTable = sBlankopawsFormChangeTable,
     },

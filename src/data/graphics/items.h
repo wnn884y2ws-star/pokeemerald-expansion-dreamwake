@@ -2130,3 +2130,15 @@ const u32 gItemIcon_DawnChime[] = INCGFX_U32("graphics/items/icons/dawn_chime.pn
 const u16 gItemIconPalette_DawnChime[] = INCGFX_U16("graphics/items/icon_palettes/dawn_chime.pal", ".gbapal");
 const u32 gItemIcon_WakingBell[] = INCGFX_U32("graphics/items/icons/waking_bell.png", ".4bpp.smol");
 const u16 gItemIconPalette_WakingBell[] = INCGFX_U16("graphics/items/icon_palettes/waking_bell.pal", ".gbapal");
+
+// Pokémon Dreamwake custom Mega Stones (shared stone art, own palettes)
+const u16 gItemIconPalette_Kyuurionite[] = INCGFX_U16("graphics/items/icon_palettes/kyuurionite.pal", ".gbapal");
+const u16 gItemIconPalette_Bushidoakite[] = INCGFX_U16("graphics/items/icon_palettes/bushidoakite.pal", ".gbapal");
+const u16 gItemIconPalette_Dreadnautite[] = INCGFX_U16("graphics/items/icon_palettes/dreadnautite.pal", ".gbapal");
+const u16 gItemIconPalette_Behemossite[] = INCGFX_U16("graphics/items/icon_palettes/behemossite.pal", ".gbapal");
+const u16 gItemIconPalette_Turtflarite[] = INCGFX_U16("graphics/items/icon_palettes/turtflarite.pal", ".gbapal");
+const u16 gItemIconPalette_Blankopawsite[] = INCGFX_U16("graphics/items/icon_palettes/blankopawsite.pal", ".gbapal");
+const u16 gItemIconPalette_Cherrihogite[] = INCGFX_U16("graphics/items/icon_palettes/cherrihogite.pal", ".gbapal");
+const u16 gItemIconPalette_Volteillite[] = INCGFX_U16("graphics/items/icon_palettes/volteillite.pal", ".gbapal");
+const u16 gItemIconPalette_Kilnforgite[] = INCGFX_U16("graphics/items/icon_palettes/kilnforgite.pal", ".gbapal");
+const u16 gItemIconPalette_Sundialithite[] = INCGFX_U16("graphics/items/icon_palettes/sundialithite.pal", ".gbapal");
