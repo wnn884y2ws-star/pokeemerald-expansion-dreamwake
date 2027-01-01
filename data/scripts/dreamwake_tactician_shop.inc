@@ -1,12 +1,14 @@
 @ Pokémon Dreamwake: the DOUBLES TACTICIAN held item shop.
 @ Used in Equinox Harbor (Slateport) and Moonwell Bay (Lilycove Dept. Store 4F).
 @ MIDGAME GEAR opens with BADGE 4, HIGH-TIER GEAR with BADGE 6.
+@ CLASSIC TMs (the ones the GYM LEADERs used to hand out) open with BADGE 2,
+@ and the list grows with BADGE 4 and BADGE 6.
 
 Dreamwake_EventScript_TacticianClerk::
 	lock
 	faceplayer
 	msgbox Dreamwake_Text_TacticianWelcome, MSGBOX_DEFAULT
-	goto_if_set FLAG_BADGE04_GET, Dreamwake_EventScript_TacticianMenu
+	goto_if_set FLAG_BADGE02_GET, Dreamwake_EventScript_TacticianMenu
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart Dreamwake_Pokemart_TacticianEssentials
@@ -15,18 +17,24 @@ Dreamwake_EventScript_TacticianClerk::
 
 Dreamwake_EventScript_TacticianMenu::
 	dynmultipush Dreamwake_Text_TacticianEssentials, 0
-	dynmultipush Dreamwake_Text_TacticianMidgame, 1
+	call_if_set FLAG_BADGE04_GET, Dreamwake_EventScript_TacticianAddMidgame
 	call_if_set FLAG_BADGE06_GET, Dreamwake_EventScript_TacticianAddHighTier
+	dynmultipush Dreamwake_Text_TacticianClassicTMs, 4
 	dynmultipush Dreamwake_Text_TacticianExit, 3
 	message Dreamwake_Text_TacticianWhichShelf
 	waitmessage
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, Dreamwake_EventScript_TacticianEssentials
 	case 1, Dreamwake_EventScript_TacticianMidgame
 	case 2, Dreamwake_EventScript_TacticianHighTier
+	case 4, Dreamwake_EventScript_TacticianClassicTMs
 	goto Dreamwake_EventScript_TacticianGoodbye
 	end
+
+Dreamwake_EventScript_TacticianAddMidgame::
+	dynmultipush Dreamwake_Text_TacticianMidgame, 1
+	return
 
 Dreamwake_EventScript_TacticianAddHighTier::
 	dynmultipush Dreamwake_Text_TacticianHighTier, 2
@@ -50,6 +58,25 @@ Dreamwake_EventScript_TacticianHighTier::
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart Dreamwake_Pokemart_TacticianHighTier
+	goto Dreamwake_EventScript_TacticianMenu
+	end
+
+Dreamwake_EventScript_TacticianClassicTMs::
+	message gText_HowMayIServeYou
+	waitmessage
+	goto_if_set FLAG_BADGE06_GET, Dreamwake_EventScript_TacticianClassicTMsAll
+	goto_if_set FLAG_BADGE04_GET, Dreamwake_EventScript_TacticianClassicTMsFour
+	pokemart Dreamwake_Pokemart_ClassicTMs2
+	goto Dreamwake_EventScript_TacticianMenu
+	end
+
+Dreamwake_EventScript_TacticianClassicTMsFour::
+	pokemart Dreamwake_Pokemart_ClassicTMs4
+	goto Dreamwake_EventScript_TacticianMenu
+	end
+
+Dreamwake_EventScript_TacticianClassicTMsAll::
+	pokemart Dreamwake_Pokemart_ClassicTMs6
 	goto Dreamwake_EventScript_TacticianMenu
 	end
 
@@ -119,6 +146,32 @@ Dreamwake_Pokemart_TacticianHighTier:
 	.2byte ITEM_ALARM_CHARM
 	pokemartlistend
 
+	.align 2
+Dreamwake_Pokemart_ClassicTMs2:
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_BULK_UP
+	pokemartlistend
+
+	.align 2
+Dreamwake_Pokemart_ClassicTMs4:
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_BULK_UP
+	.2byte ITEM_TM_SHOCK_WAVE
+	.2byte ITEM_TM_OVERHEAT
+	pokemartlistend
+
+	.align 2
+Dreamwake_Pokemart_ClassicTMs6:
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_BULK_UP
+	.2byte ITEM_TM_SHOCK_WAVE
+	.2byte ITEM_TM_OVERHEAT
+	.2byte ITEM_TM_FACADE
+	.2byte ITEM_TM_AERIAL_ACE
+	.2byte ITEM_TM_CALM_MIND
+	.2byte ITEM_TM_WATER_PULSE
+	pokemartlistend
+
 Dreamwake_Text_TacticianWelcome:
 	.string "I'm the DOUBLES TACTICIAN!\p"
 	.string "The right held item can turn a pair\n"
@@ -136,6 +189,9 @@ Dreamwake_Text_TacticianMidgame:
 
 Dreamwake_Text_TacticianHighTier:
 	.string "HIGH-TIER GEAR$"
+
+Dreamwake_Text_TacticianClassicTMs:
+	.string "CLASSIC TMs$"
 
 Dreamwake_Text_TacticianExit:
 	.string "EXIT$"

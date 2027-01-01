@@ -1240,6 +1240,8 @@ struct SaveBlock1
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
+    // Pokémon Dreamwake: TM pocket slots 64 and up. Keep new fields below this one.
+    struct ItemSlot tmOverflow[BAG_TMHM_OVERFLOW_COUNT];
     // sizeof: 0x3???
 };
 

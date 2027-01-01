@@ -425,6 +425,9 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_REVEILLE: // Pokémon Dreamwake: 30% burn chance (PR #58)
         case MOVE_MIDNIGHT_TOLL: // Pokémon Dreamwake: 30% Sp. Def drop at night
         case MOVE_SOLAR_SURGE: // Pokémon Dreamwake: 10% paralysis chance
+        case MOVE_SILK_SNARE: // Pokémon Dreamwake: 100% Speed drop
+        case MOVE_ARC_WELD: // Pokémon Dreamwake: 20% paralysis chance
+        case MOVE_THERMAL_TREMOR: // Pokémon Dreamwake: 20% burn chance
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:

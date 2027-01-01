@@ -188,6 +188,96 @@ static void HandleSetEffectFlinch(struct BattleCalcValues *cv, struct SetEffect 
     }
 }
 
+// Pokémon Dreamwake: Gym Leader signature moves
+static bool32 HasLivingAlly(enum BattlerId battler)
+{
+    return IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(battler));
+}
+
+static void HandleSetEffectArcWeld(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (!HasLivingAlly(cv->battlerAtk))
+        return;
+
+    gEffectBattler = GetPartnerBattler(cv->battlerAtk);
+    SetStatChange(gEffectBattler, STAT_DEF, 1);
+    BattleScriptPushAndSet(se->script, BattleScript_ArcWeldShield);
+}
+
+static void HandleSetEffectLucidRibbon(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (!HasLivingAlly(cv->battlerAtk))
+        return;
+
+    enum BattlerId ally = GetPartnerBattler(cv->battlerAtk);
+    bool32 asleep = gBattleMons[ally].status1 & STATUS1_SLEEP;
+
+    // The heal is only the reward for clearing sleep or drowsiness.
+    if (!asleep && !gBattleMons[ally].volatiles.yawn)
+        return;
+
+    gBattleMons[ally].volatiles.yawn = 0;
+    if (asleep)
+    {
+        TryDeactivateSleepClause(ally, gBattlerPartyIndexes[ally]);
+        gBattleMons[ally].status1 &= ~STATUS1_SLEEP;
+        gBattleMons[ally].volatiles.nightmare = FALSE;
+        gProtectStructs[ally].wokeUpThisTurn = TRUE;
+        BtlController_EmitSetMonData(ally, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                     sizeof(gBattleMons[ally].status1), &gBattleMons[ally].status1);
+        MarkBattlerForControllerExec(ally);
+    }
+
+    gEffectBattler = gBattleScripting.battler = ally;
+    if (!IsBattlerAtMaxHp(ally) && !gBattleMons[ally].volatiles.healBlockTimer)
+    {
+        s32 heal = GetNonDynamaxMaxHP(ally) / 4;
+        SetHealAmount(ally, heal > 0 ? heal : 1);
+        BattleScriptPushAndSet(se->script, BattleScript_LucidRibbonWakeAndHeal);
+    }
+    else
+    {
+        BattleScriptPushAndSet(se->script, BattleScript_LucidRibbonWake);
+    }
+}
+
+static void HandleSetEffectEquinoxRoar(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    // Primal weather stays: only its owner leaving can end it.
+    if ((gBattleWeather && !(gBattleWeather & B_WEATHER_PRIMAL_ANY))
+     || gFieldTimers.terrain != B_TERRAIN_NONE)
+        BattleScriptPushAndSet(se->script, BattleScript_EquinoxRoarClear);
+}
+
+// Briar Tonic shares its drain with a hurt ally: half each.
+static bool32 TryShareBriarTonic(struct BattleCalcValues *cv, struct SetEffect *se, s32 healAmount)
+{
+    enum BattlerId user = cv->battlerAtk;
+
+    if (cv->move != MOVE_BRIAR_TONIC || !HasLivingAlly(user))
+        return FALSE;
+
+    enum BattlerId ally = GetPartnerBattler(user);
+    if (IsBattlerAtMaxHp(ally) || gBattleMons[ally].volatiles.healBlockTimer)
+        return FALSE;
+
+    s32 share = healAmount / 2 > 0 ? healAmount / 2 : 1;
+    SetHealAmount(ally, share);
+    gBattleScripting.battler = ally;
+
+    if (!IsBattlerAtMaxHp(user))
+    {
+        SetHealAmount(user, share);
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ABSORB;
+        BattleScriptPushAndSet(se->script, BattleScript_BriarTonicShare);
+    }
+    else
+    {
+        BattleScriptPushAndSet(se->script, BattleScript_BriarTonicAllyOnly);
+    }
+    return TRUE;
+}
+
 static void HandleSetEffectAbsorb(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     if (gBattleStruct->moveDamage[cv->battlerDef] > 0
@@ -217,6 +307,10 @@ static void HandleSetEffectAbsorb(struct BattleCalcValues *cv, struct SetEffect 
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ABSORB_OOZE;
             BattleScriptPush(se->script);
             gBattlescriptCurrInstr = BattleScript_EffectAbsorbLiquidOoze;
+        }
+        else if (TryShareBriarTonic(cv, se, healAmount))
+        {
+            return;
         }
         else if (!IsBattlerAtMaxHp(cv->battlerAtk) || GetConfig(B_ABSORB_MESSAGE) < GEN_5)
         {
@@ -537,7 +631,16 @@ static void HandleSetEffectFeint(struct BattleCalcValues *cv, struct SetEffect *
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = se->additionalEffect->argument.brokeProtect;
         BattleScriptPush(se->script);
-        gBattlescriptCurrInstr = BattleScript_MoveEffectFeint;
+        // Pokémon Dreamwake: Eclipse Feint speeds up when it shatters a guard.
+        if (cv->move == MOVE_ECLIPSE_FEINT)
+        {
+            SetStatChange(cv->battlerAtk, STAT_SPEED, 1);
+            gBattlescriptCurrInstr = BattleScript_EclipseFeintBreak;
+        }
+        else
+        {
+            gBattlescriptCurrInstr = BattleScript_MoveEffectFeint;
+        }
     }
 }
 
@@ -4477,6 +4580,9 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_NIGHTMARE_TETHER] = HandleSetEffectNightmareTether,
     [MOVE_EFFECT_DREAM_SWAP] = HandleSetEffectDreamSwap,
     [MOVE_EFFECT_WAKE_UP_CALL] = HandleSetEffectWakeUpCall,
+    [MOVE_EFFECT_ARC_WELD] = HandleSetEffectArcWeld,
+    [MOVE_EFFECT_LUCID_RIBBON] = HandleSetEffectLucidRibbon,
+    [MOVE_EFFECT_EQUINOX_ROAR] = HandleSetEffectEquinoxRoar,
     [MOVE_EFFECT_TRANSFORM] = HandleSetEffectTransform,
     [MOVE_EFFECT_HEAL_BELL] = HandleSetEffectHealBell,
     [MOVE_EFFECT_MAGIC_COAT] = HandleSetEffectMagicCoat,
@@ -4581,7 +4687,8 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
      && !(se->moveEffect == MOVE_EFFECT_ORDER_UP && gBattleStruct->battlerState[cv->battlerAtk].commanderSpecies != SPECIES_NONE))
         return FALSE;
 
-    if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
+    if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect)
+     && !(cv->move == MOVE_ECLIPSE_FEINT && se->moveEffect == MOVE_EFFECT_FEINT)) // Pokémon Dreamwake
         return FALSE;
 
     if (DoesSubstituteBlockMoveEffectOnTarget(cv->battlerAtk, se->effectBattler, se->moveEffect))

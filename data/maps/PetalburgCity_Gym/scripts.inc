@@ -415,7 +415,7 @@ PetalburgCity_Gym_EventScript_MoveFerroToCity::
 	return
 
 PetalburgCity_Gym_EventScript_GiveFacade::
-	giveitem ITEM_TM_FACADE
+	giveitem ITEM_TM_LUCID_RIBBON
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	setflag FLAG_RECEIVED_TM_FACADE
 	msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
@@ -1304,12 +1304,12 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "sure you can use it correctly.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
-	.string "SERAPHINA: TM42 contains FACADE.\p"
-	.string "It doubles the power of moves if the\n"
-	.string "POKéMON is poisoned, paralyzed, or\l"
-	.string "burned.\p"
-	.string "It might turn a bad situation into\n"
-	.string "an advantage.$"
+	.string "SERAPHINA: TM62 holds LUCID RIBBON.\p"
+	.string "If your partner is asleep or drowsy,\n"
+	.string "the ribbon wakes them and restores\l"
+	.string "a quarter of their HP.\p"
+	.string "A partner who is already awake\n"
+	.string "receives no healing.$"
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "SERAPHINA: As a GYM LEADER, I'm a\n"

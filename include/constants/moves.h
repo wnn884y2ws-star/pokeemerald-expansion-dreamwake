@@ -938,6 +938,16 @@ enum __attribute__((packed)) Move
 
     // Pokémon Dreamwake 5-stage apex signature move (Eudaimos)
     MOVE_GENESIS_CHORUS,
+
+    // Pokémon Dreamwake Gym Leader signature moves (TM58-TM65, Gym 1-8 order)
+    MOVE_SILK_SNARE,
+    MOVE_ECLIPSE_FEINT,
+    MOVE_ARC_WELD,
+    MOVE_THERMAL_TREMOR,
+    MOVE_LUCID_RIBBON,
+    MOVE_BRIAR_TONIC,
+    MOVE_ASTRAL_LANTERN,
+    MOVE_EQUINOX_ROAR,
     MOVES_COUNT_DREAMWAKE,
 
     MOVES_COUNT = MOVES_COUNT_DREAMWAKE,
