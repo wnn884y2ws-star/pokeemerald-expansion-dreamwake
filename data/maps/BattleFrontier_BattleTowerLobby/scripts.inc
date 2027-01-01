@@ -1436,13 +1436,29 @@ BattleFrontier_BattleTowerLobby_EventScript_MenuHoenn::
 	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
 
 BattleFrontier_BattleTowerLobby_EventScript_MenuNoctara::
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderSilas, BattleFrontier_BattleTowerLobby_Text_LeaderNyx, BattleFrontier_BattleTowerLobby_Text_LeaderVespera, BattleFrontier_BattleTowerLobby_Text_LeaderAurelius, BattleFrontier_BattleTowerLobby_Text_CatBack
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_CatNoctaraFirst, BattleFrontier_BattleTowerLobby_Text_CatNoctaraSecond, BattleFrontier_BattleTowerLobby_Text_CatBack
 	switch VAR_RESULT
-	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightSilas
-	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightNyx
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_MenuNoctaraFirst
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_MenuNoctaraSecond
+	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuNoctaraFirst::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderSilka, BattleFrontier_BattleTowerLobby_Text_LeaderUmbra, BattleFrontier_BattleTowerLobby_Text_LeaderFerro, BattleFrontier_BattleTowerLobby_Text_LeaderTerra, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightSilka
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightUmbra
+	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightFerro
+	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightTerra
+	goto BattleFrontier_BattleTowerLobby_EventScript_MenuNoctara
+
+BattleFrontier_BattleTowerLobby_EventScript_MenuNoctaraSecond::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, BattleFrontier_BattleTowerLobby_Text_LeaderSeraphina, BattleFrontier_BattleTowerLobby_Text_LeaderSylvan, BattleFrontier_BattleTowerLobby_Text_LeaderVespera, BattleFrontier_BattleTowerLobby_Text_LeaderAurelius, BattleFrontier_BattleTowerLobby_Text_CatBack
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerLobby_EventScript_FightSeraphina
+	case 1, BattleFrontier_BattleTowerLobby_EventScript_FightSylvan
 	case 2, BattleFrontier_BattleTowerLobby_EventScript_FightVespera
 	case 3, BattleFrontier_BattleTowerLobby_EventScript_FightAurelius
-	goto BattleFrontier_BattleTowerLobby_EventScript_DreamRematchCategoryMenu
+	goto BattleFrontier_BattleTowerLobby_EventScript_MenuNoctara
 
 BattleFrontier_BattleTowerLobby_EventScript_FightBrock::
 	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
@@ -1504,12 +1520,12 @@ BattleFrontier_BattleTowerLobby_EventScript_FightTateLiza::
 	trainerbattle_no_intro TRAINER_REMATCH_DREAM_TATE_LIZA, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
 	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
 
-BattleFrontier_BattleTowerLobby_EventScript_FightSilas::
+BattleFrontier_BattleTowerLobby_EventScript_FightSilka::
 	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_BUG, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
 	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
 
-BattleFrontier_BattleTowerLobby_EventScript_FightNyx::
+BattleFrontier_BattleTowerLobby_EventScript_FightUmbra::
 	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_DARK, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
 	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
@@ -1522,6 +1538,26 @@ BattleFrontier_BattleTowerLobby_EventScript_FightVespera::
 BattleFrontier_BattleTowerLobby_EventScript_FightAurelius::
 	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_DRAGON, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightFerro::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_STEEL, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightTerra::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_GROUND, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightSeraphina::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_FAIRY, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
+	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
+
+BattleFrontier_BattleTowerLobby_EventScript_FightSylvan::
+	msgbox BattleFrontier_BattleTowerLobby_Text_SummoningEcho, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_REMATCH_NOCTARA_GRASS, BattleFrontier_BattleTowerLobby_Text_RematchDefeat
 	goto BattleFrontier_BattleTowerLobby_EventScript_RematchAfter
 
 BattleFrontier_BattleTowerLobby_EventScript_RematchAfter::
@@ -1582,7 +1618,7 @@ BattleFrontier_BattleTowerLobby_Text_CatHoenn:
 	.string "Hoenn Legends (Lv 88-96)$"
 
 BattleFrontier_BattleTowerLobby_Text_CatNoctara:
-	.string "Noctara Apex (Lv 93-100)$"
+	.string "Noctara Apex (Lv 91-100)$"
 
 BattleFrontier_BattleTowerLobby_Text_CatExit:
 	.string "Maybe later$"
@@ -1626,11 +1662,29 @@ BattleFrontier_BattleTowerLobby_Text_LeaderWinona:
 BattleFrontier_BattleTowerLobby_Text_LeaderTateLiza:
 	.string "Tate&Liza (Mega Gallade)$"
 
-BattleFrontier_BattleTowerLobby_Text_LeaderSilas:
-	.string "Silas - Bug (Mega Scizor)$"
+BattleFrontier_BattleTowerLobby_Text_LeaderSilka:
+	.string "Silka (Mega Scizor)$"
 
-BattleFrontier_BattleTowerLobby_Text_LeaderNyx:
-	.string "Nyx - Dark (Mega Absol)$"
+BattleFrontier_BattleTowerLobby_Text_LeaderUmbra:
+	.string "Umbra (Mega Absol)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderFerro:
+	.string "Ferro (Mega Metagross)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderTerra:
+	.string "Terra (Mega Camerupt)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderSeraphina:
+	.string "Seraphina (Mega Gardevoir)$"
+
+BattleFrontier_BattleTowerLobby_Text_LeaderSylvan:
+	.string "Sylvan (Mega Sceptile)$"
+
+BattleFrontier_BattleTowerLobby_Text_CatNoctaraFirst:
+	.string "Noctara Gyms 1-4$"
+
+BattleFrontier_BattleTowerLobby_Text_CatNoctaraSecond:
+	.string "Noctara Gyms 5-8$"
 
 BattleFrontier_BattleTowerLobby_Text_LeaderVespera:
 	.string "Vespera - Ghost (M-Banette)$"

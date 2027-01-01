@@ -1464,6 +1464,19 @@ void ClearTrainerFlag(u16 trainerId)
     FlagClear(GetTrainerFlagId(trainerId));
 }
 
+// Applies a trainer's "Double Battle: Yes". A lone trainer is fought in Singles if the
+// player can't field two Pokémon; two-trainer and partner battles are already Doubles.
+void TryApplyTrainerDataDoubles(void)
+{
+    if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) != TRAINER_BATTLE_TYPE_DOUBLES)
+        return;
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_MULTI))
+     && GetMonsStateToDoubles_2() != PLAYER_HAS_TWO_USABLE_MONS)
+        return;
+
+    gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+}
+
 void BattleSetup_StartTrainerBattle(void)
 {
     if (gNoOfApproachingTrainers == 2)
@@ -1522,9 +1535,9 @@ void BattleSetup_StartTrainerBattle(void)
 
         SetHillTrainerFlag();
     }
-    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    else
     {
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+        TryApplyTrainerDataDoubles();
     }
     TryApplyDreamwakeTrainerDoubles();
 
@@ -1712,8 +1725,7 @@ static void CB2_EndSafariBattle(void)
 void BattleSetup_StartRematchBattle(void)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
-    if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    TryApplyTrainerDataDoubles();
     TryApplyDreamwakeTrainerDoubles();
 
     gMain.savedCallback = CB2_EndRematchBattle;
