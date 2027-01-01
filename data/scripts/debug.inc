@@ -1960,3 +1960,24 @@ Debug_Text_Dreamwake_NuzlockeDisabled:
 
 Debug_Text_Dreamwake_NuzlockeReset:
 	.string "Cleared Nuzlocke encountered areas\nand fallen flags.$"
+
+@ Dreamwake v2: the new TMs and held items, for testing.
+Debug_EventScript_Dreamwake_MechanicsKit::
+	lockall
+	additem ITEM_TM_CAFFEINATE
+	additem ITEM_TM_REM_CYCLE
+	additem ITEM_TM_LULLABY_PULSE
+	additem ITEM_TM_RUDE_AWAKENING
+	additem ITEM_TM_MIDNIGHT_TOLL
+	additem ITEM_TM_SOLAR_SURGE
+	additem ITEM_TM_WAKE_UP_CALL
+	additem ITEM_ESPRESSO_SHOT
+	additem ITEM_WEIGHTED_BLANKET
+	additem ITEM_POCKET_SUNDIAL
+	additem ITEM_ALARM_CHARM
+	msgbox Debug_Text_Dreamwake_MechanicsKit, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_MechanicsKit:
+	.string "Got TM51-TM57 and the four new\nheld items.$"

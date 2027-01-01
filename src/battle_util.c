@@ -7217,6 +7217,11 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
              || (B_SOUL_DEW_BOOST < GEN_7 && !HasAnyBattleFlags(BATTLE_TYPE_FRONTIER) && IsBattleMoveSpecial(move))))
             modifier = uq4_12_multiply(modifier, holdEffectModifier);
         break;
+    case HOLD_EFFECT_POCKET_SUNDIAL: // Pokémon Dreamwake
+        if (IsBattleDaytime() ? (moveType == TYPE_FIRE || moveType == TYPE_ELECTRIC || moveType == TYPE_GRASS)
+                              : (moveType == TYPE_DARK || moveType == TYPE_GHOST || moveType == TYPE_FAIRY))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+        break;
     case HOLD_EFFECT_TYPE_POWER:
     case HOLD_EFFECT_PLATE:
         if (moveType == GetItemSecondaryId(gBattleMons[battlerAtk].item))
@@ -8103,6 +8108,10 @@ static inline uq4_12_t GetDefenderItemsModifier(struct DamageContext *ctx)
 {
     switch (ctx->holdEffects[ctx->battlerDef])
     {
+    case HOLD_EFFECT_WEIGHTED_BLANKET: // Pokémon Dreamwake: 20% less damage while asleep
+        if (gBattleMons[ctx->battlerDef].status1 & STATUS1_SLEEP)
+            return UQ_4_12(0.8);
+        break;
     case HOLD_EFFECT_RESIST_BERRY:
         if (IsUnnerveBlocked(ctx->battlerDef, gBattleMons[ctx->battlerDef].item))
             return UQ_4_12(1.0);

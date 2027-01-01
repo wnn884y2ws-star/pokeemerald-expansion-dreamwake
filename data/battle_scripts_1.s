@@ -615,6 +615,25 @@ BattleScript_ShiftHandoffWoreOff::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ Pokémon Dreamwake v2 held items
+BattleScript_EspressoShot::
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_DREAMWAKEESPRESSO
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_SCRIPTING
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	removeitem BS_SCRIPTING
+	return
+
+BattleScript_MoveUsedWokeUpAlarmCharm::
+	printfromtable gWokeUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	printstring STRINGID_DREAMWAKEALARMCHARM
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
 BattleScript_NightmareTetherTurnDmg::
 	printstring STRINGID_DREAMWAKETETHERHURT
 	waitmessage B_WAIT_TIME_LONG

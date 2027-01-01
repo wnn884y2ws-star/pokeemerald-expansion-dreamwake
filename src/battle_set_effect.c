@@ -2826,8 +2826,10 @@ static void HandleSetEffectWakeUpCall(struct BattleCalcValues *cv, struct SetEff
             BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
                                          sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
             MarkBattlerForControllerExec(battler);
-            SetStatChange(battler, STAT_ATK, 1);
-            SetStatChange(battler, STAT_SPATK, 1);
+            // An Alarm Charm adds its own waking boost.
+            s32 boost = cv->holdEffects[battler] == HOLD_EFFECT_ALARM_CHARM ? 2 : 1;
+            SetStatChange(battler, STAT_ATK, boost);
+            SetStatChange(battler, STAT_SPATK, boost);
             BattleScriptPushAndSet(se->script, BattleScript_WakeUpCallBoost);
         }
         else

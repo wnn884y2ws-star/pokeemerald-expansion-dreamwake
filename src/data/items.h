@@ -14636,6 +14636,74 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_DawnChime,
     },
 
+    [ITEM_ESPRESSO_SHOT] =
+    {
+        .name = ITEM_NAME("Espresso Shot"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ESPRESSO_SHOT,
+        .description = COMPOUND_STRING(
+            "One use a battle.\n"
+            "Stops sleep or a\n"
+            "Speed drop: +Speed."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Lemonade,
+        .iconPalette = gItemIconPalette_Lemonade,
+    },
+
+    [ITEM_WEIGHTED_BLANKET] =
+    {
+        .name = ITEM_NAME("Weighted Blanket"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_WEIGHTED_BLANKET,
+        .description = COMPOUND_STRING(
+            "A held item. While\n"
+            "asleep: less harm,\n"
+            "and restores HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SilkScarf,
+        .iconPalette = gItemIconPalette_SilkScarf,
+    },
+
+    [ITEM_POCKET_SUNDIAL] =
+    {
+        .name = ITEM_NAME("Pocket Sundial"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_POCKET_SUNDIAL,
+        .description = COMPOUND_STRING(
+            "Day: powers Fire,\n"
+            "Electric, Grass.\n"
+            "Night: Dark etc."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GnomonShard,
+        .iconPalette = gItemIconPalette_GnomonShard,
+    },
+
+    [ITEM_ALARM_CHARM] =
+    {
+        .name = ITEM_NAME("Alarm Charm"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ALARM_CHARM,
+        .description = COMPOUND_STRING(
+            "Wakes the holder\n"
+            "a turn early and\n"
+            "fires it up."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_CleanseTag,
+        .iconPalette = gItemIconPalette_CleanseTag,
+    },
+
     [ITEM_BASEMENT_KEY] =
     {
         .name = ITEM_NAME("Basement Key"),

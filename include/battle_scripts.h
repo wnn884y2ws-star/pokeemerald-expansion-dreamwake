@@ -674,5 +674,7 @@ extern const u8 BattleScript_OverclockedRecoil[];
 extern const u8 BattleScript_SharedDreamHeals[];
 extern const u8 BattleScript_ShiftHandoff[];
 extern const u8 BattleScript_ShiftHandoffWoreOff[];
+extern const u8 BattleScript_EspressoShot[];
+extern const u8 BattleScript_MoveUsedWokeUpAlarmCharm[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H

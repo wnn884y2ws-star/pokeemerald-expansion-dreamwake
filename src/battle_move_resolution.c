@@ -141,6 +141,15 @@ static const u8 *GetWokeUpScript(struct BattleCalcValues *cv)
 
     gProtectStructs[battler].wokeUpThisTurn = TRUE;
 
+    // Alarm Charm: +1 Attack and Sp. Atk on waking (Titan's Slumber adds to the Attack).
+    if (cv->holdEffects[battler] == HOLD_EFFECT_ALARM_CHARM)
+    {
+        gEffectBattler = gBattleScripting.battler = battler;
+        SetStatChange(battler, STAT_ATK, cv->abilities[battler] == ABILITY_TITANS_SLUMBER ? 2 : 1);
+        SetStatChange(battler, STAT_SPATK, 1);
+        return BattleScript_MoveUsedWokeUpAlarmCharm;
+    }
+
     if (cv->abilities[battler] == ABILITY_TITANS_SLUMBER
      && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_TITANS_SLUMBER))
     {
@@ -180,6 +189,11 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 gBattleMons[cv->battlerAtk].status1 &= ~STATUS1_SLEEP;
             else
                 gBattleMons[cv->battlerAtk].status1 -= toSub;
+
+            // Pokémon Dreamwake: Alarm Charm wakes the holder a turn early.
+            if (cv->holdEffects[cv->battlerAtk] == HOLD_EFFECT_ALARM_CHARM
+             && (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP) <= 1)
+                gBattleMons[cv->battlerAtk].status1 &= ~STATUS1_SLEEP;
 
             if (gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP)
             {

@@ -718,6 +718,37 @@ static enum ItemEffect TryCureFreezeOrFrostbite(enum BattlerId battler)
     return effect;
 }
 
+// Pokémon Dreamwake: single use. Cures sleep or undoes a Speed drop, then +1 Speed.
+static enum ItemEffect TryEspressoShot(enum BattlerId battler)
+{
+    bool32 asleep = gBattleMons[battler].status1 & STATUS1_SLEEP;
+    u32 speedLost = gBattleMons[battler].volatiles.espressoSpeedDrop;
+    struct LostItem *lostItem = GetLostItemState(GetBattlerTrainer(battler), gBattlerPartyIndexes[battler]);
+
+    if (!asleep && !speedLost)
+        return ITEM_NO_EFFECT;
+
+    if (asleep)
+    {
+        gBattleMons[battler].status1 &= ~STATUS1_SLEEP;
+        gBattleMons[battler].volatiles.nightmare = FALSE;
+        TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                     sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
+        MarkBattlerForControllerExec(battler);
+    }
+    gBattleMons[battler].statStages[STAT_SPEED] = min(MAX_STAT_STAGE, gBattleMons[battler].statStages[STAT_SPEED] + (s32)speedLost);
+    gBattleMons[battler].volatiles.espressoSpeedDrop = 0;
+
+    if (lostItem->originalItem == ITEM_ESPRESSO_SHOT)
+        lostItem->restoreAfterBattle = TRUE;
+
+    gEffectBattler = gBattleScripting.battler = battler;
+    SetStatChange(battler, STAT_SPEED, 1);
+    BattleScriptCall(BattleScript_EspressoShot);
+    return ITEM_STATUS_CHANGE;
+}
+
 static enum ItemEffect TryCureSleep(enum BattlerId battler)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1152,6 +1183,13 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_CURE_FRZ: // Aspear Berry
         effect = TryCureFreezeOrFrostbite(itemBattler);
+        break;
+    case HOLD_EFFECT_ESPRESSO_SHOT: // Pokémon Dreamwake
+        effect = TryEspressoShot(itemBattler);
+        break;
+    case HOLD_EFFECT_WEIGHTED_BLANKET: // Pokémon Dreamwake
+        if (gBattleMons[itemBattler].status1 & STATUS1_SLEEP)
+            effect = TryLeftovers(itemBattler, holdEffect);
         break;
     case HOLD_EFFECT_CURE_SLP: // Chesto Berry
         effect = TryCureSleep(itemBattler);

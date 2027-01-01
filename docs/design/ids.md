@@ -59,6 +59,13 @@ Always double-check with `grep` before using one. Last checked against `master` 
   Unused system flags `0x8EF`–`0x917` remain free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 
+## Moves, abilities, items (v2 mechanics pack)
+
+- Moves `MOVE_CAFFEINATE`-`MOVE_DROWSY_MIST` sit after `MOVE_ICE_SHATTER`. TM51-TM57 are taken; **next free TM: TM58**
+  (the TM pocket holds 64, and 57 TMs + 8 HMs is already 65).
+- Abilities `ABILITY_WAKE_STREAK`-`ABILITY_SHIFT_HANDOFF` sit after `ABILITY_IRONCLAD`.
+- Items `881`-`884` (`ITEM_ESPRESSO_SHOT` to `ITEM_ALARM_CHARM`). **Next free item: `885`.**
+
 ## Object event palette tags (`include/constants/event_objects.h`)
 
 - Used up to `0x1182`. **Next free: `0x1183`.**
@@ -76,5 +83,5 @@ Go to Dozecub, Legend choice, Circadra test, Spire door, Postgame legend, Postga
 Clock to morning, Clock to noon, Clock to evening, Clock to midnight, Daily events reset, Later dreams test,
 Matron's dream, Wake sleepers test, Sleepers warp, Sleepers finale test, Bed sleep test, Frontier Brains,
 Frontier BP shop, Frontier twists, EXP All test, Opening intro test, HM unlock test, PC & overflow test,
-Dream network test, Difficulty & Nuzlocke. Add one entry per new
+Dream network test, Difficulty & Nuzlocke, Mechanics kit. Add one entry per new
 feature so it can be tested without replaying the game.

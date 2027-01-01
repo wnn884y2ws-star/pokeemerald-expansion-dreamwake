@@ -320,7 +320,8 @@ enum CriticalHitBoost
     F(VOLATILE_SLEEP_BLOCK_TIMER,           sleepBlockTimer,               (u32, 3)) \
     F(VOLATILE_NIGHTMARE_TETHER,            nightmareTether,               (u32, 1)) \
     F(VOLATILE_WAKE_STREAK,                 wakeStreak,                    (u32, 7)) \
-    F(VOLATILE_SHIFT_HANDOFF_TIMER,         shiftHandoffTimer,             (u32, 3))
+    F(VOLATILE_SHIFT_HANDOFF_TIMER,         shiftHandoffTimer,             (u32, 3)) \
+    F(VOLATILE_ESPRESSO_SPEED_DROP,         espressoSpeedDrop,             (u32, 12))
 
 
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */
