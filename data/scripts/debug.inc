@@ -1980,3 +1980,141 @@ Debug_Text_Dreamwake_FiveStageReady:
 	.string "Aetheron (Lv 79) + 5 Rare Candies\l"
 	.string "added. Talk to the Caretaker in\l"
 	.string "Dewford for the Blankit Egg.$"
+
+@ Dreamwake v2: the new TMs and held items, for testing.
+Debug_EventScript_Dreamwake_MechanicsKit::
+	lockall
+	additem ITEM_TM_CAFFEINATE
+	additem ITEM_TM_REM_CYCLE
+	additem ITEM_TM_LULLABY_PULSE
+	additem ITEM_TM_RUDE_AWAKENING
+	additem ITEM_TM_MIDNIGHT_TOLL
+	additem ITEM_TM_SOLAR_SURGE
+	additem ITEM_TM_WAKE_UP_CALL
+	additem ITEM_ESPRESSO_SHOT
+	additem ITEM_WEIGHTED_BLANKET
+	additem ITEM_POCKET_SUNDIAL
+	additem ITEM_ALARM_CHARM
+	msgbox Debug_Text_Dreamwake_MechanicsKit, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_MechanicsKit:
+	.string "Got TM51-TM57 and the four new\nheld items.$"
+
+@ Dreamwake: test Doubles-first battles. Use a test save, as this changes story flags.
+Debug_EventScript_Dreamwake_DoublesTest::
+	lockall
+	getpartysize
+	call_if_lt VAR_RESULT, 2, Debug_EventScript_Dreamwake_DoublesGiveMons
+	special HealPlayerParty
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_DoublesGym, Debug_Text_Dreamwake_DoublesOn, Debug_Text_Dreamwake_DoublesOff, Debug_Text_Dreamwake_DiffClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_DoublesVisitGym
+	case 1, Debug_EventScript_Dreamwake_DoublesEnable
+	case 2, Debug_EventScript_Dreamwake_DoublesDisable
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesGiveMons:
+	givemon SPECIES_POOCHYENA, 12
+	givemon SPECIES_ZIGZAGOON, 12
+	return
+
+@ Replays the Gym 1 explanation.
+Debug_EventScript_Dreamwake_DoublesVisitGym::
+	clearflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	clearflag FLAG_BADGE01_GET
+	warp MAP_RUSTBORO_CITY_GYM, 5, 19
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesEnable::
+	setflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	setflag FLAG_BADGE01_GET
+	msgbox Debug_Text_Dreamwake_DoublesEnabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_DoublesDisable::
+	clearflag FLAG_NOCTARA_DOUBLES_EXPLAINED
+	clearflag FLAG_BADGE01_GET
+	msgbox Debug_Text_Dreamwake_DoublesDisabled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_Dreamwake_DoublesGym:
+	.string "Warp to Gym 1 (replay rule)$"
+
+Debug_Text_Dreamwake_DoublesOn:
+	.string "Doubles ON + Badge 1$"
+
+Debug_Text_Dreamwake_DoublesOff:
+	.string "Doubles OFF, no Badge 1$"
+
+Debug_Text_Dreamwake_DoublesEnabled:
+	.string "Trainers and wild grass can now\n"
+	.string "start Double Battles.$"
+
+Debug_Text_Dreamwake_DoublesDisabled:
+	.string "Back to Single Battles.$"
+
+@ Dreamwake: test Mega Evolution. "MEGA TEAM" gives the Mega Ring and three holders
+@ (press START on the move menu). "BADGE 5 GIFT" replays the story gift. "ROOFTOP"
+@ warps to the stone dealer and egg breeder with money to spend.
+Debug_EventScript_Dreamwake_MegaEvolutionTest::
+	lockall
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_MegaTeam, Debug_Text_Dreamwake_MegaGift, Debug_Text_Dreamwake_MegaRooftop, Debug_Text_Dreamwake_MegaClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_MegaTeam
+	case 1, Debug_EventScript_Dreamwake_MegaGift
+	case 2, Debug_EventScript_Dreamwake_MegaRooftop
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaTeam::
+	call Debug_EventScript_Dreamwake_MegaRing
+	givemon SPECIES_GARDEVOIR, 50, ITEM_GARDEVOIRITE
+	givemon SPECIES_MANECTRIC, 50, ITEM_MANECTITE
+	givemon SPECIES_LUCARIO, 50, ITEM_LUCARIONITE
+	msgbox Debug_Text_Dreamwake_MegaReady, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaGift::
+	clearflag FLAG_RECEIVED_MEGA_RING
+	call Dreamwake_EventScript_GiveMegaRing
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaRooftop::
+	call Debug_EventScript_Dreamwake_MegaRing
+	addmoney 200000
+	warp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP, 3, 3
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaRing::
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, Debug_EventScript_Dreamwake_MegaRingEnd
+	additem ITEM_MEGA_RING
+Debug_EventScript_Dreamwake_MegaRingEnd::
+	return
+
+Debug_Text_Dreamwake_MegaTeam:
+	.string "MEGA TEAM$"
+
+Debug_Text_Dreamwake_MegaGift:
+	.string "BADGE 5 GIFT$"
+
+Debug_Text_Dreamwake_MegaRooftop:
+	.string "ROOFTOP$"
+
+Debug_Text_Dreamwake_MegaClose:
+	.string "CLOSE$"
+
+Debug_Text_Dreamwake_MegaReady:
+	.string "MEGA RING and holders added.\n"
+	.string "Press START on the move menu.$"

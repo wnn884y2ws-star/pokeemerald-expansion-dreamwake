@@ -361,6 +361,15 @@ enum __attribute__((packed)) Ability
     ABILITY_WISP_VEIL,
     ABILITY_FIRST_STANCE,
     ABILITY_IRONCLAD,
+    // Pokémon Dreamwake v2 mechanics pack
+    ABILITY_WAKE_STREAK,
+    ABILITY_SLUMBER_SIPHON,
+    ABILITY_LUCID_DREAMER,
+    ABILITY_SNOOZE_BUTTON,
+    ABILITY_OVERCLOCKED,
+    ABILITY_CIRCADIAN_RHYTHM,
+    ABILITY_SHARED_DREAM,
+    ABILITY_SHIFT_HANDOFF,
 
     // Pokémon Dreamwake 5-stage apex ability (Eudaimos)
     ABILITY_EQUINOX_SOUL,

@@ -22,6 +22,7 @@ enum EndTurnResolutionOrder
     ENDTURN_BURN,
     ENDTURN_FROSTBITE,
     ENDTURN_NIGHTMARE,
+    ENDTURN_NIGHTMARE_TETHER, // Pokémon Dreamwake
     ENDTURN_CURSE,
     ENDTURN_WRAP,
     ENDTURN_SALT_CURE,
@@ -36,6 +37,7 @@ enum EndTurnResolutionOrder
     ENDTURN_HEAL_BLOCK,
     ENDTURN_EMBARGO,
     ENDTURN_YAWN,
+    ENDTURN_DREAMWAKE_TIMERS, // Pokémon Dreamwake
     ENDTURN_PERISH_SONG,
     ENDTURN_ROOST,
     ENDTURN_SEND_OUT_REPLACEMENTS_3, // For Emergency Exit/Wimp Out activations

@@ -2642,6 +2642,63 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Raises Defense below half HP."),
         .aiRating = 5,
     },
+    [ABILITY_WAKE_STREAK] =
+    {
+        .name = _("Wake Streak"),
+        .description = COMPOUND_STRING("Speed rises each waking turn."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SLUMBER_SIPHON] =
+    {
+        .name = _("Slumber Siphon"),
+        .description = COMPOUND_STRING("Draws sleep moves and heals."),
+        .aiRating = 6,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_LUCID_DREAMER] =
+    {
+        .name = _("Lucid Dreamer"),
+        .description = COMPOUND_STRING("Can act while asleep."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SNOOZE_BUTTON] =
+    {
+        .name = _("Snooze Button"),
+        .description = COMPOUND_STRING("Low HP makes the foe drowsy."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_OVERCLOCKED] =
+    {
+        .name = _("Overclocked"),
+        .description = COMPOUND_STRING("No sleep. Strong but draining."),
+        .aiRating = 6,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_CIRCADIAN_RHYTHM] =
+    {
+        .name = _("Circadian Rhythm"),
+        .description = COMPOUND_STRING("Day: Attack. Night: Sp. Atk."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SHARED_DREAM] =
+    {
+        .name = _("Shared Dream"),
+        .description = COMPOUND_STRING("Its healing reaches an ally."),
+        .aiRating = 4,
+    },
+
+    [ABILITY_SHIFT_HANDOFF] =
+    {
+        .name = _("Shift Handoff"),
+        .description = COMPOUND_STRING("Speeds up its replacement."),
+        .aiRating = 4,
+    },
 
     // Pokémon Dreamwake 5-stage apex ability (Eudaimos)
 

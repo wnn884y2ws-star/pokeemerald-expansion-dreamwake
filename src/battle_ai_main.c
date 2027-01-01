@@ -8,6 +8,7 @@
 #include "battle_ai_switch.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
+#include "dreamwake_doubles.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
@@ -15,6 +16,7 @@
 #include "battle_z_move.h"
 #include "battle_terastal.h"
 #include "data.h"
+#include "dreamwake_doubles.h"
 #include "debug.h"
 #include "event_data.h"
 #include "item.h"
@@ -283,7 +285,13 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
+        {
             flags = GetTrainerAIFlagsFromId(trainerId);
+
+            // Dreamwake: bosses play Double Battles smartly.
+            if (IsDoubleBattle() && GetBattlerSide(battler) == B_SIDE_OPPONENT)
+                flags |= GetDreamwakeBossDoublesAiFlags(GetTrainerClassFromId(trainerId));
+        }
     }
 
     if (IsDoubleBattle() && flags != 0)
@@ -6060,6 +6068,13 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
 
                     ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, stage));
                 }
+                break;
+            case MOVE_EFFECT_CAFFEINATE: // Pokémon Dreamwake
+                ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_SPEED, AI_GetAdjustedStatStage(battlerAtk, move, 2)));
+                if (gBattleMons[battlerAtk].volatiles.yawn)
+                    ADJUST_SCORE(DECENT_EFFECT);
+                else if (!gBattleMons[battlerAtk].volatiles.sleepBlockTimer)
+                    ADJUST_SCORE(WEAK_EFFECT);
                 break;
             case MOVE_EFFECT_CRIT_PLUS:
             {

@@ -1092,6 +1092,11 @@ enum NationalDexOrder
     // Pokémon Dreamwake guest designs (Beau's Mewzette line)
     NATIONAL_DEX_MEWZETTE,
     NATIONAL_DEX_BLANKOPAWS,
+    // Pokémon Dreamwake v2 Noctara fossils
+    NATIONAL_DEX_NOCTILITH,
+    NATIONAL_DEX_UMBRADON,
+    NATIONAL_DEX_HELIODON,
+    NATIONAL_DEX_SOLARATOPS,
     // Pokémon Dreamwake 5-stage type-shifting pseudo/legendary
     NATIONAL_DEX_BLANKIT,
     NATIONAL_DEX_WONDRIFT,
@@ -1314,6 +1319,10 @@ enum NationalDexOrder
     F(CRADILY) \
     F(ANORITH) \
     F(ARMALDO) \
+    F(NOCTILITH) \
+    F(UMBRADON) \
+    F(HELIODON) \
+    F(SOLARATOPS) \
     F(IGGLYBUFF) \
     F(JIGGLYPUFF) \
     F(WIGGLYTUFF) \

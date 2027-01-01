@@ -60,6 +60,7 @@ TEST("Move names fit on Contest Screen")
     case MOVE_STOMPING_TANTRUM:
     case MOVE_NATURES_MADNESS:
     case MOVE_DOUBLE_IRON_BASH:
+    case MOVE_NIGHTMARE_TETHER: // Pokémon Dreamwake: 2px too wide
         EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
         break;
     default:

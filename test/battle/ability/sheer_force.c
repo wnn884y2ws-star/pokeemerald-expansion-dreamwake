@@ -423,6 +423,8 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
     switch (move) {
         case MOVE_LULLABY_TIDE: // Pokémon Dreamwake
         case MOVE_REVEILLE: // Pokémon Dreamwake: 30% burn chance (PR #58)
+        case MOVE_MIDNIGHT_TOLL: // Pokémon Dreamwake: 30% Sp. Def drop at night
+        case MOVE_SOLAR_SURGE: // Pokémon Dreamwake: 10% paralysis chance
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:

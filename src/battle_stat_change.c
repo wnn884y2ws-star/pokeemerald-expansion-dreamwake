@@ -346,6 +346,9 @@ static enum StatChangeResult DecreaseStat(struct BattleCalcValues *cv, struct St
     }
     else if (!st->onlyChecking)
     {
+        // Pokémon Dreamwake: Espresso Shot gives back lost Speed.
+        if (st->stat == STAT_SPEED && GetBattlerHoldEffect(cv->battlerDef) == HOLD_EFFECT_ESPRESSO_SHOT)
+            gBattleMons[cv->battlerDef].volatiles.espressoSpeedDrop += abs(st->stage);
         gBattleMons[cv->battlerDef].volatiles.tryEjectPack = TRUE;
         gProtectStructs[cv->battlerDef].lashOutAffected = TRUE;
     }

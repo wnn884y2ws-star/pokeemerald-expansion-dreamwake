@@ -660,4 +660,21 @@ extern const u8 BattleScript_Stockpile[];
 extern const u8 BattleScript_Memento[];
 extern const u8 BattleScript_TakeHeart[];
 
+// Pokémon Dreamwake v2
+extern const u8 BattleScript_Caffeinate[];
+extern const u8 BattleScript_WakeUpCallBoost[];
+extern const u8 BattleScript_DreamSwap[];
+extern const u8 BattleScript_DreamSwapNoHeal[];
+extern const u8 BattleScript_NightmareTetherTurnDmg[];
+extern const u8 BattleScript_SlumberSiphon[];
+extern const u8 BattleScript_SlumberSiphonNoHeal[];
+extern const u8 BattleScript_SnoozeButton[];
+extern const u8 BattleScript_WakeStreakLost[];
+extern const u8 BattleScript_OverclockedRecoil[];
+extern const u8 BattleScript_SharedDreamHeals[];
+extern const u8 BattleScript_ShiftHandoff[];
+extern const u8 BattleScript_ShiftHandoffWoreOff[];
+extern const u8 BattleScript_EspressoShot[];
+extern const u8 BattleScript_MoveUsedWokeUpAlarmCharm[];
+
 #endif // GUARD_BATTLE_SCRIPTS_H

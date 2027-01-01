@@ -924,6 +924,17 @@ enum __attribute__((packed)) Move
     MOVE_BLANKET_SNUGGLE,
     MOVE_FREEZE_RAY,
     MOVE_ICE_SHATTER,
+    // Pokémon Dreamwake v2 mechanics pack
+    MOVE_CAFFEINATE,
+    MOVE_REM_CYCLE,
+    MOVE_LULLABY_PULSE,
+    MOVE_RUDE_AWAKENING,
+    MOVE_NIGHTMARE_TETHER,
+    MOVE_DREAM_SWAP,
+    MOVE_MIDNIGHT_TOLL,
+    MOVE_SOLAR_SURGE,
+    MOVE_WAKE_UP_CALL,
+    MOVE_DROWSY_MIST,
 
     // Pokémon Dreamwake 5-stage apex signature move (Eudaimos)
     MOVE_GENESIS_CHORUS,

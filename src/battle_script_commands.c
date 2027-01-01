@@ -1084,6 +1084,18 @@ static void Cmd_healthbarupdate(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Pokémon Dreamwake: TRUE if this battler's healing should spill over to its partner.
+static bool32 CanSharedDreamHeal(enum BattlerId battler)
+{
+    enum BattlerId partner = GetPartnerBattler(battler);
+
+    return IsDoubleBattle()
+        && GetBattlerAbility(battler) == ABILITY_SHARED_DREAM
+        && IsBattlerAlive(partner)
+        && !IsBattlerAtMaxHp(partner)
+        && !gBattleMons[partner].volatiles.healBlockTimer;
+}
+
 static void Cmd_datahpupdate(void)
 {
     CMD_ARGS(u8 battler, u8 assuranceDouble);
@@ -1110,6 +1122,10 @@ static void Cmd_datahpupdate(void)
             gProtectStructs[battler].assuranceDoubled = TRUE; // Will reset for the next turn
     }
 
+    bool32 healedSharedDream = gBattleStruct->passiveHpUpdate[battler] < 0
+                            && !gBattleStruct->sharedDreamHealing
+                            && CanSharedDreamHeal(battler);
+
     gBattleStruct->passiveHpUpdate[battler] = 0;
 
     if (gBattleMons[battler].hp > gBattleMons[battler].maxHP / 2)
@@ -1125,6 +1141,13 @@ static void Cmd_datahpupdate(void)
     MarkBattlerForControllerExec(battler);
 
     gBattlescriptCurrInstr = cmd->nextInstr;
+
+    if (healedSharedDream) // Pokémon Dreamwake
+    {
+        gBattleStruct->sharedDreamHealing = TRUE;
+        gBattleStruct->sharedDreamHealer = battler;
+        BattleScriptCall(BattleScript_SharedDreamHeals);
+    }
 }
 
 static void Cmd_effectivenesssound(void)
@@ -9185,5 +9208,82 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
         }
     }
 
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon Dreamwake: Dream Swap's 25% heal. Skips the health bar when there is nothing to heal.
+void BS_TryDreamSwapHeal(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattlerAttacker;
+
+    if (!IsBattlerAlive(battler) || IsBattlerAtMaxHp(battler) || gBattleMons[battler].volatiles.healBlockTimer)
+    {
+        gBattlescriptCurrInstr = BattleScript_DreamSwapNoHeal;
+        return;
+    }
+    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon Dreamwake: aims BattleScript_SharedDreamHeals at the healer's partner.
+void BS_StartSharedDreamHeal(void)
+{
+    NATIVE_ARGS();
+    // gBattlerTarget is restored by BS_EndSharedDreamHeal.
+    enum BattlerId partner = GetPartnerBattler(gBattleStruct->sharedDreamHealer);
+
+    gBattleStruct->sharedDreamSavedTarget = gBattlerTarget;
+    gBattlerTarget = partner;
+    SetHealAmount(partner, GetNonDynamaxMaxHP(partner) / 16);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_EndSharedDreamHeal(void)
+{
+    NATIVE_ARGS();
+    gBattlerTarget = gBattleStruct->sharedDreamSavedTarget;
+    gBattleStruct->sharedDreamHealing = FALSE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon Dreamwake: a voluntary switch out hands Speed to the replacement.
+void BS_TryShiftHandoff(void)
+{
+    NATIVE_ARGS();
+    if (GetBattlerAbility(gBattlerAttacker) == ABILITY_SHIFT_HANDOFF && IsBattlerAlive(gBattlerAttacker))
+        gBattleStruct->shiftHandoff |= 1u << gBattlerAttacker;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon Dreamwake: Slumber Siphon falls asleep on purpose and heals 1/4.
+void BS_TrySlumberSiphon(void)
+{
+    NATIVE_ARGS(const u8 *noHealInstr);
+    enum BattlerId battler = gBattleScripting.battler;
+    enum Ability ability = GetBattlerAbility(battler);
+    enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
+
+    gEffectBattler = battler;
+
+    if (!(gBattleMons[battler].status1 & STATUS1_ANY)
+     && !UproarWakeUpCheck(battler)
+     && !IsSleepBlockedByDreamwake(battler)
+     && !IsElectricTerrainAffected(battler, ability, holdEffect, gFieldTimers.terrain)
+     && !IsMistyTerrainAffected(battler, ability, holdEffect, gFieldTimers.terrain))
+    {
+        gBattleMons[battler].volatiles.yawn = 0;
+        gBattleMons[battler].status1 = STATUS1_SLEEP_TURN(3);
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                     sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
+        MarkBattlerForControllerExec(battler);
+    }
+
+    if (IsBattlerAtMaxHp(battler) || gBattleMons[battler].volatiles.healBlockTimer)
+    {
+        gBattlescriptCurrInstr = cmd->noHealInstr;
+        return;
+    }
+    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
