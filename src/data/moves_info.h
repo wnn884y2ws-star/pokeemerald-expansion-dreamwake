@@ -22883,6 +22883,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_HeadlongRush,
     },
 
+    [MOVE_GENESIS_CHORUS] =
+    {
+        .name = COMPOUND_STRING("Genesis Chorus"),
+        .description = COMPOUND_STRING(
+            "A radiant mythic chorus that\n"
+            "strikes both opposing foes."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sketchBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DazzlingGleam,
+    },
+
     [MOVE_LIFELINE_FLARE] =
     {
         .name = COMPOUND_STRING("Lifeline Flare"),

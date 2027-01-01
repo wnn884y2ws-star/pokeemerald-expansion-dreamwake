@@ -924,6 +924,9 @@ enum __attribute__((packed)) Move
     MOVE_BLANKET_SNUGGLE,
     MOVE_FREEZE_RAY,
     MOVE_ICE_SHATTER,
+
+    // Pokémon Dreamwake 5-stage apex signature move (Eudaimos)
+    MOVE_GENESIS_CHORUS,
     MOVES_COUNT_DREAMWAKE,
 
     MOVES_COUNT = MOVES_COUNT_DREAMWAKE,

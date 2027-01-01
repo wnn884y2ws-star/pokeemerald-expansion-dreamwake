@@ -1760,6 +1760,12 @@ enum __attribute__((packed)) Species
     // Pokémon Dreamwake guest designs (Beau's Mewzette line)
     SPECIES_MEWZETTE,
     SPECIES_BLANKOPAWS,
+    // Pokémon Dreamwake 5-stage type-shifting pseudo/legendary
+    SPECIES_BLANKIT,
+    SPECIES_WONDRIFT,
+    SPECIES_STRIVEX,
+    SPECIES_AETHERON,
+    SPECIES_EUDAIMOS,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

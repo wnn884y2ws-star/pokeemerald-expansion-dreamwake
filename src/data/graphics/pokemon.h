@@ -27891,6 +27891,52 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Nocturse[] = INCGFX_U8("graphics/pokemon/nocturse/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+// Pokémon Dreamwake 5-stage type-shifting pseudo/legendary (Blankit -> Eudaimos)
+    const u32 gMonFrontPic_Blankit[] = INCGFX_U32("graphics/pokemon/blankit/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Blankit[] = INCGFX_U16("graphics/pokemon/blankit/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Blankit[] = INCGFX_U32("graphics/pokemon/blankit/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Blankit[] = INCGFX_U16("graphics/pokemon/blankit/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Blankit[] = INCGFX_U8("graphics/pokemon/blankit/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Blankit[] = INCGFX_U8("graphics/pokemon/blankit/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Wondrift[] = INCGFX_U32("graphics/pokemon/wondrift/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Wondrift[] = INCGFX_U16("graphics/pokemon/wondrift/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Wondrift[] = INCGFX_U32("graphics/pokemon/wondrift/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Wondrift[] = INCGFX_U16("graphics/pokemon/wondrift/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Wondrift[] = INCGFX_U8("graphics/pokemon/wondrift/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Wondrift[] = INCGFX_U8("graphics/pokemon/wondrift/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Strivex[] = INCGFX_U32("graphics/pokemon/strivex/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Strivex[] = INCGFX_U16("graphics/pokemon/strivex/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Strivex[] = INCGFX_U32("graphics/pokemon/strivex/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Strivex[] = INCGFX_U16("graphics/pokemon/strivex/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Strivex[] = INCGFX_U8("graphics/pokemon/strivex/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Strivex[] = INCGFX_U8("graphics/pokemon/strivex/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Aetheron[] = INCGFX_U32("graphics/pokemon/aetheron/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Aetheron[] = INCGFX_U16("graphics/pokemon/aetheron/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Aetheron[] = INCGFX_U32("graphics/pokemon/aetheron/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Aetheron[] = INCGFX_U16("graphics/pokemon/aetheron/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Aetheron[] = INCGFX_U8("graphics/pokemon/aetheron/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Aetheron[] = INCGFX_U8("graphics/pokemon/aetheron/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Eudaimos[] = INCGFX_U32("graphics/pokemon/eudaimos/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Eudaimos[] = INCGFX_U16("graphics/pokemon/eudaimos/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Eudaimos[] = INCGFX_U32("graphics/pokemon/eudaimos/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Eudaimos[] = INCGFX_U16("graphics/pokemon/eudaimos/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Eudaimos[] = INCGFX_U8("graphics/pokemon/eudaimos/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Eudaimos[] = INCGFX_U8("graphics/pokemon/eudaimos/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");

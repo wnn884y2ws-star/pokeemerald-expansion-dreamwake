@@ -1960,3 +1960,23 @@ Debug_Text_Dreamwake_NuzlockeDisabled:
 
 Debug_Text_Dreamwake_NuzlockeReset:
 	.string "Cleared Nuzlocke encountered areas\nand fallen flags.$"
+
+Debug_EventScript_Dreamwake_FiveStageTest::
+	lockall
+	setflag FLAG_BADGE02_GET
+	clearflag FLAG_RECEIVED_BLANKIT_EGG
+	givemon SPECIES_BLANKIT, 19, ITEM_EVIOLITE
+	givemon SPECIES_AETHERON, 79, ITEM_EVIOLITE
+	giveitem ITEM_RARE_CANDY, 5
+	msgbox Debug_Text_Dreamwake_FiveStageReady, MSGBOX_DEFAULT
+	warp MAP_DEWFORD_TOWN, 6, 17
+	waitstate
+	releaseall
+	end
+
+Debug_Text_Dreamwake_FiveStageReady:
+	.string "5-stage line test ready!\p"
+	.string "Badge 2 set, Blankit (Lv 19) and\n"
+	.string "Aetheron (Lv 79) + 5 Rare Candies\l"
+	.string "added. Talk to the Caretaker in\l"
+	.string "Dewford for the Blankit Egg.$"

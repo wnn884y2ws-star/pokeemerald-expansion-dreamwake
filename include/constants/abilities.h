@@ -361,6 +361,9 @@ enum __attribute__((packed)) Ability
     ABILITY_WISP_VEIL,
     ABILITY_FIRST_STANCE,
     ABILITY_IRONCLAD,
+
+    // Pokémon Dreamwake 5-stage apex ability (Eudaimos)
+    ABILITY_EQUINOX_SOUL,
     ABILITIES_COUNT_DREAMWAKE,
 
     ABILITIES_COUNT = ABILITIES_COUNT_DREAMWAKE,

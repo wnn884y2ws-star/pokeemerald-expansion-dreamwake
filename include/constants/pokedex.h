@@ -1092,12 +1092,18 @@ enum NationalDexOrder
     // Pokémon Dreamwake guest designs (Beau's Mewzette line)
     NATIONAL_DEX_MEWZETTE,
     NATIONAL_DEX_BLANKOPAWS,
+    // Pokémon Dreamwake 5-stage type-shifting pseudo/legendary
+    NATIONAL_DEX_BLANKIT,
+    NATIONAL_DEX_WONDRIFT,
+    NATIONAL_DEX_STRIVEX,
+    NATIONAL_DEX_AETHERON,
+    NATIONAL_DEX_EUDAIMOS,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_BLANKOPAWS
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_EUDAIMOS
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1379,6 +1385,11 @@ enum NationalDexOrder
     F(DOZECUB) \
     F(LUMBRUIN) \
     F(BEHEMOSS) \
+    F(BLANKIT) \
+    F(WONDRIFT) \
+    F(STRIVEX) \
+    F(AETHERON) \
+    F(EUDAIMOS) \
     F(REGIROCK) \
     F(REGICE) \
     F(REGISTEEL) \
