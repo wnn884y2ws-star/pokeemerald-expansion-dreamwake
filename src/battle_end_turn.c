@@ -973,6 +973,7 @@ static bool32 HandleEndTurnYawn(struct BattleCalcValues *cv, enum BattlerId batt
          && !(gBattleMons[battler].status1 & STATUS1_ANY)
          && ability != ABILITY_VITAL_SPIRIT
          && ability != ABILITY_INSOMNIA
+         && ability != ABILITY_OVERCLOCKED
          && !IsSleepBlockedByDreamwake(battler)
          && !UproarWakeUpCheck(battler)
          && !IsLeafGuardProtected(battler, ability))
@@ -1037,6 +1038,17 @@ static bool32 HandleEndTurnDreamwakeTimers(struct BattleCalcValues *cv, enum Bat
 
     if (gBattleMons[battler].volatiles.sleepBlockTimer > 0)
         gBattleMons[battler].volatiles.sleepBlockTimer--;
+
+    if (gBattleMons[battler].volatiles.shiftHandoffTimer > 0
+     && --gBattleMons[battler].volatiles.shiftHandoffTimer == 0
+     && IsBattlerAlive(battler)
+     && gBattleMons[battler].statStages[STAT_SPEED] > MIN_STAT_STAGE)
+    {
+        gBattleMons[battler].statStages[STAT_SPEED]--;
+        gEffectBattler = battler;
+        BattleScriptCall(BattleScript_ShiftHandoffWoreOff);
+        return TRUE;
+    }
 
     return FALSE;
 }

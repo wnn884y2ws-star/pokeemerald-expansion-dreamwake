@@ -572,7 +572,8 @@ struct PartyState
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
     u32 orchardBreezeUsed:1; // Pokémon Dreamwake
-    u32 padding:2;
+    u32 snoozeButtonUsed:1; // Pokémon Dreamwake
+    u32 padding:1;
     enum Item usedHeldItem;
 };
 
@@ -616,6 +617,10 @@ struct BattleStruct
     enum PartySlot expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
+    u8 shiftHandoff; // Pokémon Dreamwake: bit per battler whose replacement gets the Speed boost
+    u8 sharedDreamSavedTarget; // Pokémon Dreamwake
+    u8 sharedDreamHealer; // Pokémon Dreamwake
+    bool8 sharedDreamHealing; // Pokémon Dreamwake: stops two Shared Dreams healing each other forever
     u8 playerBossItemsUsed:2; // Dreamwake: healing items used by player in boss battles
     u8 nuzlockeBlockReason:2; // Dreamwake: 0=allowed, 1=area used, 2=dupes clause
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.

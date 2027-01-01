@@ -272,6 +272,22 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             }
         }
         break;
+    case FIRST_EVENT_BLOCK_SHIFT_HANDOFF: // Pokémon Dreamwake
+        if (gBattleStruct->battlerState[battler].switchIn && (gBattleStruct->shiftHandoff & (1u << battler)))
+        {
+            gBattleStruct->shiftHandoff &= ~(1u << battler);
+            if (IsBattlerAlive(battler)
+             && CompareStat(battler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, calcValues->abilities[battler]))
+            {
+                gEffectBattler = gBattleScripting.battler = battler;
+                gBattleMons[battler].volatiles.shiftHandoffTimer = 2; // Lasts through the next turn
+                SetStatChange(battler, STAT_SPEED, 1);
+                BattleScriptCall(BattleScript_ShiftHandoff);
+                effect = TRUE;
+            }
+        }
+        gBattleStruct->eventState.battlerSwitchIn++;
+        break;
     case FIRST_EVENT_BLOCK_GENERAL_ABILITIES:
         if (TryPrimalReversion(battler)
          || AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, calcValues->abilities[battler], MOVE_NONE, gBattleStruct->battlerState[battler].switchIn)

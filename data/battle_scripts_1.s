@@ -300,6 +300,7 @@ BattleScript_MoveSwitchOpenPartyScreenRet:
 
 BattleScript_MoveSwitchOpenPartyScreenReturnWithNoAnim:
 	returntoball BS_ATTACKER, FALSE
+	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_MoveSwitchEnd
 	waitstate
@@ -556,6 +557,62 @@ BattleScript_DreamSwap::
 	printstring STRINGID_PKMNREGAINEDHEALTH
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_DreamSwapNoHeal::
+	return
+
+@ Pokémon Dreamwake v2 abilities
+BattleScript_SlumberSiphon::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	callnative BS_TrySlumberSiphon
+	.4byte BattleScript_SlumberSiphonNoHeal
+	updatestatusicon BS_EFFECT_BATTLER
+	printstring STRINGID_DREAMWAKESIPHON
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_EFFECT_BATTLER
+	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE
+	return
+BattleScript_SlumberSiphonNoHeal::
+	updatestatusicon BS_EFFECT_BATTLER
+	printstring STRINGID_DREAMWAKESIPHON
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_SnoozeButton::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_PKMNWASMADEDROWSY
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_WakeStreakLost::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_DREAMWAKESTREAKLOST
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OverclockedRecoil::
+	call BattleScript_AbilityPopUp
+	call BattleScript_HurtAttackerNoMsg
+	tryfaintmon BS_ATTACKER
+	return
+
+BattleScript_SharedDreamHeals::
+	callnative BS_StartSharedDreamHeal
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_IGNORE
+	printstring STRINGID_DREAMWAKESHAREDDREAM
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_EndSharedDreamHeal
+	return
+
+BattleScript_ShiftHandoff::
+	printstring STRINGID_DREAMWAKEHANDOFF
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
+BattleScript_ShiftHandoffWoreOff::
+	printstring STRINGID_DREAMWAKEHANDOFFOVER
+	waitmessage B_WAIT_TIME_LONG
 	return
 
 BattleScript_NightmareTetherTurnDmg::
@@ -1265,6 +1322,7 @@ BattleScript_MoveEffectAttract::
 
 BattleScript_BatonPass::
 	returntoball BS_ATTACKER, FALSE
+	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_ButItFailed
 	waitstate
@@ -1804,6 +1862,7 @@ BattleScript_DoSwitchOut::
 	waitstate
 	returnatktoball
 	waitstate
+	callnative BS_TryShiftHandoff
 	switchoutabilities BS_ATTACKER
 	drawpartystatussummary BS_ATTACKER
 	switchhandleorder BS_ATTACKER, 1
