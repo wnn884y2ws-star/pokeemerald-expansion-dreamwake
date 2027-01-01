@@ -415,7 +415,7 @@ MauvilleCity_EventScript_Wattson::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_ReceivedThunderbolt
-	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_CompletedNewMauville
+	goto_if_ge VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_CompletedNewMauville
 	goto_if_set FLAG_GOT_BASEMENT_KEY_FROM_WATTSON, MauvilleCity_EventScript_BegunNewMauville
 	msgbox MauvilleCity_Text_WattsonNeedFavorTakeKey, MSGBOX_DEFAULT
 	giveitem ITEM_BASEMENT_KEY
@@ -431,6 +431,7 @@ MauvilleCity_EventScript_BegunNewMauville::
 	end
 
 MauvilleCity_EventScript_CompletedNewMauville::
+	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_SubStationReward
 	msgbox MauvilleCity_Text_WattsonThanksTakeTM, MSGBOX_DEFAULT
 	giveitem ITEM_TM_THUNDERBOLT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -440,7 +441,44 @@ MauvilleCity_EventScript_CompletedNewMauville::
 	end
 
 MauvilleCity_EventScript_ReceivedThunderbolt::
+	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_SubStationReward
 	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
+	release
+	end
+
+@ Dreamwake: Sub-Station Zero reward. State 3 = reward claimed. Shared with the Gym.
+MauvilleCity_EventScript_SubStationReward::
+	msgbox MauvilleCity_Text_SubStationReward, MSGBOX_DEFAULT
+	giveitem ITEM_TM_CAFFEINATE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	giveitem ITEM_ESPRESSO_SHOT
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_NEW_MAUVILLE_STATE, 3
+	msgbox MauvilleCity_Text_SubStationRewardAfter, MSGBOX_DEFAULT
+	return
+
+@ Dreamwake: Surf isn't usable until Badge 5, so a maintenance lift reaches Sub-Station Zero.
+MauvilleCity_EventScript_GridLineman::
+	lock
+	faceplayer
+	goto_if_unset FLAG_GOT_BASEMENT_KEY_FROM_WATTSON, MauvilleCity_EventScript_GridLinemanNoKey
+	msgbox MauvilleCity_Text_LinemanRideLift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_EventScript_GridLinemanDecline
+	msgbox MauvilleCity_Text_LinemanHoldOn, MSGBOX_DEFAULT
+	closemessage
+	setescapewarp MAP_MAUVILLE_CITY, 17, 6
+	warp MAP_NEW_MAUVILLE_ENTRANCE, 4, 4
+	waitstate
+	release
+	end
+
+MauvilleCity_EventScript_GridLinemanDecline::
+	msgbox MauvilleCity_Text_LinemanWhenReady, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_EventScript_GridLinemanNoKey::
+	msgbox MauvilleCity_Text_LinemanNoKey, MSGBOX_DEFAULT
 	release
 	end
 
@@ -574,70 +612,66 @@ MauvilleCity_Text_ScottYouDidntHoldBack:
 	.string "I'll be cheering for you!$"
 
 MauvilleCity_Text_WattsonNeedFavorTakeKey:
-	.string "WATTSON: Oh, {PLAYER}{KUN}!\n"
-	.string "You look like you have a lot of zip!\l"
-	.string "That's a good thing, wahahahaha!\p"
-	.string "Fine! I've decided!\n"
-	.string "I need a favor, {PLAYER}{KUN}!\p"
-	.string "VOLTWORKS CITY has an underground\n"
-	.string "sector called NEW VOLTWORKS.\p"
-	.string "{PLAYER}{KUN}, I'd like you to go there and\n"
-	.string "switch off the GENERATOR.\p"
-	.string "The GENERATOR has been running a bit\n"
-	.string "haywire. It's getting unsafe.\p"
-	.string "Here, this is the KEY to get into\n"
-	.string "NEW VOLTWORKS.$"
+	.string "FERRO: {PLAYER}! Good, you're here.\p"
+	.string "The grid's spiking again. It starts in\n"
+	.string "SUB-STATION ZERO, under the water off\l"
+	.string "ROUTE 110.\p"
+	.string "My linemen can't get past the charged\n"
+	.string "doors. You could.\p"
+	.string "Take this key and shut down the rogue\n"
+	.string "generator.$"
 
 MauvilleCity_Text_WattsonWontBeChallenge:
-	.string "WATTSON: Don't you worry about it.\n"
-	.string "It won't be a challenge to you.\p"
-	.string "The entrance to NEW VOLTWORKS is just\n"
-	.string "a short SURF away from ROUTE 110.\p"
-	.string "That's it, then, you have my trust!\n"
-	.string "Wahahahaha!$"
+	.string "FERRO: The lineman on the north street\n"
+	.string "runs a maintenance lift straight to\l"
+	.string "SUB-STATION ZERO.\p"
+	.string "Pack something for paralysis.$"
 
 MauvilleCity_Text_WattsonThanksTakeTM:
-	.string "WATTSON: Wahahahaha!\p"
-	.string "I knew it, {PLAYER}{KUN}! I knew I'd made\n"
-	.string "the right choice asking you!\p"
-	.string "This is my thanks--a TM containing\n"
-	.string "THUNDERBOLT!\p"
-	.string "Go on, you've earned it!$"
+	.string "FERRO: The load's steady again.\n"
+	.string "Good work, {PLAYER}.\p"
+	.string "When this city needs a jolt, it runs\n"
+	.string "on this. Take my THUNDERBOLT TM!$"
 
 MauvilleCity_Text_WattsonYoungTakeCharge:
-	.string "WATTSON: Wahahahaha!\p"
-	.string "It pleases me to no end to see\n"
-	.string "the young step up and take charge!$"
+	.string "FERRO: The grid holds, and so does the\n"
+	.string "next generation. Good.$"
 
 MauvilleCity_Text_NurseHurtMonBackToHealth:
-	.string "You know, it's cool to have POKéMON\n"
-	.string "battles and stuff…\p"
-	.string "But if your POKéMON gets hurt,\n"
-	.string "you have to nurse it back to health.$"
+	.string "The floodlights never go off here,\n"
+	.string "so the POKéMON CENTER never closes.\p"
+	.string "Day shift, dusk shift, dawn shift…\n"
+	.string "someone's always got a hurt POKéMON.$"
 
 MauvilleCity_Text_AllSortsOfPeopleComeThrough:
-	.string "The roads of this town stretch north\n"
-	.string "and south, and east and west.\p"
-	.string "Because of that, we get all sorts of\n"
-	.string "people coming through.$"
+	.string "Hear that hum? Transformers.\n"
+	.string "They're under every plaza.\p"
+	.string "After a week in VOLTWORKS you can't\n"
+	.string "sleep without it.\p"
+	.string "Not that anyone here sleeps much.$"
 
 MauvilleCity_Text_RydelVeryGenerous:
-	.string "Have you been to RYDEL'S CYCLES yet?\p"
-	.string "RYDEL, the owner, is a very generous\n"
-	.string "man.$"
+	.string "I just came off a twelve-hour shift.\n"
+	.string "The DAWNWATCH pays well.\p"
+	.string "And RYDEL lets night workers pay for\n"
+	.string "their BIKES in installments.$"
 
 MauvilleCity_Text_PokemonCanJumpYouOnBike:
-	.string "Even if you're riding a BIKE,\n"
-	.string "wild POKéMON could jump you.$"
+	.string "The clocktower plazas are so bright\n"
+	.string "that shadows don't stand a chance.\p"
+	.string "Out past the city, though, wild\n"
+	.string "POKéMON can still jump your BIKE.$"
 
 MauvilleCity_Text_CitySign:
 	.string "VOLTWORKS CITY\n"
-	.string "“The bright and shiny city of fun!”$"
+	.string "“Where the DAWNWATCH keeps the\l"
+	.string "lights on.”$"
 
 MauvilleCity_Text_GymSign:
 	.string "VOLTWORKS CITY POKéMON GYM\n"
-	.string "LEADER: WATTSON\l"
-	.string "“The cheerfully electrifying man!”$"
+	.string "LEADER: FERRO\l"
+	.string "“The grid engineer with nerves of\l"
+	.string "steel!”$"
 
 MauvilleCity_Text_BikeShopSign:
 	.string "“Ride in gravel and shake up your\n"
@@ -645,20 +679,50 @@ MauvilleCity_Text_BikeShopSign:
 	.string "RYDEL'S CYCLES$"
 
 MauvilleCity_Text_GameCornerSign:
-	.string "“The play spot for all!”\n"
+	.string "“Open all shifts!”\n"
 	.string "VOLTWORKS GAME CORNER$"
 
 MauvilleCity_Text_ExplainTV:
 	.string "Hi, do you check out TV at all?\p"
-	.string "They've added a bunch of cool new\n"
-	.string "shows recently.\p"
+	.string "The grid's so steady in VOLTWORKS that\n"
+	.string "the stations broadcast all night.\p"
 	.string "TV is so cool. I've seen my friends on\n"
 	.string "TV just out of the blue.\p"
-	.string "And, sometimes, they even put you on TV\n"
+	.string "Sometimes they even put you on TV\n"
 	.string "without telling you.\p"
-	.string "I wish I would be on TV sometime.\p"
 	.string "That's why I think you should check\n"
 	.string "out TVs whenever you can.$"
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "Hi, have you been checking out TVs?$"
+
+MauvilleCity_Text_SubStationReward:
+	.string "FERRO: You shut the generator down!\n"
+	.string "The surge is gone from every line.\p"
+	.string "The DAWNWATCH pays its debts. This is\n"
+	.string "what gets my crews through the night.$"
+
+MauvilleCity_Text_SubStationRewardAfter:
+	.string "FERRO: CAFFEINATE shakes off sleep and\n"
+	.string "quickens the pace.\p"
+	.string "The ESPRESSO SHOT does it once, all on\n"
+	.string "its own, when a POKéMON holds it.$"
+
+MauvilleCity_Text_LinemanRideLift:
+	.string "DAWNWATCH LINEMAN: FERRO cleared you.\p"
+	.string "Ride the maintenance lift down to\n"
+	.string "SUB-STATION ZERO?$"
+
+MauvilleCity_Text_LinemanHoldOn:
+	.string "Hold the rail. It's a long way under\n"
+	.string "the water.$"
+
+MauvilleCity_Text_LinemanWhenReady:
+	.string "It runs day and night, like everything\n"
+	.string "else here. Come back when ready.$"
+
+MauvilleCity_Text_LinemanNoKey:
+	.string "DAWNWATCH LINEMAN: Lamps flickering,\n"
+	.string "meters jumping… It's a grid surge.\p"
+	.string "FERRO at the GYM needs someone tough\n"
+	.string "enough to fix it.$"
