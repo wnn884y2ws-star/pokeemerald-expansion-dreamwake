@@ -17,7 +17,6 @@
 #include "gpu_regs.h"
 #include "palette.h"
 
-EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 
 const u16 gCloudsWeatherPalette[] = INCGFX_U16("graphics/weather/cloud.png", ".gbapal");
 const u16 gSandstormWeatherPalette[] = INCGFX_U16("graphics/weather/sandstorm.png", ".gbapal");
@@ -2444,69 +2443,73 @@ static void UpdateBubbleSprite(struct Sprite *sprite)
 
 //------------------------------------------------------------------------------
 
-#define tState         data[0]
-#define tWeatherA      data[1]
-#define tWeatherB      data[2]
-#define tDelay         data[15]
+// Pokemon Dreamwake: WEATHER_ABNORMAL is the Somnyx/Vigilion crisis. Instead of Emerald's
+// downpour and drought, the map and sprite palettes swing between blinding daylight and
+// deep twilight. There is no underlying weather effect (WEATHER_NONE).
+#define CLASH_HALF_FRAMES  300
+#define CLASH_RAMP_FRAMES  48
+#define CLASH_FLASH_START  150
+#define CLASH_FLASH_FRAMES 24
+#define CLASH_PALETTES     (PALETTES_MAP | PALETTES_OBJECTS) // Leaves the text boxes alone
+
+#define tTimer data[0]
+#define tIsNight data[1]
+
+// Palettes must be left alone while the screen is fading or faded out
+static bool32 CanTintScreen(void)
+{
+    return !gPaletteFade.active
+        && gPaletteFade.y == 0
+        && gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_IN
+        && gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_OUT;
+}
 
 static void Task_DoAbnormalWeather(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    u32 color, peak, coeff, ramp, flash;
 
-    switch (tState)
+    if (!CanTintScreen())
+        return;
+
+    color = tIsNight ? RGB(4, 3, 16) : RGB(31, 29, 15);
+    peak = tIsNight ? 9 : 7;
+    ramp = min(tTimer, CLASH_HALF_FRAMES - tTimer);
+    coeff = (ramp < CLASH_RAMP_FRAMES) ? (peak * ramp) / CLASH_RAMP_FRAMES : peak;
+
+    flash = tTimer - CLASH_FLASH_START; // wraps to a huge number before the flash
+    if (flash < CLASH_FLASH_FRAMES)
+        coeff += (CLASH_FLASH_FRAMES - flash) / 4;
+
+    BlendPalettes(CLASH_PALETTES, coeff, color);
+
+    if (++tTimer >= CLASH_HALF_FRAMES)
     {
-    case 0:
-        if (tDelay-- <= 0)
-        {
-            SetNextWeather(tWeatherA);
-            sCurrentAbnormalWeather = tWeatherA;
-            tDelay = 600;
-            tState++;
-        }
-        break;
-    case 1:
-        if (tDelay-- <= 0)
-        {
-            SetNextWeather(tWeatherB);
-            sCurrentAbnormalWeather = tWeatherB;
-            tDelay = 600;
-            tState = 0;
-        }
-        break;
+        tTimer = 0;
+        tIsNight ^= 1;
     }
 }
 
 static void CreateAbnormalWeatherTask(void)
 {
-    u8 taskId = CreateTask(Task_DoAbnormalWeather, 0);
-    s16 *data = gTasks[taskId].data;
+    CreateTask(Task_DoAbnormalWeather, 0);
+}
 
-    tDelay = 600;
-    if (sCurrentAbnormalWeather == WEATHER_DOWNPOUR)
+static void DestroyAbnormalWeatherTask(void)
+{
+    if (!FuncIsActiveTask(Task_DoAbnormalWeather))
+        return;
+
+    DestroyTask(FindTaskIdByFunc(Task_DoAbnormalWeather));
+    if (CanTintScreen())
     {
-        // Currently Downpour, next will be Drought
-        tWeatherA = WEATHER_DROUGHT;
-        tWeatherB = WEATHER_DOWNPOUR;
-    }
-    else if (sCurrentAbnormalWeather == WEATHER_DROUGHT)
-    {
-        // Currently Drought, next will be Downpour
-        tWeatherA = WEATHER_DOWNPOUR;
-        tWeatherB = WEATHER_DROUGHT;
-    }
-    else
-    {
-        // Default to starting with Downpour
-        sCurrentAbnormalWeather = WEATHER_DOWNPOUR;
-        tWeatherA = WEATHER_DROUGHT;
-        tWeatherB = WEATHER_DOWNPOUR;
+        BlendPalettes(CLASH_PALETTES, 0, 0); // Untinted colors back, then the time of day
+        UpdatePalettesWithTime(PALETTES_ALL);
     }
 }
 
-#undef tState
-#undef tWeatherA
-#undef tWeatherB
-#undef tDelay
+#undef tTimer
+#undef tIsNight
 
 static enum OverworldWeather TranslateWeatherNum(enum OverworldWeather weather);
 static void UpdateRainCounter(u8, u8);
@@ -2545,13 +2548,11 @@ void DoCurrentWeather(void)
     {
         if (!FuncIsActiveTask(Task_DoAbnormalWeather))
             CreateAbnormalWeatherTask();
-        weather = sCurrentAbnormalWeather;
+        weather = WEATHER_NONE;
     }
     else
     {
-        if (FuncIsActiveTask(Task_DoAbnormalWeather))
-            DestroyTask(FindTaskIdByFunc(Task_DoAbnormalWeather));
-        sCurrentAbnormalWeather = WEATHER_DOWNPOUR;
+        DestroyAbnormalWeatherTask();
     }
     SetNextWeather(weather);
 }
@@ -2564,13 +2565,11 @@ void ResumePausedWeather(void)
     {
         if (!FuncIsActiveTask(Task_DoAbnormalWeather))
             CreateAbnormalWeatherTask();
-        weather = sCurrentAbnormalWeather;
+        weather = WEATHER_NONE;
     }
     else
     {
-        if (FuncIsActiveTask(Task_DoAbnormalWeather))
-            DestroyTask(FindTaskIdByFunc(Task_DoAbnormalWeather));
-        sCurrentAbnormalWeather = WEATHER_DOWNPOUR;
+        DestroyAbnormalWeatherTask();
     }
     SetCurrentAndNextWeather(weather);
 }
