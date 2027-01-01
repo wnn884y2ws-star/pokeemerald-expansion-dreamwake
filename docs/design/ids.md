@@ -78,7 +78,7 @@ Always double-check with `grep` before using one. Last checked against `master` 
     `EXT_TRAINER_BITSET_FLAGS_START`–`EXT_TRAINER_BITSET_FLAGS_END` (`0x4800`–`0x487F`), backed by
     `SaveBlock1.extTrainerFlags[16]` (carved from `SaveBlock1` `filler1`, keeping
     `sizeof(struct SaveBlock1)` unchanged at `15576` bytes). Bump `TRAINERS_COUNT_EMERALD` as new
-    entries are added to `gTrainers` (currently `925`, max `1002`; next free slot: `925`):
+    entries are added to `gTrainers` (currently `929`, max `1002`; next free slot: `929`):
     - Badge 1-8 Dream Gym Gauntlets (`874`–`897`, 24 slots):
       `TRAINER_DREAM_GAUNTLET_BROCK` (`874`), `TRAINER_DREAM_GAUNTLET_FALKNER` (`875`),
       `TRAINER_DREAM_GAUNTLET_ROXANNE` (`876`), `TRAINER_DREAM_GAUNTLET_MISTY` (`877`),
@@ -97,6 +97,8 @@ Always double-check with `grep` before using one. Last checked against `master` 
     - Twilight Tower maxed-strength Dream Gym Leader rematches (`906`–`921`, 16 slots):
       `TRAINER_REMATCH_DREAM_BROCK`..`TRAINER_REMATCH_NOCTARA_DRAGON`.
     - Lullaby Sanctuary Slumber Ward night watch (`922`-`924`): `TRAINER_SANCTUARY_WATCH_1`..`_3`.
+    - Twilight Tower rematches for the other NOCTARA Gym Leaders (`925`-`928`):
+      `TRAINER_REMATCH_NOCTARA_STEEL` (`925`), `_GROUND` (`926`), `_FAIRY` (`927`), `_GRASS` (`928`).
   - Unused system flags `0x8EF`–`0x91F` remain completely free.
 - Battle Frontier trainers are a separate list (`src/data/battle_frontier/`), not limited by this.
 

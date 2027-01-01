@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "data.h"
 #include "dreamwake_doubles.h"
 #include "event_data.h"
@@ -16,6 +17,7 @@
 // The test build swaps in the small trainer table from test/battle/trainer_control.party.
 #define TEST_TRAINER_ONE_MON    1
 #define TEST_TRAINER_THREE_MONS 3
+#define TEST_TRAINER_DOUBLES    12 // "Double Battle: Yes"
 
 static void SetUpPlayerParty(u32 count)
 {
@@ -85,6 +87,49 @@ TEST("Dreamwake auto-Doubles falls back to Single when either side has one usabl
     SetUpPlayerParty(2);
     EXPECT_EQ((u32)GetTrainerStructFromId(TEST_TRAINER_ONE_MON)->partySize, 1);
     EXPECT_EQ(ResolveTrainerBattle(TEST_TRAINER_ONE_MON, BATTLE_TYPE_TRAINER), BATTLE_TYPE_TRAINER);
+
+    ClearDoublesFlags();
+}
+
+static u32 ResolveDataDoublesBattle(u32 battleTypeFlags)
+{
+    u32 savedFlags = gBattleTypeFlags;
+    u16 savedOpponent = TRAINER_BATTLE_PARAM.opponentA;
+    u32 result;
+
+    gBattleTypeFlags = battleTypeFlags;
+    TRAINER_BATTLE_PARAM.opponentA = TEST_TRAINER_DOUBLES;
+    TryApplyTrainerDataDoubles();
+    TryApplyDreamwakeTrainerDoubles();
+    result = gBattleTypeFlags;
+
+    gBattleTypeFlags = savedFlags;
+    TRAINER_BATTLE_PARAM.opponentA = savedOpponent;
+    return result;
+}
+
+TEST("Dreamwake Double Battle: Yes bosses fall back to Single with one usable mon")
+{
+    u32 hp = 0;
+
+    ClearDoublesFlags();
+    FlagSet(FLAG_NOCTARA_DOUBLES_EXPLAINED);
+    EXPECT(GetTrainerBattleType(TEST_TRAINER_DOUBLES) == TRAINER_BATTLE_TYPE_DOUBLES);
+
+    SetUpPlayerParty(2);
+    EXPECT_EQ(ResolveDataDoublesBattle(BATTLE_TYPE_TRAINER), BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE);
+
+    SetUpPlayerParty(1);
+    EXPECT_EQ(ResolveDataDoublesBattle(BATTLE_TYPE_TRAINER), BATTLE_TYPE_TRAINER);
+
+    SetUpPlayerParty(2);
+    SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP, &hp);
+    EXPECT_EQ(ResolveDataDoublesBattle(BATTLE_TYPE_TRAINER), BATTLE_TYPE_TRAINER);
+
+    // Two-trainer battles are left as Doubles.
+    SetUpPlayerParty(1);
+    EXPECT_EQ(ResolveDataDoublesBattle(BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS),
+              BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS);
 
     ClearDoublesFlags();
 }
