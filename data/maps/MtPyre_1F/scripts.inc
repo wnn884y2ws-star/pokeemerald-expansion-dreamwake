@@ -71,3 +71,26 @@ MtPyre_1F_Text_NamesWall:
 	.string "Beside many of them is a small lantern,\n"
 	.string "lit each evening so a sleeper can find\l"
 	.string "the way home.$"
+
+@ Pokémon Dreamwake: TM52 gift.
+MtPyre_1F_EventScript_Attendant::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_TM_REM_CYCLE, MtPyre_1F_EventScript_AttendantAfter
+	msgbox MtPyre_1F_Text_AttendantIntro, MSGBOX_DEFAULT
+	giveitem ITEM_TM_REM_CYCLE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_REM_CYCLE
+MtPyre_1F_EventScript_AttendantAfter::
+	msgbox MtPyre_1F_Text_AttendantAfter, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_1F_Text_AttendantIntro:
+	.string "I tend the shrine lamps here.\p"
+	.string "Not all sleep takes people from us.\n"
+	.string "Some sleep mends. Please, take this.$"
+
+MtPyre_1F_Text_AttendantAfter:
+	.string "REM CYCLE restores half of a POKéMON's\n"
+	.string "HP, then it naps for one turn.$"

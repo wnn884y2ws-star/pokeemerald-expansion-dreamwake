@@ -537,6 +537,14 @@ extern const u8 BattleFrontier_ExchangeServiceCorner_Text_DreamBallDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_BottleCapDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_GoldBottleCapDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_AbilityPatchDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_LifeOrbDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_FocusSashDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ChoiceSpecsDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_ChoiceScarfDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_AssaultVestDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_EvioliteDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_RockyHelmetDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_WeaknessPolicyDesc[];
 
 // Battle Frontier Move Tutors
 extern const u8 BattleFrontier_Lounge7_Text_SoftboiledDesc[];

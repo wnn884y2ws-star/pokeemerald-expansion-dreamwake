@@ -62,8 +62,27 @@ Route119_WeatherInstitute_1F_EventScript_StudyingRain::
 	release
 	end
 
+@ Pokémon Dreamwake: this researcher only appears once the institute is saved.
 Route119_WeatherInstitute_1F_EventScript_InstituteWorker2::
-	msgbox Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT, Route119_WeatherInstitute_1F_EventScript_InstituteWorker2After
+	msgbox Route119_WeatherInstitute_1F_Text_SundialKitIntro, MSGBOX_DEFAULT
+	checkitem ITEM_TM_SOLAR_SURGE
+	goto_if_eq VAR_RESULT, TRUE, Route119_WeatherInstitute_1F_EventScript_InstituteWorker2Sundial
+	giveitem ITEM_TM_SOLAR_SURGE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+Route119_WeatherInstitute_1F_EventScript_InstituteWorker2Sundial::
+	giveitem ITEM_POCKET_SUNDIAL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_INSTITUTE_SUNDIAL_KIT
+	msgbox Route119_WeatherInstitute_1F_Text_SundialKitAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route119_WeatherInstitute_1F_EventScript_InstituteWorker2After::
+	msgbox Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo, MSGBOX_DEFAULT
+	release
 	end
 
 Route119_WeatherInstitute_1F_EventScript_Bed::
@@ -409,3 +428,11 @@ Route119_WeatherInstitute_1F_Text_FinaleMira:
 	.string "My husband would have loved today.\n"
 	.string "Thank you for bringing me back.$"
 
+Route119_WeatherInstitute_1F_Text_SundialKitIntro:
+	.string "You saved our research!\n"
+	.string "Please accept some of our field gear.$"
+
+Route119_WeatherInstitute_1F_Text_SundialKitAfter:
+	.string "The POCKET SUNDIAL powers up certain\n"
+	.string "types by day and others by night.\p"
+	.string "SOLAR SURGE hits harder in daylight.$"

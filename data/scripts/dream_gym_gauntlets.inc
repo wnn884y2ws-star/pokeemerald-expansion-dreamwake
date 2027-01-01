@@ -37,6 +37,8 @@ DreamGymGauntlet_EventScript_Gym1::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_ROXANNE, DreamGymGauntlet_Text_RoxanneDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM1_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym1Gift, MSGBOX_DEFAULT
+	giveitem ITEM_WIDE_LENS
 	return
 
 @ --- Badge 2 Gauntlet: Misty, Bugsy, Brawly ---
@@ -56,6 +58,8 @@ DreamGymGauntlet_EventScript_Gym2::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_BRAWLY, DreamGymGauntlet_Text_BrawlyDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM2_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym2Gift, MSGBOX_DEFAULT
+	giveitem ITEM_EVIOLITE
 	return
 
 @ --- Badge 3 Gauntlet: Lt. Surge, Whitney, Wattson ---
@@ -75,6 +79,8 @@ DreamGymGauntlet_EventScript_Gym3::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_WATTSON, DreamGymGauntlet_Text_WattsonDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM3_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym3Gift, MSGBOX_DEFAULT
+	giveitem ITEM_AIR_BALLOON
 	return
 
 @ --- Badge 4 Gauntlet: Erika, Morty, Flannery ---
@@ -94,6 +100,8 @@ DreamGymGauntlet_EventScript_Gym4::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_FLANNERY, DreamGymGauntlet_Text_FlanneryDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM4_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym4Gift, MSGBOX_DEFAULT
+	giveitem ITEM_ROCKY_HELMET
 	return
 
 @ --- Badge 5 Gauntlet: Koga, Chuck, Norman ---
@@ -113,6 +121,8 @@ DreamGymGauntlet_EventScript_Gym5::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_NORMAN, DreamGymGauntlet_Text_NormanDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM5_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym5Gift, MSGBOX_DEFAULT
+	giveitem ITEM_LIGHT_CLAY
 	return
 
 @ --- Badge 6 Gauntlet: Sabrina, Jasmine, Winona ---
@@ -132,6 +142,8 @@ DreamGymGauntlet_EventScript_Gym6::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_WINONA, DreamGymGauntlet_Text_WinonaDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM6_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym6Gift, MSGBOX_DEFAULT
+	giveitem ITEM_EXPERT_BELT
 	return
 
 @ --- Badge 7 Gauntlet: Blaine, Pryce, Tate & Liza ---
@@ -151,6 +163,8 @@ DreamGymGauntlet_EventScript_Gym7::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_TATE_AND_LIZA, DreamGymGauntlet_Text_TateAndLizaDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM7_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym7Gift, MSGBOX_DEFAULT
+	giveitem ITEM_FOCUS_SASH
 	return
 
 @ --- Badge 8 Gauntlet: Giovanni, Clair, Wallace ---
@@ -170,11 +184,45 @@ DreamGymGauntlet_EventScript_Gym8::
 	trainerbattle_no_intro TRAINER_DREAM_GAUNTLET_WALLACE, DreamGymGauntlet_Text_WallaceDefeat
 	setflag FLAG_DREAM_GAUNTLET_GYM8_CLEARED
 	call DreamGymGauntlet_EventScript_GauntletCleared
+	msgbox DreamGymGauntlet_Text_Gym8Gift, MSGBOX_DEFAULT
+	giveitem ITEM_LIFE_ORB
 	return
 
 DreamGymGauntlet_EventScript_Declined::
 	msgbox DreamGymGauntlet_Text_Declined, MSGBOX_DEFAULT
 	return
+
+DreamGymGauntlet_Text_Gym1Gift:
+	.string "A lens lingers where the echoes stood.\n"
+	.string "It helps a move find its mark.$"
+
+DreamGymGauntlet_Text_Gym2Gift:
+	.string "The echoes leave a violet stone behind.\n"
+	.string "It shields a still-growing POKéMON.$"
+
+DreamGymGauntlet_Text_Gym3Gift:
+	.string "Something drifts down from the rift…\n"
+	.string "A balloon to float above the ground.$"
+
+DreamGymGauntlet_Text_Gym4Gift:
+	.string "The echoes set down a rugged helmet.\n"
+	.string "Attackers that touch it get hurt.$"
+
+DreamGymGauntlet_Text_Gym5Gift:
+	.string "A lump of clay rests on the arena.\n"
+	.string "It makes your screens last longer.$"
+
+DreamGymGauntlet_Text_Gym6Gift:
+	.string "A champion's belt remains in the rift.\n"
+	.string "It rewards super-effective hits.$"
+
+DreamGymGauntlet_Text_Gym7Gift:
+	.string "A sash flutters out of the dream.\n"
+	.string "It helps hang on after a big hit.$"
+
+DreamGymGauntlet_Text_Gym8Gift:
+	.string "The last echo leaves a glowing orb.\n"
+	.string "Great power, at a little cost of HP.$"
 
 DreamGymGauntlet_Text_NeedTwoMons:
 	.string "The DREAM GYM GAUNTLET is fought in\n"

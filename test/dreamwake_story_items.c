@@ -177,3 +177,38 @@ TEST("Bandwisp and Nocturse have their designed types, stats and evolution")
     EXPECT_NE(bandwisp->teachableLearnset[0], MOVE_UNAVAILABLE);
     EXPECT_NE(nocturse->teachableLearnset[0], MOVE_UNAVAILABLE);
 }
+
+TEST("Dreamwake custom held items can be bought and do something")
+{
+    static const enum Item items[] = { ITEM_ESPRESSO_SHOT, ITEM_WEIGHTED_BLANKET, ITEM_POCKET_SUNDIAL, ITEM_ALARM_CHARM };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(items); i++)
+    {
+        EXPECT_GT(GetItemPrice(items[i]), 0);
+        EXPECT_NE(GetItemHoldEffect(items[i]), HOLD_EFFECT_NONE);
+        EXPECT_EQ(GetItemPocket(items[i]), POCKET_ITEMS);
+    }
+}
+
+TEST("Dreamwake custom TMs are priced TMs that teach their move")
+{
+    static const struct { enum Item item; enum Move move; } tms[] =
+    {
+        { ITEM_TM_CAFFEINATE,     MOVE_CAFFEINATE },
+        { ITEM_TM_REM_CYCLE,      MOVE_REM_CYCLE },
+        { ITEM_TM_LULLABY_PULSE,  MOVE_LULLABY_PULSE },
+        { ITEM_TM_RUDE_AWAKENING, MOVE_RUDE_AWAKENING },
+        { ITEM_TM_MIDNIGHT_TOLL,  MOVE_MIDNIGHT_TOLL },
+        { ITEM_TM_SOLAR_SURGE,    MOVE_SOLAR_SURGE },
+        { ITEM_TM_WAKE_UP_CALL,   MOVE_WAKE_UP_CALL },
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(tms); i++)
+    {
+        EXPECT_GT(GetItemPrice(tms[i].item), 0);
+        EXPECT_EQ(GetItemPocket(tms[i].item), POCKET_TM_HM);
+        EXPECT_EQ(GetItemTMHMMoveId(tms[i].item), tms[i].move);
+    }
+}
