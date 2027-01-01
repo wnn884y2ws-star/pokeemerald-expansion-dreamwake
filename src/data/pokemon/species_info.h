@@ -164,6 +164,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/dreamwake_guest_families.h"
     #include "species_info/dreamwake_fossil_families.h"
     #include "species_info/dreamwake_v2_sleep_families.h"
+    #include "species_info/dreamwake_v2_awake_families.h"
 
     [SPECIES_EGG] =
     {
