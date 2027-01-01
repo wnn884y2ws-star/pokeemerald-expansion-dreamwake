@@ -1960,3 +1960,62 @@ Debug_Text_Dreamwake_NuzlockeDisabled:
 
 Debug_Text_Dreamwake_NuzlockeReset:
 	.string "Cleared Nuzlocke encountered areas\nand fallen flags.$"
+
+@ Dreamwake: test Mega Evolution. "MEGA TEAM" gives the Mega Ring and three holders
+@ (press START on the move menu). "BADGE 5 GIFT" replays the story gift. "ROOFTOP"
+@ warps to the stone dealer and egg breeder with money to spend.
+Debug_EventScript_Dreamwake_MegaEvolutionTest::
+	lockall
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Debug_Text_Dreamwake_MegaTeam, Debug_Text_Dreamwake_MegaGift, Debug_Text_Dreamwake_MegaRooftop, Debug_Text_Dreamwake_MegaClose
+	switch VAR_RESULT
+	case 0, Debug_EventScript_Dreamwake_MegaTeam
+	case 1, Debug_EventScript_Dreamwake_MegaGift
+	case 2, Debug_EventScript_Dreamwake_MegaRooftop
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaTeam::
+	call Debug_EventScript_Dreamwake_MegaRing
+	givemon SPECIES_GARDEVOIR, 50, ITEM_GARDEVOIRITE
+	givemon SPECIES_MANECTRIC, 50, ITEM_MANECTITE
+	givemon SPECIES_LUCARIO, 50, ITEM_LUCARIONITE
+	msgbox Debug_Text_Dreamwake_MegaReady, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaGift::
+	clearflag FLAG_RECEIVED_MEGA_RING
+	call Dreamwake_EventScript_GiveMegaRing
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaRooftop::
+	call Debug_EventScript_Dreamwake_MegaRing
+	addmoney 200000
+	warp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP, 3, 3
+	waitstate
+	releaseall
+	end
+
+Debug_EventScript_Dreamwake_MegaRing::
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, Debug_EventScript_Dreamwake_MegaRingEnd
+	additem ITEM_MEGA_RING
+Debug_EventScript_Dreamwake_MegaRingEnd::
+	return
+
+Debug_Text_Dreamwake_MegaTeam:
+	.string "MEGA TEAM$"
+
+Debug_Text_Dreamwake_MegaGift:
+	.string "BADGE 5 GIFT$"
+
+Debug_Text_Dreamwake_MegaRooftop:
+	.string "ROOFTOP$"
+
+Debug_Text_Dreamwake_MegaClose:
+	.string "CLOSE$"
+
+Debug_Text_Dreamwake_MegaReady:
+	.string "MEGA RING and holders added.\n"
+	.string "Press START on the move menu.$"

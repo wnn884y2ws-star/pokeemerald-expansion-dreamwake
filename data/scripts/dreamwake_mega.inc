@@ -96,7 +96,7 @@ Dreamwake_EventScript_MegaStoneDealerNoRing::
 	end
 
 	.align 2
-Dreamwake_Mega_StoneStock:
+Dreamwake_Mega_StoneStock::
 	.2byte ITEM_VENUSAURITE
 	.2byte ITEM_CHARIZARDITE_X
 	.2byte ITEM_CHARIZARDITE_Y
